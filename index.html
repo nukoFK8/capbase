@@ -759,7 +759,7 @@ body[data-view="portfolio"] #homePreview,body[data-view="portfolio"] .sched-laun
 @media (prefers-color-scheme: dark){.tool-jump .tj-icon.dark,.home-tool .tj-icon.dark{background:#101012; border:1px solid var(--line)}}
 .tool-jump strong,.home-tool strong{display:block; font-size:15.5px; line-height:1.4}
 .tool-jump small,.home-tool small{display:block; font-size:12.5px; color:var(--ink2); line-height:1.55; margin-top:1px}
-.home-tools{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0 4px}
+.home-tools{display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin:16px 0 4px}
 @media (max-width:820px){.home-tools{grid-template-columns:1fr}}
 .home-tool{display:flex; align-items:center; gap:12px; text-align:left; background:var(--panel2); border:1.5px solid var(--line); border-radius:14px; padding:12px 14px; min-height:68px; color:var(--ink); min-width:0}
 .home-tool .tj-go{margin-left:auto; flex:none; font-size:13px; font-weight:800; color:var(--accent-ink); white-space:nowrap}
@@ -802,7 +802,7 @@ body[data-view="portfolio"] #homePreview,body[data-view="portfolio"] .sched-laun
 .try-count b{color:var(--ink); font-size:16px}
 .try-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:12px}
 @media (max-width:1024px){.try-grid{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:640px){.try-grid{grid-template-columns:repeat(2,1fr); gap:10px}}
+@media (max-width:640px){.try-grid{grid-template-columns:1fr; gap:14px}.try-card{contain-intrinsic-size:auto 300px}.try-card .try-name{padding:11px 13px 12px; font-size:15px}.try-card .try-name small{font-size:12px}}
 .try-card{padding:0; text-align:left; background:var(--panel2); border:2px solid var(--line2); border-radius:12px; overflow:hidden; color:var(--ink); display:flex; flex-direction:column; min-width:0; content-visibility:auto; contain-intrinsic-size:auto 240px}
 .try-card[aria-pressed="true"]{border-color:var(--accent)}
 .try-thumb{position:relative; display:block; width:100%; aspect-ratio:var(--try-ar,4/3); overflow:hidden; background:#222}
@@ -853,7 +853,6 @@ body[data-view="portfolio"] #homePreview,body[data-view="portfolio"] .sched-laun
 .calc-result .cr-invalid{font-size:13.5px; color:#ffd76a; line-height:1.7}
 .calc-note{margin:11px 0 0; font-size:12.5px; line-height:1.7; color:var(--ink3)}
 .calc-note b{color:var(--ink2)}
-.calc-subh{margin:16px 0 0; font-size:13.5px; font-weight:800; padding-top:13px; border-top:1px dashed var(--line)}
 /* ポートフォリオ */
 .pf-fields{display:grid; grid-template-columns:1fr 1fr; gap:12px}
 @media (max-width:640px){.pf-fields{grid-template-columns:1fr}}
@@ -1015,7 +1014,7 @@ timer=setTimeout(cleanup, 3200);
 <div class="wrap">
 <header class="top">
 <h1 class="brand"><span class="lr">CAP</span>BASE</h1>
-<p class="lead">撮る機材から仕上げまでを1か所にまとめた、写真の総合ガイドです。中心は <b>Lightroomプリセット集（全170件）</b>：基本8パネルの数値を載せ、手入力でも、XMPをダウンロードして読み込む形でも使えます。あわせて<b>「カメラ」タブ</b>に、各社カメラの特徴とマウント、そのカメラに合うレンズ・周辺機材のガイドを用意しました。ストロボなどのライティング機材も、メーカーごとの対応の見分け方と使い方までカメラ選びとセットで載せています。<b>ミラーレスだけでなく一眼レフ</b>の代表機と中古レンズ資産も載せ、<b>タイプ／メーカー／センサー／用途で機材を絞り込める</b>ようにしています。撮影設定や星空スケジュールと合わせて、撮る前から仕上げまで使ってください。<b>「撮り方」タブ</b>では、流し撮りから星空・料理・野鳥まで14シーンについて、立ち位置と構図、AFモードとピントを置く場所をファインダー図で確認できます。さらに<b>「ツール」タブ</b>では、自分の写真1枚に全170プリセットの雰囲気を当てて見比べる<b>試着</b>と、星空・ND・被写界深度・流し撮り・印刷サイズの<b>撮影計算機</b>が使えます。<b>「ポートフォリオ」タブ</b>では、代表作と名前・機材から、InstagramやXにそのまま投稿できる表紙つきの画像一式を作れます（写真はサーバーへ送信せず、ブラウザ内だけで処理します）。</p>
+<p class="lead">撮る機材から仕上げまでを1か所にまとめた、写真の総合ガイドです。中心は <b>Lightroomプリセット集（全170件）</b>：基本8パネルの数値を載せ、手入力でも、XMPをダウンロードして読み込む形でも使えます。あわせて<b>「カメラ」タブ</b>に、各社カメラの特徴とマウント、そのカメラに合うレンズ・周辺機材のガイドを用意しました。ストロボなどのライティング機材も、メーカーごとの対応の見分け方と使い方までカメラ選びとセットで載せています。<b>ミラーレスだけでなく一眼レフ</b>の代表機と中古レンズ資産も載せ、<b>タイプ／メーカー／センサー／用途で機材を絞り込める</b>ようにしています。撮影設定や星空スケジュールと合わせて、撮る前から仕上げまで使ってください。<b>「撮り方」タブ</b>では、流し撮りから星空・料理・野鳥まで14シーンについて、立ち位置と構図、AFモードとピントを置く場所をファインダー図で確認できます。さらに<b>「ツール」タブ</b>では、自分の写真1枚に全170プリセットの雰囲気を当てて見比べる<b>試着</b>と、星空・ND・被写界深度・流し撮りの<b>撮影計算機</b>が使えます。<b>「ポートフォリオ」タブ</b>では、代表作と名前・機材から、InstagramやXにそのまま投稿できる表紙つきの画像一式を作れます（写真はサーバーへ送信せず、ブラウザ内だけで処理します）。</p>
 <div class="stats" id="stats"></div>
 <nav class="main-nav" aria-label="ページの区分">
 <div class="main-nav-grid" role="tablist" aria-label="表示する区分を選ぶ">
@@ -1035,8 +1034,7 @@ timer=setTimeout(cleanup, 3200);
 <div class="home-sec-head"><h2 id="homeTitle">ホーム — おすすめプレビュー</h2><p>代表的なプリセットの適用後プレビューです。気になるカードをタップすると、検索の画面で詳細（全パネルの数値とXMP）が開きます。すべてのプリセットは上の「検索」から探せます。</p></div>
 <div class="home-tools">
 <button class="home-tool" type="button" data-tools-go="tryonSec"><span class="tj-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="15" cy="6" r="2.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="12" r="2.4" fill="currentColor" stroke="none"/><circle cx="17" cy="18" r="2.4" fill="currentColor" stroke="none"/></svg></span><span><strong>自分の写真でプリセット試着</strong><small>写真1枚で170件の雰囲気を比較</small></span><span class="tj-go">開く →</span></button>
-<button class="home-tool" type="button" data-tools-go="calcSec"><span class="tj-icon dark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="5.5" y="3" width="13" height="18" rx="2"/><path d="M8.8 7h6.4"/><path d="M9 11.2h.01M12 11.2h.01M15 11.2h.01M9 14.6h.01M12 14.6h.01M15 14.6h.01M9 18h.01M12 18h.01M15 18h.01" stroke-width="2.6"/></svg></span><span><strong>撮影計算機</strong><small>星空・ND・被写界深度・流し撮り・印刷</small></span><span class="tj-go">開く →</span></button>
-<button class="home-tool" type="button" data-portfolio-go><span class="tj-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="12" height="16" rx="2"/><path d="M18.5 7.5h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-1"/><circle cx="9.5" cy="10" r="2.2"/><path d="M5.8 17.2c.8-1.7 2.1-2.6 3.7-2.6s2.9.9 3.7 2.6"/></svg></span><span><strong>ポートフォリオ作成</strong><small>代表作をInstagram / X投稿用画像に</small></span><span class="tj-go">開く →</span></button>
+<button class="home-tool" type="button" data-tools-go="calcSec"><span class="tj-icon dark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="5.5" y="3" width="13" height="18" rx="2"/><path d="M8.8 7h6.4"/><path d="M9 11.2h.01M12 11.2h.01M15 11.2h.01M9 14.6h.01M12 14.6h.01M15 14.6h.01M9 18h.01M12 18h.01M15 18h.01" stroke-width="2.6"/></svg></span><span><strong>撮影計算機</strong><small>星空・ND・被写界深度・流し撮り</small></span><span class="tj-go">開く →</span></button>
 </div>
 <div class="home-grid" id="homeGrid"></div>
 </section>
@@ -1048,7 +1046,7 @@ timer=setTimeout(cleanup, 3200);
 <section class="news" id="newsSec" aria-labelledby="newsTitle">
 <div class="news-head"><h2 id="newsTitle">お知らせ</h2><span class="news-badge">更新情報</span></div>
 <ul class="news-list">
-<li class="news-item"><time datetime="2026-12-11">2026.12.11</time><p><b>「ツール」タブを追加しました — 自分の写真でプリセット試着と、撮影計算機5種。</b><a href="#tryonSec">試着</a>は、写真を1枚選ぶと<b>全170プリセットの雰囲気をその写真で見比べられる</b>機能です。カテゴリで絞り込み、気になるカードをタップすると大きな Before / After が開き、そのまま詳細とXMP保存へ進めます。写真がなくても見本写真4種で試せます。<b>写真はサーバーへ送信されず</b>、表示用に縮小してブラウザの中だけで処理します。表示は Lightroom の仕上がりと完全一致ではなく<b>雰囲気の近似</b>なので、最終確認は Lightroom で当ててみてください。<a href="#calcSec">撮影計算機</a>は、<b>星空のシャッター上限</b>（500ルールと厳しめの200ルール）、<b>NDフィルターの長時間露光</b>、<b>被写界深度と過焦点距離</b>、<b>流し撮りのシャッター目安</b>（速度と距離と焦点距離から範囲で提示）、<b>印刷サイズと必要なピクセル</b>の5種で、入力するとその場で計算します。前提と公式も各カードに書いてあります。ホームの上部にも入口を置きました。</p></li>
+<li class="news-item"><time datetime="2026-12-11">2026.12.11</time><p><b>「ツール」タブを追加しました — 自分の写真でプリセット試着と、撮影計算機4種。</b><a href="#tryonSec">試着</a>は、写真を1枚選ぶと<b>全170プリセットの雰囲気をその写真で見比べられる</b>機能です。カテゴリで絞り込み、気になるカードをタップすると大きな Before / After が開き、そのまま詳細とXMP保存へ進めます。写真がなくても見本写真4種で試せます。<b>写真はサーバーへ送信されず</b>、表示用に縮小してブラウザの中だけで処理します。表示は Lightroom の仕上がりと完全一致ではなく<b>雰囲気の近似</b>なので、最終確認は Lightroom で当ててみてください。<a href="#calcSec">撮影計算機</a>は、<b>星空のシャッター上限</b>（500ルールと厳しめの200ルール）、<b>NDフィルターの長時間露光</b>、<b>被写界深度と過焦点距離</b>、<b>流し撮りのシャッター目安</b>（速度と距離と焦点距離から範囲で提示）の4種で、入力するとその場で計算します。前提と公式も各カードに書いてあります。ホームの上部にも入口を置きました。</p></li>
 <li class="news-item"><time datetime="2026-12-11">2026.12.11</time><p><b>「フォトブック」を、Instagram / X 投稿用の「ポートフォリオ」作成に置き換えました。</b>印刷用PDFのフォトブックは終了し、<a href="#portfolioSec">ポートフォリオ</a>タブになりました。代表作（最大20枚）と<b>名前・アカウント名・撮影ジャンル・ひとこと・使用機材</b>を入れると、<b>表紙 → 写真ページ → プロフィール／機材ページ</b>の画像一式が作れます。サイズは <b>Instagram縦 4:5（1080×1350）／正方形 1:1／ストーリーズ 9:16／X投稿 16:9／Xヘッダー 3:1</b>、テーマは<b>ダーク／ライト／雑誌風／ネイビー</b>、写真ページは<b>1枚大きく／2枚／主役＋2枚／4枚グリッド</b>から選べます。写真ごとに順番・キャプション・切り抜き位置（中央／上／下／左／右）・画面いっぱい／全体表示も調整できます。完成した各ページは <b>JPEG／PNG画像として保存</b>でき、対応している環境では全ページまとめて共有シートから保存できます（直接投稿やログイン連携はありません）。<b>写真はサーバーへ送信されず</b>、読み込みから書き出しまでブラウザの中だけです。iPhoneで重くならないよう、少しずつ追加・軽いサムネイル・進行表示にし、書き出しのときだけ必要な解像度で処理します。まずは「見本写真で試す」で最後までどうぞ。</p></li>
 <li class="news-item"><time datetime="2026-12-10">2026.12.10</time><p><b>プリセットを21件追加して全170件にし、粗かったプレビュー写真45枚を鮮明なものに差し替えました。</b>追加したのは、薄かったジャンルと出番の多いシーンが中心です：<b>暗め写真</b>に逆光リカバリーと高感度クリーン、<b>動物</b>に動物園クリアとかけっこアクション、<b>建築・インテリア</b>に橋の夜景リフレクションと明るい部屋、<b>スポーツ</b>に屋内体育館とスケート＆ストリート、<b>季節</b>に冬のイルミネーション玉ボケと雨上がりの虹、<b>車・ストリート</b>にドリフトスモークと人の流れ（スローシャッター）、<b>ポートレート</b>に逆光フレアと雪景ポートレート、<b>風景</b>に海の長時間露光と雲海と日の出、ほかに和食クリーン、月明かり、レンズ付きフィルム風、テーマパークの青空ライド、淡い・雪ミルクです。どれも既存と同じ8パネルの数値つきで、数値コピーとXMP／ZIPの保存まで使えます。プレビュー写真は全画像を点検し、詳細画面で拡大すると荒く見えた小さい写真（ポートレート・車・桜・星空・水族館など45枚）を、同じ被写体の鮮明なPexelsのフリー素材に差し替えました。車の写真は用途に合わせて、ディテールの寄り・サーキットの走行・夕方の静止に分けました。新しいプリセット用の写真16枚も同じ基準で選んでいます。読み込みが重くならないよう、表示サイズに合わせて圧縮し、遅延読み込みはそのままです。</p></li>
 <li class="news-item"><time datetime="2026-12-10">2026.12.10</time><p><b>水族館プリセットを屋内・屋外あわせて6件追加し、新カテゴリ「水族館」を作りました（全149件）。</b>これまで水族館用は「アクアリウムディープ」1件だけでしたが、撮る場所で悩みが正反対になるため分けました。<b>屋内3件</b>は青被り・ガラス越しの眠さ・暗さへの対処が中心です：色温度で青被りを戻して見た目の明るさに近づける<b>「屋内 大水槽クリア」</b>、黒い背景を締めたまま傘の発光感を残す<b>「屋内 クラゲ発光」</b>、青いLEDで潰れた赤とオレンジを戻す<b>「屋内 熱帯魚カラー」</b>。<b>屋外3件</b>は日中の白飛び対策が中心です：水面と水しぶきを守る<b>「屋外 イルカショー」</b>、白いお腹と黒い羽毛の明暗差を整える<b>「屋外 ペンギン日和」</b>、水滴をテクスチャで粒立たせる<b>「屋外 水しぶきアクション」</b>。どれも暗くなり過ぎないよう露光量とシャドウはしっかり足してあります。既存の「アクアリウムディープ」もカテゴリ「水族館」に移したので、検索で「水族館」「クラゲ」「イルカ」などと探すか、カテゴリから7件まとめて見比べられます。プレビュー写真は従来どおりPexelsのフリー素材です。</p></li>
@@ -1730,11 +1728,11 @@ timer=setTimeout(cleanup, 3200);
 <section class="tools-sec" id="toolsSec" aria-labelledby="toolsTitle">
 <div class="tools-sec-head">
 <h2 id="toolsTitle">ツール — プリセット試着と撮影計算機</h2>
-<p>自分の写真に全170プリセットの雰囲気を当てて見比べる<b>「試着」</b>と、現場で迷う数値をその場で出せる<b>「撮影計算機」</b>（星空・ND・被写界深度・流し撮り・印刷サイズ）です。どちらもこのページの中だけで動きます。</p>
+<p>自分の写真に全170プリセットの雰囲気を当てて見比べる<b>「試着」</b>と、現場で迷う数値をその場で出せる<b>「撮影計算機」</b>（星空・ND・被写界深度・流し撮り）です。どちらもこのページの中だけで動きます。</p>
 </div>
 <div class="tool-jump">
 <button type="button" data-tools-jump="tryonSec"><span class="tj-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="15" cy="6" r="2.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="12" r="2.4" fill="currentColor" stroke="none"/><circle cx="17" cy="18" r="2.4" fill="currentColor" stroke="none"/></svg></span><span><strong>自分の写真でプリセット試着</strong><small>写真1枚で170件の雰囲気を比較</small></span></button>
-<button type="button" data-tools-jump="calcSec"><span class="tj-icon dark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="5.5" y="3" width="13" height="18" rx="2"/><path d="M8.8 7h6.4"/><path d="M9 11.2h.01M12 11.2h.01M15 11.2h.01M9 14.6h.01M12 14.6h.01M15 14.6h.01M9 18h.01M12 18h.01M15 18h.01" stroke-width="2.6"/></svg></span><span><strong>撮影計算機</strong><small>星空・ND・被写界深度・流し撮り・印刷</small></span></button>
+<button type="button" data-tools-jump="calcSec"><span class="tj-icon dark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="5.5" y="3" width="13" height="18" rx="2"/><path d="M8.8 7h6.4"/><path d="M9 11.2h.01M12 11.2h.01M15 11.2h.01M9 14.6h.01M12 14.6h.01M15 14.6h.01M9 18h.01M12 18h.01M15 18h.01" stroke-width="2.6"/></svg></span><span><strong>撮影計算機</strong><small>星空・ND・被写界深度・流し撮り</small></span></button>
 </div>
 
 <div class="tool-block" id="tryonSec">
@@ -1821,24 +1819,6 @@ timer=setTimeout(cleanup, 3200);
 </div>
 <div class="calc-result" id="panResult" aria-live="polite"></div>
 <p class="calc-note">背景の流れが画面幅の<b>約3％（控えめ）〜10％（大きく）</b>になる速度を、被写体の角速度と画角から出しています。斜めに近づく被写体は見かけの動きが遅いので、1〜2段遅くできます。遅いほど成功率は下がるので、<b>連写・振り抜き・手ブレ補正の流し撮りモード</b>とセットで。「撮り方」タブの車の流し撮りも合わせてどうぞ。</p>
-</div>
-
-<div class="calc-card" id="calcPrint">
-<h4><span class="calc-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3.5h12V9"/><rect x="3.5" y="9" width="17" height="7.5" rx="2"/><path d="M6.5 14h11v6.5h-11Z"/></svg></span>印刷サイズと必要なピクセル</h4>
-<p class="calc-lead">写真のピクセル数から印刷できる大きさを、逆に用紙サイズから必要なピクセル数を出します。</p>
-<div class="calc-fields">
-<div class="calc-field"><label for="prW">横ピクセル</label><div class="in-wrap"><input id="prW" aria-label="横ピクセル" type="number" inputmode="numeric" min="100" max="30000" step="100" value="6000"><span class="unit">px</span></div></div>
-<div class="calc-field"><label for="prH">縦ピクセル</label><div class="in-wrap"><input id="prH" aria-label="縦ピクセル" type="number" inputmode="numeric" min="100" max="30000" step="100" value="4000"><span class="unit">px</span></div></div>
-<div class="calc-field wide"><label for="prDpi">解像度</label><select id="prDpi" aria-label="解像度"></select></div>
-</div>
-<div class="calc-result" id="prResult" aria-live="polite"></div>
-<p class="calc-subh">用紙サイズから逆算</p>
-<div class="calc-fields">
-<div class="calc-field"><label for="prPaper">用紙</label><select id="prPaper" aria-label="用紙"></select></div>
-<div class="calc-field"><label for="prDpi2">解像度</label><select id="prDpi2" aria-label="解像度"></select></div>
-</div>
-<div class="calc-result" id="prResult2" aria-live="polite"></div>
-<p class="calc-note"><b>300dpi</b>は近くで見ても粗さが出ない標準、<b>200dpi</b>でも家庭用プリンターや少し離れて見る大判では十分きれいです。用紙と写真の縦横比が違うと、はみ出す分は切り抜き（トリミング）になります。印刷サービスに出すときは、塗り足しなどの指定も確認してください。</p>
 </div>
 
 </div>
@@ -7172,7 +7152,7 @@ renderGrid();
 "use strict";
 /* ============ ツール：撮影計算機 ============
    星空 500/200ルール、ND（基準×2^段数）、被写界深度（許容錯乱円＝対角/1500）、
-   流し撮り（角速度と画角から背景の流れ 3〜10％）、印刷（px÷dpi×2.54）。
+   流し撮り（角速度と画角から背景の流れ 3〜10％）の4種。
    計算そのものは純粋な関数に分け、代表値で検証できる形にしている。 */
 (function(){
 if(!document.getElementById("calcGrid")) return;
@@ -7200,9 +7180,7 @@ var v=speedKmh/3.6, omega=v/distM; /* rad/s */
 var hfov=2*Math.atan(18/eqFocal);    /* 35mm横36mmの水平画角 */
 function t(frac){ return frac*hfov/omega; }
 return {gentle:t(.03), mid:t(.055), strong:t(.10), hfovDeg:hfov*180/Math.PI};
-},
-printCm:function(px,dpi){ return px/dpi*2.54; },
-needPx:function(mm,dpi){ return Math.round(mm/25.4*dpi); }
+}
 };
 window.__capCalc=Calc;
 /* 表示の整形 */
@@ -7309,53 +7287,15 @@ row("大きく流す（成功率は下がる）", speedLabel(nearestStd(r.strong
 row("目安の範囲", speedLabel(nearestStd(r.strong))+" 〜 "+speedLabel(nearestStd(r.gentle)))+
 '</div>';
 }
-/* --- 印刷 --- */
-var PAPERS=[["L判",89,127],["2L判",127,178],["はがき",100,148],["A4",210,297],["B4",257,364],["A3",297,420],["A3ノビ",329,483],["B3",364,515],["A2",420,594]];
-function fillDpi(id,def){
-var sel=document.getElementById(id);
-[150,200,240,300,360].forEach(function(d){
-var o=document.createElement("option"); o.value=String(d);
-o.textContent=d+"dpi"+(d===300?"（標準・高精細）":d===200?"（大判でも十分きれい）":d===150?"（遠くから見る大判用）":"");
-if(d===def) o.selected=true; sel.appendChild(o);
-});
-}
-fillDpi("prDpi",300); fillDpi("prDpi2",300);
-var prPaper=document.getElementById("prPaper");
-PAPERS.forEach(function(p,i){
-var o=document.createElement("option"); o.value=String(i); o.textContent=p[0]+"（"+p[1]+"×"+p[2]+"mm）";
-if(p[0]==="A4") o.selected=true; prPaper.appendChild(o);
-});
-function calcPrint(){
-var el=document.getElementById("prResult"), w=num("prW"), h=num("prH"), dpi=parseFloat(document.getElementById("prDpi").value);
-if(!(w>=100&&w<=30000)||!(h>=100&&h<=30000)){ invalid(el,"ピクセル数を 100〜30000px で入れてください。"); }
-else{
-var cw=Calc.printCm(w,dpi), ch=Calc.printCm(h,dpi);
-var fit=null;
-PAPERS.forEach(function(p){
-var a=Math.min(p[1],p[2])/10, b=Math.max(p[1],p[2])/10;
-if(Math.min(cw,ch)>=a-0.05 && Math.max(cw,ch)>=b-0.05) fit=p[0];
-});
-el.innerHTML='<span class="cr-main">'+dpi+'dpi で印刷できる大きさ<span class="cr-big">'+trim(cw,1)+" × "+trim(ch,1)+" cm"+'</span></span>'+
-'<div class="cr-rows">'+
-row("この解像度で足りる最大の用紙", fit? fit+" まで":"L判未満（dpiを下げると大きくなります）")+
-row("画素数", trim(w*h/1e6,1)+"メガピクセル")+
-'</div>';
-}
-var el2=document.getElementById("prResult2"), p=PAPERS[parseInt(prPaper.value,10)||0], dpi2=parseFloat(document.getElementById("prDpi2").value);
-var pw=Calc.needPx(p[2],dpi2), ph=Calc.needPx(p[1],dpi2);
-el2.innerHTML='<span class="cr-main">'+p[0]+"・"+dpi2+'dpi に必要なピクセル<span class="cr-big">'+pw.toLocaleString("ja-JP")+" × "+ph.toLocaleString("ja-JP")+" px"+'</span></span>'+
-'<div class="cr-rows">'+row("画素数にすると", "約"+trim(pw*ph/1e6,1)+"メガピクセル")+'</div>';
-}
 /* 入力で即時計算 */
 [["starFocal","starSensor",calcStar],["ndBase","ndStops",calcNd]].forEach(function(x){
 [x[0],x[1]].forEach(function(id){ document.getElementById(id).addEventListener("input",x[2]); document.getElementById(id).addEventListener("change",x[2]); });
 });
-[["dofFocal","dofF","dofDist","dofSensor",calcDof],["panSpeed","panDist","panFocal",null,calcPan],["prW","prH","prDpi","prPaper",calcPrint]].forEach(function(x){
+[["dofFocal","dofF","dofDist","dofSensor",calcDof],["panSpeed","panDist","panFocal",null,calcPan]].forEach(function(x){
 var fn=x[4];
 x.slice(0,4).forEach(function(id){ if(id){ document.getElementById(id).addEventListener("input",fn); document.getElementById(id).addEventListener("change",fn); } });
 });
-document.getElementById("prDpi2").addEventListener("change",calcPrint);
-calcStar(); calcNd(); calcDof(); calcPan(); calcPrint();
+calcStar(); calcNd(); calcDof(); calcPan();
 })();
 </script>
 <script>
@@ -7910,15 +7850,12 @@ list.appendChild(item);
 });
 setTimeout(function(){ wrap.scrollIntoView({behavior:"smooth",block:"start"}); },80);
 }
-/* ホーム・お知らせからの導線と旧リンクの受け皿 */
+/* お知らせからの導線と旧リンクの受け皿（入口は上部のスライド式タブ） */
 function goPortfolio(){
 if(window.__setView) window.__setView("portfolio",false);
 setTimeout(function(){ sec.scrollIntoView({behavior:"smooth",block:"start"}); },70);
 }
 window.__goPortfolio=goPortfolio;
-document.querySelectorAll("[data-portfolio-go]").forEach(function(b){
-b.addEventListener("click",goPortfolio);
-});
 document.addEventListener("click",function(ev){
 var a=ev.target.closest? ev.target.closest('a[href="#portfolioSec"],a[href="#photobookSec"]'):null;
 if(a){ ev.preventDefault(); ev.stopPropagation(); goPortfolio(); }
