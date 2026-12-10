@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
+<meta name="theme-color" content="#1b1b1d" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="CAPBASE" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
 <title>CAPBASE — Lightroomプリセット集＆各社カメラ・機材</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -68,6 +75,14 @@ header.top{padding:30px 0 6px}
 .howto ol{margin:0; padding-left:1.3em; display:grid; gap:6px; color:var(--ink2); font-size:14px}
 .howto ol b{color:var(--ink)}
 .howto p.note{margin:10px 0 0; font-size:12.5px; color:var(--ink3)}
+.pwa-guide{margin-top:14px; background:var(--panel2); border:1px solid var(--line2); border-radius:12px; padding:13px 15px}
+.pwa-guide h3{margin:0 0 5px; font-size:14px}
+.pwa-guide p{margin:0; font-size:13px; line-height:1.7; color:var(--ink2)}
+.pwa-guide p b{color:var(--ink)}
+.pwa-install-btn{margin-top:10px; border-radius:9px; border:1px solid var(--accent); background:var(--accent); color:#fff; padding:8px 14px; min-height:44px; font-weight:700; font-size:13.5px; display:inline-flex; align-items:center; gap:7px}
+.pwa-install-btn[hidden]{display:none}
+.pwa-guide .pwa-status{margin-top:8px; font-size:12.5px; color:var(--ink3)}
+.pwa-guide .pwa-status[hidden]{display:none}
 .xmp-block{margin-top:14px; border-top:1px solid var(--line2); padding-top:12px}
 .xmp-block>h3{font-size:14px; margin:0 0 4px; letter-spacing:.04em}
 .xmp-block>p{margin:0; font-size:13px; color:var(--ink2)}
@@ -865,6 +880,12 @@ header.top{padding:20px 0 4px}
 <li><b>部分補正はマスクで</b> — 空だけ、顔だけ、紅葉だけといった部分補正はプリセットには含まれません。下の「マスク応用ガイド」に、作り方の手順とスライダー数値つきのレシピを用意しました。各プリセットの詳細からも、相性のいいマスクへ飛べます。</li>
 <li><b>撮る前は撮影設定ガイドで</b> — 「この写真、そもそもどう撮るの？」はプリセット一覧の下の「撮影設定ガイド」へ。星空・花火・流し撮り（レース／車）・明暗の使い方・ライティングなど20シーンについて、カメラ設定の目安と現場の手順をまとめました。光と影の考え方は専用の「<a href="#lightSec">明暗を活かした撮影</a>」にもまとめています。各プリセットの詳細からも、対応する撮影ガイドへ飛べます。</li>
 </ol>
+<div class="pwa-guide" id="pwaGuide">
+<h3>アプリとして使う — ホーム画面に追加</h3>
+<p>CAPBASEは、ホーム画面に追加するとアプリのように開けます。<b>iPhone／iPad</b>は Safari でこのページを開き、共有ボタンから<b>「ホーム画面に追加」</b>を選んでください。<b>Android／Chrome</b>では、メニューからインストールできます（対応している環境では、下にボタンも出ます）。</p>
+<button class="pwa-install-btn" type="button" id="pwaInstallBtn" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>CAPBASEをインストール</button>
+<p class="pwa-status" id="pwaStatus" hidden></p>
+</div>
 <div class="visual-guide" id="howtoVisual">
 <h3>図で見る — Lightroomへの読み込み方</h3>
 <p class="vg-lead">全体の流れは<b>3ステップだけ</b>です。<b>①このページでファイルを保存 → ②「ファイル」アプリ／ダウンロードフォルダに残る → ③Lightroomの「プリセットを読み込む」で選ぶ</b>。下の図は実際の画面のイメージです（細部はアプリのバージョンで少し異なります）。iPhone版の詳しい手順は下の <a href="#howtoIphone">「iPhone版の読み込み方」</a>、パソコン版はその下のアプリ別手順に続きます。</p>
@@ -7066,6 +7087,47 @@ if(!resultFile || !navigator.share) return;
 navigator.share({files:[resultFile], title:resultFile.name}).catch(function(){});
 });
 renderAll();
+})();
+</script>
+<script>
+/* ============ PWA（ホーム画面への追加／インストール） ============ */
+(function(){
+var deferredPrompt=null;
+var btn=document.getElementById("pwaInstallBtn");
+var status=document.getElementById("pwaStatus");
+function showStatus(text){ if(status){ status.textContent=text; status.hidden=false; } }
+var standalone=false;
+try{ standalone=window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone===true; }catch(e){}
+if(standalone) showStatus("いま、ホーム画面のアプリとして開いています。");
+window.addEventListener("beforeinstallprompt", function(e){
+e.preventDefault();
+deferredPrompt=e;
+if(btn && !standalone) btn.hidden=false;
+});
+if(btn) btn.addEventListener("click", function(){
+if(!deferredPrompt) return;
+var promptEvent=deferredPrompt;
+deferredPrompt=null;
+btn.hidden=true;
+try{
+promptEvent.prompt();
+if(promptEvent.userChoice && promptEvent.userChoice.catch) promptEvent.userChoice.catch(function(){});
+}catch(e){}
+});
+window.addEventListener("appinstalled", function(){
+deferredPrompt=null;
+if(btn) btn.hidden=true;
+showStatus("インストールが完了しました。ホーム画面のアイコンから開けます。");
+});
+/* sw.js は配信側（GitHub Pages）に置く。ファイルが無い環境では
+   登録に失敗しても画面を止めず、そのまま通常のページとして使う。 */
+if("serviceWorker" in navigator && /^https?:$/.test(window.location.protocol)){
+var registerSw=function(){
+try{ navigator.serviceWorker.register("sw.js").catch(function(){}); }catch(e){}
+};
+if(document.readyState==="complete") registerSw();
+else window.addEventListener("load", registerSw);
+}
 })();
 </script>
 </body>
