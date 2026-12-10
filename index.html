@@ -673,84 +673,6 @@ body[data-view="camera"] #homePreview,body[data-view="camera"] .sched-launcher,b
 .controls{top:6px; padding:8px 12px 10px}
 .compare{max-height:80vh; max-height:80dvh}
 }
-/* ---------- フォトブック作成 ---------- */
-body:not([data-view="photobook"]) #photobookSec{display:none!important}
-body[data-view="photobook"] #homePreview,body[data-view="photobook"] .sched-launcher,body[data-view="photobook"] .news,body[data-view="photobook"] .howto,body[data-view="photobook"] #searchControls,body[data-view="photobook"] #grid,body[data-view="photobook"] #empty,body[data-view="photobook"] #detail,body[data-view="photobook"] #starSched,body[data-view="photobook"] #lightSec,body[data-view="photobook"] #gearSec,body[data-view="photobook"] #shootSec,body[data-view="photobook"] #maskSec,body[data-view="photobook"] #cameraSec{display:none!important}
-.pb-sec{margin-top:20px}
-.pb-sec-head h2{font-size:clamp(22px,4.4vw,30px); margin:0 0 6px; line-height:1.3}
-.pb-sec-head p{margin:0; color:var(--ink2); max-width:52em}
-.pb-privacy{margin:14px 0 0; font-size:13.5px; line-height:1.7; color:var(--ink); background:var(--accent-soft); border-radius:10px; padding:11px 14px}
-.pb-privacy b{font-weight:800}
-.pb-step{background:var(--panel); border:1px solid var(--line2); border-radius:var(--radius); padding:16px 18px; margin-top:16px}
-.pb-step>h3{margin:0 0 4px; font-size:16px; display:flex; align-items:center; gap:9px; line-height:1.45}
-.pb-step-num{flex:none; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center}
-.pb-step>.pb-step-lead{margin:0 0 12px; font-size:13.5px; line-height:1.7; color:var(--ink2)}
-.pb-pick-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
-.pb-pick-btn{border-radius:10px; border:1px solid var(--accent); background:var(--accent); color:#fff; padding:12px 22px; min-height:52px; font-weight:800; font-size:15.5px; display:inline-flex; align-items:center; gap:8px; cursor:pointer}
-.pb-count{font-size:14px; font-weight:700; color:var(--ink2)}
-.pb-count b{color:var(--ink); font-size:17px}
-.pb-pick-btn.is-disabled{opacity:.5; pointer-events:none}
-.pb-load{margin-top:12px; background:var(--accent-soft); border-radius:10px; padding:11px 14px}
-.pb-load[hidden]{display:none}
-.pb-load p{margin:0; font-size:13.5px; line-height:1.65; color:var(--ink)}
-.pb-load-bar{height:8px; margin-top:8px; background:var(--panel); border-radius:999px; overflow:hidden}
-.pb-load-fill{height:100%; width:0; background:var(--accent); border-radius:999px; transition:width .2s ease}
-@media (prefers-reduced-motion: reduce){.pb-load-fill{transition:none}}
-.pb-add-more{margin-top:12px; width:100%; box-sizing:border-box; justify-content:center}
-.pb-add-more[hidden]{display:none}
-.pb-note{margin:10px 0 0; font-size:12.5px; line-height:1.65; color:var(--ink3)}
-.pb-photo-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(168px,1fr)); gap:12px; margin-top:14px}
-.pb-photo-grid:empty{margin-top:0}
-@media (max-width:640px){.pb-photo-grid{grid-template-columns:repeat(2,1fr); gap:10px}.pb-step{padding:14px}}
-.pb-photo{background:var(--panel2); border:1px solid var(--line2); border-radius:12px; overflow:hidden; display:flex; flex-direction:column}
-.pb-photo.is-cover{border:2px solid var(--accent)}
-.pb-photo-thumb{position:relative; aspect-ratio:4/3; background:var(--bg2)}
-.pb-photo-thumb img,.pb-photo-thumb canvas{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
-.pb-photo-order{position:absolute; top:6px; left:6px; background:rgba(10,10,12,.78); color:#fff; font-size:12px; font-weight:800; border-radius:999px; padding:2px 10px; line-height:1.5}
-.pb-cover-badge{position:absolute; top:6px; right:6px; background:var(--accent); color:#fff; font-size:12px; font-weight:800; border-radius:999px; padding:2px 10px; line-height:1.5}
-.pb-photo-body{padding:9px 10px 11px; display:flex; flex-direction:column; gap:8px}
-.pb-caption{width:100%; box-sizing:border-box; font:inherit; font-size:16px; color:var(--ink); background:var(--panel); border:1px solid var(--line2); border-radius:8px; padding:8px 10px; min-height:44px}
-.pb-photo-btns{display:flex; gap:6px}
-.pb-mini{flex:1; border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:8px; min-height:44px; padding:6px 2px; font-size:12.5px; font-weight:700; line-height:1.3}
-.pb-mini:disabled{opacity:.35; cursor:default}
-.pb-mini.danger{color:#c0392b}
-@media (prefers-color-scheme: dark){.pb-mini.danger{color:#ff8a7a}}
-.pb-fields{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px}
-.pb-field label{display:block; font-size:12.5px; font-weight:800; letter-spacing:.04em; margin:0 2px 6px}
-.pb-field input{width:100%; box-sizing:border-box; font:inherit; font-size:16px; color:var(--ink); background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:11px 13px; min-height:50px}
-.pb-opt-group{margin-top:16px}
-.pb-opt-label{font-size:12.5px; font-weight:800; letter-spacing:.04em; margin:0 2px 7px}
-.pb-chip-row{display:flex; flex-wrap:wrap; gap:8px}
-.pb-chip{border:1.5px solid var(--line); background:var(--chip); color:var(--ink); border-radius:999px; padding:9px 16px; min-height:46px; font-size:13.5px; font-weight:700; line-height:1.35}
-.pb-chip small{display:block; font-size:11px; font-weight:600; color:var(--ink3)}
-.pb-chip[aria-pressed="true"]{background:var(--chip-on); color:var(--chip-on-ink); border-color:var(--chip-on)}
-.pb-chip[aria-pressed="true"] small{color:var(--chip-on-ink); opacity:.72}
-.pb-chip:focus-visible,.pb-mini:focus-visible,.pb-pick-btn:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
-.pb-empty{border:1px dashed var(--line); border-radius:12px; padding:22px 18px; text-align:center; color:var(--ink2); font-size:14px; line-height:1.75; background:var(--panel2)}
-.pb-empty[hidden]{display:none}
-.pb-preview-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:16px}
-.pb-preview-grid:empty{display:none}
-@media (max-width:700px){.pb-preview-grid{grid-template-columns:1fr}}
-.pb-page{margin:0}
-.pb-page canvas{width:100%; height:auto; display:block; border-radius:6px; box-shadow:0 8px 26px rgba(20,20,30,.22); background:#fff}
-.pb-page figcaption{margin-top:7px; font-size:12.5px; font-weight:700; color:var(--ink3); text-align:center}
-.pb-make-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:16px}
-.pb-make-btn{min-height:54px; padding:13px 26px; font-size:15.5px; font-weight:800}
-.pb-make-btn:disabled{opacity:.4; cursor:default}
-.pb-status{margin:12px 0 0; font-size:13.5px; line-height:1.7; color:var(--ink2)}
-.pb-status[hidden]{display:none}
-.pb-status b{color:var(--ink)}
-.pb-result{margin-top:14px; background:#e6f4ea; border:1.5px solid #2e7d46; border-radius:12px; padding:14px 16px}
-@media (prefers-color-scheme: dark){.pb-result{background:#1d3325; border-color:#4caf72}}
-.pb-result[hidden]{display:none}
-.pb-result p{margin:0; font-size:14px; line-height:1.7}
-.pb-result .pb-result-btns{display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
-.pb-result a.btn{text-decoration:none}
-@media (max-width:640px){
-.pb-pick-row .pb-pick-btn,.pb-pick-row .btn{flex:1 1 100%; justify-content:center}
-.pb-make-row .pb-make-btn{flex:1 1 100%; justify-content:center}
-.pb-result .pb-result-btns .btn{flex:1 1 100%; justify-content:center; min-height:52px}
-}
 /* ---------- 撮り方（シーン別・ピントの実践ガイド） ---------- */
 body:not([data-view="technique"]) #techniqueSec{display:none!important}
 body[data-view="technique"] #homePreview,body[data-view="technique"] .sched-launcher,body[data-view="technique"] .news,body[data-view="technique"] .howto,body[data-view="technique"] #searchControls,body[data-view="technique"] #grid,body[data-view="technique"] #empty,body[data-view="technique"] #detail,body[data-view="technique"] #starSched,body[data-view="technique"] #lightSec,body[data-view="technique"] #gearSec,body[data-view="technique"] #shootSec,body[data-view="technique"] #maskSec,body[data-view="technique"] #cameraSec{display:none!important}
@@ -820,20 +742,167 @@ body[data-view="technique"] #homePreview,body[data-view="technique"] .sched-laun
 .tech-links .tech-links-lab{font-size:13px; font-weight:800; color:var(--ink2)}
 .tech-links a.link-chip{display:inline-flex; align-items:center; text-decoration:none}
 .tech-links .tech-links-note{font-size:12.5px; color:var(--ink3); line-height:1.6}
-/* ---------- フォトブック：レイアウトタイプの選択 ---------- */
-.pb-layout-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(136px,1fr)); gap:10px}
-@media (max-width:640px){.pb-layout-grid{grid-template-columns:repeat(3,1fr); gap:8px}}
-@media (max-width:400px){.pb-layout-grid{grid-template-columns:repeat(2,1fr)}}
-.pb-layout-card{padding:8px 8px 9px; text-align:left; background:var(--panel2); border:2px solid var(--line2); border-radius:12px; color:var(--ink); display:flex; flex-direction:column; gap:6px; min-width:0}
-.pb-layout-card svg{width:100%; height:auto; display:block; border-radius:5px}
-.pb-layout-card .pb-layout-name{font-size:13px; font-weight:800; line-height:1.35}
-.pb-layout-card .pb-layout-desc{font-size:11px; line-height:1.5; color:var(--ink3)}
-.pb-layout-card[aria-pressed="true"]{border-color:var(--accent); background:var(--accent-soft)}
-.pb-layout-card[aria-pressed="true"] .pb-layout-name{color:var(--accent-ink)}
-.pb-layout-card:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
-.pb-simple-groups[hidden]{display:none}
-.pb-layout-note{margin:10px 0 0; font-size:12.5px; line-height:1.65; color:var(--ink2)}
-.pb-layout-note b{color:var(--ink)}
+/* ---------- ツール（試着・撮影計算機）／ポートフォリオ ---------- */
+body:not([data-view="tools"]) #toolsSec{display:none!important}
+body[data-view="tools"] #homePreview,body[data-view="tools"] .sched-launcher,body[data-view="tools"] .news,body[data-view="tools"] .howto,body[data-view="tools"] #searchControls,body[data-view="tools"] #grid,body[data-view="tools"] #empty,body[data-view="tools"] #detail,body[data-view="tools"] #starSched,body[data-view="tools"] #lightSec,body[data-view="tools"] #gearSec,body[data-view="tools"] #shootSec,body[data-view="tools"] #maskSec,body[data-view="tools"] #cameraSec{display:none!important}
+body:not([data-view="portfolio"]) #portfolioSec{display:none!important}
+body[data-view="portfolio"] #homePreview,body[data-view="portfolio"] .sched-launcher,body[data-view="portfolio"] .news,body[data-view="portfolio"] .howto,body[data-view="portfolio"] #searchControls,body[data-view="portfolio"] #grid,body[data-view="portfolio"] #empty,body[data-view="portfolio"] #detail,body[data-view="portfolio"] #starSched,body[data-view="portfolio"] #lightSec,body[data-view="portfolio"] #gearSec,body[data-view="portfolio"] #shootSec,body[data-view="portfolio"] #maskSec,body[data-view="portfolio"] #cameraSec{display:none!important}
+.tools-sec,.pf-sec{margin-top:20px}
+#toolsSec [hidden],#portfolioSec [hidden]{display:none!important}
+.tools-sec-head h2,.pf-sec-head h2{font-size:clamp(22px,4.4vw,30px); margin:0 0 6px; line-height:1.3}
+.tools-sec-head p,.pf-sec-head p{margin:0; color:var(--ink2); max-width:54em}
+.tool-jump{display:flex; gap:10px; flex-wrap:wrap; margin-top:16px}
+.tool-jump button{flex:1 1 220px; display:flex; align-items:center; gap:12px; text-align:left; background:var(--panel2); border:1.5px solid var(--line); border-radius:14px; padding:13px 15px; min-height:68px; color:var(--ink)}
+.tool-jump button:focus-visible,.home-tool:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.tool-jump .tj-icon,.home-tool .tj-icon{flex:none; width:46px; height:46px; border-radius:12px; background:var(--accent); color:#fff; display:flex; align-items:center; justify-content:center}
+.tool-jump .tj-icon.dark,.home-tool .tj-icon.dark{background:#17181a; color:#7ee8a4}
+@media (prefers-color-scheme: dark){.tool-jump .tj-icon.dark,.home-tool .tj-icon.dark{background:#101012; border:1px solid var(--line)}}
+.tool-jump strong,.home-tool strong{display:block; font-size:15.5px; line-height:1.4}
+.tool-jump small,.home-tool small{display:block; font-size:12.5px; color:var(--ink2); line-height:1.55; margin-top:1px}
+.home-tools{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:16px 0 4px}
+@media (max-width:820px){.home-tools{grid-template-columns:1fr}}
+.home-tool{display:flex; align-items:center; gap:12px; text-align:left; background:var(--panel2); border:1.5px solid var(--line); border-radius:14px; padding:12px 14px; min-height:68px; color:var(--ink); min-width:0}
+.home-tool .tj-go{margin-left:auto; flex:none; font-size:13px; font-weight:800; color:var(--accent-ink); white-space:nowrap}
+.tool-block{margin-top:26px; scroll-margin-top:110px}
+.tool-block>h3{font-size:clamp(19px,3.6vw,24px); margin:0 0 5px; line-height:1.35}
+.tool-block>.tool-lead{margin:0; color:var(--ink2); max-width:54em; font-size:14px}
+.tool-privacy{margin:13px 0 0; font-size:13.5px; line-height:1.7; color:var(--ink); background:var(--accent-soft); border-radius:10px; padding:11px 14px}
+.tool-privacy b{font-weight:800}
+.tool-step{background:var(--panel); border:1px solid var(--line2); border-radius:var(--radius); padding:16px 18px; margin-top:16px}
+@media (max-width:640px){.tool-step{padding:14px}}
+.tool-step>h4{margin:0 0 4px; font-size:16px; display:flex; align-items:center; gap:9px; line-height:1.45}
+.tool-step-num{flex:none; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center}
+.tool-step>.tool-step-lead{margin:0 0 12px; font-size:13.5px; line-height:1.7; color:var(--ink2)}
+.pick-btn{border-radius:10px; border:1px solid var(--accent); background:var(--accent); color:#fff; padding:12px 22px; min-height:52px; font-weight:800; font-size:15.5px; display:inline-flex; align-items:center; gap:8px; cursor:pointer}
+.pick-btn.is-disabled{opacity:.5; pointer-events:none}
+.pick-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
+@media (max-width:640px){.pick-row .pick-btn,.pick-row .btn{flex:1 1 100%; justify-content:center}}
+.tool-status{margin-top:12px; background:var(--accent-soft); border-radius:10px; padding:11px 14px; font-size:13.5px; line-height:1.7; color:var(--ink)}
+.tool-status[hidden]{display:none}
+.tool-status.is-error{background:#fbe9e7; color:#7a1f16}
+@media (prefers-color-scheme: dark){.tool-status.is-error{background:#3d201c; color:#ffb4a6}}
+.tool-load-bar{height:8px; margin-top:8px; background:var(--panel); border-radius:999px; overflow:hidden}
+.tool-load-fill{height:100%; width:0; background:var(--accent); border-radius:999px; transition:width .2s ease}
+@media (prefers-reduced-motion: reduce){.tool-load-fill{transition:none}}
+.try-samples{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:12px}
+@media (max-width:640px){.try-samples{grid-template-columns:repeat(2,1fr); gap:8px}}
+.try-sample{padding:0; text-align:left; background:var(--panel2); border:2px solid var(--line2); border-radius:12px; overflow:hidden; color:var(--ink); min-width:0}
+.try-sample img{display:block; width:100%; aspect-ratio:4/3; object-fit:cover}
+.try-sample span{display:block; padding:7px 10px 8px; font-size:12.5px; font-weight:800; line-height:1.4}
+.try-sample[aria-pressed="true"]{border-color:var(--accent); background:var(--accent-soft)}
+.try-sample:focus-visible,.try-card:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.try-current{display:flex; gap:14px; align-items:center; margin-top:14px; background:var(--panel2); border:1px solid var(--line2); border-radius:12px; padding:12px}
+.try-current[hidden]{display:none}
+.try-current img{flex:none; width:96px; height:72px; object-fit:cover; border-radius:8px; background:#222}
+.try-current .tc-text{flex:1 1 auto; min-width:0; font-size:13.5px; line-height:1.6; color:var(--ink2)}
+.try-current .tc-text b{display:block; color:var(--ink); font-size:14.5px; overflow-wrap:anywhere}
+.try-current .tc-btns{display:flex; gap:8px; flex-wrap:wrap}
+@media (max-width:640px){.try-current{flex-wrap:wrap}.try-current .tc-btns{flex:1 1 100%}.try-current .tc-btns .btn{flex:1 1 auto; justify-content:center}}
+.try-count{margin:12px 2px 0; font-size:13px; font-weight:700; color:var(--ink2)}
+.try-count b{color:var(--ink); font-size:16px}
+.try-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:12px}
+@media (max-width:1024px){.try-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){.try-grid{grid-template-columns:repeat(2,1fr); gap:10px}}
+.try-card{padding:0; text-align:left; background:var(--panel2); border:2px solid var(--line2); border-radius:12px; overflow:hidden; color:var(--ink); display:flex; flex-direction:column; min-width:0; content-visibility:auto; contain-intrinsic-size:auto 240px}
+.try-card[aria-pressed="true"]{border-color:var(--accent)}
+.try-thumb{position:relative; display:block; width:100%; aspect-ratio:var(--try-ar,4/3); overflow:hidden; background:#222}
+.try-thumb img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.try-thumb .ovl,.try-thumb .vig{position:absolute; inset:0; pointer-events:none}
+.try-card .try-name{display:block; padding:9px 11px 10px; font-size:13.5px; font-weight:800; line-height:1.45}
+.try-card .try-name small{display:block; font-size:11px; font-weight:700; color:var(--ink3); letter-spacing:.04em; margin-top:1px}
+.try-more{margin-top:16px; width:100%; justify-content:center; min-height:52px; font-size:15px}
+.try-more[hidden]{display:none}
+.try-empty{margin-top:14px; border:1.5px dashed var(--line); border-radius:12px; padding:26px 18px; text-align:center; color:var(--ink2); font-size:14px; line-height:1.75}
+.try-empty[hidden]{display:none}
+.try-compare{margin-top:16px; background:var(--panel); border:1.5px solid var(--accent); border-radius:var(--radius); padding:16px 18px 18px; scroll-margin-top:110px}
+.try-compare[hidden]{display:none}
+@media (max-width:640px){.try-compare{padding:14px}}
+.try-compare .tc-cat{font-size:12px; font-weight:800; letter-spacing:.06em; color:var(--accent-ink)}
+.try-compare h4{margin:3px 0 4px; font-size:clamp(18px,3.4vw,23px); line-height:1.35}
+.try-compare .tc-desc{margin:0; font-size:13.5px; line-height:1.7; color:var(--ink2); max-width:54em}
+.try-compare .compare{margin:14px 0 0; aspect-ratio:var(--try-ar,3/2); max-height:72vh; width:100%}
+.try-compare .compare-cap{margin:8px 2px 0}
+.try-grain{position:absolute; inset:0; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.try-compare .tc-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+@media (max-width:640px){.try-compare .tc-actions .btn{flex:1 1 100%; justify-content:center; min-height:52px}}
+/* 計算機 */
+.calc-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px; align-items:start}
+@media (max-width:880px){.calc-grid{grid-template-columns:1fr}}
+.calc-card{background:var(--panel); border:1px solid var(--line2); border-radius:var(--radius); padding:17px 18px 15px; min-width:0}
+@media (max-width:640px){.calc-card{padding:15px 14px}}
+.calc-card>h4{margin:0 0 3px; font-size:16.5px; line-height:1.45; display:flex; align-items:center; gap:9px}
+.calc-card>h4 .calc-icon{flex:none; width:34px; height:34px; border-radius:9px; background:#17181a; color:#7ee8a4; display:flex; align-items:center; justify-content:center}
+@media (prefers-color-scheme: dark){.calc-card>h4 .calc-icon{background:#101012; border:1px solid var(--line)}}
+.calc-card>.calc-lead{margin:0 0 6px; font-size:13px; line-height:1.65; color:var(--ink2)}
+.calc-fields{display:grid; grid-template-columns:1fr 1fr; gap:10px 12px; margin-top:10px}
+.calc-fields .wide{grid-column:1/-1}
+.calc-field label{display:block; font-size:12.5px; font-weight:800; color:var(--ink2); margin:0 2px 5px; line-height:1.45}
+.calc-field .in-wrap{position:relative}
+.calc-field input,.calc-field select,.pf-field input,.pf-field select,.pf-field textarea{width:100%; min-height:50px; font-size:16px; font-family:inherit; color:var(--ink); background:var(--panel2); border:1.5px solid var(--line); border-radius:10px; padding:10px 12px}
+.calc-field input{padding-right:44px; font-variant-numeric:tabular-nums}
+.calc-field .unit{position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:12.5px; font-weight:700; color:var(--ink3); pointer-events:none}
+.calc-field input:focus-visible,.calc-field select:focus-visible,.pf-field input:focus-visible,.pf-field select:focus-visible,.pf-field textarea:focus-visible{outline:3px solid var(--accent); outline-offset:1px}
+.calc-result{margin-top:14px; background:#17181a; color:#e8e8ea; border-radius:12px; padding:13px 15px 11px}
+@media (prefers-color-scheme: dark){.calc-result{background:#101012; border:1px solid var(--line)}}
+.calc-result .cr-main{font-size:13px; color:#a9abb0; line-height:1.6}
+.calc-result .cr-big{display:block; font-size:clamp(22px,4.6vw,28px); font-weight:800; color:#7ee8a4; line-height:1.3; font-variant-numeric:tabular-nums; overflow-wrap:anywhere}
+.calc-result .cr-rows{margin-top:9px; display:grid; gap:0}
+.calc-result .cr-row{display:flex; justify-content:space-between; gap:14px; padding:6px 0; border-top:1px solid rgba(255,255,255,.13); font-size:13px; line-height:1.6}
+.calc-result .cr-row span{color:#a9abb0; flex:none}
+.calc-result .cr-row b{color:#fff; text-align:right; font-variant-numeric:tabular-nums}
+.calc-result .cr-invalid{font-size:13.5px; color:#ffd76a; line-height:1.7}
+.calc-note{margin:11px 0 0; font-size:12.5px; line-height:1.7; color:var(--ink3)}
+.calc-note b{color:var(--ink2)}
+.calc-subh{margin:16px 0 0; font-size:13.5px; font-weight:800; padding-top:13px; border-top:1px dashed var(--line)}
+/* ポートフォリオ */
+.pf-fields{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+@media (max-width:640px){.pf-fields{grid-template-columns:1fr}}
+.pf-field label{display:block; font-size:12.5px; font-weight:800; color:var(--ink2); margin:0 2px 5px; line-height:1.45}
+.pf-field textarea{min-height:76px; line-height:1.6; resize:vertical}
+.pf-field.wide{grid-column:1/-1}
+.pf-group{margin-top:16px}
+.pf-group:first-of-type{margin-top:4px}
+.pf-group-label{font-size:13px; font-weight:800; margin:0 2px 8px}
+.pf-group-label small{font-weight:600; color:var(--ink3); margin-left:7px}
+.seg-row{display:flex; flex-wrap:wrap; gap:8px}
+.seg{border:1.5px solid var(--line); background:var(--chip); color:var(--ink); border-radius:12px; padding:9px 14px; min-height:50px; font-size:13.5px; font-weight:800; line-height:1.4; text-align:left}
+.seg small{display:block; font-size:11px; font-weight:600; color:var(--ink3); font-variant-numeric:tabular-nums}
+.seg[aria-pressed="true"]{background:var(--chip-on); color:var(--chip-on-ink); border-color:var(--chip-on)}
+.seg[aria-pressed="true"] small{color:var(--chip-on-ink); opacity:.72}
+.seg:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.seg .sw{display:inline-block; width:15px; height:15px; border-radius:4px; margin-right:7px; vertical-align:-2px; border:1px solid rgba(128,128,128,.55)}
+.pf-photo-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:14px}
+@media (max-width:1024px){.pf-photo-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.pf-photo-grid{grid-template-columns:1fr}}
+.pf-photo{background:var(--panel2); border:1px solid var(--line2); border-radius:12px; overflow:hidden; min-width:0}
+.pf-photo.is-cover{border:2px solid var(--accent)}
+.pf-photo .pf-ph-thumb{position:relative; aspect-ratio:4/3; background:#222; overflow:hidden}
+.pf-photo .pf-ph-thumb img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.pf-photo .pf-ph-num{position:absolute; left:9px; top:9px; background:rgba(12,12,14,.78); color:#fff; font-size:11.5px; font-weight:800; border-radius:999px; padding:3px 10px; z-index:2}
+.pf-photo .pf-ph-cover-tag{position:absolute; right:9px; top:9px; background:var(--accent); color:#fff; font-size:11.5px; font-weight:800; border-radius:999px; padding:3px 10px; z-index:2}
+.pf-photo .pf-ph-body{padding:11px 12px 12px; display:grid; gap:9px}
+.pf-photo input[type="text"],.pf-photo select{width:100%; min-height:46px; font-size:16px; font-family:inherit; color:var(--ink); background:var(--panel); border:1.5px solid var(--line); border-radius:9px; padding:8px 10px}
+.pf-photo .pf-ph-2col{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.pf-photo .pf-ph-lab{font-size:11px; font-weight:800; color:var(--ink3); margin:0 2px 4px; display:block}
+.pf-photo .pf-ph-btns{display:flex; gap:6px; flex-wrap:wrap}
+.pf-mini{flex:1 1 auto; min-height:44px; border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:9px; font-size:12.5px; font-weight:800; padding:7px 8px; line-height:1.35}
+.pf-mini:disabled{opacity:.38}
+.pf-mini.danger{color:#b3261e}
+@media (prefers-color-scheme: dark){.pf-mini.danger{color:#ff8a7a}}
+.pf-mini:focus-visible{outline:3px solid var(--accent); outline-offset:1px}
+.pf-preview-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:14px; align-items:start}
+@media (max-width:1024px){.pf-preview-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.pf-preview-grid{grid-template-columns:1fr}}
+.pf-page{margin:0; min-width:0}
+.pf-page canvas,.pf-page img{display:block; width:100%; height:auto; border-radius:10px; border:1px solid var(--line); background:#222; box-shadow:0 8px 24px rgba(20,20,30,.16)}
+.pf-page figcaption{margin-top:7px; font-size:12.5px; font-weight:800; color:var(--ink2); display:flex; justify-content:space-between; gap:10px}
+.pf-export-list{display:grid; gap:12px; margin-top:14px}
+.pf-export-item{display:flex; gap:14px; align-items:center; background:var(--panel2); border:1px solid var(--line2); border-radius:12px; padding:12px}
+.pf-export-item img{flex:none; width:84px; height:auto; max-height:120px; object-fit:contain; border-radius:7px; background:#222; border:1px solid var(--line2)}
+.pf-export-item .pe-text{flex:1 1 auto; min-width:0; font-size:13px; color:var(--ink2); line-height:1.6}
+.pf-export-item .pe-text b{display:block; color:var(--ink); font-size:14px; overflow-wrap:anywhere}
+.pf-export-item .pe-btns{display:flex; gap:8px; flex-wrap:wrap}
+@media (max-width:640px){.pf-export-item{flex-wrap:wrap}.pf-export-item .pe-btns{flex:1 1 100%}.pf-export-item .pe-btns .btn{flex:1 1 auto; justify-content:center; min-height:50px}}
 /* スマホ：冒頭を少し詰めて、タブと固定ボタンが重ならないようにする */
 @media (max-width:640px){
 header.top{padding:20px 0 4px}
@@ -946,15 +1015,16 @@ timer=setTimeout(cleanup, 3200);
 <div class="wrap">
 <header class="top">
 <h1 class="brand"><span class="lr">CAP</span>BASE</h1>
-<p class="lead">撮る機材から仕上げまでを1か所にまとめた、写真の総合ガイドです。中心は <b>Lightroomプリセット集（全170件）</b>：基本8パネルの数値を載せ、手入力でも、XMPをダウンロードして読み込む形でも使えます。あわせて<b>「カメラ」タブ</b>に、各社カメラの特徴とマウント、そのカメラに合うレンズ・周辺機材のガイドを用意しました。ストロボなどのライティング機材も、メーカーごとの対応の見分け方と使い方までカメラ選びとセットで載せています。<b>ミラーレスだけでなく一眼レフ</b>の代表機と中古レンズ資産も載せ、<b>タイプ／メーカー／センサー／用途で機材を絞り込める</b>ようにしています。撮影設定や星空スケジュールと合わせて、撮る前から仕上げまで使ってください。<b>「撮り方」タブ</b>では、流し撮りから星空・料理・野鳥まで14シーンについて、立ち位置と構図、AFモードとピントを置く場所をファインダー図で確認できます。さらに<b>「フォトブック」タブ</b>では、自分の写真を選んで表紙5タイプとページのレイアウト11タイプから決め、写真集のようなPDFを作れます（写真はサーバーへ送信せず、ブラウザ内だけで処理します）。</p>
+<p class="lead">撮る機材から仕上げまでを1か所にまとめた、写真の総合ガイドです。中心は <b>Lightroomプリセット集（全170件）</b>：基本8パネルの数値を載せ、手入力でも、XMPをダウンロードして読み込む形でも使えます。あわせて<b>「カメラ」タブ</b>に、各社カメラの特徴とマウント、そのカメラに合うレンズ・周辺機材のガイドを用意しました。ストロボなどのライティング機材も、メーカーごとの対応の見分け方と使い方までカメラ選びとセットで載せています。<b>ミラーレスだけでなく一眼レフ</b>の代表機と中古レンズ資産も載せ、<b>タイプ／メーカー／センサー／用途で機材を絞り込める</b>ようにしています。撮影設定や星空スケジュールと合わせて、撮る前から仕上げまで使ってください。<b>「撮り方」タブ</b>では、流し撮りから星空・料理・野鳥まで14シーンについて、立ち位置と構図、AFモードとピントを置く場所をファインダー図で確認できます。さらに<b>「ツール」タブ</b>では、自分の写真1枚に全170プリセットの雰囲気を当てて見比べる<b>試着</b>と、星空・ND・被写界深度・流し撮り・印刷サイズの<b>撮影計算機</b>が使えます。<b>「ポートフォリオ」タブ</b>では、代表作と名前・機材から、InstagramやXにそのまま投稿できる表紙つきの画像一式を作れます（写真はサーバーへ送信せず、ブラウザ内だけで処理します）。</p>
 <div class="stats" id="stats"></div>
 <nav class="main-nav" aria-label="ページの区分">
 <div class="main-nav-grid" role="tablist" aria-label="表示する区分を選ぶ">
 <button class="tab-btn" type="button" role="tab" id="tab-home" data-view-btn="home" aria-selected="true" aria-controls="homePreview"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>ホーム<small>プレビュー</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-search" data-view-btn="search" aria-selected="false" aria-controls="searchControls"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>検索<small>プリセットを探す</small></button>
+<button class="tab-btn" type="button" role="tab" id="tab-tools" data-view-btn="tools" aria-selected="false" aria-controls="toolsSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="15" cy="6" r="2.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="12" r="2.4" fill="currentColor" stroke="none"/><circle cx="17" cy="18" r="2.4" fill="currentColor" stroke="none"/></svg>ツール<small>試着・撮影計算機</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-technique" data-view-btn="technique" aria-selected="false" aria-controls="techniqueSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><circle cx="12" cy="12" r="3.2"/></svg>撮り方<small>シーン別・ピント</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-camera" data-view-btn="camera" aria-selected="false" aria-controls="cameraSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h2.2l1.7-2.5h8.2L17.8 8H20a1.5 1.5 0 0 1 1.5 1.5V18a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9.5A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13.5" r="3.6"/></svg>カメラ<small>各社と機材</small></button>
-<button class="tab-btn" type="button" role="tab" id="tab-photobook" data-view-btn="photobook" aria-selected="false" aria-controls="photobookSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h11a2.5 2.5 0 0 1 2.5 2.5v14.5H7.5A2.5 2.5 0 0 1 5 18Z"/><path d="M5 18a2.5 2.5 0 0 1 2.5-2.5h11"/><circle cx="11.5" cy="9" r="2.4"/><path d="m7.5 14 2.6-2.4 2 1.8 1.7-1.5 2.2 2.1"/></svg>フォトブック<small>写真集PDFを作る</small></button>
+<button class="tab-btn" type="button" role="tab" id="tab-portfolio" data-view-btn="portfolio" aria-selected="false" aria-controls="portfolioSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="12" height="16" rx="2"/><path d="M18.5 7.5h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-1"/><circle cx="9.5" cy="10" r="2.2"/><path d="M5.8 17.2c.8-1.7 2.1-2.6 3.7-2.6s2.9.9 3.7 2.6"/></svg>ポートフォリオ<small>Instagram / X 投稿用</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-news" data-view-btn="news" aria-selected="false" aria-controls="newsSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 8h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg>お知らせ<small>更新情報</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-schedule" data-view-btn="schedule" aria-selected="false" aria-controls="starSched"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.8v3.4M16 2.8v3.4"/></svg>スケジュール<small>星空撮影</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-howto" data-view-btn="howto" aria-selected="false" aria-controls="howtoSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.2C10.4 4.5 8.2 3.7 5 3.7v14.6c3.2 0 5.4.8 7 2.5 1.6-1.7 3.8-2.5 7-2.5V3.7c-3.2 0-5.4.8-7 2.5Z"/><path d="M12 6.2v14.6"/></svg>使い方<small>保存・読み込み</small></button>
@@ -963,6 +1033,11 @@ timer=setTimeout(cleanup, 3200);
 </nav>
 <section class="home-sec" id="homePreview" aria-labelledby="homeTitle">
 <div class="home-sec-head"><h2 id="homeTitle">ホーム — おすすめプレビュー</h2><p>代表的なプリセットの適用後プレビューです。気になるカードをタップすると、検索の画面で詳細（全パネルの数値とXMP）が開きます。すべてのプリセットは上の「検索」から探せます。</p></div>
+<div class="home-tools">
+<button class="home-tool" type="button" data-tools-go="tryonSec"><span class="tj-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="15" cy="6" r="2.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="12" r="2.4" fill="currentColor" stroke="none"/><circle cx="17" cy="18" r="2.4" fill="currentColor" stroke="none"/></svg></span><span><strong>自分の写真でプリセット試着</strong><small>写真1枚で170件の雰囲気を比較</small></span><span class="tj-go">開く →</span></button>
+<button class="home-tool" type="button" data-tools-go="calcSec"><span class="tj-icon dark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="5.5" y="3" width="13" height="18" rx="2"/><path d="M8.8 7h6.4"/><path d="M9 11.2h.01M12 11.2h.01M15 11.2h.01M9 14.6h.01M12 14.6h.01M15 14.6h.01M9 18h.01M12 18h.01M15 18h.01" stroke-width="2.6"/></svg></span><span><strong>撮影計算機</strong><small>星空・ND・被写界深度・流し撮り・印刷</small></span><span class="tj-go">開く →</span></button>
+<button class="home-tool" type="button" data-portfolio-go><span class="tj-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="12" height="16" rx="2"/><path d="M18.5 7.5h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-1"/><circle cx="9.5" cy="10" r="2.2"/><path d="M5.8 17.2c.8-1.7 2.1-2.6 3.7-2.6s2.9.9 3.7 2.6"/></svg></span><span><strong>ポートフォリオ作成</strong><small>代表作をInstagram / X投稿用画像に</small></span><span class="tj-go">開く →</span></button>
+</div>
 <div class="home-grid" id="homeGrid"></div>
 </section>
 <button class="sched-launcher" id="schedLauncher" type="button" aria-expanded="false" aria-controls="starSched">
@@ -973,6 +1048,8 @@ timer=setTimeout(cleanup, 3200);
 <section class="news" id="newsSec" aria-labelledby="newsTitle">
 <div class="news-head"><h2 id="newsTitle">お知らせ</h2><span class="news-badge">更新情報</span></div>
 <ul class="news-list">
+<li class="news-item"><time datetime="2026-12-11">2026.12.11</time><p><b>「ツール」タブを追加しました — 自分の写真でプリセット試着と、撮影計算機5種。</b><a href="#tryonSec">試着</a>は、写真を1枚選ぶと<b>全170プリセットの雰囲気をその写真で見比べられる</b>機能です。カテゴリで絞り込み、気になるカードをタップすると大きな Before / After が開き、そのまま詳細とXMP保存へ進めます。写真がなくても見本写真4種で試せます。<b>写真はサーバーへ送信されず</b>、表示用に縮小してブラウザの中だけで処理します。表示は Lightroom の仕上がりと完全一致ではなく<b>雰囲気の近似</b>なので、最終確認は Lightroom で当ててみてください。<a href="#calcSec">撮影計算機</a>は、<b>星空のシャッター上限</b>（500ルールと厳しめの200ルール）、<b>NDフィルターの長時間露光</b>、<b>被写界深度と過焦点距離</b>、<b>流し撮りのシャッター目安</b>（速度と距離と焦点距離から範囲で提示）、<b>印刷サイズと必要なピクセル</b>の5種で、入力するとその場で計算します。前提と公式も各カードに書いてあります。ホームの上部にも入口を置きました。</p></li>
+<li class="news-item"><time datetime="2026-12-11">2026.12.11</time><p><b>「フォトブック」を、Instagram / X 投稿用の「ポートフォリオ」作成に置き換えました。</b>印刷用PDFのフォトブックは終了し、<a href="#portfolioSec">ポートフォリオ</a>タブになりました。代表作（最大20枚）と<b>名前・アカウント名・撮影ジャンル・ひとこと・使用機材</b>を入れると、<b>表紙 → 写真ページ → プロフィール／機材ページ</b>の画像一式が作れます。サイズは <b>Instagram縦 4:5（1080×1350）／正方形 1:1／ストーリーズ 9:16／X投稿 16:9／Xヘッダー 3:1</b>、テーマは<b>ダーク／ライト／雑誌風／ネイビー</b>、写真ページは<b>1枚大きく／2枚／主役＋2枚／4枚グリッド</b>から選べます。写真ごとに順番・キャプション・切り抜き位置（中央／上／下／左／右）・画面いっぱい／全体表示も調整できます。完成した各ページは <b>JPEG／PNG画像として保存</b>でき、対応している環境では全ページまとめて共有シートから保存できます（直接投稿やログイン連携はありません）。<b>写真はサーバーへ送信されず</b>、読み込みから書き出しまでブラウザの中だけです。iPhoneで重くならないよう、少しずつ追加・軽いサムネイル・進行表示にし、書き出しのときだけ必要な解像度で処理します。まずは「見本写真で試す」で最後までどうぞ。</p></li>
 <li class="news-item"><time datetime="2026-12-10">2026.12.10</time><p><b>プリセットを21件追加して全170件にし、粗かったプレビュー写真45枚を鮮明なものに差し替えました。</b>追加したのは、薄かったジャンルと出番の多いシーンが中心です：<b>暗め写真</b>に逆光リカバリーと高感度クリーン、<b>動物</b>に動物園クリアとかけっこアクション、<b>建築・インテリア</b>に橋の夜景リフレクションと明るい部屋、<b>スポーツ</b>に屋内体育館とスケート＆ストリート、<b>季節</b>に冬のイルミネーション玉ボケと雨上がりの虹、<b>車・ストリート</b>にドリフトスモークと人の流れ（スローシャッター）、<b>ポートレート</b>に逆光フレアと雪景ポートレート、<b>風景</b>に海の長時間露光と雲海と日の出、ほかに和食クリーン、月明かり、レンズ付きフィルム風、テーマパークの青空ライド、淡い・雪ミルクです。どれも既存と同じ8パネルの数値つきで、数値コピーとXMP／ZIPの保存まで使えます。プレビュー写真は全画像を点検し、詳細画面で拡大すると荒く見えた小さい写真（ポートレート・車・桜・星空・水族館など45枚）を、同じ被写体の鮮明なPexelsのフリー素材に差し替えました。車の写真は用途に合わせて、ディテールの寄り・サーキットの走行・夕方の静止に分けました。新しいプリセット用の写真16枚も同じ基準で選んでいます。読み込みが重くならないよう、表示サイズに合わせて圧縮し、遅延読み込みはそのままです。</p></li>
 <li class="news-item"><time datetime="2026-12-10">2026.12.10</time><p><b>水族館プリセットを屋内・屋外あわせて6件追加し、新カテゴリ「水族館」を作りました（全149件）。</b>これまで水族館用は「アクアリウムディープ」1件だけでしたが、撮る場所で悩みが正反対になるため分けました。<b>屋内3件</b>は青被り・ガラス越しの眠さ・暗さへの対処が中心です：色温度で青被りを戻して見た目の明るさに近づける<b>「屋内 大水槽クリア」</b>、黒い背景を締めたまま傘の発光感を残す<b>「屋内 クラゲ発光」</b>、青いLEDで潰れた赤とオレンジを戻す<b>「屋内 熱帯魚カラー」</b>。<b>屋外3件</b>は日中の白飛び対策が中心です：水面と水しぶきを守る<b>「屋外 イルカショー」</b>、白いお腹と黒い羽毛の明暗差を整える<b>「屋外 ペンギン日和」</b>、水滴をテクスチャで粒立たせる<b>「屋外 水しぶきアクション」</b>。どれも暗くなり過ぎないよう露光量とシャドウはしっかり足してあります。既存の「アクアリウムディープ」もカテゴリ「水族館」に移したので、検索で「水族館」「クラゲ」「イルカ」などと探すか、カテゴリから7件まとめて見比べられます。プレビュー写真は従来どおりPexelsのフリー素材です。</p></li>
 <li class="news-item"><time datetime="2026-12-10">2026.12.10</time><p><b>「撮り方」タブを追加し、フォトブックのレイアウトを増やしました。</b>新しい <b>「撮り方」（シーン別・ピント）</b> は、シャッター速度やISOの数値をまとめた撮影設定ガイドとは別に、<b>現場で実際にやること</b>のガイドです。<b>車の流し撮り／愛車・静止／ポートレート／星空／夜景・光跡／風景／テーマパーク／花火／スナップ／料理・カフェ／野鳥／スポーツ／ペット・動物／物撮り</b>の全14シーンについて、作例写真に緑のAF枠とゾーンを重ねた<b>ファインダー図</b>で「画面のどこ・被写体のどこにピントを置くか」を示し、<b>AFモードとエリア、立ち位置と構図、撮る手順、うまくいかないときの直し方</b>をまとめました。対応する撮影設定ガイドがあるシーンからは、数値のガイドへも飛べます（野鳥・スポーツ・ペットは、シャッター速度の目安を手順の中に入れています）。あわせて<b>フォトブック</b>は、表紙が<b>全面写真／余白＋タイトル／半分写真／写真＋帯／小さく中央</b>の5タイプ、ページがこれまでのシンプルに加えて<b>雑誌風／主役＋脇役／ずらし2枚／三連／コラージュ／モザイク／フィルム風／ポラロイド風／ギャラリー／写真＋ことば</b>の全11タイプになりました。図で選ぶとプレビューがすぐ変わり、<b>生成されるPDFにもそのまま反映</b>されます。シンプル（1〜4枚・余白あり／全面）もこれまでどおり使えます。</p></li>
@@ -1586,114 +1663,188 @@ timer=setTimeout(cleanup, 3200);
 <div class="tech-detail" id="techDetail" aria-live="polite"></div>
 </section>
 
-<section class="pb-sec" id="photobookSec" aria-labelledby="photobookTitle">
-<div class="pb-sec-head">
-<h2 id="photobookTitle">フォトブック作成 — 自分の写真で写真集PDF</h2>
-<p>自分で撮った写真を選んで、タイトルと、表紙5タイプ・ページのレイアウト11タイプを決めると、写真集のようなPDFがこのページの中で作れます。できたPDFは「ファイル」アプリに保存して眺めたり、家庭用プリンターで印刷したり、PDF入稿に対応した印刷サービスに渡したりできます（印刷の注文機能はありません。対応サイズや入稿条件は各サービスで確認してください）。</p>
+<section class="pf-sec" id="portfolioSec" aria-labelledby="portfolioTitle">
+<div class="pf-sec-head">
+<h2 id="portfolioTitle">ポートフォリオ作成 — Instagram / X 投稿用</h2>
+<p>代表作を選んで、名前やアカウント、機材を入れるだけで、<b>表紙 → 写真ページ → プロフィール</b>の投稿用画像がこのページの中で作れます。Instagramのカルーセル（複数枚投稿）やXの投稿・ヘッダーにそのまま使えるサイズで書き出します。<b>直接投稿やログイン連携はしません</b>。画像を保存して、いつものアプリから投稿してください。</p>
 </div>
-<p class="pb-privacy"><b>写真はサーバーへ送信されません。</b>選んだ写真の読み込み・並び替え・レイアウト・PDF作成は、すべてこのブラウザの中だけで処理します。どこにもアップロードされず、ページを閉じると選択した写真は消えます（作りかけは保存されません）。</p>
+<p class="tool-privacy"><b>写真はサーバーへ送信されません。</b>読み込みから画像の書き出しまで、このブラウザの中だけで処理します（ページを閉じると選択と入力は消えます）。iPhoneで重くならないよう、写真は<b>最大20枚</b>まで、少しずつ追加でき、書き出しのときだけ必要な解像度で処理します。</p>
 
-<div class="pb-step">
-<h3><span class="pb-step-num">1</span>写真を選ぶ</h3>
-<p class="pb-step-lead">写真ライブラリや「ファイル」から、まとめて選べます。選んだ後は「←」「→」で順番を入れ替え、「表紙」で表紙の写真を決められます。各写真にキャプション（説明文）も付けられます。</p>
-<div class="pb-pick-row">
-<label class="pb-pick-btn" for="pbFileInput"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.8"/><path d="m4 18 5.5-5.5 3.5 3.5 3-3L20.5 17.5"/></svg><span id="pbPickLabel">写真を選ぶ</span></label>
-<input id="pbFileInput" type="file" accept="image/*" multiple hidden>
-<button class="btn" type="button" id="pbSampleBtn">見本写真で試す</button>
-<button class="btn" type="button" id="pbClearBtn" hidden>すべて外す</button>
-<span class="pb-count" id="pbCount" aria-live="polite"></span>
+<div class="tool-step">
+<h4><span class="tool-step-num">1</span>代表作を選ぶ</h4>
+<p class="tool-step-lead">まずは見本写真で最後まで試せます。自分の写真は、一度に全部でなく数枚ずつ追加するのが確実です。順番・キャプション・切り抜きは各写真の下で調整できます。</p>
+<div class="pick-row">
+<label class="pick-btn" id="pfPickBtn" for="pfFileInput"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="8.5" cy="10" r="1.8"/><path d="m4 18 5.5-5 3.5 3 3-2.6L20 17"/></svg>写真を選ぶ</label>
+<input id="pfFileInput" type="file" accept="image/*" multiple hidden>
+<button class="btn" type="button" id="pfSampleBtn">見本写真で試す</button>
+<button class="btn" type="button" id="pfClearBtn" hidden>すべて外す</button>
+<span class="try-count" id="pfCount" aria-live="polite" style="margin:0"></span>
 </div>
-<p class="pb-note">最大80枚まで。あとから追加しても、すでに選んだ写真はそのまま残ります。<b>iPhoneでは一度に選ぶ枚数が多いと、写真の準備に時間がかかることがあります。少しずつ追加することもできます。</b>少ない枚数でも写真の選択画面で止まる場合は、アプリ内ブラウザではなく Safari（Android は Chrome）でこのページを開き直してください。</p>
-<p class="pb-note">選んだ直後はプレビュー用の小さな画像だけを1枚ずつ作り、高画質の元写真はPDF作成時に、ページに必要な大きさで読みます。パソコンでは、この枠の中に写真をドラッグ＆ドロップしても追加できます。</p>
-<div class="pb-load" id="pbLoad" hidden>
-<p id="pbLoadText" aria-live="polite"></p>
-<div class="pb-load-bar" id="pbLoadBar" role="progressbar" aria-label="写真の読み込みの進み具合" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="pb-load-fill" id="pbLoadFill"></div></div>
-</div>
-<div class="pb-photo-grid" id="pbPhotoGrid"></div>
-<label class="pb-pick-btn pb-add-more" id="pbAddMore" for="pbFileInput" hidden><span id="pbAddMoreText">さらに写真を追加する</span></label>
+<div class="tool-status" id="pfLoad" aria-live="polite" hidden></div>
+<div class="pf-photo-grid" id="pfPhotoGrid"></div>
 </div>
 
-<div class="pb-step">
-<h3><span class="pb-step-num">2</span>本の設定</h3>
-<p class="pb-step-lead">タイトルは表紙と最後のページに入ります。サイズやレイアウトを変えると、下のプレビューがすぐ変わります。</p>
-<div class="pb-fields">
-<div class="pb-field"><label for="pbTitle">タイトル</label><input id="pbTitle" type="text" placeholder="例：週末のサーキット" autocomplete="off"></div>
-<div class="pb-field"><label for="pbSubtitle">サブタイトル（任意）</label><input id="pbSubtitle" type="text" placeholder="例：2026 Autumn" autocomplete="off"></div>
-<div class="pb-field"><label for="pbAuthor">名前・日付（任意）</label><input id="pbAuthor" type="text" placeholder="例：nuko ／ 2026.12" autocomplete="off"></div>
-</div>
-<div class="pb-opt-group">
-<p class="pb-opt-label">本のサイズ・向き</p>
-<div class="pb-chip-row" data-pb-group="size">
-<button class="pb-chip" type="button" data-pb-value="a4l" aria-pressed="true">A4 横<small>297 × 210mm・風景や車に</small></button>
-<button class="pb-chip" type="button" data-pb-value="a4p" aria-pressed="false">A4 縦<small>210 × 297mm・ポートレートに</small></button>
-<button class="pb-chip" type="button" data-pb-value="sq" aria-pressed="false">正方形<small>210 × 210mm・写真集らしく</small></button>
-<button class="pb-chip" type="button" data-pb-value="a5p" aria-pressed="false">A5 縦<small>148 × 210mm・手に取る一冊</small></button>
-</div>
-</div>
-<div class="pb-opt-group">
-<p class="pb-opt-label">表紙のタイプ</p>
-<div class="pb-layout-grid" id="pbCoverGrid" role="group" aria-label="表紙のタイプを選ぶ"></div>
-</div>
-<div class="pb-opt-group">
-<p class="pb-opt-label">ページのレイアウト</p>
-<div class="pb-layout-grid" id="pbLayoutGrid" role="group" aria-label="ページのレイアウトを選ぶ"></div>
-<p class="pb-layout-note" id="pbLayoutNote"></p>
-</div>
-<div class="pb-simple-groups" id="pbSimpleGroups">
-<div class="pb-opt-group">
-<p class="pb-opt-label">1ページの写真の数</p>
-<div class="pb-chip-row" data-pb-group="perPage">
-<button class="pb-chip" type="button" data-pb-value="1" aria-pressed="true">1枚を大きく</button>
-<button class="pb-chip" type="button" data-pb-value="2" aria-pressed="false">2枚</button>
-<button class="pb-chip" type="button" data-pb-value="4" aria-pressed="false">4枚グリッド</button>
-</div>
-</div>
-<div class="pb-opt-group">
-<p class="pb-opt-label">写真の置き方</p>
-<div class="pb-chip-row" data-pb-group="style">
-<button class="pb-chip" type="button" data-pb-value="margin" aria-pressed="true">余白あり<small>写真全体が入る・切れない</small></button>
-<button class="pb-chip" type="button" data-pb-value="full" aria-pressed="false">全面<small>ページいっぱい・端は切れる</small></button>
-</div>
-</div>
-</div>
-<div class="pb-opt-group">
-<p class="pb-opt-label">紙の色</p>
-<div class="pb-chip-row" data-pb-group="theme">
-<button class="pb-chip" type="button" data-pb-value="white" aria-pressed="true">白</button>
-<button class="pb-chip" type="button" data-pb-value="black" aria-pressed="false">黒</button>
-<button class="pb-chip" type="button" data-pb-value="gray" aria-pressed="false">ライトグレー</button>
-</div>
-</div>
-<div class="pb-opt-group">
-<p class="pb-opt-label">ページ番号</p>
-<div class="pb-chip-row" data-pb-group="pageNum">
-<button class="pb-chip" type="button" data-pb-value="on" aria-pressed="true">入れる</button>
-<button class="pb-chip" type="button" data-pb-value="off" aria-pressed="false">入れない</button>
-</div>
+<div class="tool-step">
+<h4><span class="tool-step-num">2</span>名前とプロフィール</h4>
+<p class="tool-step-lead">表紙とプロフィールページに入ります。空欄の項目は表示されません。</p>
+<div class="pf-fields">
+<div class="pf-field"><label for="pfName">名前</label><input id="pfName" aria-label="名前" type="text" maxlength="40" placeholder="例：ぬこ" autocomplete="off"></div>
+<div class="pf-field"><label for="pfAccount">アカウント名（@は自動で付きます）</label><input id="pfAccount" aria-label="アカウント名（@は自動で付きます）" type="text" maxlength="40" placeholder="例：your_account" autocomplete="off"></div>
+<div class="pf-field wide"><label for="pfGenre">撮影ジャンル</label><input id="pfGenre" aria-label="撮影ジャンル" type="text" maxlength="60" placeholder="例：車・モータースポーツ / 風景 / 夜景" autocomplete="off"></div>
+<div class="pf-field wide"><label for="pfProfile">ひとこと・プロフィール</label><textarea id="pfProfile" aria-label="ひとこと・プロフィール" maxlength="240" placeholder="例：週末にサーキットと星空を撮っています。撮影依頼はDMへ。"></textarea></div>
+<div class="pf-field wide"><label for="pfGear">使用機材（1行に1つ）</label><textarea id="pfGear" aria-label="使用機材（1行に1つ）" maxlength="220" placeholder="例：ミラーレスカメラ&#10;24-70mm F2.8 / 70-200mm F2.8&#10;Lightroom"></textarea></div>
 </div>
 </div>
 
-<div class="pb-step">
-<h3><span class="pb-step-num">3</span>プレビューとPDF</h3>
-<p class="pb-step-lead">表紙 → 写真のページ → 最後のページ、の順に並びます。プレビューの表紙とレイアウトはPDFと同じで、PDFを作るときは元写真をページに必要な大きさで読み直します。</p>
-<div class="pb-empty" id="pbEmpty">まだ写真が選ばれていません。<br>上の「写真を選ぶ」から自分の写真を選ぶか、「見本写真で試す」で仕上がりを確認できます。</div>
-<div class="pb-preview-grid" id="pbPreview"></div>
-<div class="pb-make-row">
-<button class="btn primary pb-make-btn" type="button" id="pbMakeBtn" disabled>PDFを作成する</button>
-<span class="pb-count" id="pbPageCount"></span>
+<div class="tool-step">
+<h4><span class="tool-step-num">3</span>投稿先サイズと見た目</h4>
+<p class="tool-step-lead">サイズを変えるとプレビューもその形になります。Instagramのカルーセルは全ページ同じ縦横比が原則なので、4:5か1:1で揃えるのがおすすめです。</p>
+<div class="pf-group"><p class="pf-group-label">投稿先サイズ</p><div class="seg-row" id="pfSizeRow" role="group" aria-label="投稿先サイズを選ぶ"></div></div>
+<div class="pf-group"><p class="pf-group-label">テーマ</p><div class="seg-row" id="pfThemeRow" role="group" aria-label="見た目のテーマを選ぶ"></div></div>
+<div class="pf-group"><p class="pf-group-label">表紙</p><div class="seg-row" id="pfCoverRow" role="group" aria-label="表紙のタイプを選ぶ"></div></div>
+<div class="pf-group"><p class="pf-group-label">写真ページのレイアウト</p><div class="seg-row" id="pfLayoutRow" role="group" aria-label="写真ページのレイアウトを選ぶ"></div></div>
+<div class="pf-group"><p class="pf-group-label">プロフィール／機材ページ</p><div class="seg-row" id="pfProfileRow" role="group" aria-label="プロフィールページの有無を選ぶ"></div></div>
+<div class="pf-group"><p class="pf-group-label">書き出し形式<small>JPEGが軽くて投稿向き</small></p><div class="seg-row" id="pfFormatRow" role="group" aria-label="書き出し形式を選ぶ"></div></div>
 </div>
-<p class="pb-status" id="pbStatus" aria-live="polite" hidden></p>
-<div class="pb-result" id="pbResult" hidden>
-<p id="pbResultText"></p>
-<div class="pb-result-btns">
-<button class="btn primary" type="button" id="pbShareBtn" hidden>PDFを保存／共有</button>
-<a class="btn" id="pbDownloadLink" href="#" download="photobook.pdf">PDFをダウンロード</a>
+
+<div class="tool-step">
+<h4><span class="tool-step-num">4</span>プレビューと書き出し</h4>
+<p class="tool-step-lead">プレビューは書き出しと同じ描き方です（解像度だけ下げています）。「画像を作る」を押すと、投稿サイズの画像を1ページずつ作ります。</p>
+<div class="try-empty" id="pfEmpty">まだ写真が選ばれていません。<br>上の「写真を選ぶ」から代表作を選ぶか、「見本写真で試す」を押してください。</div>
+<div class="pf-preview-grid" id="pfPreview"></div>
+<div class="pick-row" style="margin-top:16px">
+<button class="btn primary" type="button" id="pfMakeBtn" disabled style="min-height:54px;padding:13px 26px;font-size:15.5px">投稿用画像を作る</button>
+<span class="try-count" id="pfPageCount" style="margin:0"></span>
 </div>
-<p class="pb-note">iPhone／iPad は「PDFを保存／共有」→「ファイルに保存」が確実です。保存が反応しないときは、アプリ内ブラウザではなく Safari（Android は Chrome）でこのページを開き直してください。設定や写真を変えたら、もう一度「PDFを作成する」を押してください。</p>
+<div class="tool-status" id="pfStatus" aria-live="polite" hidden></div>
+<div id="pfExportWrap" hidden>
+<div class="pick-row" style="margin-top:14px">
+<button class="btn primary" type="button" id="pfShareAllBtn" hidden>全ページをまとめて保存／共有</button>
 </div>
-<p class="pb-note">PDFは約200dpiで書き出します（A4で長辺約2340px）。家庭用プリンターや画面で見るには十分な解像度です。印刷サービスに出す場合は、サイズ・余白（塗り足し）・対応形式を各サービスの案内で確認してください。</p>
+<p class="calc-note" id="pfExportNote"></p>
+<div class="pf-export-list" id="pfExportList"></div>
+</div>
 </div>
 </section>
+
+<section class="tools-sec" id="toolsSec" aria-labelledby="toolsTitle">
+<div class="tools-sec-head">
+<h2 id="toolsTitle">ツール — プリセット試着と撮影計算機</h2>
+<p>自分の写真に全170プリセットの雰囲気を当てて見比べる<b>「試着」</b>と、現場で迷う数値をその場で出せる<b>「撮影計算機」</b>（星空・ND・被写界深度・流し撮り・印刷サイズ）です。どちらもこのページの中だけで動きます。</p>
+</div>
+<div class="tool-jump">
+<button type="button" data-tools-jump="tryonSec"><span class="tj-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="15" cy="6" r="2.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="12" r="2.4" fill="currentColor" stroke="none"/><circle cx="17" cy="18" r="2.4" fill="currentColor" stroke="none"/></svg></span><span><strong>自分の写真でプリセット試着</strong><small>写真1枚で170件の雰囲気を比較</small></span></button>
+<button type="button" data-tools-jump="calcSec"><span class="tj-icon dark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="5.5" y="3" width="13" height="18" rx="2"/><path d="M8.8 7h6.4"/><path d="M9 11.2h.01M12 11.2h.01M15 11.2h.01M9 14.6h.01M12 14.6h.01M15 14.6h.01M9 18h.01M12 18h.01M15 18h.01" stroke-width="2.6"/></svg></span><span><strong>撮影計算機</strong><small>星空・ND・被写界深度・流し撮り・印刷</small></span></button>
+</div>
+
+<div class="tool-block" id="tryonSec">
+<h3>自分の写真でプリセット試着</h3>
+<p class="tool-lead">「170件のうち、自分のこの写真に合うのはどれ？」を、写真を選ぶだけで確かめられます。気に入ったものはタップして大きく Before / After を比べ、そのまま詳細とXMP保存へ進めます。</p>
+<p class="tool-privacy"><b>写真はサーバーへ送信されません。</b>読み込みも表示も、このブラウザの中だけで処理します（ページを閉じると選択は消えます）。表示は<b>Lightroomの仕上がりと完全一致ではなく、雰囲気の近似</b>です。プリセットカードのプレビューと同じ近似方法で、HSLの細部・マスク・RAWとJPEGの違いまでは再現しません。最終確認は Lightroom で当ててみてください。</p>
+<div class="tool-step">
+<h4><span class="tool-step-num">1</span>写真を1枚選ぶ（見本でも試せます）</h4>
+<p class="tool-step-lead">写真ライブラリや「ファイル」から1枚だけ選びます。大きい写真も表示用に縮小してから使うので、そのまま選んで大丈夫です。</p>
+<div class="pick-row">
+<label class="pick-btn" id="tryPickBtn" for="tryFileInput"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="8.5" cy="10" r="1.8"/><path d="m4 18 5.5-5 3.5 3 3-2.6L20 17"/></svg>自分の写真を1枚選ぶ</label>
+<input id="tryFileInput" type="file" accept="image/*" hidden>
+</div>
+<div class="try-samples" id="trySamples" role="group" aria-label="見本写真を選ぶ"></div>
+<div class="tool-status" id="tryStatus" aria-live="polite" hidden></div>
+<div class="try-current" id="tryCurrent" hidden>
+<img id="tryCurrentImg" alt="">
+<div class="tc-text"><b id="tryCurrentName"></b><span id="tryCurrentMeta"></span></div>
+<div class="tc-btns">
+<label class="btn" for="tryFileInput">選び直す</label>
+<button class="btn" type="button" id="tryClearBtn">写真を外す</button>
+</div>
+</div>
+</div>
+<div class="tool-step">
+<h4><span class="tool-step-num">2</span>プリセットを当てて見比べる</h4>
+<p class="tool-step-lead">カテゴリで絞り込めます。スマホでも重くならないよう、24件ずつ段階表示します。カードをタップすると、下に大きな Before / After が開きます。</p>
+<div class="chips" id="tryChips" role="group" aria-label="試着するプリセットのカテゴリで絞り込む"></div>
+<p class="try-count" id="tryCount" aria-live="polite"></p>
+<div class="try-empty" id="tryEmpty">まだ写真が選ばれていません。<br>上の「自分の写真を1枚選ぶ」か、見本写真をタップしてください。</div>
+<div class="try-grid" id="tryGrid"></div>
+<button class="btn try-more" type="button" id="tryMoreBtn" hidden></button>
+</div>
+<div class="try-compare" id="tryCompare" aria-live="polite" hidden></div>
+</div>
+
+<div class="tool-block" id="calcSec">
+<h3>撮影計算機</h3>
+<p class="tool-lead">入力するとその場で計算します。どれも現場で使う<b>目安</b>です。前提と公式を各カードに書いたので、自分のカメラや見せ方（等倍で見るか、SNS用か）に合わせて読み替えてください。</p>
+<div class="calc-grid" id="calcGrid">
+
+<div class="calc-card" id="calcStar">
+<h4><span class="calc-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9Z"/></svg></span>星空 — シャッター上限</h4>
+<p class="calc-lead">星が線にならない最長シャッター速度。レンズの実焦点距離を入れてください（換算は自動）。</p>
+<div class="calc-fields">
+<div class="calc-field"><label for="starFocal">焦点距離（実）</label><div class="in-wrap"><input id="starFocal" aria-label="焦点距離（実）" type="number" inputmode="decimal" min="4" max="1200" step="1" value="20"><span class="unit">mm</span></div></div>
+<div class="calc-field"><label for="starSensor">センサー</label><select id="starSensor" aria-label="センサー" data-sensor-select></select></div>
+</div>
+<div class="calc-result" id="starResult" aria-live="polite"></div>
+<p class="calc-note"><b>500ルール</b>＝500÷（焦点距離×クロップ倍率）。フィルム時代からの目安で、高画素機を等倍で見ると星が少し伸びます。<b>厳しめ（200ルール）</b>は拡大・大判印刷でも点に近づけたいとき用で、その分ISOを上げるか絞りを開けます。星の動きは天の赤道付近が最速で、北極星に近いほど長く開けられます。迷ったら両方の間から試して、拡大確認で決めるのが確実です。</p>
+</div>
+
+<div class="calc-card" id="calcNd">
+<h4><span class="calc-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor" stroke="none" opacity=".85"/></svg></span>NDフィルター — 長時間露光</h4>
+<p class="calc-lead">NDなしで適正だったシャッター速度と、付けるNDの段数から、必要な露光時間を出します。</p>
+<div class="calc-fields">
+<div class="calc-field"><label for="ndBase">NDなしのシャッター</label><select id="ndBase" aria-label="NDなしのシャッター"></select></div>
+<div class="calc-field"><label for="ndStops">NDフィルター</label><select id="ndStops" aria-label="NDフィルター"></select></div>
+</div>
+<div class="calc-result" id="ndResult" aria-live="polite"></div>
+<p class="calc-note">計算は<b>基準シャッター×2の段数乗</b>（1段で2倍、10段で1024倍）。ND1000は約10段です。30秒を超えたら<b>バルブ（B）＋レリーズ／タイマー</b>で。露光中に光が変わる夕方は、少し短めから試すと失敗が減ります。ファインダーのアイピースは光漏れ防止に塞いでください。</p>
+</div>
+
+<div class="calc-card" id="calcDof">
+<h4><span class="calc-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18"/><path d="M7 8v8M17 8v8"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/></svg></span>被写界深度と過焦点距離</h4>
+<p class="calc-lead">ピントが合って見える手前と奥の範囲。距離はセンサー面（カメラのφマーク）から被写体までです。</p>
+<div class="calc-fields">
+<div class="calc-field"><label for="dofFocal">焦点距離（実）</label><div class="in-wrap"><input id="dofFocal" aria-label="焦点距離（実）" type="number" inputmode="decimal" min="4" max="1200" step="1" value="50"><span class="unit">mm</span></div></div>
+<div class="calc-field"><label for="dofF">絞り</label><select id="dofF" aria-label="絞り"></select></div>
+<div class="calc-field"><label for="dofDist">被写体までの距離</label><div class="in-wrap"><input id="dofDist" aria-label="被写体までの距離" type="number" inputmode="decimal" min="0.05" max="10000" step="0.1" value="3"><span class="unit">m</span></div></div>
+<div class="calc-field"><label for="dofSensor">センサー</label><select id="dofSensor" aria-label="センサー" data-sensor-select></select></div>
+</div>
+<div class="calc-result" id="dofResult" aria-live="polite"></div>
+<p class="calc-note">許容錯乱円は<b>センサー対角÷1500</b>（フルサイズ0.029mm）の標準的な前提です。等倍で厳しく見ると、合って見える範囲はこれより狭くなります。<b>過焦点距離</b>にピントを置くと、その半分の距離から無限遠まで深度に入ります（風景・星空の置きピン用）。</p>
+</div>
+
+<div class="calc-card" id="calcPan">
+<h4><span class="calc-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h9M3 12h6M3 16h9"/><path d="M14.5 16.5 16 11h3.2l1.6 3.2h.7a1.5 1.5 0 0 1 1.5 1.5v.8h-8.5Z"/><circle cx="17" cy="18.6" r="1.7"/><circle cx="21" cy="18.6" r="1.7"/></svg></span>流し撮り — シャッター目安</h4>
+<p class="calc-lead">真横を通る被写体を振って追う前提の、シャッター速度の範囲です。精密な値ではなく「まずここから」の目安です。</p>
+<div class="calc-fields">
+<div class="calc-field"><label for="panSpeed">被写体の速度</label><div class="in-wrap"><input id="panSpeed" aria-label="被写体の速度" type="number" inputmode="decimal" min="1" max="400" step="5" value="100"><span class="unit">km/h</span></div></div>
+<div class="calc-field"><label for="panDist">被写体までの距離</label><div class="in-wrap"><input id="panDist" aria-label="被写体までの距離" type="number" inputmode="decimal" min="1" max="1000" step="1" value="30"><span class="unit">m</span></div></div>
+<div class="calc-field wide"><label for="panFocal">焦点距離（35mm換算）</label><div class="in-wrap"><input id="panFocal" aria-label="焦点距離（35mm換算）" type="number" inputmode="decimal" min="14" max="1200" step="5" value="200"><span class="unit">mm</span></div></div>
+</div>
+<div class="calc-result" id="panResult" aria-live="polite"></div>
+<p class="calc-note">背景の流れが画面幅の<b>約3％（控えめ）〜10％（大きく）</b>になる速度を、被写体の角速度と画角から出しています。斜めに近づく被写体は見かけの動きが遅いので、1〜2段遅くできます。遅いほど成功率は下がるので、<b>連写・振り抜き・手ブレ補正の流し撮りモード</b>とセットで。「撮り方」タブの車の流し撮りも合わせてどうぞ。</p>
+</div>
+
+<div class="calc-card" id="calcPrint">
+<h4><span class="calc-icon" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3.5h12V9"/><rect x="3.5" y="9" width="17" height="7.5" rx="2"/><path d="M6.5 14h11v6.5h-11Z"/></svg></span>印刷サイズと必要なピクセル</h4>
+<p class="calc-lead">写真のピクセル数から印刷できる大きさを、逆に用紙サイズから必要なピクセル数を出します。</p>
+<div class="calc-fields">
+<div class="calc-field"><label for="prW">横ピクセル</label><div class="in-wrap"><input id="prW" aria-label="横ピクセル" type="number" inputmode="numeric" min="100" max="30000" step="100" value="6000"><span class="unit">px</span></div></div>
+<div class="calc-field"><label for="prH">縦ピクセル</label><div class="in-wrap"><input id="prH" aria-label="縦ピクセル" type="number" inputmode="numeric" min="100" max="30000" step="100" value="4000"><span class="unit">px</span></div></div>
+<div class="calc-field wide"><label for="prDpi">解像度</label><select id="prDpi" aria-label="解像度"></select></div>
+</div>
+<div class="calc-result" id="prResult" aria-live="polite"></div>
+<p class="calc-subh">用紙サイズから逆算</p>
+<div class="calc-fields">
+<div class="calc-field"><label for="prPaper">用紙</label><select id="prPaper" aria-label="用紙"></select></div>
+<div class="calc-field"><label for="prDpi2">解像度</label><select id="prDpi2" aria-label="解像度"></select></div>
+</div>
+<div class="calc-result" id="prResult2" aria-live="polite"></div>
+<p class="calc-note"><b>300dpi</b>は近くで見ても粗さが出ない標準、<b>200dpi</b>でも家庭用プリンターや少し離れて見る大判では十分きれいです。用紙と写真の縦横比が違うと、はみ出す分は切り抜き（トリミング）になります。印刷サービスに出すときは、塗り足しなどの指定も確認してください。</p>
+</div>
+
+</div>
+</div>
+</section>
+
 </main>
 
 <footer>
@@ -5584,7 +5735,8 @@ document.getElementById("stats").innerHTML =
 '<span class="stat"><b class="num">14</b>シーンの撮り方・ピント</span>'+
 '<span class="stat"><b class="num">'+(CATS.length-1)+'</b>カテゴリ</span>'+
 '<span class="stat"><b class="num">8</b>社のカメラ・機材ガイド</span>'+
-'<span class="stat">XMP ダウンロード対応</span>';
+'<span class="stat">XMP ダウンロード対応</span>'+
+'<span class="stat">試着／撮影計算機／ポートフォリオ作成</span>';
 
 var chipsEl=document.getElementById("chips");
 CATS.forEach(function(cat){
@@ -6339,7 +6491,8 @@ var hash=a.getAttribute("href");
 if(hash==="#starSched"){ ev.preventDefault(); setView("schedule", false); scrollToId("starSched"); return; }
 if(hash==="#newsSec"){ ev.preventDefault(); setView("news", false); scrollToId("newsSec"); return; }
 if(hash==="#cameraSec"){ ev.preventDefault(); setView("camera", false); scrollToId("cameraSec"); return; }
-if(hash==="#photobookSec"){ ev.preventDefault(); setView("photobook", false); scrollToId("photobookSec"); return; }
+if(hash==="#photobookSec" || hash==="#portfolioSec"){ ev.preventDefault(); setView("portfolio", false); scrollToId("portfolioSec"); return; }
+if(hash==="#toolsSec" || hash==="#tryonSec" || hash==="#calcSec"){ ev.preventDefault(); setView("tools", false); scrollToId(hash.slice(1)); return; }
 if(hash==="#techniqueSec"){ ev.preventDefault(); setView("technique", false); scrollToId("techniqueSec"); return; }
 if(hash==="#gearSec"){ ev.preventDefault(); ev.stopPropagation(); showGear(); return; }
 if(hash==="#shootSec" || hash==="#maskSec" || hash==="#lightSec"){ ev.preventDefault(); setView("home", false); scrollToId(hash.slice(1)); return; }
@@ -6356,7 +6509,8 @@ if(h==="#starSched") setView("schedule", false);
 else if(h==="#gearSec") showGear();
 else if(h==="#newsSec") setView("news", false);
 else if(h==="#cameraSec") setView("camera", false);
-else if(h==="#photobookSec") setView("photobook", false);
+else if(h==="#photobookSec" || h==="#portfolioSec") setView("portfolio", false);
+else if(h==="#toolsSec" || h==="#tryonSec" || h==="#calcSec") setView("tools", false);
 else if(h==="#techniqueSec") setView("technique", false);
 else if(h==="#searchControls" || h==="#grid" || h==="#detail") setView("search", false);
 else if(h==="#howtoSec" || h==="#howtoXmp" || h==="#howtoXmpSave" || h==="#howtoIphone" || h==="#howtoVisual" || h==="#howtoBrowser") setView("howto", false);
@@ -6739,963 +6893,1038 @@ renderScene(SCENES[0], false);
 </script>
 <script>
 "use strict";
-/* ============ フォトブック作成（ブラウザ内だけで処理・写真は送信しない） ============ */
-(function(){
-var sec=document.getElementById("photobookSec");
-if(!sec) return;
-var MAX_PHOTOS=80, THUMB_EDGE=960;
-var SIZES={a4l:[297,210], a4p:[210,297], sq:[210,210], a5p:[148,210]};
-var THEMES={
-white:{bg:"#ffffff", ink:"#1d1d1f", sub:"#6b6c70", line:"#c9c9cd"},
-black:{bg:"#111113", ink:"#f2f2f3", sub:"#a9abb0", line:"#3d3d40"},
-gray:{bg:"#e9e9ea", ink:"#1d1d1f", sub:"#626368", line:"#bdbdc2"}
-};
-var FONT='"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif';
-var state={size:"a4l", perPage:1, style:"margin", theme:"white", pageNum:"on", layout:"simple", coverStyle:"full"};
-var photos=[], coverId=null, nextId=1;
-var resultUrl=null, resultFile=null, previewTimer=null;
-var loading=false, drawRequests=null, pdfImages=null;
-var previewEntries=[], previewQueue=[], previewDrawing=false, previewGeneration=0;
-var previewPending={chrome:false, ids:{}};
-
-var grid=document.getElementById("pbPhotoGrid");
-var preview=document.getElementById("pbPreview");
-var emptyEl=document.getElementById("pbEmpty");
-var countEl=document.getElementById("pbCount");
-var pageCountEl=document.getElementById("pbPageCount");
-var makeBtn=document.getElementById("pbMakeBtn");
-var clearBtn=document.getElementById("pbClearBtn");
-var statusEl=document.getElementById("pbStatus");
-var resultEl=document.getElementById("pbResult");
-var titleEl=document.getElementById("pbTitle");
-var subtitleEl=document.getElementById("pbSubtitle");
-var authorEl=document.getElementById("pbAuthor");
-var fileInput=document.getElementById("pbFileInput");
-var sampleBtn=document.getElementById("pbSampleBtn");
-var pickLabel=document.getElementById("pbPickLabel");
-var addMore=document.getElementById("pbAddMore");
-var addMoreText=document.getElementById("pbAddMoreText");
-var loadEl=document.getElementById("pbLoad");
-var loadText=document.getElementById("pbLoadText");
-var loadBar=document.getElementById("pbLoadBar");
-var loadFill=document.getElementById("pbLoadFill");
-
-function toast(msg){ if(typeof window.showToast==="function") window.showToast(msg); }
-function bookTitle(){ return titleEl.value.trim()||"PHOTO BOOK"; }
-function coverPhoto(){
-for(var i=0;i<photos.length;i++){ if(photos[i].id===coverId) return photos[i]; }
-return photos[0]||null;
-}
-function setStatus(html){ if(!html){ statusEl.hidden=true; statusEl.innerHTML=""; return; } statusEl.hidden=false; statusEl.innerHTML=html; }
-function invalidateResult(){
-resultEl.hidden=true; resultFile=null;
-if(resultUrl){ try{ URL.revokeObjectURL(resultUrl); }catch(e){} resultUrl=null; }
-}
-
-/* ---------- 写真の読み込み ---------- */
+/* ============ ツール共通：写真の軽い読み込み（ブラウザ内だけ・送信しない） ============
+   フォトブック時代に iPhone の写真選択が止まった教訓で、
+   「デコード時点で縮小する／1枚ずつ処理して合間に描画へ返す／進行を表示する」を守る。 */
+window.__capImg=(function(){
 function loadImage(src){
-return new Promise(function(resolve, reject){
+return new Promise(function(resolve,reject){
 var img=new Image();
 img.onload=function(){ resolve(img); };
 img.onerror=function(){ reject(new Error("image load failed")); };
 img.src=src;
 });
 }
-function canvasBlob(canvas, type, quality){
-return new Promise(function(resolve){ canvas.toBlob(function(b){ resolve(b); }, type, quality); });
-}
-/* 選択直後はプレビュー用の小さな画像だけを作る。元写真（File）は保持し、
-   PDF作成時にページごとの必要解像度で読み直すので、大きな写真を
-   フル解像度のまま何枚も抱えたり、縮小JPEGを作り直したりしない。 */
 function yieldToBrowser(ms){ return new Promise(function(r){ setTimeout(r, ms||0); }); }
-function drawableWidth(img){ return (img && (img.naturalWidth||img.width))||0; }
-function drawableHeight(img){ return (img && (img.naturalHeight||img.height))||0; }
-function setLoadProgress(done, total){
-loadEl.hidden=false;
-loadText.innerHTML="<b>写真を読み込んでいます… "+done+" / "+total+"枚</b>　できた写真から順に表示します。";
-var pct=total? Math.round(done/total*100): 0;
-loadFill.style.width=pct+"%";
-loadBar.setAttribute("aria-valuenow", String(pct));
-}
-function setLoading(on){
-loading=on;
-fileInput.disabled=on; sampleBtn.disabled=on; clearBtn.disabled=on;
-sec.querySelectorAll(".pb-pick-btn").forEach(function(el){
-el.classList.toggle("is-disabled", on);
-el.setAttribute("aria-disabled", on? "true":"false");
+function canvasBlob(canvas,type,q){
+return new Promise(function(resolve){
+if(canvas.toBlob){ try{ canvas.toBlob(function(b){ resolve(b||null); }, type, q); return; }catch(e){} }
+try{
+var data=canvas.toDataURL(type,q), parts=data.split(","), bin=atob(parts[1]||""), arr=new Uint8Array(bin.length);
+for(var i=0;i<bin.length;i++) arr[i]=bin.charCodeAt(i);
+resolve(new Blob([arr],{type:type}));
+}catch(e){ resolve(null); }
 });
-if(on){
-makeBtn.disabled=true;
-grid.querySelectorAll(".pb-mini").forEach(function(b){ b.disabled=true; });
-}else{
-loadEl.hidden=true; loadFill.style.width="0"; loadBar.setAttribute("aria-valuenow","0");
 }
+async function decodeResized(file,width){
+if(typeof window.createImageBitmap!=="function") return null;
+try{
+return await window.createImageBitmap(file,{imageOrientation:"from-image",resizeWidth:Math.max(1,Math.round(width)),resizeQuality:"medium"});
+}catch(e){ return null; }
 }
-async function makeThumbnail(drawable, keepAlpha){
-var w=drawableWidth(drawable), h=drawableHeight(drawable);
-if(!w || !h) throw new Error("image has no size");
-var scale=Math.min(1, THUMB_EDGE/Math.max(w,h));
+function dw(d){ return d.naturalWidth||d.width||0; }
+function dh(d){ return d.naturalHeight||d.height||0; }
+/* drawable を長辺 edge 以下に縮小した canvas にする */
+function toCanvas(drawable,edge){
+var w=dw(drawable), h=dh(drawable);
+if(!w||!h) throw new Error("image has no size");
+var s=Math.min(1, edge/Math.max(w,h));
 var c=document.createElement("canvas");
-c.width=Math.max(1, Math.round(w*scale)); c.height=Math.max(1, Math.round(h*scale));
+c.width=Math.max(1,Math.round(w*s)); c.height=Math.max(1,Math.round(h*s));
 var ctx=c.getContext("2d");
 ctx.imageSmoothingEnabled=true;
 try{ ctx.imageSmoothingQuality="medium"; }catch(e){}
 ctx.drawImage(drawable,0,0,c.width,c.height);
-var blob=await canvasBlob(c, keepAlpha? "image/png":"image/jpeg", 0.86);
-if(blob){
-var url=URL.createObjectURL(blob);
-try{ return {img:await loadImage(url), url:url}; }
-catch(e){ try{ URL.revokeObjectURL(url); }catch(e2){} }
+return c;
 }
-return {img:c, url:null};
-}
-async function decodeResized(file, width){
-if(typeof window.createImageBitmap!=="function") return null;
-try{
-return await window.createImageBitmap(file, {
-imageOrientation:"from-image",
-resizeWidth:Math.max(1, Math.round(width)),
-resizeQuality:"medium"
-});
-}catch(e){ return null; }
-}
-async function thumbnailFromFile(file){
-var keepAlpha=/png|webp|gif/i.test((file.type||"")+" "+(file.name||""));
-var bitmap=await decodeResized(file, THUMB_EDGE);
+/* ファイル1枚を、長辺 edge 目安の表示用画像（object URL）にして返す。
+   まずデコード時縮小を試し、だめなら通常の img 読み込みへ落とす。 */
+async function fileToDisplay(file,edge){
+var bitmap=await decodeResized(file,edge);
+var canvas=null;
 if(bitmap){
-try{ return await makeThumbnail(bitmap, keepAlpha); }
-catch(e){ /* 下の通常の読み込みへ */ }
-finally{ if(bitmap.close) bitmap.close(); }
+try{ canvas=toCanvas(bitmap,edge); }catch(e){ canvas=null; }
+if(bitmap.close) bitmap.close();
 }
+if(!canvas){
 var url=URL.createObjectURL(file);
-try{
-var img=await loadImage(url);
-return await makeThumbnail(img, keepAlpha);
-}finally{ try{ URL.revokeObjectURL(url); }catch(e){} }
+try{ canvas=toCanvas(await loadImage(url),edge); }
+finally{ try{ URL.revokeObjectURL(url); }catch(e){} }
 }
-/* PDF用：その写真がページ上で占める実ピクセル分だけ元写真を読む。
-   プレビュー用画像で足りる小さな枠では読み直さない。 */
-async function loadPhotoForPdf(p, req){
-if(drawableWidth(p.img)+1>=req.width && drawableHeight(p.img)+1>=req.height) return {img:p.img, cleanup:null};
-if(p.file){
-var bitmap=await decodeResized(p.file, req.width);
-if(bitmap && drawableWidth(bitmap)) return {img:bitmap, cleanup:function(){ if(bitmap.close) bitmap.close(); }};
-var url=URL.createObjectURL(p.file);
-try{
-var img=await loadImage(url);
-return {img:img, cleanup:function(){ try{ URL.revokeObjectURL(url); }catch(e){} }};
-}catch(e){ try{ URL.revokeObjectURL(url); }catch(e2){} }
+var blob=await canvasBlob(canvas,"image/jpeg",0.88);
+if(!blob) throw new Error("canvas export failed");
+return {url:URL.createObjectURL(blob), w:canvas.width, h:canvas.height, canvas:canvas};
 }
-if(p.sourceSrc){
-try{ return {img:await loadImage(p.sourceSrc), cleanup:null}; }catch(e){}
-}
-return {img:p.img, cleanup:null};
-}
-async function addFiles(fileList){
-if(loading){ toast("写真を読み込んでいます。終わってから追加してください"); return; }
-var files=Array.prototype.slice.call(fileList||[]).filter(function(f){ return /^image\//.test(f.type||"") || /\.(jpe?g|png|webp|heic|heif|gif)$/i.test(f.name||""); });
-if(!files.length) return;
-var room=MAX_PHOTOS-photos.length;
-if(room<=0){ toast("写真は最大"+MAX_PHOTOS+"枚までです"); return; }
-if(files.length>room){ files=files.slice(0,room); toast("最大"+MAX_PHOTOS+"枚までなので、一部だけ追加します"); }
-setLoading(true); setLoadProgress(0, files.length); invalidateResult();
-var failed=0;
-try{
-/* 写真ピッカーが閉じて進み具合が描かれてから、1枚目のデコードを始める */
-await yieldToBrowser(60);
-for(var i=0;i<files.length;i++){
-try{
-var thumb=await thumbnailFromFile(files[i]);
-var p={id:nextId++, img:thumb.img, url:thumb.url, file:files[i], sourceSrc:null, name:files[i].name||"", caption:""};
-photos.push(p);
-if(!coverId) coverId=p.id;
-grid.appendChild(createPhotoCard(p, photos.length-1));
-syncPhotoChrome();
-}catch(e){ failed++; }
-setLoadProgress(i+1, files.length);
-await yieldToBrowser(0);
-}
-}finally{ setLoading(false); }
-if(failed) toast(failed+"枚は読み込めませんでした（形式を確認してください）");
-renderAll();
-}
-fileInput.addEventListener("change", function(ev){
-var files=Array.prototype.slice.call(ev.target.files||[]);
-if(!files.length) return;
-/* 選択イベントの中では重い処理を始めない。iOSの写真ピッカーが閉じる
-   処理と競合させず、入力を空にするのも読み込みが終わってからにする
-   （読み込み途中で一時ファイルへの参照を切らないため）。 */
-setTimeout(function(){
-Promise.resolve(addFiles(files)).then(
-function(){ fileInput.value=""; },
-function(){ fileInput.value=""; }
-);
-}, 80);
-});
-sec.addEventListener("dragover", function(ev){ ev.preventDefault(); });
-sec.addEventListener("drop", function(ev){
-ev.preventDefault();
-if(ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files.length){
-var files=Array.prototype.slice.call(ev.dataTransfer.files);
-setTimeout(function(){ addFiles(files); }, 0);
-}
-});
-sampleBtn.addEventListener("click", async function(){
-if(loading) return;
-var samples=[
-["assets/img-7f9c5f3e39e631db.jpg","サーキットの朝"],["assets/img-2540858e197066d3.jpg","夜のドライブ"],
-["assets/img-afdff77da5184322.jpg","天の川"],["assets/img-b20981bdeec7046a.jpg",""],
-["assets/img-35f060ef47dac688.jpg","街の光"],["assets/img-1807bb37b5a276d5.jpg","春"]
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+return {loadImage:loadImage,yieldToBrowser:yieldToBrowser,canvasBlob:canvasBlob,decodeResized:decodeResized,toCanvas:toCanvas,fileToDisplay:fileToDisplay,dw:dw,dh:dh,esc:esc};
+})();
+</script>
+<script>
+"use strict";
+/* ============ ツール：自分の写真でプリセット試着 ============
+   プリセットカードと同じ近似（p.filter + p.overlay）に、数値の周辺光量（fx[0]）を
+   ビネットとして足す。写真は表示用に1回だけ縮小し、全カードで同じ画像を再利用。
+   170件をいっぺんに描かず、カテゴリ絞り込み＋24件ずつの段階表示にする。 */
+(function(){
+var sec=document.getElementById("toolsSec");
+if(!sec || typeof PRESETS==="undefined") return;
+var C=window.__capImg, esc=C.esc;
+var PAGE=24;
+var SAMPLES=[
+{src:"assets/img-cb2a0f988515590a.jpg", name:"見本：山と湖の風景", label:"風景"},
+{src:"assets/img-7f9c5f3e39e631db.jpg", name:"見本：スポーツカー", label:"車"},
+{src:"assets/img-7ed0f99ac85c98c2.jpg", name:"見本：ポートレート", label:"ポートレート"},
+{src:"assets/img-a47bf7159d50b2a9.jpg", name:"見本：夜の街", label:"夜景"}
 ];
-var room=MAX_PHOTOS-photos.length;
-if(room<=0){ toast("写真は最大"+MAX_PHOTOS+"枚までです"); return; }
-samples=samples.slice(0, room);
-setLoading(true); setLoadProgress(0, samples.length); invalidateResult();
-var failed=0;
-try{
-await yieldToBrowser(30);
-for(var i=0;i<samples.length;i++){
-try{
-var img=await loadImage(samples[i][0]);
-var thumb=await makeThumbnail(img);
-var p={id:nextId++, img:thumb.img, url:thumb.url, file:null, sourceSrc:samples[i][0], name:"見本写真", caption:samples[i][1]};
-photos.push(p);
-if(!coverId) coverId=p.id;
-grid.appendChild(createPhotoCard(p, photos.length-1));
-syncPhotoChrome();
-}catch(e){ failed++; }
-setLoadProgress(i+1, samples.length);
-await yieldToBrowser(0);
+var photo=null; /* {thumbUrl, largeUrl, w, h, name, own, sampleSrc} */
+var curCat="すべて", shown=PAGE, selectedId=null, busy=false;
+var grid=document.getElementById("tryGrid"), empty=document.getElementById("tryEmpty"),
+countEl=document.getElementById("tryCount"), moreBtn=document.getElementById("tryMoreBtn"),
+statusEl=document.getElementById("tryStatus"), compareEl=document.getElementById("tryCompare"),
+currentEl=document.getElementById("tryCurrent"), fileInput=document.getElementById("tryFileInput");
+function setStatus(html,isError){
+if(!html){ statusEl.hidden=true; statusEl.innerHTML=""; return; }
+statusEl.hidden=false; statusEl.className="tool-status"+(isError?" is-error":""); statusEl.innerHTML=html;
 }
-}finally{ setLoading(false); }
-if(failed) toast("見本写真を読み込めませんでした");
-renderAll();
-});
-clearBtn.addEventListener("click", function(){
-if(loading) return;
-photos.forEach(function(p){ if(p.url){ try{ URL.revokeObjectURL(p.url); }catch(e){} } });
-photos=[]; coverId=null; invalidateResult(); setStatus(""); renderAll();
-});
-
-/* ---------- 写真リスト ---------- */
-function createPhotoCard(p, idx){
-var card=document.createElement("div");
-card.className="pb-photo"+(p.id===coverId? " is-cover":"");
-var thumb=document.createElement("div"); thumb.className="pb-photo-thumb";
-if(p.img && p.img.src){
-var im=document.createElement("img"); im.src=p.img.src; im.alt=""; im.decoding="async"; im.loading="lazy";
-thumb.appendChild(im);
-}else{
-var tc=document.createElement("canvas");
-tc.width=drawableWidth(p.img); tc.height=drawableHeight(p.img);
-tc.getContext("2d").drawImage(p.img,0,0);
-thumb.appendChild(tc);
+function vignette(p){
+var v=(p.fx&&typeof p.fx[0]==="number")? p.fx[0]:0;
+if(v<=-3) return "radial-gradient(ellipse at center, rgba(0,0,0,0) 52%, rgba(0,0,0,"+Math.min(.4,Math.abs(v)/100*.95).toFixed(3)+") 100%)";
+if(v>=3) return "radial-gradient(ellipse at center, rgba(255,255,255,0) 55%, rgba(255,255,255,"+Math.min(.22,v/100*.8).toFixed(3)+") 100%)";
+return "none";
 }
-var order=document.createElement("span"); order.className="pb-photo-order"; order.textContent=(idx+1)+" / "+photos.length;
-thumb.appendChild(order);
-if(p.id===coverId){ var b=document.createElement("span"); b.className="pb-cover-badge"; b.textContent="表紙"; thumb.appendChild(b); }
-card.appendChild(thumb);
-var body=document.createElement("div"); body.className="pb-photo-body";
-var cap=document.createElement("input");
-cap.type="text"; cap.className="pb-caption"; cap.placeholder="キャプション（任意）";
-cap.value=p.caption; cap.setAttribute("aria-label",(idx+1)+"枚目のキャプション");
-cap.addEventListener("input", function(){ p.caption=cap.value; invalidateResult(); schedulePreview(p.id); });
-body.appendChild(cap);
-var btns=document.createElement("div"); btns.className="pb-photo-btns";
-function mini(label, aria, disabled, fn, danger){
-var btn=document.createElement("button");
-btn.type="button"; btn.className="pb-mini"+(danger? " danger":""); btn.textContent=label;
-btn.setAttribute("aria-label",aria); btn.disabled=!!disabled||loading;
-btn.addEventListener("click", fn); btns.appendChild(btn);
+function filtered(){
+return PRESETS.filter(function(p){ return curCat==="すべて"||p.cat===curCat; });
 }
-mini("←","1つ前へ動かす", idx===0, function(){ photos.splice(idx-1,0,photos.splice(idx,1)[0]); invalidateResult(); renderAll(); });
-mini("→","1つ後ろへ動かす", idx===photos.length-1, function(){ photos.splice(idx+1,0,photos.splice(idx,1)[0]); invalidateResult(); renderAll(); });
-mini("表紙","この写真を表紙にする", p.id===coverId, function(){ coverId=p.id; invalidateResult(); renderAll(); });
-mini("外す","この写真を外す", false, function(){
-photos.splice(idx,1);
-if(p.url){ try{ URL.revokeObjectURL(p.url); }catch(e){} }
-if(coverId===p.id) coverId=photos.length? photos[0].id: null;
-invalidateResult(); renderAll();
-}, true);
-body.appendChild(btns);
-card.appendChild(body);
-return card;
+function applyAspect(){
+if(!photo) return;
+var ar=Math.max(.7, Math.min(1.8, photo.w/photo.h));
+sec.style.setProperty("--try-ar", String(ar));
 }
-function syncPhotoChrome(){
-grid.querySelectorAll(".pb-photo-order").forEach(function(el, idx){
-el.textContent=(idx+1)+" / "+photos.length;
-});
-countEl.innerHTML=photos.length? "<b>"+photos.length+"</b> 枚を選択中": "";
-clearBtn.hidden=!photos.length;
-pickLabel.textContent=photos.length? "写真を追加する": "写真を選ぶ";
-addMore.hidden=!photos.length || photos.length>=MAX_PHOTOS;
-addMoreText.textContent="さらに写真を追加する（現在"+photos.length+"枚・選んだ写真は残ります）";
-}
-function renderList(){
+function renderGrid(){
 grid.innerHTML="";
-photos.forEach(function(p, idx){ grid.appendChild(createPhotoCard(p, idx)); });
-syncPhotoChrome();
-}
-
-/* ---------- ページ構成と描画（プレビューとPDFで共通） ---------- */
-function buildPages(){
-if(!photos.length) return [];
-var pages=[{type:"cover"}], n=1, cap=pageCapacity();
-for(var i=0;i<photos.length;i+=cap){
-pages.push({type:"content", photos:photos.slice(i,i+cap), num:n++});
-}
-pages.push({type:"end"});
-return pages;
-}
-function wrapText(ctx, text, maxW, maxLines){
-var lines=[], rest=String(text||"").replace(/\s+/g," ").trim();
-while(rest && lines.length<maxLines){
-var line="", i=0;
-while(i<rest.length && ctx.measureText(line+rest[i]).width<=maxW){ line+=rest[i]; i++; }
-if(!line){ line=rest[0]; i=1; }
-rest=rest.slice(i).replace(/^ /,"");
-if(rest && lines.length===maxLines-1){
-while(line.length>1 && ctx.measureText(line+"…").width>maxW) line=line.slice(0,-1);
-line=line+"…"; rest="";
-}
-lines.push(line);
-}
-return lines;
-}
-function drawPhoto(ctx, p, x, y, w, h, mode){
-var base=p.img, bw=drawableWidth(base), bh=drawableHeight(base);
-if(!bw||!bh) return;
-if(drawRequests){
-var reqScale=mode==="cover"? Math.max(w/bw,h/bh): Math.min(w/bw,h/bh);
-var req=drawRequests[p.id]||(drawRequests[p.id]={photo:p, width:0, height:0});
-req.width=Math.max(req.width, bw*reqScale);
-req.height=Math.max(req.height, bh*reqScale);
+if(!photo){
+empty.hidden=false; moreBtn.hidden=true; countEl.textContent="";
 return;
 }
-var img=(pdfImages && pdfImages[p.id])||base;
-var iw=drawableWidth(img), ih=drawableHeight(img);
-if(!iw||!ih){ img=base; iw=bw; ih=bh; }
-var scale=mode==="cover"? Math.max(w/iw,h/ih): Math.min(w/iw,h/ih);
-var dw=iw*scale, dh=ih*scale;
-ctx.save();
-ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip();
-ctx.drawImage(img, x+(w-dw)/2, y+(h-dh)/2, dw, dh);
-ctx.restore();
-}
-function drawCoverFull(ctx,W,H){
-var S=Math.min(W,H), p=coverPhoto();
-ctx.fillStyle="#111113"; ctx.fillRect(0,0,W,H);
-if(p) drawPhoto(ctx,p,0,0,W,H,"cover");
-var g=ctx.createLinearGradient(0,H*0.38,0,H);
-g.addColorStop(0,"rgba(0,0,0,0)"); g.addColorStop(1,"rgba(0,0,0,0.74)");
-ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
-var x=S*0.085, maxW=W-x*2, bottom=H-S*0.085;
-ctx.textAlign="left"; ctx.textBaseline="alphabetic"; ctx.fillStyle="#ffffff";
-var author=authorEl.value.trim(), subtitle=subtitleEl.value.trim();
-var y=bottom;
-if(author){
-ctx.font="600 "+Math.round(S*0.03)+"px "+FONT;
-ctx.globalAlpha=0.88; ctx.fillText(wrapText(ctx,author,maxW,1)[0]||"", x, y); ctx.globalAlpha=1;
-y-=S*0.055;
-}
-if(subtitle){
-ctx.font="600 "+Math.round(S*0.036)+"px "+FONT;
-ctx.globalAlpha=0.92; ctx.fillText(wrapText(ctx,subtitle,maxW,1)[0]||"", x, y); ctx.globalAlpha=1;
-y-=S*0.07;
-}
-var titleSize=S*0.088;
-ctx.font="800 "+Math.round(titleSize)+"px "+FONT;
-var lines=wrapText(ctx,bookTitle(),maxW,2);
-for(var i=lines.length-1;i>=0;i--){ ctx.fillText(lines[i], x, y); y-=titleSize*1.22; }
-}
-function drawSimpleContent(ctx,W,H,page){
-var S=Math.min(W,H), t=THEMES[state.theme], full=state.style==="full";
-ctx.fillStyle=t.bg; ctx.fillRect(0,0,W,H);
-var list=page.photos, cols, rows;
-if(list.length<=1){ cols=1; rows=1; }
-else if(list.length===2){ if(W>H){ cols=2; rows=1; }else{ cols=1; rows=2; } }
-else{ cols=2; rows=2; }
-var margin=full? 0: S*0.075;
-var gap=full? (list.length>1? S*0.012: 0): S*0.045;
-var numReserve=(!full && state.pageNum==="on")? S*0.02: 0;
-var areaW=W-margin*2, areaH=H-margin*2-numReserve;
-var cellW=(areaW-gap*(cols-1))/cols, cellH=(areaH-gap*(rows-1))/rows;
-list.forEach(function(p,i){
-var cx=margin+(i%cols)*(cellW+gap), cy=margin+Math.floor(i/cols)*(cellH+gap);
-var caption=(p.caption||"").trim();
-var capSize=Math.max(S*0.019, Math.min(S*0.028, cellW*0.04));
-if(full){
-drawPhoto(ctx,p,cx,cy,cellW,cellH,"cover");
-if(caption){
-var gh=Math.min(cellH*0.34, S*0.16);
-var g=ctx.createLinearGradient(0,cy+cellH-gh,0,cy+cellH);
-g.addColorStop(0,"rgba(0,0,0,0)"); g.addColorStop(1,"rgba(0,0,0,0.66)");
-ctx.fillStyle=g; ctx.fillRect(cx,cy+cellH-gh,cellW,gh);
-ctx.font="600 "+Math.round(capSize)+"px "+FONT;
-ctx.fillStyle="#ffffff"; ctx.textAlign="left"; ctx.textBaseline="alphabetic";
-ctx.fillText(wrapText(ctx,caption,cellW-S*0.07,1)[0]||"", cx+S*0.035, cy+cellH-S*0.032);
-}
-}else{
-var capH=caption? capSize*2.1: 0;
-drawPhoto(ctx,p,cx,cy,cellW,cellH-capH,"contain");
-if(caption){
-ctx.font="600 "+Math.round(capSize)+"px "+FONT;
-ctx.fillStyle=t.sub; ctx.textAlign="center"; ctx.textBaseline="alphabetic";
-ctx.fillText(wrapText(ctx,caption,cellW,1)[0]||"", cx+cellW/2, cy+cellH-capSize*0.35);
-}
-}
-});
-if(state.pageNum==="on"){
-ctx.font="700 "+Math.round(S*0.024)+"px "+FONT;
-ctx.textAlign="center"; ctx.textBaseline="alphabetic";
-if(full){
-ctx.save(); ctx.shadowColor="rgba(0,0,0,0.85)"; ctx.shadowBlur=S*0.012;
-ctx.fillStyle="#ffffff"; ctx.fillText(String(page.num), W/2, H-S*0.028); ctx.restore();
-}else{
-ctx.fillStyle=t.sub; ctx.fillText(String(page.num), W/2, H-S*0.032);
-}
-}
-}
-/* ---------- レイアウトタイプ（プレビューとPDFで共通の描画） ---------- */
-var PB_BLUE="#8fb6dd", PB_BLUE2="#c3d4e8", PB_INK="#3a3b3f", PB_LINE="#b9babe";
-function pbIcon(inner, bg){
-return '<svg viewBox="0 0 100 75" aria-hidden="true"><rect x="1" y="1" width="98" height="73" rx="4" fill="'+(bg||"#ffffff")+'" stroke="#d5d5d9"/>'+inner+'</svg>';
-}
-function pbR(x,y,w,h,c){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(c||PB_BLUE)+'"/>'; }
-function pbL(x,y,w,c){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="3" rx="1.5" fill="'+(c||PB_LINE)+'"/>'; }
-var PB_LAYOUTS=[
-{id:"simple", name:"シンプル", desc:"枚数と余白を自分で選ぶ", cap:0,
-icon:pbIcon(pbR(20,11,60,42)+pbL(38,60,24))},
-{id:"magazine", name:"雑誌風", desc:"大きく1枚＋小さく2枚", cap:3,
-icon:pbIcon(pbR(8,8,52,59)+pbR(64,8,28,28,PB_BLUE2)+pbR(64,39,28,28))},
-{id:"hero", name:"主役＋脇役", desc:"大きな1枚に小さく重ねる", cap:2,
-icon:pbIcon(pbR(6,6,88,63)+'<rect x="60" y="40" width="34" height="26" fill="#ffffff"/>'+pbR(63,43,28,20,PB_BLUE2))},
-{id:"offset", name:"ずらし2枚", desc:"白フチで少し重ねる", cap:2,
-icon:pbIcon('<rect x="7" y="8" width="54" height="46" fill="#ffffff" stroke="#d5d5d9"/>'+pbR(10,11,48,40)+'<rect x="40" y="22" width="52" height="44" fill="#ffffff" stroke="#d5d5d9"/>'+pbR(43,25,46,38,PB_BLUE2))},
-{id:"triptych", name:"三連", desc:"同じ大きさで3枚並べる", cap:3,
-icon:pbIcon(pbR(7,9,27,57)+pbR(37,9,27,57,PB_BLUE2)+pbR(67,9,27,57))},
-{id:"collage", name:"コラージュ", desc:"大小を組み合わせて5枚", cap:5,
-icon:pbIcon(pbR(6,7,45,40)+pbR(54,7,18,24,PB_BLUE2)+pbR(75,7,19,24)+pbR(54,34,40,34,PB_BLUE2)+pbR(6,50,45,18))},
-{id:"mosaic", name:"モザイク", desc:"隙間少なめで6枚", cap:6,
-icon:pbIcon(pbR(5,6,29,30)+pbR(36,6,29,30,PB_BLUE2)+pbR(67,6,28,30)+pbR(5,38,29,30,PB_BLUE2)+pbR(36,38,29,30)+pbR(67,38,28,30,PB_BLUE2))},
-{id:"film", name:"フィルム風", desc:"黒地にパーフォレーション", cap:3,
-icon:pbIcon(pbR(5,20,28,35)+pbR(36,20,28,35,PB_BLUE2)+pbR(67,20,28,35)+[8,20,32,44,56,68,80].map(function(x){ return '<rect x="'+x+'" y="7" width="6" height="5" rx="1.5" fill="#e8e8ea"/><rect x="'+x+'" y="63" width="6" height="5" rx="1.5" fill="#e8e8ea"/>'; }).join(""), "#17181a")},
-{id:"polaroid", name:"ポラロイド風", desc:"白い枠にキャプション", cap:2,
-icon:pbIcon('<g transform="rotate(-4 30 38)"><rect x="9" y="9" width="42" height="56" fill="#ffffff" stroke="#d5d5d9"/>'+pbR(13,13,34,36)+pbL(19,55,22)+'</g><g transform="rotate(3 71 38)"><rect x="50" y="9" width="42" height="56" fill="#ffffff" stroke="#d5d5d9"/>'+pbR(54,13,34,36,PB_BLUE2)+pbL(60,55,22)+'</g>', "#e9e9ea")},
-{id:"gallery", name:"ギャラリー", desc:"1枚を小さめに、余白たっぷり", cap:1, contain:true,
-icon:pbIcon(pbR(31,14,38,32)+pbL(41,54,18))},
-{id:"editorial", name:"写真＋ことば", desc:"キャプションを文章として置く", cap:1,
-icon:pbIcon(pbR(8,8,56,59)+pbL(70,16,10,PB_INK)+pbL(70,26,22)+pbL(70,33,22)+pbL(70,40,16))}
-];
-var PB_COVERS=[
-{id:"full", name:"全面写真", desc:"写真いっぱいにタイトル",
-icon:pbIcon(pbR(1,1,98,73)+'<rect x="1" y="46" width="98" height="28" fill="#17181a" opacity=".55"/>'+pbL(10,58,42,"#ffffff")+pbL(10,65,24,"#d5d5d9"))},
-{id:"margin", name:"余白＋タイトル", desc:"写真集らしい白い余白",
-icon:pbIcon(pbR(11,8,78,40)+pbL(11,56,44,PB_INK)+pbL(11,64,26))},
-{id:"split", name:"半分写真", desc:"左にタイトル、右に写真",
-icon:pbIcon(pbR(47,1,52,73)+pbL(9,30,26,PB_INK)+pbL(9,38,20)+pbL(9,46,14))},
-{id:"band", name:"写真＋帯", desc:"全面写真の下にタイトルの帯",
-icon:pbIcon(pbR(1,1,98,50)+pbL(10,59,46,PB_INK)+pbL(10,67,24))},
-{id:"minimal", name:"小さく中央", desc:"小さな写真と中央のタイトル",
-icon:pbIcon(pbR(30,10,40,30)+pbL(34,50,32,PB_INK)+pbL(41,59,18))}
-];
-function pbLayoutDef(){ for(var i=0;i<PB_LAYOUTS.length;i++){ if(PB_LAYOUTS[i].id===state.layout) return PB_LAYOUTS[i]; } return PB_LAYOUTS[0]; }
-function pageCapacity(){ var d=pbLayoutDef(); return d.cap? d.cap: state.perPage; }
-function pbSlot(r, o){ o=o||{}; o.r=r; return o; }
-function pbGridSlots(count, cols, m, gap, top, bottom){
-var rows=Math.ceil(count/cols), slots=[];
-var w=(1-m*2-gap*(cols-1))/cols, h=(bottom-top-gap*(rows-1))/rows;
-for(var i=0;i<count;i++){
-var row=Math.floor(i/cols), inRow=Math.min(cols, count-row*cols);
-var rowW=inRow*w+gap*(inRow-1), x0=(1-rowW)/2;
-slots.push(pbSlot([x0+(i%cols)*(w+gap), top+row*(h+gap), w, h], {cap:"overlay"}));
-}
-return slots;
-}
-function pbBasicSlots(count, land){
-if(count<=1) return [pbSlot([.07,.08,.86,.80], {cap:"overlay"})];
-if(count===2) return land?
-[pbSlot([.05,.09,.44,.78],{cap:"overlay"}), pbSlot([.51,.09,.44,.78],{cap:"overlay"})]:
-[pbSlot([.07,.05,.86,.43],{cap:"overlay"}), pbSlot([.07,.50,.86,.43],{cap:"overlay"})];
-if(count===3) return pbLayoutSlots("magazine",3,land);
-if(count===4) return pbGridSlots(4,2,.05,.02,.07,.91);
-return pbLayoutSlots("collage",5,land);
-}
-function pbLayoutSlots(id, count, land){
-if(id==="magazine"){
-if(count<2) return pbBasicSlots(count,land);
-if(count===2) return land?
-[pbSlot([.05,.08,.58,.80],{cap:"overlay"}), pbSlot([.66,.08,.29,.80],{cap:"overlay"})]:
-[pbSlot([.07,.05,.86,.56],{cap:"overlay"}), pbSlot([.07,.64,.86,.29],{cap:"overlay"})];
-return land?
-[pbSlot([.05,.08,.57,.80],{cap:"overlay"}), pbSlot([.65,.08,.30,.39],{cap:"overlay"}), pbSlot([.65,.49,.30,.39],{cap:"overlay"})]:
-[pbSlot([.07,.05,.86,.54],{cap:"overlay"}), pbSlot([.07,.62,.42,.31],{cap:"overlay"}), pbSlot([.51,.62,.42,.31],{cap:"overlay"})];
-}
-if(id==="hero"){
-if(count<2) return [pbSlot([.05,.06,.90,.84],{cap:"overlay"})];
-return land?
-[pbSlot([.05,.06,.90,.84],{cap:"overlay", capW:.56}), pbSlot([.67,.58,.27,.32],{cap:"overlay", border:true})]:
-[pbSlot([.06,.05,.88,.86],{cap:"overlay", capW:.5}), pbSlot([.58,.67,.36,.25],{cap:"overlay", border:true})];
-}
-if(id==="offset"){
-if(count<2) return [pbSlot(land? [.14,.09,.72,.78]: [.10,.12,.80,.68],{cap:"overlay", border:true})];
-return land?
-[pbSlot([.06,.09,.56,.70],{cap:"overlay", border:true}), pbSlot([.43,.23,.51,.65],{cap:"overlay", border:true})]:
-[pbSlot([.07,.05,.70,.48],{cap:"overlay", border:true}), pbSlot([.24,.45,.70,.48],{cap:"overlay", border:true})];
-}
-if(id==="triptych"){
-if(count<3) return pbBasicSlots(count,land);
-return land? pbGridSlots(3,3,.045,.018,.08,.90): pbGridSlots(3,1,.07,.018,.045,.94);
-}
-if(id==="collage"){
-if(count<5) return count===4? pbGridSlots(4,2,.05,.018,.07,.91): pbBasicSlots(count,land);
-return land?
-[pbSlot([.05,.07,.46,.57],{cap:"overlay"}), pbSlot([.53,.07,.20,.34],{cap:"overlay"}), pbSlot([.75,.07,.20,.34],{cap:"overlay"}), pbSlot([.53,.43,.42,.47],{cap:"overlay"}), pbSlot([.05,.66,.46,.24],{cap:"overlay"})]:
-[pbSlot([.06,.05,.88,.37],{cap:"overlay"}), pbSlot([.06,.44,.42,.24],{cap:"overlay"}), pbSlot([.52,.44,.42,.24],{cap:"overlay"}), pbSlot([.06,.70,.57,.23],{cap:"overlay"}), pbSlot([.67,.70,.27,.23],{cap:"overlay"})];
-}
-if(id==="mosaic"){
-if(count<6) return count===5? pbGridSlots(5, land? 3:2, .04,.012,.06,.92): count===4? pbGridSlots(4,2,.04,.012,.06,.92): pbBasicSlots(count,land);
-return land? pbGridSlots(6,3,.04,.012,.06,.92): pbGridSlots(6,2,.05,.012,.04,.94);
-}
-if(id==="film"){
-var slots=[], i;
-if(land){
-var fw=.298, fx=(1-(fw*count+.018*(count-1)))/2;
-for(i=0;i<count;i++) slots.push(pbSlot([fx+i*(fw+.018), .20, fw, .54], {cap:"belowLight"}));
-}else{
-var fh=.272, fy=(1-(fh*count+.018*(count-1)))/2;
-for(i=0;i<count;i++) slots.push(pbSlot([.17, fy+i*(fh+.018), .66, fh], {cap:"overlay"}));
-}
-return slots;
-}
-if(id==="polaroid"){
-if(count<2) return [pbSlot(land? [.285,.07,.43,.82]: [.13,.16,.74,.62],{frame:"polaroid", rotate:-2})];
-return land?
-[pbSlot([.07,.10,.42,.78],{frame:"polaroid", rotate:-3}), pbSlot([.52,.08,.42,.78],{frame:"polaroid", rotate:2.5})]:
-[pbSlot([.08,.045,.64,.45],{frame:"polaroid", rotate:-3}), pbSlot([.29,.50,.64,.45],{frame:"polaroid", rotate:2.5})];
-}
-if(id==="gallery"){
-return [pbSlot(land? [.21,.15,.58,.58]: [.15,.17,.70,.50],{fit:"contain", cap:"below"})];
-}
-return pbBasicSlots(count,land);
-}
-function pbCaptionSize(S, w){ return Math.max(S*0.018, Math.min(S*0.028, w*0.045)); }
-function pbDrawCaptionOverlay(ctx, p, x, y, w, h, S, capW){
-var caption=(p.caption||"").trim(); if(!caption) return;
-var capSize=pbCaptionSize(S,w), gh=Math.min(h*0.4, S*0.15);
-var g=ctx.createLinearGradient(0,y+h-gh,0,y+h);
-g.addColorStop(0,"rgba(0,0,0,0)"); g.addColorStop(1,"rgba(0,0,0,0.66)");
-ctx.fillStyle=g; ctx.fillRect(x,y+h-gh,w,gh);
-ctx.font="600 "+Math.round(capSize)+"px "+FONT;
-ctx.fillStyle="#ffffff"; ctx.textAlign="left"; ctx.textBaseline="alphabetic";
-ctx.fillText(wrapText(ctx,caption,(capW? w*capW: w-S*0.06),1)[0]||"", x+S*0.03, y+h-S*0.028);
-}
-function pbDrawSlot(ctx, p, slot, W, H, S, t){
-var x=slot.r[0]*W, y=slot.r[1]*H, w=slot.r[2]*W, h=slot.r[3]*H;
-ctx.save();
-if(slot.rotate){
-ctx.translate(x+w/2, y+h/2); ctx.rotate(slot.rotate*Math.PI/180); ctx.translate(-w/2,-h/2);
-x=0; y=0;
-}
-if(slot.frame==="polaroid"){
-ctx.save(); ctx.shadowColor="rgba(20,20,30,.28)"; ctx.shadowBlur=S*0.02; ctx.shadowOffsetY=S*0.008;
-ctx.fillStyle="#ffffff"; ctx.fillRect(x,y,w,h); ctx.restore();
-var pad=S*0.022, capArea=h*0.20;
-drawPhoto(ctx,p,x+pad,y+pad,w-pad*2,h-capArea-pad,"cover");
-var caption=(p.caption||"").trim();
-if(caption){
-var capSize=Math.max(S*0.02, Math.min(S*0.03, w*0.05));
-ctx.font="600 "+Math.round(capSize)+"px "+FONT;
-ctx.fillStyle="#3a3b3f"; ctx.textAlign="center"; ctx.textBaseline="middle";
-ctx.fillText(wrapText(ctx,caption,w-pad*2,1)[0]||"", x+w/2, y+h-capArea/2+pad*0.2);
-}
-ctx.restore(); return;
-}
-var ix=x, iy=y, iw=w, ih=h;
-if(slot.border){
-ctx.save(); ctx.shadowColor="rgba(20,20,30,.30)"; ctx.shadowBlur=S*0.018; ctx.shadowOffsetY=S*0.007;
-ctx.fillStyle="#ffffff"; ctx.fillRect(x,y,w,h); ctx.restore();
-var bw=S*0.011; ix=x+bw; iy=y+bw; iw=w-bw*2; ih=h-bw*2;
-}
-drawPhoto(ctx,p,ix,iy,iw,ih,slot.fit==="contain"? "contain":"cover");
-if(slot.cap==="overlay") pbDrawCaptionOverlay(ctx,p,ix,iy,iw,ih,S,slot.capW);
-else if(slot.cap==="below" || slot.cap==="belowLight"){
-var text=(p.caption||"").trim();
-if(text){
-var size=pbCaptionSize(S,w);
-ctx.font="600 "+Math.round(size)+"px "+FONT;
-ctx.fillStyle=slot.cap==="belowLight"? "#e8e8ea": t.sub;
-ctx.textAlign="center"; ctx.textBaseline="alphabetic";
-ctx.fillText(wrapText(ctx,text,w,1)[0]||"", x+w/2, y+h+size*1.7);
-}
-}
-ctx.restore();
-}
-function pbDrawFilmDecor(ctx, W, H, S, land){
-ctx.fillStyle="#e8e8ea";
-function hole(x,y,w,h){
-var r=Math.min(w,h)*0.32;
-ctx.beginPath();
-ctx.moveTo(x+r,y); ctx.lineTo(x+w-r,y); ctx.arcTo(x+w,y,x+w,y+r,r);
-ctx.lineTo(x+w,y+h-r); ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
-ctx.lineTo(x+r,y+h); ctx.arcTo(x,y+h,x,y+h-r,r);
-ctx.lineTo(x,y+r); ctx.arcTo(x,y,x+r,y,r);
-ctx.closePath(); ctx.fill();
-}
-if(land){
-var n=14, hw=S*0.035, hh=S*0.05;
-for(var i=0;i<n;i++){
-var x=W*(i+0.5)/n-hw/2;
-hole(x,H*0.065,hw,hh); hole(x,H*0.865,hw,hh);
-}
-}else{
-var m=16, vw=S*0.045, vh=S*0.032;
-for(var j=0;j<m;j++){
-var y=H*(j+0.5)/m-vh/2;
-hole(W*0.045,y,vw,vh); hole(W*0.91,y,vw,vh);
-}
-}
-}
-function pbDrawPageNum(ctx, W, H, S, page, color){
-if(state.pageNum!=="on") return;
-ctx.font="700 "+Math.round(S*0.024)+"px "+FONT;
-ctx.fillStyle=color; ctx.textAlign="center"; ctx.textBaseline="alphabetic";
-ctx.fillText(String(page.num), W/2, H-S*0.028);
-}
-function pbDrawEditorial(ctx, W, H, page, S, t, land){
-var p=page.photos[0]; if(!p) return;
-var tx, ty, tw;
-if(land){
-drawPhoto(ctx,p,W*0.06,H*0.08,W*0.60,H*0.80,"cover");
-tx=W*0.715; ty=H*0.16; tw=W*0.225;
-}else{
-drawPhoto(ctx,p,W*0.07,H*0.055,W*0.86,H*0.60,"cover");
-tx=W*0.07; ty=H*0.715; tw=W*0.86;
-}
-ctx.textAlign="left"; ctx.textBaseline="alphabetic";
-var y=ty;
-if(state.pageNum==="on"){
-ctx.font="800 "+Math.round(S*0.04)+"px "+FONT;
-ctx.fillStyle="#1473e6";
-ctx.fillText(String(page.num).padStart(2,"0"), tx, y+S*0.04);
-y+=S*0.075;
-}
-ctx.strokeStyle=t.line; ctx.lineWidth=Math.max(1,S*0.0022);
-ctx.beginPath(); ctx.moveTo(tx,y); ctx.lineTo(tx+S*0.09,y); ctx.stroke();
-y+=S*0.03;
-var caption=(p.caption||"").trim();
-var body=caption||bookTitle();
-var bodySize=S*0.034;
-ctx.font="700 "+Math.round(bodySize)+"px "+FONT;
-ctx.fillStyle=t.ink;
-wrapText(ctx,body,tw,land? 7:4).forEach(function(line){
-y+=bodySize*1.35; ctx.fillText(line, tx, y);
-});
-if(caption && titleEl.value.trim()){
-y+=S*0.055;
-ctx.font="600 "+Math.round(S*0.022)+"px "+FONT;
-ctx.fillStyle=t.sub;
-ctx.fillText(wrapText(ctx,titleEl.value.trim(),tw,1)[0]||"", tx, y);
-}
-}
-function drawContent(ctx,W,H,page){
-if(state.layout==="simple"){ drawSimpleContent(ctx,W,H,page); return; }
-var S=Math.min(W,H), t=THEMES[state.theme], land=W>H;
-ctx.fillStyle=state.layout==="film"? "#141415": t.bg;
-ctx.fillRect(0,0,W,H);
-if(state.layout==="editorial"){ pbDrawEditorial(ctx,W,H,page,S,t,land); return; }
-if(state.layout==="film") pbDrawFilmDecor(ctx,W,H,S,land);
-var slots=pbLayoutSlots(state.layout, page.photos.length, land);
-page.photos.forEach(function(p,i){ if(slots[i]) pbDrawSlot(ctx,p,slots[i],W,H,S,t); });
-pbDrawPageNum(ctx,W,H,S,page,state.layout==="film"? "#a9abb0": t.sub);
-}
-/* ---------- 表紙のタイプ ---------- */
-function pbTitleStack(ctx, x, y, maxW, S, t, align, scale, maxLines){
-var subtitle=subtitleEl.value.trim(), author=authorEl.value.trim();
-var titleSize=S*(scale||0.062);
-ctx.textAlign=align||"left"; ctx.textBaseline="alphabetic";
-ctx.font="800 "+Math.round(titleSize)+"px "+FONT;
-ctx.fillStyle=t.ink;
-var lines=wrapText(ctx,bookTitle(),maxW,maxLines||2);
-lines.forEach(function(line){ y+=titleSize*1.18; ctx.fillText(line,x,y); });
-if(subtitle){
-y+=S*0.055;
-ctx.font="600 "+Math.round(S*0.03)+"px "+FONT; ctx.fillStyle=t.sub;
-ctx.fillText(wrapText(ctx,subtitle,maxW,1)[0]||"",x,y);
-}
-if(author){
-y+=S*0.048;
-ctx.font="600 "+Math.round(S*0.026)+"px "+FONT; ctx.fillStyle=t.sub;
-ctx.fillText(wrapText(ctx,author,maxW,1)[0]||"",x,y);
-}
-return y;
-}
-function drawCover(ctx,W,H){
-if(state.coverStyle==="full"){ drawCoverFull(ctx,W,H); return; }
-var S=Math.min(W,H), t=THEMES[state.theme], p=coverPhoto(), land=W>H;
-ctx.fillStyle=t.bg; ctx.fillRect(0,0,W,H);
-if(state.coverStyle==="margin"){
-if(p) drawPhoto(ctx,p,W*0.07,H*0.065,W*0.86,H*(land? 0.56:0.60),"cover");
-pbTitleStack(ctx,W*0.07,H*(land? 0.685:0.715),W*0.86,S,t,"left",0.06,2);
-}else if(state.coverStyle==="split"){
-if(p) drawPhoto(ctx,p,W*0.46,0,W*0.54,H,"cover");
-ctx.fillStyle="#1473e6"; ctx.fillRect(W*0.07,H*0.30,S*0.07,Math.max(2,S*0.006));
-pbTitleStack(ctx,W*0.07,H*0.335,W*0.33,S,t,"left",land? 0.064:0.07,3);
-}else if(state.coverStyle==="band"){
-var bh=H*(land? 0.66:0.71);
-if(p) drawPhoto(ctx,p,0,0,W,bh,"cover");
-pbTitleStack(ctx,W*0.07,bh+H*0.035,W*0.86,S,t,"left",0.058,2);
-}else{
-if(p) drawPhoto(ctx,p,W*(land? 0.29:0.21),H*(land? 0.13:0.16),W*(land? 0.42:0.58),H*(land? 0.44:0.34),"cover");
-var y=H*(land? 0.625:0.555);
-ctx.strokeStyle=t.line; ctx.lineWidth=Math.max(1,S*0.0022);
-ctx.beginPath(); ctx.moveTo(W/2-S*0.06,y); ctx.lineTo(W/2+S*0.06,y); ctx.stroke();
-pbTitleStack(ctx,W/2,y+S*0.025,W*0.82,S,t,"center",0.056,2);
-}
-}
-/* ---------- レイアウト／表紙の選択ボタン ---------- */
-function pbBuildCards(el, defs, key, onPick){
-if(!el) return;
-defs.forEach(function(d){
+empty.hidden=true;
+var list=filtered(), n=Math.min(shown,list.length);
+countEl.innerHTML="<b>"+list.length+"</b> 件中 "+n+" 件を表示中"+(curCat==="すべて"?"":"（カテゴリ："+esc(curCat)+"）")+" — カードをタップすると大きく比べられます";
+var frag=document.createDocumentFragment();
+list.slice(0,n).forEach(function(p){
 var b=document.createElement("button");
-b.className="pb-layout-card"; b.type="button";
-b.setAttribute("data-pb-card", d.id);
-b.setAttribute("aria-pressed", state[key]===d.id? "true":"false");
-b.innerHTML=d.icon+'<span class="pb-layout-name">'+d.name+'</span><span class="pb-layout-desc">'+d.desc+'</span>';
-b.addEventListener("click", function(){
-state[key]=d.id;
-el.querySelectorAll(".pb-layout-card").forEach(function(c){
-c.setAttribute("aria-pressed", c.getAttribute("data-pb-card")===d.id? "true":"false");
+b.type="button"; b.className="try-card"; b.setAttribute("aria-pressed", p.id===selectedId?"true":"false");
+b.setAttribute("aria-label", p.name+" を大きく Before After で比べる");
+b.innerHTML='<span class="try-thumb"><img src="'+photo.thumbUrl+'" alt="" decoding="async" style="filter:'+p.filter+'"><span class="ovl" style="background:'+p.overlay+'"></span><span class="vig" style="background:'+vignette(p)+'"></span></span><span class="try-name">'+esc(p.name)+'<small>'+esc(p.cat)+'</small></span>';
+b.addEventListener("click",function(){ openCompare(p,true); });
+frag.appendChild(b);
 });
-if(onPick) onPick();
-invalidateResult(); renderPreview();
+grid.appendChild(frag);
+if(n<list.length){
+moreBtn.hidden=false;
+moreBtn.textContent="さらに "+Math.min(PAGE,list.length-n)+" 件表示する（残り "+(list.length-n)+" 件）";
+}else moreBtn.hidden=true;
+}
+moreBtn.addEventListener("click",function(){ shown+=PAGE; renderGrid(); });
+/* カテゴリ */
+var chips=document.getElementById("tryChips");
+(typeof CATS!=="undefined"? CATS:["すべて"]).forEach(function(cat){
+var b=document.createElement("button");
+b.type="button"; b.className="chip"; b.textContent=cat;
+b.setAttribute("aria-pressed", cat===curCat?"true":"false");
+b.addEventListener("click",function(){
+curCat=cat; shown=PAGE;
+chips.querySelectorAll(".chip").forEach(function(ch){ ch.setAttribute("aria-pressed", ch.textContent===cat?"true":"false"); });
+if(window.matchMedia && window.matchMedia("(max-width: 1024px)").matches){
+try{ b.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"}); }catch(e){}
+}
+renderGrid();
 });
-el.appendChild(b);
+chips.appendChild(b);
 });
-}
-function pbSyncLayoutUI(){
-var simple=document.getElementById("pbSimpleGroups");
-var note=document.getElementById("pbLayoutNote");
-var d=pbLayoutDef();
-if(simple) simple.hidden=state.layout!=="simple";
-if(note){
-if(state.layout==="simple") note.innerHTML="下の「1ページの写真の数」と「写真の置き方」で決める、これまでの形です。";
-else if(d.contain) note.innerHTML="<b>"+d.name+"</b>：1ページに1枚。写真全体が入るように小さめに置くので、端は切れません。";
-else note.innerHTML="<b>"+d.name+"</b>：1ページに"+d.cap+"枚ずつ自動で並びます（最後のページは枚数に合わせて調整）。写真は枠に合わせて中央で切り取られるので、切れたくない写真が多いときは「シンプル」の余白ありが向いています。";
-}
-}
-pbBuildCards(document.getElementById("pbCoverGrid"), PB_COVERS, "coverStyle", null);
-pbBuildCards(document.getElementById("pbLayoutGrid"), PB_LAYOUTS, "layout", pbSyncLayoutUI);
-pbSyncLayoutUI();
-function drawEnd(ctx,W,H){
-var S=Math.min(W,H), t=THEMES[state.theme];
-ctx.fillStyle=t.bg; ctx.fillRect(0,0,W,H);
-ctx.textAlign="center"; ctx.textBaseline="alphabetic";
-var y=H/2-S*0.02;
-ctx.fillStyle=t.ink;
-ctx.font="800 "+Math.round(S*0.052)+"px "+FONT;
-var lines=wrapText(ctx,bookTitle(),W*0.8,2);
-lines.forEach(function(line){ ctx.fillText(line,W/2,y); y+=S*0.068; });
-y+=S*0.012;
-ctx.strokeStyle=t.line; ctx.lineWidth=Math.max(1,S*0.0022);
-ctx.beginPath(); ctx.moveTo(W/2-S*0.07,y); ctx.lineTo(W/2+S*0.07,y); ctx.stroke();
-y+=S*0.062;
-ctx.fillStyle=t.sub;
-var subtitle=subtitleEl.value.trim(), author=authorEl.value.trim();
-if(subtitle){ ctx.font="600 "+Math.round(S*0.028)+"px "+FONT; ctx.fillText(wrapText(ctx,subtitle,W*0.8,1)[0]||"",W/2,y); y+=S*0.048; }
-if(author){ ctx.font="600 "+Math.round(S*0.026)+"px "+FONT; ctx.fillText(wrapText(ctx,author,W*0.8,1)[0]||"",W/2,y); }
-}
-function drawPage(canvas, page){
-var ctx=canvas.getContext("2d");
-if(page.type==="cover") drawCover(ctx,canvas.width,canvas.height);
-else if(page.type==="end") drawEnd(ctx,canvas.width,canvas.height);
-else drawContent(ctx,canvas.width,canvas.height,page);
-}
-function pagePx(longEdge){
-var mm=SIZES[state.size], scale=longEdge/Math.max(mm[0],mm[1]);
-return [Math.round(mm[0]*scale), Math.round(mm[1]*scale)];
-}
-/* プレビューは数ページずつ区切って描く（全ページを一気に描いて画面を
-   固まらせない）。キャプションやタイトルの変更では、関係するページだけ描き直す。 */
-function drawPreviewChunk(){
-var start=Date.now();
-while(previewQueue.length){
-var entry=previewQueue.shift();
-if(entry.generation===previewGeneration) drawPage(entry.canvas, entry.page);
-if(Date.now()-start>=24) break;
-}
-if(previewQueue.length) setTimeout(drawPreviewChunk, 0);
-else previewDrawing=false;
-}
-function queuePreview(entries, front){
-entries=entries.filter(Boolean);
-if(!entries.length) return;
-if(front){
-previewQueue=previewQueue.filter(function(e){ return entries.indexOf(e)<0; });
-previewQueue=entries.concat(previewQueue);
-}else{
-entries.forEach(function(e){ if(previewQueue.indexOf(e)<0) previewQueue.push(e); });
-}
-if(previewDrawing) return;
-previewDrawing=true;
-drawPreviewChunk();
-}
-function renderPreview(){
-previewGeneration++;
-previewQueue=[]; previewEntries=[];
-var pages=buildPages();
-preview.innerHTML="";
-emptyEl.hidden=pages.length>0;
-makeBtn.disabled=!pages.length || loading;
-pageCountEl.innerHTML=pages.length? "表紙＋写真"+(pages.length-2)+"ページ＋最後のページ（全<b>"+pages.length+"</b>ページ）": "";
-var px=pagePx(720);
-pages.forEach(function(page){
-var fig=document.createElement("figure"); fig.className="pb-page";
-var c=document.createElement("canvas"); c.width=px[0]; c.height=px[1];
-fig.appendChild(c);
-var cap=document.createElement("figcaption");
-cap.textContent=page.type==="cover"? "表紙": page.type==="end"? "最後のページ": page.num+"ページ目";
-fig.appendChild(cap);
-preview.appendChild(fig);
-previewEntries.push({canvas:c, page:page, generation:previewGeneration});
+function openCompare(p,scroll){
+if(!photo) return;
+selectedId=p.id;
+grid.querySelectorAll(".try-card").forEach(function(c,i){
+var list=filtered(); c.setAttribute("aria-pressed", list[i]&&list[i].id===p.id?"true":"false");
 });
-queuePreview(previewEntries, false);
+var grain=(p.fx&&typeof p.fx[5]==="number")? p.fx[5]:0;
+compareEl.hidden=false;
+compareEl.innerHTML=
+'<span class="tc-cat">'+esc(p.cat)+' ／ 試着プレビュー（近似）</span>'+
+'<h4>'+esc(p.name)+'</h4>'+
+'<p class="tc-desc">'+esc(p.desc)+'</p>'+
+'<div class="compare" id="tryCmp">'+
+'<img src="'+photo.largeUrl+'" alt="試着前の写真" decoding="async">'+
+'<span class="after-wrap" id="tryCmpAfter" style="clip-path:inset(0 0 0 50%)"><img src="'+photo.largeUrl+'" alt="" decoding="async" style="filter:'+p.filter+'"><span class="ovl" style="position:absolute;inset:0;background:'+p.overlay+'"></span><span class="vig" style="position:absolute;inset:0;background:'+vignette(p)+'"></span>'+(grain>2? '<span class="try-grain" style="opacity:'+Math.min(.32,grain/44*.32).toFixed(3)+'"></span>':"")+'</span>'+
+'<span class="lbl b">BEFORE</span><span class="lbl a">AFTER</span>'+
+'<span class="handle" id="tryCmpHandle" style="left:50%"></span><span class="knob" id="tryCmpKnob" style="left:50%">‹ ›</span>'+
+'<input type="range" id="tryCmpRange" min="0" max="100" value="50" aria-label="試着のBeforeとAfterの比較スライダー">'+
+'</div>'+
+'<p class="compare-cap">スライダーを左右に動かすと、元の写真と試着後の雰囲気を比べられます。Lightroomの仕上がりとは完全一致しません（HSLの細部やマスクは近似に含まれません）。</p>'+
+'<div class="tc-actions"><button class="btn primary" type="button" id="tryGoDetail">このプリセットの詳細とXMP保存へ →</button><button class="btn" type="button" id="tryCloseCompare">比較を閉じる</button></div>';
+var range=document.getElementById("tryCmpRange"), after=document.getElementById("tryCmpAfter"),
+handle=document.getElementById("tryCmpHandle"), knob=document.getElementById("tryCmpKnob");
+function sync(){
+var v=range.value;
+after.style.clipPath="inset(0 0 0 "+v+"%)";
+handle.style.left=v+"%"; knob.style.left=v+"%";
 }
-function schedulePreview(photoId){
-if(photoId) previewPending.ids[photoId]=true;
-else previewPending.chrome=true;
-if(previewTimer) clearTimeout(previewTimer);
-previewTimer=setTimeout(function(){
-previewTimer=null;
-var pending=previewPending;
-previewPending={chrome:false, ids:{}};
-var targets=previewEntries.filter(function(entry){
-if(pending.chrome && (entry.page.type!=="content" || state.layout==="editorial")) return true;
-return entry.page.type==="content" && entry.page.photos.some(function(p){ return !!pending.ids[p.id]; });
+range.addEventListener("input",sync); sync();
+document.getElementById("tryGoDetail").addEventListener("click",function(){
+if(window.openPreset) window.openPreset(p.id,true);
 });
-queuePreview(targets, true);
-}, 240);
+document.getElementById("tryCloseCompare").addEventListener("click",function(){
+compareEl.hidden=true; compareEl.innerHTML=""; selectedId=null; renderGrid();
+});
+if(scroll) setTimeout(function(){ compareEl.scrollIntoView({behavior:"smooth",block:"start"}); },60);
 }
-function renderAll(){ renderList(); renderPreview(); }
-
-/* ---------- 設定 ---------- */
-sec.querySelectorAll("[data-pb-group]").forEach(function(row){
-var group=row.getAttribute("data-pb-group");
-row.querySelectorAll(".pb-chip").forEach(function(ch){
-ch.addEventListener("click", function(){
-var v=ch.getAttribute("data-pb-value");
-state[group]=group==="perPage"? parseInt(v,10): v;
-row.querySelectorAll(".pb-chip").forEach(function(c){ c.setAttribute("aria-pressed", c===ch? "true":"false"); });
-invalidateResult(); renderPreview();
-});
-});
-});
-[titleEl,subtitleEl,authorEl].forEach(function(el){
-el.addEventListener("input", function(){ invalidateResult(); schedulePreview(); });
-});
-
-/* ---------- PDF作成（各ページをJPEGにしてPDFに組み立てる） ---------- */
-/* PB_PDF_START */
-function buildPdfBytes(images, pageWpt, pageHpt){
-var enc=new TextEncoder();
-var chunks=[], length=0, offsets={};
-function push(data){ var b=typeof data==="string"? enc.encode(data): data; chunks.push(b); length+=b.length; }
-function obj(num, bodyParts){
-offsets[num]=length;
-push(num+" 0 obj\n");
-bodyParts.forEach(push);
-push("\nendobj\n");
+function setPhoto(next){
+if(photo&&photo.own){
+[photo.thumbUrl,photo.largeUrl].forEach(function(u){ if(u&&u.indexOf("blob:")===0){ try{ URL.revokeObjectURL(u); }catch(e){} } });
 }
-var count=images.length;
-var pageNums=images.map(function(_,i){ return 3+i*3; });
-push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
-obj(1,["<< /Type /Catalog /Pages 2 0 R >>"]);
-obj(2,["<< /Type /Pages /Kids ["+pageNums.map(function(n){ return n+" 0 R"; }).join(" ")+"] /Count "+count+" >>"]);
-images.forEach(function(im,i){
-var pageNum=3+i*3, contentNum=4+i*3, imageNum=5+i*3;
-obj(pageNum,["<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+pageWpt.toFixed(2)+" "+pageHpt.toFixed(2)+"] /Resources << /XObject << /Im0 "+imageNum+" 0 R >> >> /Contents "+contentNum+" 0 R >>"]);
-var content="q "+pageWpt.toFixed(2)+" 0 0 "+pageHpt.toFixed(2)+" 0 0 cm /Im0 Do Q";
-obj(contentNum,["<< /Length "+content.length+" >>\nstream\n"+content+"\nendstream"]);
-obj(imageNum,["<< /Type /XObject /Subtype /Image /Width "+im.w+" /Height "+im.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+im.bytes.length+" >>\nstream\n", im.bytes, "\nendstream"]);
+photo=next; shown=PAGE; selectedId=null;
+compareEl.hidden=true; compareEl.innerHTML="";
+document.querySelectorAll("#trySamples .try-sample").forEach(function(b){
+b.setAttribute("aria-pressed", photo&&photo.sampleSrc===b.getAttribute("data-src")?"true":"false");
 });
-var total=2+count*3;
-var xrefPos=length;
-var xref="xref\n0 "+(total+1)+"\n0000000000 65535 f \n";
-for(var n=1;n<=total;n++){
-xref+=String(offsets[n]).padStart(10,"0")+" 00000 n \n";
+if(photo){
+applyAspect();
+currentEl.hidden=false;
+document.getElementById("tryCurrentImg").src=photo.thumbUrl;
+document.getElementById("tryCurrentName").textContent=photo.name;
+document.getElementById("tryCurrentMeta").textContent="表示用に縮小済み（"+photo.w+"×"+photo.h+"px）。元の写真は変更していません。";
+}else currentEl.hidden=true;
+renderGrid();
 }
-push(xref);
-push("trailer\n<< /Size "+(total+1)+" /Root 1 0 R >>\nstartxref\n"+xrefPos+"\n%%EOF\n");
-var out=new Uint8Array(length), pos=0;
-chunks.forEach(function(c){ out.set(c,pos); pos+=c.length; });
+document.getElementById("tryClearBtn").addEventListener("click",function(){
+setPhoto(null); setStatus(""); fileInput.value="";
+});
+/* 見本写真 */
+var samplesEl=document.getElementById("trySamples");
+SAMPLES.forEach(function(s){
+var b=document.createElement("button");
+b.type="button"; b.className="try-sample"; b.setAttribute("data-src",s.src);
+b.setAttribute("aria-pressed","false");
+b.setAttribute("aria-label", s.name+" で試着する");
+b.innerHTML='<img src="'+s.src+'" alt="" loading="lazy" decoding="async"><span>見本：'+esc(s.label)+'</span>';
+b.addEventListener("click",async function(){
+if(busy) return; busy=true;
+setStatus("見本写真を読み込んでいます…");
+try{
+var img=await C.loadImage(s.src);
+setPhoto({thumbUrl:s.src,largeUrl:s.src,w:C.dw(img),h:C.dh(img),name:s.name,own:false,sampleSrc:s.src});
+setStatus("");
+}catch(e){
+setStatus("<b>見本写真を読み込めませんでした。</b>通信状況を確認して、もう一度タップしてください。",true);
+}
+busy=false;
+});
+samplesEl.appendChild(b);
+});
+/* 自分の写真（1枚だけ・縮小してから使う） */
+fileInput.addEventListener("change",async function(){
+var file=fileInput.files&&fileInput.files[0];
+fileInput.value="";
+if(!file||busy) return;
+if(!/^image\//.test(file.type||"") && !/\.(jpe?g|png|webp|heic|heif|gif)$/i.test(file.name||"")){
+setStatus("<b>写真ファイルではないようです。</b>JPEG／PNG／HEICなどの写真を1枚選んでください。",true); return;
+}
+busy=true;
+document.getElementById("tryPickBtn").classList.add("is-disabled");
+setStatus("写真を読み込んで、表示用に縮小しています…<div class=\"tool-load-bar\"><div class=\"tool-load-fill\" style=\"width:45%\"></div></div>");
+try{
+await C.yieldToBrowser(60); /* ピッカーが閉じて進行表示が描かれてからデコードする */
+var large=await C.fileToDisplay(file,1280);
+var thumbCanvas=C.toCanvas(large.canvas,640);
+var thumbBlob=await C.canvasBlob(thumbCanvas,"image/jpeg",0.86);
+setPhoto({thumbUrl:thumbBlob? URL.createObjectURL(thumbBlob):large.url,largeUrl:large.url,w:large.w,h:large.h,name:file.name||"選んだ写真",own:true,sampleSrc:null});
+setStatus("<b>読み込み完了。</b>下のカードが、あなたの写真にプリセットを当てた近似プレビューです。カテゴリで絞り込むと探しやすくなります。");
+}catch(e){
+setStatus("<b>この写真を読み込めませんでした。</b>RAWや特殊な形式はブラウザで開けないことがあります。JPEGやPNGに書き出した写真で試すか、アプリ内ブラウザの場合は Safari（Androidは Chrome）で開き直してください。",true);
+}
+document.getElementById("tryPickBtn").classList.remove("is-disabled");
+busy=false;
+});
+/* ページ内ジャンプとホーム・お知らせからの導線 */
+function goTools(targetId){
+if(window.__setView) window.__setView("tools",false);
+setTimeout(function(){
+var el=document.getElementById(targetId||"toolsSec");
+if(el) el.scrollIntoView({behavior:"smooth",block:"start"});
+},70);
+}
+window.__goTools=goTools;
+document.querySelectorAll("[data-tools-jump]").forEach(function(b){
+b.addEventListener("click",function(){ goTools(b.getAttribute("data-tools-jump")); });
+});
+document.querySelectorAll("[data-tools-go]").forEach(function(b){
+b.addEventListener("click",function(){ goTools(b.getAttribute("data-tools-go")); });
+});
+document.addEventListener("click",function(ev){
+var a=ev.target.closest? ev.target.closest('a[href="#toolsSec"],a[href="#tryonSec"],a[href="#calcSec"]'):null;
+if(a){ ev.preventDefault(); ev.stopPropagation(); goTools(a.getAttribute("href").slice(1)); }
+},true);
+if(location.hash==="#toolsSec"||location.hash==="#tryonSec"||location.hash==="#calcSec") goTools(location.hash.slice(1));
+renderGrid();
+})();
+</script>
+<script>
+"use strict";
+/* ============ ツール：撮影計算機 ============
+   星空 500/200ルール、ND（基準×2^段数）、被写界深度（許容錯乱円＝対角/1500）、
+   流し撮り（角速度と画角から背景の流れ 3〜10％）、印刷（px÷dpi×2.54）。
+   計算そのものは純粋な関数に分け、代表値で検証できる形にしている。 */
+(function(){
+if(!document.getElementById("calcGrid")) return;
+var SENSORS=[
+{id:"ff", label:"フルサイズ", crop:1.0, coc:0.029},
+{id:"apsc", label:"APS-C（ソニー/ニコン/富士）", crop:1.5, coc:0.019},
+{id:"apsc-c", label:"APS-C（キヤノン）", crop:1.6, coc:0.018},
+{id:"m43", label:"マイクロフォーサーズ", crop:2.0, coc:0.015},
+{id:"one", label:"1型", crop:2.7, coc:0.011},
+{id:"mf", label:"中判 44×33", crop:0.79, coc:0.037}
+];
+function sensor(id){ var s=SENSORS[0]; SENSORS.forEach(function(x){ if(x.id===id) s=x; }); return s; }
+var Calc={
+star:function(focal,crop){ var eq=focal*crop; return {eq:eq, rule500:500/eq, rule200:200/eq}; },
+nd:function(baseSec,stops){ return baseSec*Math.pow(2,stops); },
+dof:function(focalMm,N,distM,cocMm){
+var f=focalMm, s=distM*1000;
+var H=f*f/(N*cocMm)+f;
+var near=s*(H-f)/(H+s-2*f);
+var far=(s>=H)? Infinity : s*(H-f)/(H-s);
+return {hyperM:H/1000, nearM:near/1000, farM:far===Infinity? Infinity:far/1000};
+},
+pan:function(speedKmh,distM,eqFocal){
+var v=speedKmh/3.6, omega=v/distM; /* rad/s */
+var hfov=2*Math.atan(18/eqFocal);    /* 35mm横36mmの水平画角 */
+function t(frac){ return frac*hfov/omega; }
+return {gentle:t(.03), mid:t(.055), strong:t(.10), hfovDeg:hfov*180/Math.PI};
+},
+printCm:function(px,dpi){ return px/dpi*2.54; },
+needPx:function(mm,dpi){ return Math.round(mm/25.4*dpi); }
+};
+window.__capCalc=Calc;
+/* 表示の整形 */
+function trim(n,d){ var s=Number(n).toFixed(d); return s.indexOf(".")>=0? s.replace(/\.?0+$/,""):s; }
+function fmtSec(sec){
+if(sec<0.95) return "1/"+Math.max(1,Math.round(1/sec))+"秒";
+if(sec<60) return trim(sec,1)+"秒";
+if(sec<3600){ var m=Math.floor(sec/60), s=Math.round(sec-m*60); if(s===60){ m++; s=0; } return m+"分"+(s? s+"秒":""); }
+var h=Math.floor(sec/3600), mm=Math.round((sec-h*3600)/60); if(mm===60){ h++; mm=0; }
+return h+"時間"+(mm? mm+"分":"");
+}
+var STD_SPEEDS=[1/8000,1/6400,1/5000,1/4000,1/3200,1/2500,1/2000,1/1600,1/1250,1/1000,1/800,1/640,1/500,1/400,1/320,1/250,1/200,1/160,1/125,1/100,1/80,1/60,1/50,1/40,1/30,1/25,1/20,1/15,1/13,1/10,1/8,1/6,1/5,1/4,1/3,1/2.5,1/2,1/1.6,1/1.3,1,1.3,1.6,2,2.5,3.2,4,5,6,8,10,13,15,20,25,30];
+function speedLabel(sec){
+if(sec<0.95){ var d=1/sec; return "1/"+(d<10? trim(d,1):Math.round(d)); }
+return trim(sec,1)+"秒";
+}
+function nearestStd(sec){
+var best=STD_SPEEDS[0];
+STD_SPEEDS.forEach(function(s){ if(Math.abs(Math.log(s/sec))<Math.abs(Math.log(best/sec))) best=s; });
+return best;
+}
+function stdAtMost(sec){
+var out=null;
+STD_SPEEDS.forEach(function(s){ if(s<=sec*1.001) out=s; });
 return out;
 }
-/* PB_PDF_END */
-function pdfFileName(){
-var name=titleEl.value.trim().replace(/[\\\/:*?"<>|]/g,"").replace(/\s+/g," ").slice(0,60);
-return (name||"photobook")+".pdf";
+function fmtM(m){
+if(m===Infinity) return "無限遠";
+if(m<1) return trim(m*100,0)+"cm";
+if(m<10) return trim(m,2)+"m";
+if(m<1000) return trim(m,1)+"m";
+return trim(m/1000,2)+"km";
 }
-makeBtn.addEventListener("click", async function(){
-var pages=buildPages();
+function num(id){ var v=parseFloat(document.getElementById(id).value); return isFinite(v)? v:NaN; }
+function invalid(el,msg){ el.innerHTML='<span class="cr-invalid">'+msg+'</span>'; }
+function row(k,v){ return '<div class="cr-row"><span>'+k+'</span><b>'+v+'</b></div>'; }
+document.querySelectorAll("[data-sensor-select]").forEach(function(sel){
+SENSORS.forEach(function(s){
+var o=document.createElement("option"); o.value=s.id; o.textContent=s.label; sel.appendChild(o);
+});
+});
+/* --- 星空 --- */
+function calcStar(){
+var el=document.getElementById("starResult"), f=num("starFocal"), s=sensor(document.getElementById("starSensor").value);
+if(!(f>=4&&f<=1200)){ invalid(el,"焦点距離を 4〜1200mm で入れてください。"); return; }
+var r=Calc.star(f,s.crop), cam=stdAtMost(r.rule500), camStrict=stdAtMost(r.rule200);
+el.innerHTML='<span class="cr-main">500ルール（標準の目安）<span class="cr-big">最長 '+fmtSec(r.rule500)+'</span></span>'+
+'<div class="cr-rows">'+
+row("カメラ設定の目安", cam? speedLabel(cam)+" 以下":"1/8000 より速く")+
+row("厳しめ・200ルール", "最長 "+fmtSec(r.rule200)+(camStrict? "（設定 "+speedLabel(camStrict)+" 以下）":""))+
+row("35mm換算焦点距離", trim(r.eq,r.eq<100?1:0)+"mm")+
+'</div>';
+}
+/* --- ND --- */
+var ND_BASE=[[1/4000,"1/4000"],[1/2000,"1/2000"],[1/1000,"1/1000"],[1/500,"1/500"],[1/250,"1/250"],[1/125,"1/125"],[1/60,"1/60"],[1/30,"1/30"],[1/15,"1/15"],[1/8,"1/8"],[1/4,"1/4"],[1/2,"1/2"],[1,"1秒"],[2,"2秒"],[4,"4秒"],[8,"8秒"],[15,"15秒"],[30,"30秒"]];
+var ndBase=document.getElementById("ndBase"), ndStops=document.getElementById("ndStops");
+ND_BASE.forEach(function(x,i){ var o=document.createElement("option"); o.value=String(x[0]); o.textContent=x[1]; if(x[1]==="1/60") o.selected=true; ndBase.appendChild(o); });
+[[1,"ND2"],[2,"ND4"],[3,"ND8"],[4,"ND16"],[5,"ND32"],[6,"ND64"],[7,"ND128"],[8,"ND256"],[9,"ND512"],[10,"ND1000"],[11,"ND2000"],[12,"ND4000"],[13,"ND8000"],[14,"ND16000"],[15,"ND32000"],[16,"ND64000"]].forEach(function(x){
+var o=document.createElement("option"); o.value=String(x[0]); o.textContent=x[1]+"（"+x[0]+"段）"; if(x[0]===10) o.selected=true; ndStops.appendChild(o);
+});
+function calcNd(){
+var el=document.getElementById("ndResult"), base=parseFloat(ndBase.value), stops=parseFloat(ndStops.value);
+var sec=Calc.nd(base,stops);
+var how=sec<=30? "カメラのシャッター速度で設定できます（近い設定 "+speedLabel(nearestStd(sec))+"）" : "30秒を超えるのでバルブ（B）＋タイマーで";
+el.innerHTML='<span class="cr-main">必要な露光時間<span class="cr-big">'+fmtSec(sec)+'</span></span>'+
+'<div class="cr-rows">'+
+row("正確には", sec<1? trim(sec,3)+"秒":trim(sec,sec<100?1:0)+"秒")+
+row("倍率", "×"+Math.pow(2,stops).toLocaleString("ja-JP"))+
+row("撮り方", how)+
+'</div>';
+}
+/* --- 被写界深度 --- */
+var dofF=document.getElementById("dofF");
+[1.2,1.4,1.8,2,2.8,4,5.6,8,11,16,22].forEach(function(n){
+var o=document.createElement("option"); o.value=String(n); o.textContent="F"+n; if(n===8) o.selected=true; dofF.appendChild(o);
+});
+function calcDof(){
+var el=document.getElementById("dofResult"), f=num("dofFocal"), d=num("dofDist"),
+N=parseFloat(dofF.value), s=sensor(document.getElementById("dofSensor").value);
+if(!(f>=4&&f<=1200)){ invalid(el,"焦点距離を 4〜1200mm で入れてください。"); return; }
+if(!(d>=0.05&&d<=10000)){ invalid(el,"距離を 0.05〜10000m で入れてください。"); return; }
+if(d*1000<=f){ invalid(el,"距離が焦点距離より短すぎます。少し離れてください。"); return; }
+var r=Calc.dof(f,N,d,s.coc);
+var depth=r.farM===Infinity? "手前 "+fmtM(r.nearM)+" から無限遠まで" : "合計 "+fmtM(r.farM-r.nearM);
+el.innerHTML='<span class="cr-main">ピントが合って見える範囲<span class="cr-big">'+fmtM(r.nearM)+" 〜 "+fmtM(r.farM)+'</span></span>'+
+'<div class="cr-rows">'+
+row("被写体より手前", fmtM(d-r.nearM))+
+row("被写体より奥", r.farM===Infinity? "無限遠まで":fmtM(r.farM-d))+
+row("深さ", depth)+
+row("過焦点距離", fmtM(r.hyperM)+"（ここに置くと "+fmtM(r.hyperM/2)+"〜無限遠）")+
+'</div>';
+}
+/* --- 流し撮り --- */
+function calcPan(){
+var el=document.getElementById("panResult"), v=num("panSpeed"), d=num("panDist"), f=num("panFocal");
+if(!(v>=1&&v<=400)){ invalid(el,"速度を 1〜400km/h で入れてください。"); return; }
+if(!(d>=1&&d<=1000)){ invalid(el,"距離を 1〜1000m で入れてください。"); return; }
+if(!(f>=14&&f<=1200)){ invalid(el,"換算焦点距離を 14〜1200mm で入れてください。"); return; }
+var r=Calc.pan(v,d,f);
+el.innerHTML='<span class="cr-main">まず試すシャッター速度<span class="cr-big">'+speedLabel(nearestStd(r.mid))+' 前後</span></span>'+
+'<div class="cr-rows">'+
+row("控えめに流す（止めやすい）", speedLabel(nearestStd(r.gentle))+" 前後")+
+row("大きく流す（成功率は下がる）", speedLabel(nearestStd(r.strong))+" 前後")+
+row("目安の範囲", speedLabel(nearestStd(r.strong))+" 〜 "+speedLabel(nearestStd(r.gentle)))+
+'</div>';
+}
+/* --- 印刷 --- */
+var PAPERS=[["L判",89,127],["2L判",127,178],["はがき",100,148],["A4",210,297],["B4",257,364],["A3",297,420],["A3ノビ",329,483],["B3",364,515],["A2",420,594]];
+function fillDpi(id,def){
+var sel=document.getElementById(id);
+[150,200,240,300,360].forEach(function(d){
+var o=document.createElement("option"); o.value=String(d);
+o.textContent=d+"dpi"+(d===300?"（標準・高精細）":d===200?"（大判でも十分きれい）":d===150?"（遠くから見る大判用）":"");
+if(d===def) o.selected=true; sel.appendChild(o);
+});
+}
+fillDpi("prDpi",300); fillDpi("prDpi2",300);
+var prPaper=document.getElementById("prPaper");
+PAPERS.forEach(function(p,i){
+var o=document.createElement("option"); o.value=String(i); o.textContent=p[0]+"（"+p[1]+"×"+p[2]+"mm）";
+if(p[0]==="A4") o.selected=true; prPaper.appendChild(o);
+});
+function calcPrint(){
+var el=document.getElementById("prResult"), w=num("prW"), h=num("prH"), dpi=parseFloat(document.getElementById("prDpi").value);
+if(!(w>=100&&w<=30000)||!(h>=100&&h<=30000)){ invalid(el,"ピクセル数を 100〜30000px で入れてください。"); }
+else{
+var cw=Calc.printCm(w,dpi), ch=Calc.printCm(h,dpi);
+var fit=null;
+PAPERS.forEach(function(p){
+var a=Math.min(p[1],p[2])/10, b=Math.max(p[1],p[2])/10;
+if(Math.min(cw,ch)>=a-0.05 && Math.max(cw,ch)>=b-0.05) fit=p[0];
+});
+el.innerHTML='<span class="cr-main">'+dpi+'dpi で印刷できる大きさ<span class="cr-big">'+trim(cw,1)+" × "+trim(ch,1)+" cm"+'</span></span>'+
+'<div class="cr-rows">'+
+row("この解像度で足りる最大の用紙", fit? fit+" まで":"L判未満（dpiを下げると大きくなります）")+
+row("画素数", trim(w*h/1e6,1)+"メガピクセル")+
+'</div>';
+}
+var el2=document.getElementById("prResult2"), p=PAPERS[parseInt(prPaper.value,10)||0], dpi2=parseFloat(document.getElementById("prDpi2").value);
+var pw=Calc.needPx(p[2],dpi2), ph=Calc.needPx(p[1],dpi2);
+el2.innerHTML='<span class="cr-main">'+p[0]+"・"+dpi2+'dpi に必要なピクセル<span class="cr-big">'+pw.toLocaleString("ja-JP")+" × "+ph.toLocaleString("ja-JP")+" px"+'</span></span>'+
+'<div class="cr-rows">'+row("画素数にすると", "約"+trim(pw*ph/1e6,1)+"メガピクセル")+'</div>';
+}
+/* 入力で即時計算 */
+[["starFocal","starSensor",calcStar],["ndBase","ndStops",calcNd]].forEach(function(x){
+[x[0],x[1]].forEach(function(id){ document.getElementById(id).addEventListener("input",x[2]); document.getElementById(id).addEventListener("change",x[2]); });
+});
+[["dofFocal","dofF","dofDist","dofSensor",calcDof],["panSpeed","panDist","panFocal",null,calcPan],["prW","prH","prDpi","prPaper",calcPrint]].forEach(function(x){
+var fn=x[4];
+x.slice(0,4).forEach(function(id){ if(id){ document.getElementById(id).addEventListener("input",fn); document.getElementById(id).addEventListener("change",fn); } });
+});
+document.getElementById("prDpi2").addEventListener("change",calcPrint);
+calcStar(); calcNd(); calcDof(); calcPan(); calcPrint();
+})();
+</script>
+<script>
+"use strict";
+/* ============ ポートフォリオ作成（Instagram / X 投稿用・ブラウザ内だけで処理） ============
+   旧フォトブック（印刷用PDF）の置き換え。プレビューと書き出しは同じ描画関数を使い、
+   解像度だけを変える。写真は軽いサムネイルで持ち、書き出し時はページごとに
+   必要な解像度で読み直して、終わったら解放する（iPhoneのメモリ対策）。 */
+(function(){
+var sec=document.getElementById("portfolioSec");
+if(!sec) return;
+var C=window.__capImg, esc=C.esc;
+var MAX_PHOTOS=20, THUMB_EDGE=720;
+var SIZES=[
+{id:"ig45", label:"Instagram 縦 4:5", sub:"1080×1350・カルーセル向き", w:1080, h:1350},
+{id:"ig11", label:"Instagram 正方形 1:1", sub:"1080×1080", w:1080, h:1080},
+{id:"story", label:"ストーリーズ 9:16", sub:"1080×1920", w:1080, h:1920},
+{id:"x169", label:"X 投稿 16:9", sub:"1600×900", w:1600, h:900},
+{id:"xhead", label:"X ヘッダー 3:1", sub:"1500×500・表紙1枚使い向き", w:1500, h:500}
+];
+var SANS='"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",system-ui,sans-serif';
+var MINCHO='"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho",serif';
+var LATIN='"Helvetica Neue",Helvetica,Arial,sans-serif';
+var THEMES=[
+{id:"dark", label:"ダーク", sw:"#141416", bg:"#141416", panel:"#202024", ink:"#f4f4f5", sub:"#b9babe", faint:"#7d7e84", accent:"#4da3ff", rule:"rgba(255,255,255,.20)", head:SANS, magazine:false},
+{id:"light", label:"ライト", sw:"#ffffff", bg:"#ffffff", panel:"#eeeeef", ink:"#17181a", sub:"#55565a", faint:"#8a8b90", accent:"#1473e6", rule:"rgba(0,0,0,.16)", head:SANS, magazine:false},
+{id:"magazine", label:"雑誌風", sw:"#fdfdfc", bg:"#fdfdfc", panel:"#ececea", ink:"#111113", sub:"#4a4a4e", faint:"#8a8b90", accent:"#c8102e", rule:"rgba(0,0,0,.85)", head:MINCHO, magazine:true},
+{id:"navy", label:"ネイビー", sw:"#0e1a2b", bg:"#0e1a2b", panel:"#182a42", ink:"#eef4fb", sub:"#a9bcd2", faint:"#6f86a0", accent:"#5ec8e6", rule:"rgba(255,255,255,.20)", head:SANS, magazine:false}
+];
+var LAYOUTS=[
+{id:"single", label:"1枚大きく", sub:"代表作を1ページ1枚", per:1},
+{id:"duo", label:"2枚", sub:"対で見せる", per:2},
+{id:"hero", label:"主役＋2枚", sub:"1ページ3枚", per:3},
+{id:"grid4", label:"4枚グリッド", sub:"作例をまとめて", per:4}
+];
+var FOCALS={center:[.5,.5], top:[.5,.1], bottom:[.5,.9], left:[.1,.5], right:[.9,.5]};
+var state={size:"ig45", theme:"dark", cover:"full", layout:"single", profile:true, format:"jpeg"};
+var photos=[], coverId=null, nextId=1, loading=false, exporting=false, exportUrls=[];
+function byId(list,id){ var out=list[0]; list.forEach(function(x){ if(x.id===id) out=x; }); return out; }
+function val(id){ return document.getElementById(id).value.trim(); }
+function fields(){
+var account=val("pfAccount").replace(/^@+/,"");
+return {name:val("pfName"), account:account? "@"+account:"", genre:val("pfGenre"),
+profile:val("pfProfile"), gear:val("pfGear").split("\n").map(function(s){ return s.trim(); }).filter(Boolean)};
+}
+function coverPhoto(){
+var p=null; photos.forEach(function(x){ if(x.id===coverId) p=x; });
+return p||photos[0]||null;
+}
+/* ---------- ページ構成 ---------- */
+function buildPages(){
+if(!photos.length) return [];
+var pages=[{kind:"cover", photos:[coverPhoto()], label:"表紙"}];
+var per=byId(LAYOUTS,state.layout).per;
+for(var i=0;i<photos.length;i+=per){
+pages.push({kind:"photos", photos:photos.slice(i,i+per), label:"写真"});
+}
+if(state.profile) pages.push({kind:"profile", photos:[coverPhoto()], label:"プロフィール／機材"});
+pages.forEach(function(p,i){ p.index=i+1; p.total=pages.length; });
+return pages;
+}
+/* ---------- 描画（プレビューと書き出しで共通） ---------- */
+function setSpacing(ctx,px){ try{ ctx.letterSpacing=px+"px"; }catch(e){} }
+function fitFont(ctx,text,weight,size,family,maxW,minSize){
+var s=size;
+while(s>minSize){
+ctx.font=weight+" "+s+"px "+family;
+if(ctx.measureText(text).width<=maxW) break;
+s-=4;
+}
+ctx.font=weight+" "+s+"px "+family;
+return s;
+}
+function truncate(ctx,text,maxW){
+if(ctx.measureText(text).width<=maxW) return text;
+var t=text;
+while(t.length>1 && ctx.measureText(t+"…").width>maxW) t=t.slice(0,-1);
+return t+"…";
+}
+function wrapLines(ctx,text,maxW){
+var lines=[];
+String(text||"").split("\n").forEach(function(para){
+if(!para){ lines.push(""); return; }
+var line="";
+Array.prototype.forEach.call(para,function(ch){
+if(ctx.measureText(line+ch).width>maxW && line){ lines.push(line); line=ch; }
+else line+=ch;
+});
+lines.push(line);
+});
+return lines;
+}
+function drawPhoto(ctx,img,photo,x,y,w,h,theme,u,forceCover){
+ctx.save();
+ctx.beginPath(); ctx.rect(x,y,w,h); ctx.clip();
+ctx.fillStyle=theme.panel; ctx.fillRect(x,y,w,h);
+if(img){
+var iw=C.dw(img), ih=C.dh(img);
+var cover=forceCover || !photo || photo.fit!=="contain";
+var s=cover? Math.max(w/iw,h/ih) : Math.min(w/iw,h/ih);
+var dw=iw*s, dh=ih*s;
+var f=FOCALS[photo&&photo.focal]||FOCALS.center;
+var dx=cover? x+(w-dw)*f[0] : x+(w-dw)/2;
+var dy=cover? y+(h-dh)*f[1] : y+(h-dh)/2;
+ctx.imageSmoothingEnabled=true;
+try{ ctx.imageSmoothingQuality="high"; }catch(e){}
+ctx.drawImage(img,dx,dy,dw,dh);
+}
+ctx.restore();
+}
+function drawCell(ctx,img,photo,x,y,w,h,theme,u){
+drawPhoto(ctx,img,photo,x,y,w,h,theme,u,false);
+if(photo && photo.caption){
+var fs=Math.max(17,29*u), strip=fs*1.9;
+ctx.save();
+ctx.fillStyle="rgba(10,10,12,.64)"; ctx.fillRect(x,y+h-strip,w,strip);
+ctx.fillStyle="#ffffff"; ctx.font="700 "+fs+"px "+SANS; ctx.textBaseline="middle"; ctx.textAlign="left";
+setSpacing(ctx,0);
+ctx.fillText(truncate(ctx,photo.caption,w-36*u), x+18*u, y+h-strip/2+1);
+ctx.restore();
+}
+}
+function drawFooter(ctx,W,H,page,theme,u,f){
+var pad=64*u, y=H-46*u;
+ctx.save();
+ctx.textBaseline="middle"; setSpacing(ctx,1*u);
+ctx.font="700 "+Math.max(15,25*u)+"px "+LATIN;
+ctx.fillStyle=theme.faint; ctx.textAlign="left";
+ctx.fillText(f.account||f.name||"PORTFOLIO", pad, y);
+ctx.textAlign="right";
+ctx.fillText(("0"+page.index).slice(-2)+" / "+("0"+page.total).slice(-2), W-pad, y);
+ctx.restore();
+}
+function drawCover(ctx,W,H,page,imgs,theme,u,f){
+var photo=page.photos[0], img=imgs[photo.id], pad=72*u;
+var name=f.name||"Your Name";
+if(state.cover==="full"){
+drawPhoto(ctx,img,photo,0,0,W,H,theme,u,true);
+var g=ctx.createLinearGradient(0,H*.38,0,H);
+g.addColorStop(0,"rgba(5,5,8,0)"); g.addColorStop(.62,"rgba(5,5,8,.55)"); g.addColorStop(1,"rgba(5,5,8,.88)");
+ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+ctx.save(); ctx.textAlign="left"; ctx.textBaseline="alphabetic";
+var lines=[];
+if(f.genre) lines.push({t:f.genre,s:34*u,c:"rgba(255,255,255,.88)",w:"700",fam:SANS,gap:16*u});
+if(f.account) lines.push({t:f.account,s:32*u,c:"#ffffff",w:"700",fam:LATIN,gap:10*u});
+var subH=lines.reduce(function(a,l){ return a+l.s+l.gap; },0);
+var nameSize=fitFont(ctx,name,"800",98*u,theme.head,W-pad*2,40*u);
+var baseY=H-pad*.82-subH;
+ctx.fillStyle=theme.accent==="#c8102e"? "#ff5a6e":theme.accent;
+ctx.font="800 "+Math.max(18,30*u)+"px "+LATIN; setSpacing(ctx,10*u);
+ctx.fillText("PORTFOLIO", pad, baseY-nameSize-30*u);
+setSpacing(ctx,0);
+ctx.fillStyle="#ffffff"; ctx.font="800 "+nameSize+"px "+theme.head;
+ctx.fillText(name, pad, baseY);
+var y=baseY;
+lines.forEach(function(l){ y+=l.gap+l.s; ctx.font=l.w+" "+l.s+"px "+l.fam; ctx.fillStyle=l.c; ctx.fillText(truncate(ctx,l.t,W-pad*2),pad,y); });
+ctx.restore();
+return;
+}
+/* 余白あり */
+ctx.fillStyle=theme.bg; ctx.fillRect(0,0,W,H);
+ctx.save(); ctx.textAlign="left"; ctx.textBaseline="alphabetic";
+if(W>=H){
+var pw=W*.56;
+drawPhoto(ctx,img,photo,pad,pad,pw-pad,H-pad*2,theme,u,false);
+var tx=pw+40*u, tw=W-tx-pad;
+ctx.fillStyle=theme.accent; ctx.font="800 "+Math.max(17,28*u)+"px "+LATIN; setSpacing(ctx,8*u);
+ctx.fillText("PORTFOLIO", tx, H*.30); setSpacing(ctx,0);
+var ns=fitFont(ctx,name,"800",76*u,theme.head,tw,34*u);
+ctx.fillStyle=theme.ink; ctx.fillText(name, tx, H*.30+ns+22*u);
+var yy=H*.30+ns+22*u;
+if(f.genre){ yy+=52*u; ctx.font="700 "+30*u+"px "+SANS; ctx.fillStyle=theme.sub; wrapLines(ctx,f.genre,tw).slice(0,2).forEach(function(l){ ctx.fillText(l,tx,yy); yy+=42*u; }); yy-=42*u; }
+if(f.account){ yy+=54*u; ctx.font="700 "+30*u+"px "+LATIN; ctx.fillStyle=theme.accent; ctx.fillText(truncate(ctx,f.account,tw),tx,yy); }
+}else{
+ctx.fillStyle=theme.accent; ctx.font="800 "+Math.max(18,30*u)+"px "+LATIN; setSpacing(ctx,10*u);
+ctx.fillText("PORTFOLIO", pad, pad+30*u); setSpacing(ctx,0);
+if(theme.magazine){ ctx.fillStyle=theme.rule; ctx.fillRect(pad,pad+52*u,W-pad*2,3*u); }
+var top=pad+92*u, ph=H*.56;
+drawPhoto(ctx,img,photo,pad,top,W-pad*2,ph,theme,u,false);
+var ns2=fitFont(ctx,name,"800",92*u,theme.head,W-pad*2,38*u);
+var y2=top+ph+ns2+44*u;
+ctx.fillStyle=theme.ink; ctx.fillText(name, pad, y2);
+if(f.genre){ y2+=58*u; ctx.font="700 "+33*u+"px "+SANS; ctx.fillStyle=theme.sub; ctx.fillText(truncate(ctx,f.genre,W-pad*2),pad,y2); }
+if(f.account){ y2+=56*u; ctx.font="700 "+32*u+"px "+LATIN; ctx.fillStyle=theme.accent; ctx.fillText(truncate(ctx,f.account,W-pad*2),pad,y2); }
+}
+ctx.restore();
+}
+function cellRects(n,W,H,x,y,w,h,u){
+var gap=24*u, wide=W>=H;
+if(n<=1) return [[x,y,w,h]];
+if(n===2){
+return wide? [[x,y,(w-gap)/2,h],[x+(w+gap)/2,y,(w-gap)/2,h]]
+: [[x,y,w,(h-gap)/2],[x,y+(h+gap)/2,w,(h-gap)/2]];
+}
+if(n===3){
+if(wide){ var hw=w*.62; return [[x,y,hw-gap/2,h],[x+hw+gap/2,y,w-hw-gap/2,(h-gap)/2],[x+hw+gap/2,y+(h+gap)/2,w-hw-gap/2,(h-gap)/2]]; }
+var hh=h*.60; return [[x,y,w,hh-gap/2],[x,y+hh+gap/2,(w-gap)/2,h-hh-gap/2],[x+(w+gap)/2,y+hh+gap/2,(w-gap)/2,h-hh-gap/2]];
+}
+if(W/H>2){ var cw=(w-gap*3)/4; return [0,1,2,3].map(function(i){ return [x+i*(cw+gap),y,cw,h]; }); }
+var c2=(w-gap)/2, r2=(h-gap)/2;
+return [[x,y,c2,r2],[x+c2+gap,y,c2,r2],[x,y+r2+gap,c2,r2],[x+c2+gap,y+r2+gap,c2,r2]];
+}
+function drawPhotosPage(ctx,W,H,page,imgs,theme,u,f){
+ctx.fillStyle=theme.bg; ctx.fillRect(0,0,W,H);
+var pad=64*u, top=pad, bottom=H-92*u;
+if(theme.magazine){
+ctx.save(); ctx.textBaseline="alphabetic"; ctx.textAlign="left";
+ctx.fillStyle=theme.ink; ctx.font="800 "+Math.max(17,28*u)+"px "+LATIN; setSpacing(ctx,8*u);
+ctx.fillText("PORTFOLIO", pad, pad+26*u); setSpacing(ctx,0);
+ctx.textAlign="right"; ctx.fillStyle=theme.accent;
+ctx.font="800 "+Math.max(17,28*u)+"px "+LATIN;
+ctx.fillText("No. "+("0"+page.index).slice(-2), W-pad, pad+26*u);
+ctx.fillStyle=theme.rule; ctx.fillRect(pad,pad+46*u,W-pad*2,3*u);
+ctx.restore();
+top=pad+86*u;
+}
+var rects=cellRects(page.photos.length,W,H,pad,top,W-pad*2,bottom-top,u);
+page.photos.forEach(function(p,i){
+var r=rects[i]; if(r) drawCell(ctx,imgs[p.id],p,r[0],r[1],r[2],r[3],theme,u);
+});
+drawFooter(ctx,W,H,page,theme,u,f);
+}
+function drawProfile(ctx,W,H,page,imgs,theme,u,f){
+ctx.fillStyle=theme.bg; ctx.fillRect(0,0,W,H);
+var photo=page.photos[0], pad=72*u, tx,ty,tw,bottom=H-92*u;
+if(W>=H){
+drawPhoto(ctx,imgs[photo.id],photo,0,0,W*.36,H,theme,u,true);
+tx=W*.36+pad*.8; ty=pad+30*u; tw=W-tx-pad;
+}else{
+drawPhoto(ctx,imgs[photo.id],photo,0,0,W,H*.24,theme,u,true);
+tx=pad; ty=H*.24+76*u; tw=W-pad*2;
+}
+ctx.save(); ctx.textAlign="left"; ctx.textBaseline="alphabetic";
+ctx.fillStyle=theme.accent; ctx.font="800 "+Math.max(17,28*u)+"px "+LATIN; setSpacing(ctx,9*u);
+ctx.fillText("PROFILE", tx, ty); setSpacing(ctx,0);
+var name=f.name||"Your Name";
+var ns=fitFont(ctx,name,"800",72*u,theme.head,tw,32*u);
+var y=ty+ns+26*u;
+ctx.fillStyle=theme.ink; ctx.fillText(name, tx, y);
+if(f.account){ y+=52*u; ctx.font="700 "+31*u+"px "+LATIN; ctx.fillStyle=theme.accent; ctx.fillText(truncate(ctx,f.account,tw),tx,y); }
+if(f.genre){ y+=50*u; ctx.font="700 "+30*u+"px "+SANS; ctx.fillStyle=theme.sub; ctx.fillText(truncate(ctx,f.genre,tw),tx,y); }
+y+=38*u; ctx.fillStyle=theme.rule; ctx.fillRect(tx,y,tw,theme.magazine? 3*u:2*u);
+if(f.profile){
+ctx.font="500 "+31*u+"px "+SANS; ctx.fillStyle=theme.ink;
+wrapLines(ctx,f.profile,tw).forEach(function(l){
+y+=50*u; if(y<=bottom-40*u) ctx.fillText(l,tx,y);
+});
+}
+if(f.gear.length && y<bottom-90*u){
+y+=66*u;
+ctx.font="800 "+26*u+"px "+LATIN; ctx.fillStyle=theme.faint; setSpacing(ctx,6*u);
+ctx.fillText("GEAR", tx, y); setSpacing(ctx,0);
+ctx.font="600 "+30*u+"px "+SANS; ctx.fillStyle=theme.sub;
+f.gear.forEach(function(g){
+y+=48*u; if(y<=bottom) ctx.fillText(truncate(ctx,"・"+g,tw),tx,y);
+});
+}
+ctx.restore();
+drawFooter(ctx,W,H,page,theme,u,f);
+}
+function drawPage(ctx,W,H,page,imgs){
+var theme=byId(THEMES,state.theme), f=fields();
+var u=Math.min(W,H*1.35)/1080;
+ctx.clearRect(0,0,W,H);
+if(page.kind==="cover") drawCover(ctx,W,H,page,imgs,theme,u,f);
+else if(page.kind==="profile") drawProfile(ctx,W,H,page,imgs,theme,u,f);
+else drawPhotosPage(ctx,W,H,page,imgs,theme,u,f);
+}
+/* ---------- UI ---------- */
+var grid=document.getElementById("pfPhotoGrid"), preview=document.getElementById("pfPreview"),
+empty=document.getElementById("pfEmpty"), makeBtn=document.getElementById("pfMakeBtn"),
+statusEl=document.getElementById("pfStatus"), loadEl=document.getElementById("pfLoad"),
+fileInput=document.getElementById("pfFileInput");
+function setStatus(html,isError){
+if(!html){ statusEl.hidden=true; statusEl.innerHTML=""; return; }
+statusEl.hidden=false; statusEl.className="tool-status"+(isError?" is-error":""); statusEl.innerHTML=html;
+}
+function segRow(id,items,get,set){
+var row=document.getElementById(id);
+items.forEach(function(it){
+var b=document.createElement("button");
+b.type="button"; b.className="seg";
+b.innerHTML=(it.sw? '<span class="sw" style="background:'+it.sw+'"></span>':"")+esc(it.label)+(it.sub? "<small>"+esc(it.sub)+"</small>":"");
+b.setAttribute("aria-pressed", get()===it.id?"true":"false");
+b.addEventListener("click",function(){
+set(it.id);
+row.querySelectorAll(".seg").forEach(function(x,i){ x.setAttribute("aria-pressed", items[i].id===it.id?"true":"false"); });
+invalidateExport(); schedulePreview();
+});
+row.appendChild(b);
+});
+}
+segRow("pfSizeRow",SIZES,function(){return state.size;},function(v){state.size=v;});
+segRow("pfThemeRow",THEMES.map(function(t){ return {id:t.id,label:t.label,sw:t.sw}; }),function(){return state.theme;},function(v){state.theme=v;});
+segRow("pfCoverRow",[{id:"full",label:"全面写真",sub:"写真いっぱい＋名前"},{id:"margin",label:"余白あり",sub:"ギャラリー風"}],
+function(){return state.cover;},function(v){state.cover=v;});
+segRow("pfLayoutRow",LAYOUTS,function(){return state.layout;},function(v){state.layout=v;});
+segRow("pfProfileRow",[{id:"on",label:"入れる"},{id:"off",label:"入れない"}],
+function(){return state.profile?"on":"off";},function(v){state.profile=v==="on";});
+segRow("pfFormatRow",[{id:"jpeg",label:"JPEG"},{id:"png",label:"PNG"}],
+function(){return state.format;},function(v){state.format=v;});
+["pfName","pfAccount","pfGenre","pfProfile","pfGear"].forEach(function(id){
+document.getElementById(id).addEventListener("input",function(){ invalidateExport(); schedulePreview(); });
+});
+function invalidateExport(){
+exportUrls.forEach(function(u){ try{ URL.revokeObjectURL(u); }catch(e){} });
+exportUrls=[];
+document.getElementById("pfExportWrap").hidden=true;
+document.getElementById("pfExportList").innerHTML="";
+}
+function renderPhotos(){
+grid.innerHTML="";
+document.getElementById("pfCount").innerHTML=photos.length? "<b>"+photos.length+"</b> / "+MAX_PHOTOS+" 枚":"";
+document.getElementById("pfClearBtn").hidden=!photos.length;
+photos.forEach(function(p,i){
+var card=document.createElement("div");
+card.className="pf-photo"+(coverPhoto()&&coverPhoto().id===p.id?" is-cover":"");
+card.innerHTML=
+'<div class="pf-ph-thumb"><img src="'+p.thumbUrl+'" alt="" decoding="async"><span class="pf-ph-num">'+(i+1)+' 枚目</span>'+(coverPhoto()&&coverPhoto().id===p.id? '<span class="pf-ph-cover-tag">表紙</span>':"")+'</div>'+
+'<div class="pf-ph-body">'+
+'<div><span class="pf-ph-lab">キャプション（任意）</span><input type="text" maxlength="60" placeholder="例：鈴鹿サーキット 2026" value="'+esc(p.caption)+'"></div>'+
+'<div class="pf-ph-2col">'+
+'<div><span class="pf-ph-lab">表示</span><select data-k="fit"><option value="cover">画面いっぱい</option><option value="contain">全体表示</option></select></div>'+
+'<div><span class="pf-ph-lab">切り抜き位置</span><select data-k="focal"><option value="center">中央</option><option value="top">上寄り</option><option value="bottom">下寄り</option><option value="left">左寄り</option><option value="right">右寄り</option></select></div>'+
+'</div>'+
+'<div class="pf-ph-btns">'+
+'<button class="pf-mini" type="button" data-a="prev"'+(i===0?" disabled":"")+'>← 前へ</button>'+
+'<button class="pf-mini" type="button" data-a="next"'+(i===photos.length-1?" disabled":"")+'>後へ →</button>'+
+'<button class="pf-mini" type="button" data-a="cover">表紙にする</button>'+
+'<button class="pf-mini danger" type="button" data-a="remove">外す</button>'+
+'</div></div>';
+card.querySelector('[data-k="fit"]').value=p.fit;
+card.querySelector('[data-k="focal"]').value=p.focal;
+card.querySelector('input[type="text"]').addEventListener("input",function(ev){
+p.caption=ev.target.value.trim(); invalidateExport(); schedulePreview();
+});
+card.querySelectorAll("select").forEach(function(s){
+s.addEventListener("change",function(){ p[s.getAttribute("data-k")]=s.value; invalidateExport(); schedulePreview(); });
+});
+card.querySelectorAll("[data-a]").forEach(function(b){
+b.addEventListener("click",function(){
+var a=b.getAttribute("data-a"), idx=photos.indexOf(p);
+if(a==="prev"&&idx>0){ photos.splice(idx,1); photos.splice(idx-1,0,p); }
+else if(a==="next"&&idx<photos.length-1){ photos.splice(idx,1); photos.splice(idx+1,0,p); }
+else if(a==="cover"){ coverId=p.id; }
+else if(a==="remove"){
+photos.splice(idx,1);
+if(coverId===p.id) coverId=photos.length? photos[0].id:null;
+if(p.file&&p.thumbUrl.indexOf("blob:")===0){ try{ URL.revokeObjectURL(p.thumbUrl); }catch(e){} }
+}
+invalidateExport(); renderPhotos(); schedulePreview();
+});
+});
+grid.appendChild(card);
+});
+}
+var previewTimer=null;
+function schedulePreview(){
+if(previewTimer) clearTimeout(previewTimer);
+previewTimer=setTimeout(renderPreview,220);
+}
+function renderPreview(){
+var pages=buildPages(), size=byId(SIZES,state.size);
+preview.innerHTML="";
+empty.hidden=!!pages.length;
+makeBtn.disabled=!pages.length||exporting;
+document.getElementById("pfPageCount").innerHTML=pages.length?
+"<b>"+pages.length+"</b> ページ ／ "+size.w+"×"+size.h+"px":"";
 if(!pages.length) return;
-makeBtn.disabled=true; invalidateResult();
+var scale=460/size.w;
+pages.forEach(function(page){
+var fig=document.createElement("figure"); fig.className="pf-page";
+var c=document.createElement("canvas");
+c.width=Math.round(size.w*scale); c.height=Math.round(size.h*scale);
+var imgs={}; page.photos.forEach(function(p){ imgs[p.id]=p.thumbImg; });
+/* 描画関数は投稿サイズ前提なので、縮小率をかけて同じ絵を描く */
+var ctx=c.getContext("2d"); ctx.scale(scale,scale);
+drawPage(ctx,size.w,size.h,page,imgs);
+fig.appendChild(c);
+var cap=document.createElement("figcaption");
+cap.innerHTML="<span>"+page.index+"．"+esc(page.label)+"</span><span>"+size.w+"×"+size.h+"</span>";
+fig.appendChild(cap);
+preview.appendChild(fig);
+});
+}
+/* ---------- 写真の追加 ---------- */
+function setLoading(html){
+if(!html){ loadEl.hidden=true; loadEl.innerHTML=""; return; }
+loadEl.hidden=false; loadEl.innerHTML=html;
+}
+async function addFiles(list){
+if(loading) return;
+var files=Array.prototype.slice.call(list||[]).filter(function(f){
+return /^image\//.test(f.type||"") || /\.(jpe?g|png|webp|heic|heif|gif)$/i.test(f.name||"");
+});
+if(!files.length) return;
+var room=MAX_PHOTOS-photos.length;
+if(room<=0){ setLoading("<b>写真は最大"+MAX_PHOTOS+"枚までです。</b>不要な写真を外してから追加してください。"); return; }
+var trimmed=files.length>room;
+files=files.slice(0,room);
+loading=true;
+document.getElementById("pfPickBtn").classList.add("is-disabled");
+var failed=0;
+await C.yieldToBrowser(60);
+for(var i=0;i<files.length;i++){
+setLoading("写真を読み込んでいます… <b>"+(i+1)+" / "+files.length+" 枚目</b><div class=\"tool-load-bar\"><div class=\"tool-load-fill\" style=\"width:"+Math.round(i/files.length*100)+"%\"></div></div>");
+await C.yieldToBrowser(0);
 try{
-var mm=SIZES[state.size];
-var px=[Math.round(mm[0]/25.4*200), Math.round(mm[1]/25.4*200)];
-var images=[];
-for(var i=0;i<pages.length;i++){
-setStatus("<b>PDFを作成しています…</b> "+(i+1)+" / "+pages.length+" ページ（写真が多いと少し時間がかかります）");
-await yieldToBrowser(10);
-var c=document.createElement("canvas"); c.width=px[0]; c.height=px[1];
-/* まず各写真がこのページで必要なピクセル数を測り、その分だけ
-   元写真を読んで描く。読み終わった大きな画像はページごとに手放す。 */
-drawRequests={};
-var requests;
-try{ drawPage(c,pages[i]); }finally{ requests=drawRequests; drawRequests=null; }
-var loadedImages={}, cleanups=[];
+var d=await C.fileToDisplay(files[i],THUMB_EDGE);
+photos.push({id:nextId++, thumbImg:d.canvas, thumbUrl:d.url, file:files[i], sourceSrc:null,
+name:files[i].name||"", caption:"", fit:"cover", focal:"center"});
+if(!coverId) coverId=photos[0].id;
+renderPhotos();
+}catch(e){ failed++; }
+}
+loading=false;
+document.getElementById("pfPickBtn").classList.remove("is-disabled");
+invalidateExport(); renderPhotos(); schedulePreview();
+var msg="<b>読み込み完了（いま "+photos.length+" 枚）。</b>さらに数枚ずつ追加できます。";
+if(trimmed) msg+="最大"+MAX_PHOTOS+"枚までなので、一部だけ追加しました。";
+if(failed) msg+="<br>"+failed+"枚は読み込めませんでした（RAWなど、ブラウザで開けない形式の可能性があります。JPEG／PNGで試してください）。";
+setLoading(msg);
+}
+fileInput.addEventListener("change",function(){
+var files=fileInput.files; fileInput.value=""; addFiles(files);
+});
+document.getElementById("pfClearBtn").addEventListener("click",function(){
+photos.forEach(function(p){ if(p.file&&p.thumbUrl.indexOf("blob:")===0){ try{ URL.revokeObjectURL(p.thumbUrl); }catch(e){} } });
+photos=[]; coverId=null; invalidateExport(); renderPhotos(); schedulePreview(); setLoading("");
+});
+var SAMPLES=[
+["assets/img-7f9c5f3e39e631db.jpg","サーキットの朝"],["assets/img-f35c2149e82966aa.jpg","ドリフトの煙"],
+["assets/img-cb2a0f988515590a.jpg","山と湖"],["assets/img-a47bf7159d50b2a9.jpg","夜の街"],
+["assets/img-1807bb37b5a276d5.jpg","桜"],["assets/img-7ed0f99ac85c98c2.jpg","窓辺の光"]
+];
+document.getElementById("pfSampleBtn").addEventListener("click",async function(){
+if(loading) return; loading=true;
+setLoading("見本写真を読み込んでいます…");
 try{
-var reqIds=Object.keys(requests);
-for(var j=0;j<reqIds.length;j++){
-var req=requests[reqIds[j]];
-var loaded=await loadPhotoForPdf(req.photo, req);
-loadedImages[reqIds[j]]=loaded.img;
-if(loaded.cleanup) cleanups.push(loaded.cleanup);
+for(var i=0;i<SAMPLES.length;i++){
+if(photos.length>=MAX_PHOTOS) break;
+setLoading("見本写真を読み込んでいます… <b>"+(i+1)+" / "+SAMPLES.length+" 枚目</b>");
+var img=await C.loadImage(SAMPLES[i][0]);
+photos.push({id:nextId++, thumbImg:img, thumbUrl:SAMPLES[i][0], file:null, sourceSrc:SAMPLES[i][0],
+name:SAMPLES[i][1], caption:SAMPLES[i][1], fit:"cover", focal:"center"});
+if(!coverId) coverId=photos[0].id;
+renderPhotos(); await C.yieldToBrowser(0);
 }
-pdfImages=loadedImages;
-try{ drawPage(c,pages[i]); }finally{ pdfImages=null; }
-}finally{
-cleanups.forEach(function(fn){ try{ fn(); }catch(e){} });
+if(!val("pfName")){
+document.getElementById("pfName").value="Your Name";
+document.getElementById("pfAccount").value="your_account";
+document.getElementById("pfGenre").value="車・モータースポーツ / 風景 / 夜景";
+document.getElementById("pfProfile").value="週末にサーキットと星空を撮っています。流し撮りと夜の色が好きです。撮影のご相談はDMへどうぞ。（見本の文章です。書き換えてください）";
+document.getElementById("pfGear").value="ミラーレスカメラ\n24-70mm F2.8 / 70-200mm F2.8\nLightroom";
 }
-var blob=await canvasBlob(c,"image/jpeg",0.88);
-if(!blob) throw new Error("canvas export failed");
-images.push({bytes:new Uint8Array(await blob.arrayBuffer()), w:px[0], h:px[1]});
-}
-var bytes=buildPdfBytes(images, mm[0]*72/25.4, mm[1]*72/25.4);
-var pdfBlob=new Blob([bytes],{type:"application/pdf"});
-var name=pdfFileName();
-resultUrl=URL.createObjectURL(pdfBlob);
-try{ resultFile=new File([pdfBlob], name, {type:"application/pdf"}); }catch(e){ resultFile=null; }
-var link=document.getElementById("pbDownloadLink");
-link.href=resultUrl; link.setAttribute("download", name);
-var shareBtn=document.getElementById("pbShareBtn");
-var canShare=false;
-try{ canShare=!!(resultFile && navigator.share && (!navigator.canShare || navigator.canShare({files:[resultFile]}))); }catch(e){ canShare=false; }
-shareBtn.hidden=!canShare;
-var mb=(pdfBlob.size/1024/1024).toFixed(1);
-document.getElementById("pbResultText").innerHTML="<b>PDFができました。</b> "+name.replace(/&/g,"&amp;").replace(/</g,"&lt;")+"（全"+pages.length+"ページ・約"+mb+"MB）";
-resultEl.hidden=false;
-setStatus("");
-resultEl.scrollIntoView({behavior:"smooth", block:"nearest"});
+setLoading("<b>見本写真と見本の文章を入れました。</b>名前や機材を自分のものに書き換えて、サイズとテーマを変えてみてください。");
 }catch(e){
-setStatus("<b>PDFを作成できませんでした。</b> 写真の枚数を減らすか、Safari／Chromeで開き直してから、もう一度お試しください。");
+setLoading("<b>見本写真を読み込めませんでした。</b>通信状況を確認して、もう一度押してください。");
 }
-makeBtn.disabled=!photos.length;
+loading=false; invalidateExport(); renderPhotos(); schedulePreview();
 });
-document.getElementById("pbShareBtn").addEventListener("click", function(){
-if(!resultFile || !navigator.share) return;
-navigator.share({files:[resultFile], title:resultFile.name}).catch(function(){});
+/* ---------- 書き出し：ページごとに必要解像度で処理 ---------- */
+async function exportImageFor(p,size){
+if(!p.file) return {img:p.thumbImg, cleanup:null};
+var need=Math.min(2600, Math.round(Math.max(size.w,size.h)*1.35));
+var bitmap=await C.decodeResized(p.file,need);
+if(bitmap && C.dw(bitmap)) return {img:bitmap, cleanup:function(){ if(bitmap.close) bitmap.close(); }};
+var url=URL.createObjectURL(p.file);
+try{
+var img=await C.loadImage(url);
+return {img:img, cleanup:function(){ try{ URL.revokeObjectURL(url); }catch(e){} }};
+}catch(e){
+try{ URL.revokeObjectURL(url); }catch(e2){}
+return {img:p.thumbImg, cleanup:null};
+}
+}
+function fileName(page,size){
+var kind=page.kind==="cover"? "cover":page.kind==="profile"? "profile":"photo";
+return "portfolio-"+size.id+"-"+("0"+page.index).slice(-2)+"-"+kind+(state.format==="png"? ".png":".jpg");
+}
+makeBtn.addEventListener("click",async function(){
+if(exporting||!photos.length) return;
+exporting=true; makeBtn.disabled=true; invalidateExport();
+var pages=buildPages(), size=byId(SIZES,state.size), made=[];
+try{
+for(var i=0;i<pages.length;i++){
+var page=pages[i];
+setStatus("投稿用画像を作っています… <b>"+(i+1)+" / "+pages.length+" ページ目</b>（"+size.w+"×"+size.h+"px）<div class=\"tool-load-bar\"><div class=\"tool-load-fill\" style=\"width:"+Math.round(i/pages.length*100)+"%\"></div></div>");
+await C.yieldToBrowser(30);
+var imgs={}, cleanups=[];
+for(var j=0;j<page.photos.length;j++){
+var r=await exportImageFor(page.photos[j],size);
+imgs[page.photos[j].id]=r.img; if(r.cleanup) cleanups.push(r.cleanup);
+}
+var c=document.createElement("canvas"); c.width=size.w; c.height=size.h;
+drawPage(c.getContext("2d"),size.w,size.h,page,imgs);
+cleanups.forEach(function(fn){ try{ fn(); }catch(e){} });
+var blob=await C.canvasBlob(c, state.format==="png"? "image/png":"image/jpeg", .92);
+if(!blob) throw new Error("export failed");
+var url=URL.createObjectURL(blob); exportUrls.push(url);
+made.push({page:page, blob:blob, url:url, name:fileName(page,size)});
+c.width=0; c.height=0;
+}
+renderExport(made,size);
+setStatus("<b>"+made.length+"ページの画像ができました。</b>下から保存して、InstagramやXのアプリで順番どおりに選んで投稿してください。");
+}catch(e){
+setStatus("<b>画像を作れませんでした。</b>写真の枚数を減らすか、サイズを小さくして、もう一度試してください。アプリ内ブラウザの場合は Safari（Androidは Chrome）で開き直すと安定します。",true);
+}
+exporting=false; makeBtn.disabled=!photos.length;
 });
-renderAll();
+function shareFiles(files,fallbackMsg){
+if(navigator.share && navigator.canShare && navigator.canShare({files:files})){
+navigator.share({files:files}).catch(function(err){
+if(err && err.name!=="AbortError") setStatus(fallbackMsg,true);
+});
+return true;
+}
+return false;
+}
+function renderExport(made,size){
+var wrap=document.getElementById("pfExportWrap"), list=document.getElementById("pfExportList"),
+allBtn=document.getElementById("pfShareAllBtn");
+wrap.hidden=false; list.innerHTML="";
+var allFiles=made.map(function(m){ return new File([m.blob],m.name,{type:m.blob.type}); });
+var canAll=!!(navigator.share && navigator.canShare && navigator.canShare({files:allFiles}));
+allBtn.hidden=!canAll;
+allBtn.onclick=function(){
+shareFiles(allFiles,"<b>まとめて共有できませんでした。</b>下の各ページのボタンから1枚ずつ保存してください。");
+};
+document.getElementById("pfExportNote").innerHTML=canAll?
+"<b>「全ページをまとめて保存／共有」</b>で「画像を保存」または「ファイルに保存」を選ぶと、"+made.length+"枚まとめて入ります。うまくいかないときは、各ページのボタンから1枚ずつ保存してください。ファイル名の番号順が投稿の順番です。":
+"この環境では複数枚の共有が使えないため、<b>各ページのボタンから1枚ずつ保存</b>してください。ファイル名の番号順が投稿の順番です。iPhone／iPadは Safari で開くと、共有シートからまとめて保存できることがあります。";
+made.forEach(function(m){
+var item=document.createElement("div"); item.className="pf-export-item";
+item.innerHTML='<img src="'+m.url+'" alt="">'+
+'<div class="pe-text"><b>'+m.page.index+'．'+esc(m.page.label)+'</b>'+esc(m.name)+'<br>'+size.w+'×'+size.h+'px ／ '+Math.max(1,Math.round(m.blob.size/1024)).toLocaleString("ja-JP")+'KB</div>'+
+'<div class="pe-btns"></div>';
+var btns=item.querySelector(".pe-btns");
+var file=new File([m.blob],m.name,{type:m.blob.type});
+if(navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+var sb=document.createElement("button");
+sb.type="button"; sb.className="btn primary"; sb.textContent="保存／共有";
+sb.addEventListener("click",function(){
+shareFiles([file],"<b>共有シートを開けませんでした。</b>右の「ダウンロード」から保存してください。");
+});
+btns.appendChild(sb);
+}
+var a=document.createElement("a");
+a.className="btn"; a.href=m.url; a.download=m.name; a.textContent="ダウンロード";
+btns.appendChild(a);
+list.appendChild(item);
+});
+setTimeout(function(){ wrap.scrollIntoView({behavior:"smooth",block:"start"}); },80);
+}
+/* ホーム・お知らせからの導線と旧リンクの受け皿 */
+function goPortfolio(){
+if(window.__setView) window.__setView("portfolio",false);
+setTimeout(function(){ sec.scrollIntoView({behavior:"smooth",block:"start"}); },70);
+}
+window.__goPortfolio=goPortfolio;
+document.querySelectorAll("[data-portfolio-go]").forEach(function(b){
+b.addEventListener("click",goPortfolio);
+});
+document.addEventListener("click",function(ev){
+var a=ev.target.closest? ev.target.closest('a[href="#portfolioSec"],a[href="#photobookSec"]'):null;
+if(a){ ev.preventDefault(); ev.stopPropagation(); goPortfolio(); }
+},true);
+if(location.hash==="#portfolioSec"||location.hash==="#photobookSec") goPortfolio();
+renderPhotos(); renderPreview();
 })();
 </script>
 <script>
