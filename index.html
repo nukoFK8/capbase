@@ -763,6 +763,13 @@ body[data-view="technique"] #homePreview,body[data-view="technique"] .sched-laun
 .tech-sec{margin-top:20px}
 .tech-sec-head h2{font-size:clamp(22px,4.4vw,30px); margin:0 0 6px; line-height:1.3}
 .tech-sec-head p{margin:0; color:var(--ink2); max-width:54em}
+.tech-jump{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:16px}
+.tech-jump a{display:flex; flex-direction:column; justify-content:center; min-height:56px; padding:9px 14px; border:1px solid var(--line); border-radius:11px; background:var(--panel2); color:var(--ink); text-decoration:none; line-height:1.35}
+.tech-jump a b{font-size:14.5px}
+.tech-jump a span{font-size:11.5px; color:var(--ink3); margin-top:2px}
+.tech-jump a:hover{border-color:var(--accent)}
+.tech-picker-h{scroll-margin-top:96px}
+.tech-sec .filter-guide{margin-top:38px; padding-top:28px; border-top:1px solid var(--line2)}
 .tech-basics{margin-top:16px; background:#17181a; color:#e8e8ea; border-radius:14px; padding:16px 18px 14px}
 @media (prefers-color-scheme: dark){.tech-basics{background:#101012; border:1px solid var(--line)}}
 .tech-basics>h3{margin:0 0 10px; font-size:15px; color:#fff; display:flex; align-items:center; gap:9px; line-height:1.45}
@@ -1102,14 +1109,14 @@ timer=setTimeout(cleanup, 3200);
 <div class="wrap">
 <header class="top">
 <h1 class="brand"><span class="lr">CAP</span>BASE</h1>
-<p class="lead">撮る機材から仕上げまでを1か所にまとめた、写真の総合ガイドです。中心は <b>Lightroomプリセット集（全170件）</b>：基本8パネルの数値を載せ、手入力でも、XMPをダウンロードして読み込む形でも使えます。あわせて<b>「カメラ」タブ</b>に、各社カメラの特徴とマウント、そのカメラに合うレンズ・周辺機材のガイドを用意しました。ストロボなどのライティング機材も、メーカーごとの対応の見分け方と使い方までカメラ選びとセットで載せています。<b>ミラーレスだけでなく一眼レフ</b>の代表機と中古レンズ資産も載せ、<b>タイプ／メーカー／センサー／用途で機材を絞り込める</b>ようにしています。撮影設定や星空スケジュールと合わせて、撮る前から仕上げまで使ってください。<b>「撮り方」タブ</b>では、流し撮りから星空・料理・野鳥まで14シーンについて、立ち位置と構図、AFモードとピントを置く場所をファインダー図で確認できます。さらに<b>「ツール」タブ</b>では、自分の写真1枚に全170プリセットの雰囲気を当てて見比べる<b>試着</b>と、星空・ND・被写界深度・流し撮りの<b>撮影計算機</b>が使えます。<b>「ポートフォリオ」タブ</b>では、代表作と名前・機材から、InstagramやXにそのまま投稿できる表紙つきの画像一式を作れます（写真はサーバーへ送信せず、ブラウザ内だけで処理します）。</p>
+<p class="lead">撮る機材から仕上げまでを1か所にまとめた、写真の総合ガイドです。中心は <b>Lightroomプリセット集（全170件）</b>：基本8パネルの数値を載せ、手入力でも、XMPをダウンロードして読み込む形でも使えます。あわせて<b>「カメラ」タブ</b>に、各社カメラの特徴とマウント、そのカメラに合うレンズ・周辺機材のガイドを用意しました。ストロボなどのライティング機材も、メーカーごとの対応の見分け方と使い方までカメラ選びとセットで載せています。<b>ミラーレスだけでなく一眼レフ</b>の代表機と中古レンズ資産も載せ、<b>タイプ／メーカー／センサー／用途で機材を絞り込める</b>ようにしています。撮影設定や星空スケジュールと合わせて、撮る前から仕上げまで使ってください。<b>「撮り方」タブ</b>では、流し撮りから星空・料理・野鳥まで14シーンについて、立ち位置と構図、AFモードとピントを置く場所をファインダー図で確認できます。同じタブの後半には、CPL・ND・ミスト系など<b>フィルター15種の使い方</b>もまとめています。さらに<b>「ツール」タブ</b>では、自分の写真1枚に全170プリセットの雰囲気を当てて見比べる<b>試着</b>と、星空・ND・被写界深度・流し撮りの<b>撮影計算機</b>が使えます。<b>「ポートフォリオ」タブ</b>では、代表作と名前・機材から、InstagramやXにそのまま投稿できる表紙つきの画像一式を作れます（写真はサーバーへ送信せず、ブラウザ内だけで処理します）。</p>
 <div class="stats" id="stats"></div>
 <nav class="main-nav" aria-label="ページの区分">
 <div class="main-nav-grid" role="tablist" aria-label="表示する区分を選ぶ">
 <button class="tab-btn" type="button" role="tab" id="tab-home" data-view-btn="home" aria-selected="true" aria-controls="homePreview"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>ホーム<small>プレビュー</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-search" data-view-btn="search" aria-selected="false" aria-controls="searchControls"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>検索<small>プリセットを探す</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-tools" data-view-btn="tools" aria-selected="false" aria-controls="toolsSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="15" cy="6" r="2.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="12" r="2.4" fill="currentColor" stroke="none"/><circle cx="17" cy="18" r="2.4" fill="currentColor" stroke="none"/></svg>ツール<small>試着・撮影計算機</small></button>
-<button class="tab-btn" type="button" role="tab" id="tab-technique" data-view-btn="technique" aria-selected="false" aria-controls="techniqueSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><circle cx="12" cy="12" r="3.2"/></svg>撮り方<small>シーン別・ピント</small></button>
+<button class="tab-btn" type="button" role="tab" id="tab-technique" data-view-btn="technique" aria-selected="false" aria-controls="techniqueSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><circle cx="12" cy="12" r="3.2"/></svg>撮り方<small>シーン別・フィルター</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-camera" data-view-btn="camera" aria-selected="false" aria-controls="cameraSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h2.2l1.7-2.5h8.2L17.8 8H20a1.5 1.5 0 0 1 1.5 1.5V18a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9.5A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13.5" r="3.6"/></svg>カメラ<small>各社と機材</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-portfolio" data-view-btn="portfolio" aria-selected="false" aria-controls="portfolioSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="12" height="16" rx="2"/><path d="M18.5 7.5h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-1"/><circle cx="9.5" cy="10" r="2.2"/><path d="M5.8 17.2c.8-1.7 2.1-2.6 3.7-2.6s2.9.9 3.7 2.6"/></svg>ポートフォリオ<small>Instagram / X 投稿用</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-news" data-view-btn="news" aria-selected="false" aria-controls="newsSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2Z"/><path d="M17 8h2a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2"/><path d="M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg>お知らせ<small>更新情報</small></button>
@@ -1134,7 +1141,7 @@ timer=setTimeout(cleanup, 3200);
 <section class="news" id="newsSec" aria-labelledby="newsTitle">
 <div class="news-head"><h2 id="newsTitle">お知らせ</h2><span class="news-badge">更新情報</span></div>
 <ul class="news-list">
-<li class="news-item"><time datetime="2026-12-11">2026.12.11</time><p><b>カメラタブに「フィルターの使い方」を追加しました。</b><a href="#filterSec">周辺機材とストロボ解説の間</a>に、<b>保護／UV・CPL・固定ND・可変ND・ハーフND</b>、クロス／トゥインクル・光害カット・赤外までを、フィルターごとに開閉できるカードでまとめました。各カードに<b>何が変わるか、ベストな場面、数値つきの基本、応用、向かない場面</b>を入れ、車の反射を消す／残す、NDで人を薄くする・流し撮り・日中シンクロ、クロスの回転まで載せています。ミスト系は特に厚く、<b>ブラックミスト／ホワイトミスト／ソフト・フォグ／シネマ系／グリマー系／星空用ソフト／スキン用ソフトの7系統</b>に分け、強さの選び方と早見表、望遠・開放で強く見えること、後処理との違いも追加しました。最後には組み合わせ、口径とステップアップリング、ねじ込み式と角型、用途別の最初の一枚、<a href="#calcNd">ND計算機</a>へのリンクがあります。</p></li>
+<li class="news-item"><time datetime="2026-12-11">2026.12.11</time><p><b>「撮り方」タブに「フィルターの使い方」を追加しました。</b><a href="#filterSec">シーン別ガイドの後</a>に、<b>保護／UV・CPL・固定ND・可変ND・ハーフND</b>、クロス／トゥインクル・光害カット・赤外までを、フィルターごとに開閉できるカードでまとめました。各カードに<b>何が変わるか、ベストな場面、数値つきの基本、応用、向かない場面</b>を入れ、車の反射を消す／残す、NDで人を薄くする・流し撮り・日中シンクロ、クロスの回転まで載せています。ミスト系は特に厚く、<b>ブラックミスト／ホワイトミスト／ソフト・フォグ／シネマ系／グリマー系／星空用ソフト／スキン用ソフトの7系統</b>に分け、強さの選び方と早見表、望遠・開放で強く見えること、後処理との違いも追加しました。最後には組み合わせ、口径とステップアップリング、ねじ込み式と角型、用途別の最初の一枚、<a href="#calcNd">ND計算機</a>へのリンクがあります。</p></li>
 <li class="news-item"><time datetime="2026-12-11">2026.12.11</time><p><b>「ツール」タブを追加しました — 自分の写真でプリセット試着と、撮影計算機4種。</b><a href="#tryonSec">試着</a>は、写真を1枚選ぶと<b>全170プリセットの雰囲気をその写真で見比べられる</b>機能です。カテゴリで絞り込み、気になるカードをタップすると大きな Before / After が開き、そのまま詳細とXMP保存へ進めます。写真がなくても見本写真4種で試せます。<b>写真はサーバーへ送信されず</b>、表示用に縮小してブラウザの中だけで処理します。表示は Lightroom の仕上がりと完全一致ではなく<b>雰囲気の近似</b>なので、最終確認は Lightroom で当ててみてください。<a href="#calcSec">撮影計算機</a>は、<b>星空のシャッター上限</b>（500ルールと厳しめの200ルール）、<b>NDフィルターの長時間露光</b>、<b>被写界深度と過焦点距離</b>、<b>流し撮りのシャッター目安</b>（速度と距離と焦点距離から範囲で提示）の4種で、入力するとその場で計算します。前提と公式も各カードに書いてあります。ホームの上部にも入口を置きました。</p></li>
 <li class="news-item"><time datetime="2026-12-11">2026.12.11</time><p><b>「フォトブック」を、Instagram / X 投稿用の「ポートフォリオ」作成に置き換えました。</b>印刷用PDFのフォトブックは終了し、<a href="#portfolioSec">ポートフォリオ</a>タブになりました。代表作（最大20枚）と<b>名前・アカウント名・撮影ジャンル・ひとこと・使用機材</b>を入れると、<b>表紙 → 写真ページ → プロフィール／機材ページ</b>の画像一式が作れます。サイズは <b>Instagram縦 4:5（1080×1350）／正方形 1:1／ストーリーズ 9:16／X投稿 16:9／Xヘッダー 3:1</b>、テーマは<b>ダーク／ライト／雑誌風／ネイビー</b>、写真ページは<b>1枚大きく／2枚／主役＋2枚／4枚グリッド</b>から選べます。写真ごとに順番・キャプション・切り抜き位置（中央／上／下／左／右）・画面いっぱい／全体表示も調整できます。完成した各ページは <b>JPEG／PNG画像として保存</b>でき、対応している環境では全ページまとめて共有シートから保存できます（直接投稿やログイン連携はありません）。<b>写真はサーバーへ送信されず</b>、読み込みから書き出しまでブラウザの中だけです。iPhoneで重くならないよう、少しずつ追加・軽いサムネイル・進行表示にし、書き出しのときだけ必要な解像度で処理します。まずは「見本写真で試す」で最後までどうぞ。</p></li>
 <li class="news-item"><time datetime="2026-12-10">2026.12.10</time><p><b>プリセットを21件追加して全170件にし、粗かったプレビュー写真45枚を鮮明なものに差し替えました。</b>追加したのは、薄かったジャンルと出番の多いシーンが中心です：<b>暗め写真</b>に逆光リカバリーと高感度クリーン、<b>動物</b>に動物園クリアとかけっこアクション、<b>建築・インテリア</b>に橋の夜景リフレクションと明るい部屋、<b>スポーツ</b>に屋内体育館とスケート＆ストリート、<b>季節</b>に冬のイルミネーション玉ボケと雨上がりの虹、<b>車・ストリート</b>にドリフトスモークと人の流れ（スローシャッター）、<b>ポートレート</b>に逆光フレアと雪景ポートレート、<b>風景</b>に海の長時間露光と雲海と日の出、ほかに和食クリーン、月明かり、レンズ付きフィルム風、テーマパークの青空ライド、淡い・雪ミルクです。どれも既存と同じ8パネルの数値つきで、数値コピーとXMP／ZIPの保存まで使えます。プレビュー写真は全画像を点検し、詳細画面で拡大すると荒く見えた小さい写真（ポートレート・車・桜・星空・水族館など45枚）を、同じ被写体の鮮明なPexelsのフリー素材に差し替えました。車の写真は用途に合わせて、ディテールの寄り・サーキットの走行・夕方の静止に分けました。新しいプリセット用の写真16枚も同じ基準で選んでいます。読み込みが重くならないよう、表示サイズに合わせて圧縮し、遅延読み込みはそのままです。</p></li>
@@ -1470,7 +1477,7 @@ timer=setTimeout(cleanup, 3200);
 <section class="gear-sec" id="cameraSec">
 <div class="gear-sec-head">
 <h2>各社カメラ・機材ガイド — マウントで選ぶと失敗しない</h2>
-<p>カメラ選びで一番大切なのは、ボディの性能よりも<b>「どのマウント（レンズの規格）を選ぶか」</b>です。レンズはメーカーのマウントごとに決まっていて、他社のレンズは基本的にそのままでは付きません（変換アダプターで付く組み合わせはあります）。つまり最初に選ぶのは「カメラ」ではなく「レンズの世界」です。下に主要メーカーの特徴と代表機、そのマウントで揃えたいレンズ・機材をまとめました。<b>今の主流はミラーレスですが、一眼レフも現役の選択肢として同じ条件で比べられる</b>よう、一眼レフの代表機とレンズ資産も載せています。まずは下の<b>絞り込み</b>で「欲しい機材のタイプ」を選ぶと、自分に合う候補だけが残ります（価格は2026年12月時点の実勢価格の目安で、セールや為替で変動します。一眼レフは生産終了モデルが多く、中古価格の目安を併記しています）。周辺機材の後には <a href="#filterSec">「フィルターの使い方」</a>（CPL・NDからミスト系7系統まで）を置き、また、<b>ストロボなどのライティング機材はカメラメーカーごとに対応が分かれる</b>ため、このセクションの末尾に <a href="#strobeSec">「ストロボ・ライティング機材 — カメラに合わせて選ぶ」</a>（選び方と使い方）もまとめました。</p>
+<p>カメラ選びで一番大切なのは、ボディの性能よりも<b>「どのマウント（レンズの規格）を選ぶか」</b>です。レンズはメーカーのマウントごとに決まっていて、他社のレンズは基本的にそのままでは付きません（変換アダプターで付く組み合わせはあります）。つまり最初に選ぶのは「カメラ」ではなく「レンズの世界」です。下に主要メーカーの特徴と代表機、そのマウントで揃えたいレンズ・機材をまとめました。<b>今の主流はミラーレスですが、一眼レフも現役の選択肢として同じ条件で比べられる</b>よう、一眼レフの代表機とレンズ資産も載せています。まずは下の<b>絞り込み</b>で「欲しい機材のタイプ」を選ぶと、自分に合う候補だけが残ります（価格は2026年12月時点の実勢価格の目安で、セールや為替で変動します。一眼レフは生産終了モデルが多く、中古価格の目安を併記しています）。フィルターの種類ごとの使い方は、撮影の実践とセットで「撮り方」タブの <a href="#filterSec">「フィルターの使い方」</a>（CPL・NDからミスト系7系統まで）にまとめました。また、<b>ストロボなどのライティング機材はカメラメーカーごとに対応が分かれる</b>ため、このセクションの末尾に <a href="#strobeSec">「ストロボ・ライティング機材 — カメラに合わせて選ぶ」</a>（選び方と使い方）もまとめました。</p>
 </div>
 <div class="vs-grid" aria-label="ミラーレスと一眼レフの違い">
 <div class="vs-card mirrorless">
@@ -1655,12 +1662,105 @@ timer=setTimeout(cleanup, 3200);
 <h3 class="gear-h">どのメーカーでも共通で揃えたい周辺機材</h3>
 <div class="shoot-basics">
 <div class="shoot-basic"><h3>三脚<span class="gear-price">目安 約1.5万円〜</span></h3><p>星空・夜景・流し撮りの要。カーボン製は軽くて冬でも冷たくならず、アルミ製は安くて丈夫です。雲台は自由雲台が万能。高さは「自分の目線近くまで伸びる」ものを選ぶと姿勢が楽です。</p></div>
-<div class="shoot-basic"><h3>フィルター（ND／PL）<span class="gear-price">目安 約5,000円〜</span></h3><p>ND は晴天の流し撮りと動画のシャッター固定に、PL（円偏光）は車のボディやガラスの反射を消すのに必須級です。レンズごとに口径が違うので、最大口径で買ってステップアップリングで使い回すのが定石です。種類ごとの使い方は下の <a href="#filterSec">フィルターの使い方</a> にまとめました。</p></div>
+<div class="shoot-basic"><h3>フィルター（ND／PL）<span class="gear-price">目安 約5,000円〜</span></h3><p>ND は晴天の流し撮りと動画のシャッター固定に、PL（円偏光）は車のボディやガラスの反射を消すのに必須級です。レンズごとに口径が違うので、最大口径で買ってステップアップリングで使い回すのが定石です。種類ごとの使い方は「撮り方」タブの <a href="#filterSec">フィルターの使い方</a> にまとめました。</p></div>
 <div class="shoot-basic"><h3>予備バッテリー・充電器<span class="gear-price">目安 約8,000円〜</span></h3><p>ミラーレスは電池の減りが早めなので予備1〜2個と USB 充電器があると安心です。一眼レフは1個で1,000枚超持つ機種が多く、予備は1個で足りることが多いのも違いです。寒い星空撮影ではどちらも電池が急に減るので、ポケットで温めておくのが実践テクです。</p></div>
 <div class="shoot-basic"><h3>カメラバッグ／ストラップ<span class="gear-price">目安 約1万円〜</span></h3><p>機材を守る最初の投資。速写ストラップ（ピークデザインなど）と、カメラを固定できるキャプチャークリップがあると、撮影の機動力が上がります。バッグは「今の機材＋レンズ1本」で選ぶと大きくなりすぎません。</p></div>
 <div class="shoot-basic"><h3>メンテナンス用品<span class="gear-price">目安 約3,000円〜</span></h3><p>ブロワー、レンズペン、クリーニング液、センサークリーニング用のスワブ。レンズ交換式カメラはセンサーにゴミが付くものなので、ブロワーは常にバッグへ。防湿庫までは不要でも、乾燥剤入りの保管ケースはあると安心です。</p></div>
 <div class="shoot-basic"><h3>記録メディアと保険<span class="gear-price">目安 約1万円〜</span></h3><p>カードは連写・動画の速度に合った規格（UHS-II／CFexpress）を。データのバックアップは「撮ったその日」が鉄則です。高額な機材には動産保険やメーカーの補償プランも検討を。落下・水没は保証外のことが多いので契約内容を確認してください。</p></div>
 </div>
+
+<h3 class="gear-h" id="strobeSec">ストロボ・ライティング機材 — カメラに合わせて選ぶ</h3>
+<p style="margin:0 2px 14px;font-size:14px;line-height:1.75">ストロボはレンズと同じく、<b>カメラメーカーごとに「ホットシューの接点と TTL（自動調光）の規格」が違います</b>。同じ Godox のストロボでもソニー用／キヤノン用…と対応モデルが分かれていて、違うメーカー用では TTL が効かない（機種によっては発光自体しない）ため、<b>ストロボは「カメラを決めてから、そのメーカー対応品を選ぶ」のが鉄則</b>です。だからこそ、機材情報はカメラ選びとセットでここにまとめました。逆に、発光量を自分で固定するマニュアル発光だけならメーカーを問わない機種も多く、トリガー側だけを自分のカメラ用にすれば大きなストロボ（AD200Pro II など）はメーカー共通で使えます。</p>
+<div class="shoot-basics">
+<div class="shoot-basic"><h3>① 対応メーカーは「型番の記号」で見分ける</h3><p>Godox の場合、型番の末尾記号が対応メーカーです。<b>S＝ソニー／C＝キヤノン／N＝ニコン／F＝富士フイルム／O＝パナソニック・OM SYSTEM／P＝ペンタックス</b>。ワイヤレストリガー（X3 など）も同じ記号で揃えます。Profoto など他社製も考え方は同じで、必ず「自分のカメラ用」モデルを選んでください。</p></div>
+<div class="shoot-basic"><h3>② TTL は対応メーカー同士でないと使えない</h3><p>TTL はカメラとストロボが通信して発光量を自動で決める仕組みで、<b>カメラとストロボ（とトリガー）のシステムが揃って初めて働きます</b>。純正ストロボ（ソニー HVL-F60RM2／キヤノン EL-5／ニコン SB-5000／富士フイルム EF-X500 など）は TTL の安定感と将来のボディとの互換性が強みで、価格は約6〜7万円が目安です。</p></div>
+<div class="shoot-basic"><h3>③ 同調速度と HSS（ハイスピードシンクロ）</h3><p>ストロボが全画面に当たるシャッター速度には上限があり、多くの機種で <b>1/200〜1/250秒</b> が同調速度です。これより速く切ると画面の一部が黒くなります。日中の屋外で絞りを開けて撮りたいときは <b>HSS 対応</b>のストロボとトリガーが必要です（光量は落ちるので被写体に近づけて使います）。なお富士フイルム X100系やライカ Q のような<b>レンズシャッター機は全速同調できる</b>ので、日中シンクロが得意です。</p></div>
+<div class="shoot-basic"><h3>④ 一眼レフでも現行ストロボが使える</h3><p>ホットシューの基本規格は EF／F マウント時代から共通で、<b>現行の TTL ストロボは一眼レフでもそのまま使えます</b>。キヤノンなら 600EX II-RT、ニコンなら SB-700／SB-5000 といった純正ストロボの中古も豊富で安く、レフ機の「中古で安く揃える」強みはストロボでも生きています。ペンタックスは P-TTL 対応の純正（AF540FGZ II など）か、Godox のペンタックス用（末尾 P）を選んでください。</p></div>
+</div>
+<h3 class="gear-h">カメラとセットで揃えるストロボ機材</h3>
+<div class="shoot-basics">
+<div class="shoot-basic"><h3>クリップオンストロボ — Godox TT685II（各社用）<span class="gear-price">目安 約1.6万円</span></h3><p>入門の本命です。買うときに<b>自分のカメラの記号のモデル</b>を選ぶことだけが注意点。カメラに直付けしても、トリガーで離しても使えます。連写が多いならリチウム電池式の <b>V860III（約2.6万円）</b>、丸ヘッドで光が均一な <b>V1（約3.3万円）</b>が上の選択肢です。</p></div>
+<div class="shoot-basic"><h3>ワイヤレストリガー — Godox X3（各社用）<span class="gear-price">目安 約1万円</span></h3><p>ストロボをカメラから離して発光させる送信機。<b>カメラ側に付ける機材なので、必ず自分のカメラ用（記号一致）</b>を選びます。ストロボ本体は、トリガーと同じシステムなら後から灯数を増やせます。</p></div>
+<div class="shoot-basic"><h3>ポータブルストロボ — Godox AD200Pro II<span class="gear-price">目安 約6万円</span></h3><p>屋外でも太陽に勝てる光量のステップアップ機。<b>本体はメーカー不問</b>で、カメラとの接続はトリガー側で合わせます。将来ボディを買い替えても、トリガーを買い替えるだけで使い続けられるのが利点です。</p></div>
+<div class="shoot-basic"><h3>スタンドと修飾具<span class="gear-price">目安 約5,000円〜</span></h3><p>オフカメラ発光にはライトスタンド（約3,000〜6,000円）と、光を柔らかくする透過アンブレラ（約2,000円）／ソフトボックス（約8,000円〜）が要ります。こちらは<b>メーカー不問</b>なので、カメラを替えてもそのまま使えます。詳しいラインナップと予算別の組み合わせは <a href="#gearSec">ライティング機材のおすすめ</a> にまとめました。</p></div>
+</div>
+<h3 class="gear-h">ストロボの使い方 — 基本の流れ</h3>
+<div class="shoot-basics">
+<div class="shoot-basic"><h3>STEP 1｜付けて、まず TTL で撮る</h3><p>ストロボをホットシューに差し込んでロックし、電源を入れます。最初は <b>TTL（自動調光）</b> のまま1枚撮るのが入口です。室内ならヘッドを真上に向ける<b>天井バウンス</b>が一番簡単で、光が大きく広がって柔らかくなります（白い天井が条件。色の付いた天井はその色がかぶります）。</p></div>
+<div class="shoot-basic"><h3>STEP 2｜カメラ側の設定を固定する</h3><p>カメラは <b>Mモード／シャッター 1/200秒（同調速度以内）／絞り F5.6〜F8／ISO 100</b> が出発点。ホワイトバランスは「フラッシュ」または太陽光で固定すると色が安定します。この設定だと部屋の照明の影響がほぼ消え、被写体の明るさはストロボだけで決まります。</p></div>
+<div class="shoot-basic"><h3>STEP 3｜明るさは「発光補正」と「発光量」で調整</h3><p>TTL で暗い／明るすぎるときは、露出補正ではなく<b>ストロボ側の発光補正（FEC）を ±</b> 動かします。据えて撮る場面では<b>マニュアル発光に切り替え、1/16 から 1/8 → 1/4 と倍々に</b>上げていくと再現性が出ます。影が潰れる場合は、2灯目より先に白いレフ板や白壁で光を返してください。</p></div>
+<div class="shoot-basic"><h3>STEP 4｜離して使う（オフカメラ発光）</h3><p>トリガーをカメラに付け、ストロボをスタンドに載せて<b>被写体の斜め45°・少し上</b>へ。ソフトボックスは被写体に近いほど柔らかくなります（1〜1.5m 目安）。ここでの鉄則は、<b>被写体の明るさは発光量、背景の明るさはシャッター速度</b>で別々に調整すること。シャッターを落とすほど背景（環境光）だけが明るくなります。</p></div>
+</div>
+<div class="light-note">
+<div class="ln-title">場面別の設定 早見（ストロボ）</div>
+<table>
+<tr><td>室内・天井バウンス</td><td>TTL＋発光補正 ±0 から。カメラは 1/200秒・F5.6・ISO100〜400。天井が高い／暗い色のときは ISO を上げるか、ヘッドを少し被写体側へ傾けます。</td></tr>
+<tr><td>屋外・日中シンクロ</td><td><b>HSS をオン</b>にして絞りを開け、逆光で影になる顔をストロボで起こします。HSS は光量が落ちるので、ストロボは被写体の近くに。日陰では HSS なしでも同調速度内で足りることが多いです。</td></tr>
+<tr><td>オフカメラ1灯（据え置き）</td><td>マニュアル発光 1/16 開始／1/200秒・F8・ISO100。暗ければ発光量を倍に、背景だけ変えたいときはシャッター速度だけを動かします。実践手順は撮影設定ガイドの <a href="#shootSec" data-goto-shoot="light-strobe">ストロボ1灯入門</a> にまとめました。</td></tr>
+<tr><td>夜景＋人物（スローシンクロ）</td><td>シャッターを <b>1/30〜1/8秒</b> まで落として夜景を写し込み、人物はストロボの瞬光で止めます。<b>後幕シンクロ</b>にすると光の軌跡が自然になります。仕上げはプリセット「ライティング・夜ストロボ（スローシンクロ）」が対応します。</td></tr>
+</table>
+</div>
+<p style="margin:12px 2px 0;font-size:13px;color:var(--ink2)">光を作る機材の詳しいラインナップは、検索のカテゴリ「ライティング」でプリセットとセット表示される <a href="#gearSec">ライティング機材のおすすめ</a> にまとめました。撮り方はホームの <a href="#shootSec">撮影設定ガイド</a>、撮った後の仕上げは <a href="#searchControls" data-goto-view="search">プリセット検索</a> からどうぞ。</p>
+</section>
+
+<section class="shoot-sec" id="shootSec">
+<div class="shoot-sec-head">
+<h2>撮影設定ガイド — その写真を撮るための参考</h2>
+<p>プリセットは「撮れた写真をどう仕上げるか」、こちらは「その写真をそもそもどう撮るか」です。気になるシーンを開くと、モード・シャッター速度・絞り・ISO・ホワイトバランス・フォーカス・レンズの目安と、現場での手順、失敗しやすいポイントがまとまっています。数値はフルサイズ換算・RAW撮影前提の出発点です。明るさが合わないときは、まずシャッター速度かISOを1段ずつ動かしてください。星空は最初の3件、明暗（光と影）の使い方は末尾の4件と上の「<a href="#lightSec">明暗を活かした撮影</a>」にまとめました。</p>
+</div>
+<div class="shoot-basics">
+<div class="shoot-basic"><h3>まず共通の前提</h3><p>記録は <b>RAW</b>、ホワイトバランスは後から直せるので現場では目安でOK。夜の撮影ほど手ブレ補正は三脚使用時にオフ、AFが迷う暗さではマニュアルフォーカスに切り替えるのが基本です。</p></div>
+<div class="shoot-basic"><h3>三脚が要る／要らない</h3><p>カードの「三脚必須」「三脚推奨」「手持ちOK」が目印です。シャッターが1/60秒より遅くなるシーンは、基本的に三脚か、壁・柵に固定して撮ります。</p></div>
+<div class="shoot-basic"><h3>スマホで撮る場合</h3><p>星空・花火・夜景は「夜景／ナイトモード」で三脚固定が近道です。露出を自分で決めたい場合は、シャッター速度とISOを固定できるマニュアル撮影アプリで、ガイドの数値をそのまま出発点にしてください。</p></div>
+<div class="shoot-basic"><h3>撮った後はプリセットへ</h3><p>各ガイドの最後に「仕上げにおすすめのプリセット」を付けました。撮影ガイドで撮って、そのプリセットで仕上げる、までが1セットです。</p></div>
+</div>
+<div class="star-note"><b>星空撮影の早見 — 500ルール：</b> <span class="formula">星が点で写る限界の秒数 ≒ 500 ÷ 焦点距離（mm・フルサイズ換算）</span><br>例：24mm → 約20秒／35mm → 約14秒／50mm → 約10秒。これより長く開けると星が線になります（それを活かすのが「星の軌跡」です）。APS-Cは焦点距離を1.5倍して計算してください。月明かりがある夜はISOを1段下げ、街明かりに近い場所では空がオレンジにかぶるので、ホワイトバランスは 3800〜4200K が出発点です。</div>
+<div class="shoot-grid" id="shootGrid"></div>
+<div class="shoot-detail" id="shootDetail" hidden aria-live="polite">
+<div class="detail-card" id="shootCard"></div>
+</div>
+</section>
+
+<section class="mask-sec" id="maskSec">
+<div class="mask-sec-head">
+<h2>マスク応用ガイド</h2>
+<p>プリセットは写真全体にかけるもの。マスクは「空だけ」「顔だけ」「紅葉だけ」といった部分にだけ効かせる仕上げの道具です。全体のプリセットを決めてから、気になる部分に下のレシピを重ねるのが基本の順番です。各レシピに、Lightroom のマスクパネルでそのまま使える作成手順とスライダー数値を載せています。カードの赤い部分が、マスクが効く範囲のイメージです。</p>
+</div>
+<div class="mask-basics">
+<div class="mask-basic"><h3>作り方の基本</h3><p>現像パネル上部の「マスク」→「新規マスクを作成」。AI の「被写体を選択」「空を選択」「人物」はワンクリックで範囲が決まり、手作業は「ブラシ」「線形／円形グラデーション」が担います。</p></div>
+<div class="mask-basic"><h3>絞り込みと反転</h3><p>マスク名の「…」から「マスクと交差／減算」で範囲を絞れます。例：被写体を選択 → カラー範囲で減算すると服だけ、空を選択 → 反転すると空以外すべて、といった切り分けができます。</p></div>
+<div class="mask-basic"><h3>境界は「ぼかし」で馴染ませる</h3><p>境目がパキッと見えたらマスクの「ぼかし（フェザー）」を上げるのが先決。グラデーション系は 50〜100、ブラシは自動マスクを切ってぼかし 40 前後が目安です。</p></div>
+<div class="mask-basic"><h3>効きすぎたら「量」</h3><p>各マスクには全体の「量（Amount）」があります。数値を決め打ちするより、少し強めに作って量を 70〜85 に落とす方が、写真ごとに調整しやすく破綻しません。</p></div>
+</div>
+<div class="mask-grid" id="maskGrid"></div>
+<div class="mask-detail" id="maskDetail" hidden aria-live="polite">
+<div class="detail-card" id="maskCard"></div>
+</div>
+</section>
+
+<section class="tech-sec" id="techniqueSec" aria-labelledby="techniqueTitle">
+<div class="tech-sec-head">
+<h2 id="techniqueTitle">撮り方 — 立ち位置・ピント・フィルター</h2>
+<p>シャッター速度やISOの数値は、ホームの「撮影設定ガイド」にまとめてあります。こちらは現場で実際にやることです。<b>どこに立つか、画面のどこに被写体を置くか、AFをどのモード・どのエリアにして、被写体のどこにピントを置くか</b>を、ファインダーの図（緑の枠＝ピントを合わせる場所）でシーンごとに見られます。シーンの後には、反射・シャッター速度・光のにじみを撮る前に決める<b>フィルターの使い方</b>もまとめています。</p>
+<nav class="tech-jump" aria-label="撮り方タブの目次">
+<a href="#techScenes"><b>シーン別の撮り方</b><span>全14シーン・立ち位置とピント</span></a>
+<a href="#filterSec"><b>フィルターの使い方</b><span>CPL・ND・ミスト系など15枚</span></a>
+</nav>
+</div>
+<div class="tech-basics">
+<h3><span class="tech-af-dot" aria-hidden="true"></span>まず、ピントの基本は3つだけ</h3>
+<div class="tech-basics-grid">
+<div class="tech-basic"><h4>① 止まっているか、動くか</h4><p>止まっている被写体は <b>AF-S</b>（一度合わせて固定）、動く被写体は <b>AF-C</b>（合わせ続ける）。暗すぎてAFが迷う星空や花火は <b>MFで固定</b>します。迷ったら「動くならAF-C」です。</p></div>
+<div class="tech-basic"><h4>② 測距点は自分で動かす</h4><p>真ん中で合わせてから構図をずらすと、距離が変わってピントもずれます。先に構図を決め、<b>ジョイスティックやタッチで測距点を被写体の上へ</b>動かすのが今の基本です。</p></div>
+<div class="tech-basic"><h4>③ 認識AFは「補助」として使う</h4><p>瞳・人物・動物・乗り物の認識は便利ですが、別人や背景を掴むこともあります。<b>枠がどこに出ているかを見て</b>、違ったら測距点やゾーンを狭めて狙いを教え直します。</p></div>
+</div>
+<p class="tech-terms"><b>メーカーで名前が違います：</b>キヤノンは AF-S＝ワンショットAF／AF-C＝AIサーボAF、OM SYSTEM は S-AF／C-AF、パナソニックは AFS／AFC と表示されます。中身は同じ「一度合わせる／合わせ続ける」です。エリアの名前（ゾーン・ワイド・トラッキング等）も機種で違うので、このガイドでは「小さめのゾーン」「1点」のように大きさで書いています。</p>
+</div>
+<h3 class="tech-picker-h" id="techScenes">シーンを選ぶ（全14シーン）</h3>
+<p class="tech-picker-lead">車の流し撮りから星空、料理、野鳥まで。タップすると、そのシーンのファインダー図と手順が下に表示されます。</p>
+<div class="tech-picker" id="techPicker" role="group" aria-label="撮り方を見るシーンを選ぶ"></div>
+<div class="tech-detail" id="techDetail" aria-live="polite"></div>
+
 <div class="filter-guide" id="filterSec">
 <h3 class="gear-h filter-title">フィルターの使い方 — 光を、撮る前に変える</h3>
 <p class="filter-lead">レンズフィルターは、現像では取り戻しにくい<b>反射・シャッター速度・光のにじみ</b>を撮影時に決める機材です。ここでは基本の5種、種類の違いがややこしい<b>ミスト／ディフュージョン系7系統</b>、特殊効果と夜の3種を、効果・ベストな場面・基本・応用・向かない場面まで分けてまとめました。気になるカードだけ開いてください。</p>
@@ -1937,94 +2037,6 @@ timer=setTimeout(cleanup, 3200);
 </div>
 </div>
 </div>
-
-<h3 class="gear-h" id="strobeSec">ストロボ・ライティング機材 — カメラに合わせて選ぶ</h3>
-<p style="margin:0 2px 14px;font-size:14px;line-height:1.75">ストロボはレンズと同じく、<b>カメラメーカーごとに「ホットシューの接点と TTL（自動調光）の規格」が違います</b>。同じ Godox のストロボでもソニー用／キヤノン用…と対応モデルが分かれていて、違うメーカー用では TTL が効かない（機種によっては発光自体しない）ため、<b>ストロボは「カメラを決めてから、そのメーカー対応品を選ぶ」のが鉄則</b>です。だからこそ、機材情報はカメラ選びとセットでここにまとめました。逆に、発光量を自分で固定するマニュアル発光だけならメーカーを問わない機種も多く、トリガー側だけを自分のカメラ用にすれば大きなストロボ（AD200Pro II など）はメーカー共通で使えます。</p>
-<div class="shoot-basics">
-<div class="shoot-basic"><h3>① 対応メーカーは「型番の記号」で見分ける</h3><p>Godox の場合、型番の末尾記号が対応メーカーです。<b>S＝ソニー／C＝キヤノン／N＝ニコン／F＝富士フイルム／O＝パナソニック・OM SYSTEM／P＝ペンタックス</b>。ワイヤレストリガー（X3 など）も同じ記号で揃えます。Profoto など他社製も考え方は同じで、必ず「自分のカメラ用」モデルを選んでください。</p></div>
-<div class="shoot-basic"><h3>② TTL は対応メーカー同士でないと使えない</h3><p>TTL はカメラとストロボが通信して発光量を自動で決める仕組みで、<b>カメラとストロボ（とトリガー）のシステムが揃って初めて働きます</b>。純正ストロボ（ソニー HVL-F60RM2／キヤノン EL-5／ニコン SB-5000／富士フイルム EF-X500 など）は TTL の安定感と将来のボディとの互換性が強みで、価格は約6〜7万円が目安です。</p></div>
-<div class="shoot-basic"><h3>③ 同調速度と HSS（ハイスピードシンクロ）</h3><p>ストロボが全画面に当たるシャッター速度には上限があり、多くの機種で <b>1/200〜1/250秒</b> が同調速度です。これより速く切ると画面の一部が黒くなります。日中の屋外で絞りを開けて撮りたいときは <b>HSS 対応</b>のストロボとトリガーが必要です（光量は落ちるので被写体に近づけて使います）。なお富士フイルム X100系やライカ Q のような<b>レンズシャッター機は全速同調できる</b>ので、日中シンクロが得意です。</p></div>
-<div class="shoot-basic"><h3>④ 一眼レフでも現行ストロボが使える</h3><p>ホットシューの基本規格は EF／F マウント時代から共通で、<b>現行の TTL ストロボは一眼レフでもそのまま使えます</b>。キヤノンなら 600EX II-RT、ニコンなら SB-700／SB-5000 といった純正ストロボの中古も豊富で安く、レフ機の「中古で安く揃える」強みはストロボでも生きています。ペンタックスは P-TTL 対応の純正（AF540FGZ II など）か、Godox のペンタックス用（末尾 P）を選んでください。</p></div>
-</div>
-<h3 class="gear-h">カメラとセットで揃えるストロボ機材</h3>
-<div class="shoot-basics">
-<div class="shoot-basic"><h3>クリップオンストロボ — Godox TT685II（各社用）<span class="gear-price">目安 約1.6万円</span></h3><p>入門の本命です。買うときに<b>自分のカメラの記号のモデル</b>を選ぶことだけが注意点。カメラに直付けしても、トリガーで離しても使えます。連写が多いならリチウム電池式の <b>V860III（約2.6万円）</b>、丸ヘッドで光が均一な <b>V1（約3.3万円）</b>が上の選択肢です。</p></div>
-<div class="shoot-basic"><h3>ワイヤレストリガー — Godox X3（各社用）<span class="gear-price">目安 約1万円</span></h3><p>ストロボをカメラから離して発光させる送信機。<b>カメラ側に付ける機材なので、必ず自分のカメラ用（記号一致）</b>を選びます。ストロボ本体は、トリガーと同じシステムなら後から灯数を増やせます。</p></div>
-<div class="shoot-basic"><h3>ポータブルストロボ — Godox AD200Pro II<span class="gear-price">目安 約6万円</span></h3><p>屋外でも太陽に勝てる光量のステップアップ機。<b>本体はメーカー不問</b>で、カメラとの接続はトリガー側で合わせます。将来ボディを買い替えても、トリガーを買い替えるだけで使い続けられるのが利点です。</p></div>
-<div class="shoot-basic"><h3>スタンドと修飾具<span class="gear-price">目安 約5,000円〜</span></h3><p>オフカメラ発光にはライトスタンド（約3,000〜6,000円）と、光を柔らかくする透過アンブレラ（約2,000円）／ソフトボックス（約8,000円〜）が要ります。こちらは<b>メーカー不問</b>なので、カメラを替えてもそのまま使えます。詳しいラインナップと予算別の組み合わせは <a href="#gearSec">ライティング機材のおすすめ</a> にまとめました。</p></div>
-</div>
-<h3 class="gear-h">ストロボの使い方 — 基本の流れ</h3>
-<div class="shoot-basics">
-<div class="shoot-basic"><h3>STEP 1｜付けて、まず TTL で撮る</h3><p>ストロボをホットシューに差し込んでロックし、電源を入れます。最初は <b>TTL（自動調光）</b> のまま1枚撮るのが入口です。室内ならヘッドを真上に向ける<b>天井バウンス</b>が一番簡単で、光が大きく広がって柔らかくなります（白い天井が条件。色の付いた天井はその色がかぶります）。</p></div>
-<div class="shoot-basic"><h3>STEP 2｜カメラ側の設定を固定する</h3><p>カメラは <b>Mモード／シャッター 1/200秒（同調速度以内）／絞り F5.6〜F8／ISO 100</b> が出発点。ホワイトバランスは「フラッシュ」または太陽光で固定すると色が安定します。この設定だと部屋の照明の影響がほぼ消え、被写体の明るさはストロボだけで決まります。</p></div>
-<div class="shoot-basic"><h3>STEP 3｜明るさは「発光補正」と「発光量」で調整</h3><p>TTL で暗い／明るすぎるときは、露出補正ではなく<b>ストロボ側の発光補正（FEC）を ±</b> 動かします。据えて撮る場面では<b>マニュアル発光に切り替え、1/16 から 1/8 → 1/4 と倍々に</b>上げていくと再現性が出ます。影が潰れる場合は、2灯目より先に白いレフ板や白壁で光を返してください。</p></div>
-<div class="shoot-basic"><h3>STEP 4｜離して使う（オフカメラ発光）</h3><p>トリガーをカメラに付け、ストロボをスタンドに載せて<b>被写体の斜め45°・少し上</b>へ。ソフトボックスは被写体に近いほど柔らかくなります（1〜1.5m 目安）。ここでの鉄則は、<b>被写体の明るさは発光量、背景の明るさはシャッター速度</b>で別々に調整すること。シャッターを落とすほど背景（環境光）だけが明るくなります。</p></div>
-</div>
-<div class="light-note">
-<div class="ln-title">場面別の設定 早見（ストロボ）</div>
-<table>
-<tr><td>室内・天井バウンス</td><td>TTL＋発光補正 ±0 から。カメラは 1/200秒・F5.6・ISO100〜400。天井が高い／暗い色のときは ISO を上げるか、ヘッドを少し被写体側へ傾けます。</td></tr>
-<tr><td>屋外・日中シンクロ</td><td><b>HSS をオン</b>にして絞りを開け、逆光で影になる顔をストロボで起こします。HSS は光量が落ちるので、ストロボは被写体の近くに。日陰では HSS なしでも同調速度内で足りることが多いです。</td></tr>
-<tr><td>オフカメラ1灯（据え置き）</td><td>マニュアル発光 1/16 開始／1/200秒・F8・ISO100。暗ければ発光量を倍に、背景だけ変えたいときはシャッター速度だけを動かします。実践手順は撮影設定ガイドの <a href="#shootSec" data-goto-shoot="light-strobe">ストロボ1灯入門</a> にまとめました。</td></tr>
-<tr><td>夜景＋人物（スローシンクロ）</td><td>シャッターを <b>1/30〜1/8秒</b> まで落として夜景を写し込み、人物はストロボの瞬光で止めます。<b>後幕シンクロ</b>にすると光の軌跡が自然になります。仕上げはプリセット「ライティング・夜ストロボ（スローシンクロ）」が対応します。</td></tr>
-</table>
-</div>
-<p style="margin:12px 2px 0;font-size:13px;color:var(--ink2)">光を作る機材の詳しいラインナップは、検索のカテゴリ「ライティング」でプリセットとセット表示される <a href="#gearSec">ライティング機材のおすすめ</a> にまとめました。撮り方はホームの <a href="#shootSec">撮影設定ガイド</a>、撮った後の仕上げは <a href="#searchControls" data-goto-view="search">プリセット検索</a> からどうぞ。</p>
-</section>
-
-<section class="shoot-sec" id="shootSec">
-<div class="shoot-sec-head">
-<h2>撮影設定ガイド — その写真を撮るための参考</h2>
-<p>プリセットは「撮れた写真をどう仕上げるか」、こちらは「その写真をそもそもどう撮るか」です。気になるシーンを開くと、モード・シャッター速度・絞り・ISO・ホワイトバランス・フォーカス・レンズの目安と、現場での手順、失敗しやすいポイントがまとまっています。数値はフルサイズ換算・RAW撮影前提の出発点です。明るさが合わないときは、まずシャッター速度かISOを1段ずつ動かしてください。星空は最初の3件、明暗（光と影）の使い方は末尾の4件と上の「<a href="#lightSec">明暗を活かした撮影</a>」にまとめました。</p>
-</div>
-<div class="shoot-basics">
-<div class="shoot-basic"><h3>まず共通の前提</h3><p>記録は <b>RAW</b>、ホワイトバランスは後から直せるので現場では目安でOK。夜の撮影ほど手ブレ補正は三脚使用時にオフ、AFが迷う暗さではマニュアルフォーカスに切り替えるのが基本です。</p></div>
-<div class="shoot-basic"><h3>三脚が要る／要らない</h3><p>カードの「三脚必須」「三脚推奨」「手持ちOK」が目印です。シャッターが1/60秒より遅くなるシーンは、基本的に三脚か、壁・柵に固定して撮ります。</p></div>
-<div class="shoot-basic"><h3>スマホで撮る場合</h3><p>星空・花火・夜景は「夜景／ナイトモード」で三脚固定が近道です。露出を自分で決めたい場合は、シャッター速度とISOを固定できるマニュアル撮影アプリで、ガイドの数値をそのまま出発点にしてください。</p></div>
-<div class="shoot-basic"><h3>撮った後はプリセットへ</h3><p>各ガイドの最後に「仕上げにおすすめのプリセット」を付けました。撮影ガイドで撮って、そのプリセットで仕上げる、までが1セットです。</p></div>
-</div>
-<div class="star-note"><b>星空撮影の早見 — 500ルール：</b> <span class="formula">星が点で写る限界の秒数 ≒ 500 ÷ 焦点距離（mm・フルサイズ換算）</span><br>例：24mm → 約20秒／35mm → 約14秒／50mm → 約10秒。これより長く開けると星が線になります（それを活かすのが「星の軌跡」です）。APS-Cは焦点距離を1.5倍して計算してください。月明かりがある夜はISOを1段下げ、街明かりに近い場所では空がオレンジにかぶるので、ホワイトバランスは 3800〜4200K が出発点です。</div>
-<div class="shoot-grid" id="shootGrid"></div>
-<div class="shoot-detail" id="shootDetail" hidden aria-live="polite">
-<div class="detail-card" id="shootCard"></div>
-</div>
-</section>
-
-<section class="mask-sec" id="maskSec">
-<div class="mask-sec-head">
-<h2>マスク応用ガイド</h2>
-<p>プリセットは写真全体にかけるもの。マスクは「空だけ」「顔だけ」「紅葉だけ」といった部分にだけ効かせる仕上げの道具です。全体のプリセットを決めてから、気になる部分に下のレシピを重ねるのが基本の順番です。各レシピに、Lightroom のマスクパネルでそのまま使える作成手順とスライダー数値を載せています。カードの赤い部分が、マスクが効く範囲のイメージです。</p>
-</div>
-<div class="mask-basics">
-<div class="mask-basic"><h3>作り方の基本</h3><p>現像パネル上部の「マスク」→「新規マスクを作成」。AI の「被写体を選択」「空を選択」「人物」はワンクリックで範囲が決まり、手作業は「ブラシ」「線形／円形グラデーション」が担います。</p></div>
-<div class="mask-basic"><h3>絞り込みと反転</h3><p>マスク名の「…」から「マスクと交差／減算」で範囲を絞れます。例：被写体を選択 → カラー範囲で減算すると服だけ、空を選択 → 反転すると空以外すべて、といった切り分けができます。</p></div>
-<div class="mask-basic"><h3>境界は「ぼかし」で馴染ませる</h3><p>境目がパキッと見えたらマスクの「ぼかし（フェザー）」を上げるのが先決。グラデーション系は 50〜100、ブラシは自動マスクを切ってぼかし 40 前後が目安です。</p></div>
-<div class="mask-basic"><h3>効きすぎたら「量」</h3><p>各マスクには全体の「量（Amount）」があります。数値を決め打ちするより、少し強めに作って量を 70〜85 に落とす方が、写真ごとに調整しやすく破綻しません。</p></div>
-</div>
-<div class="mask-grid" id="maskGrid"></div>
-<div class="mask-detail" id="maskDetail" hidden aria-live="polite">
-<div class="detail-card" id="maskCard"></div>
-</div>
-</section>
-
-<section class="tech-sec" id="techniqueSec" aria-labelledby="techniqueTitle">
-<div class="tech-sec-head">
-<h2 id="techniqueTitle">撮り方 — シーン別の立ち位置とピント</h2>
-<p>シャッター速度やISOの数値は、ホームの「撮影設定ガイド」にまとめてあります。こちらは現場で実際にやることです。<b>どこに立つか、画面のどこに被写体を置くか、AFをどのモード・どのエリアにして、被写体のどこにピントを置くか</b>を、ファインダーの図（緑の枠＝ピントを合わせる場所）でシーンごとに見られます。撮りたいシーンを選んでください。</p>
-</div>
-<div class="tech-basics">
-<h3><span class="tech-af-dot" aria-hidden="true"></span>まず、ピントの基本は3つだけ</h3>
-<div class="tech-basics-grid">
-<div class="tech-basic"><h4>① 止まっているか、動くか</h4><p>止まっている被写体は <b>AF-S</b>（一度合わせて固定）、動く被写体は <b>AF-C</b>（合わせ続ける）。暗すぎてAFが迷う星空や花火は <b>MFで固定</b>します。迷ったら「動くならAF-C」です。</p></div>
-<div class="tech-basic"><h4>② 測距点は自分で動かす</h4><p>真ん中で合わせてから構図をずらすと、距離が変わってピントもずれます。先に構図を決め、<b>ジョイスティックやタッチで測距点を被写体の上へ</b>動かすのが今の基本です。</p></div>
-<div class="tech-basic"><h4>③ 認識AFは「補助」として使う</h4><p>瞳・人物・動物・乗り物の認識は便利ですが、別人や背景を掴むこともあります。<b>枠がどこに出ているかを見て</b>、違ったら測距点やゾーンを狭めて狙いを教え直します。</p></div>
-</div>
-<p class="tech-terms"><b>メーカーで名前が違います：</b>キヤノンは AF-S＝ワンショットAF／AF-C＝AIサーボAF、OM SYSTEM は S-AF／C-AF、パナソニックは AFS／AFC と表示されます。中身は同じ「一度合わせる／合わせ続ける」です。エリアの名前（ゾーン・ワイド・トラッキング等）も機種で違うので、このガイドでは「小さめのゾーン」「1点」のように大きさで書いています。</p>
-</div>
-<h3 class="tech-picker-h">シーンを選ぶ（全14シーン）</h3>
-<p class="tech-picker-lead">車の流し撮りから星空、料理、野鳥まで。タップすると、そのシーンのファインダー図と手順が下に表示されます。</p>
-<div class="tech-picker" id="techPicker" role="group" aria-label="撮り方を見るシーンを選ぶ"></div>
-<div class="tech-detail" id="techDetail" aria-live="polite"></div>
 </section>
 
 <section class="pf-sec" id="portfolioSec" aria-labelledby="portfolioTitle">
@@ -6840,10 +6852,10 @@ if(a){
 var hash=a.getAttribute("href");
 if(hash==="#starSched"){ ev.preventDefault(); setView("schedule", false); scrollToId("starSched"); return; }
 if(hash==="#newsSec"){ ev.preventDefault(); setView("news", false); scrollToId("newsSec"); return; }
-if(hash==="#cameraSec" || hash==="#filterSec" || hash==="#strobeSec"){ ev.preventDefault(); setView("camera", false); scrollToId(hash.slice(1)); return; }
+if(hash==="#cameraSec" || hash==="#strobeSec"){ ev.preventDefault(); setView("camera", false); scrollToId(hash.slice(1)); return; }
 if(hash==="#photobookSec" || hash==="#portfolioSec"){ ev.preventDefault(); setView("portfolio", false); scrollToId("portfolioSec"); return; }
 if(hash==="#toolsSec" || hash==="#tryonSec" || hash==="#calcSec" || hash==="#calcNd"){ ev.preventDefault(); setView("tools", false); scrollToId(hash.slice(1)); return; }
-if(hash==="#techniqueSec"){ ev.preventDefault(); setView("technique", false); scrollToId("techniqueSec"); return; }
+if(hash==="#techniqueSec" || hash==="#techScenes" || hash==="#filterSec" || hash==="#filterBasic" || hash==="#filterMist" || hash==="#filterSpecial" || hash==="#filterCommon"){ ev.preventDefault(); setView("technique", false); scrollToId(hash.slice(1)); return; }
 if(hash==="#gearSec"){ ev.preventDefault(); ev.stopPropagation(); showGear(); return; }
 if(hash==="#shootSec" || hash==="#maskSec" || hash==="#lightSec"){ ev.preventDefault(); setView("home", false); scrollToId(hash.slice(1)); return; }
 if(hash==="#howtoSec" || hash==="#howtoXmp" || hash==="#howtoXmpSave" || hash==="#howtoIphone" || hash==="#howtoVisual" || hash==="#howtoBrowser"){
@@ -6858,10 +6870,10 @@ var h=location.hash;
 if(h==="#starSched") setView("schedule", false);
 else if(h==="#gearSec") showGear();
 else if(h==="#newsSec") setView("news", false);
-else if(h==="#cameraSec" || h==="#filterSec" || h==="#strobeSec") setView("camera", false);
+else if(h==="#cameraSec" || h==="#strobeSec") setView("camera", false);
 else if(h==="#photobookSec" || h==="#portfolioSec") setView("portfolio", false);
 else if(h==="#toolsSec" || h==="#tryonSec" || h==="#calcSec" || h==="#calcNd") setView("tools", false);
-else if(h==="#techniqueSec") setView("technique", false);
+else if(h==="#techniqueSec" || h==="#techScenes" || h==="#filterSec" || h==="#filterBasic" || h==="#filterMist" || h==="#filterSpecial" || h==="#filterCommon") setView("technique", false);
 else if(h==="#searchControls" || h==="#grid" || h==="#detail") setView("search", false);
 else if(h==="#howtoSec" || h==="#howtoXmp" || h==="#howtoXmpSave" || h==="#howtoIphone" || h==="#howtoVisual" || h==="#howtoBrowser") setView("howto", false);
 else setView("home", false);
@@ -8596,7 +8608,7 @@ var id=(a.getAttribute("href")||"").slice(1);
 var el=document.getElementById(id);
 if(!el) return;
 ev.preventDefault();
-if(window.__setView) window.__setView("camera", false);
+if(window.__setView) window.__setView("technique", false);
 if(el.tagName==="DETAILS") el.open=true;
 setTimeout(function(){ el.scrollIntoView({behavior:"smooth", block:"start"}); }, 60);
 });
