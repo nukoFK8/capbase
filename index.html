@@ -13,6 +13,24 @@
 <meta name="apple-mobile-web-app-title" content="CAPBASE" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black" />
 <title>CAPBASE — Lightroomプリセット集＆各社カメラ・機材</title>
+<script>
+/* 画像の読み込み：小さく表示する場所（一覧カード・タイル・ガイド）は軽量サムネイル
+   （カード表示と同じ4:3・最大800×600のWebP、細部が多く重くなる写真だけ700×525まで）を使い、
+   元の鮮明な写真はプリセット詳細のBefore/Afterやファインダー図など、大きく開いたときだけ読む。
+   サムネイルURLはファイル名から組み立てず、各データの thumb フィールドと静的HTMLに
+   文字列リテラルで明示してある。単一HTML書き出しや外部ファイル化でファイル名が変わっても、
+   元画像・サムネイル・プレースホルダ色（tone）の対応が崩れないようにするため。
+   同じ写真はどこでも同じサムネイルなので、キャッシュが効いて読み直しにならない。
+   tone は各写真の平均色で、読み込み前の背景色に使う（枠の縦横比はCSSで固定済み）。 */
+/* サムネイルが取れなかったときだけ、元の写真に差し替えて欠けを防ぐ */
+document.addEventListener("error",function(e){
+var t=e.target;
+if(t && t.tagName==="IMG"){
+var f=t.getAttribute("data-full");
+if(f && t.getAttribute("src")!==f){ t.removeAttribute("data-full"); t.src=f; }
+}
+},true);
+</script>
 <style id="capOpeningStyle">
 /* ---------- オープニング（動画ファイルなし・CSS/SVGのみ） ---------- */
 html{background:#141518}
@@ -1209,7 +1227,7 @@ timer=setTimeout(cleanup, 3200);
 <div class="vg-card">
 <div class="vg-card-head"><span class="vg-step">STEP 1</span><b>このページで保存する</b></div>
 <div class="mock" role="img" aria-label="図1：プリセット詳細で「XMPを保存／共有」を押し、共有シートで「ファイルに保存」を選ぶイメージ">
-<span class="mock-title"><img src="assets/img-7f9c5f3e39e631db.jpg" alt="">プリセット詳細（例：カー・メタリック）</span>
+<span class="mock-title"><img src="assets/img-4e75cabf83f0a7b2.webp" data-full="assets/img-7f9c5f3e39e631db.jpg" alt="" loading="lazy" decoding="async">プリセット詳細（例：カー・メタリック）</span>
 <span class="mock-btn primary">XMPを保存／共有<span class="mock-sub">iPhone版はこれが確実（解凍いらず）</span></span>
 <span class="mock-btn">ZIPを保存／共有<span class="mock-sub">パソコン版はこちらでもOK</span></span>
 <span class="mock-share">共有シート → 「ファイルに保存」をタップ</span>
@@ -1230,7 +1248,7 @@ timer=setTimeout(cleanup, 3200);
 <div class="vg-card">
 <div class="vg-card-head"><span class="vg-step">STEP 3</span><b>Lightroomで読み込む</b></div>
 <div class="mock-lr" role="img" aria-label="図3：Lightroomの編集画面で「プリセット」を開き、「あなた」の最上位の「…」メニューから「プリセットを読み込む」を選ぶイメージ">
-<span class="lr-photo"><img src="assets/img-7f9c5f3e39e631db.jpg" alt=""></span>
+<span class="lr-photo" style="background:#919295"><img src="assets/img-4e75cabf83f0a7b2.webp" data-full="assets/img-7f9c5f3e39e631db.jpg" alt="" loading="lazy" decoding="async"></span>
 <span class="lr-toolbar"><span>編集</span><span class="on">プリセット</span><span>マスク</span><span>切り抜き</span></span>
 <span class="lr-panel"><span class="lr-cat">カテゴリ：あなた（最上位）　右上「…」を開く</span><span class="lr-row hl"><span>プリセットを読み込む</span><span>← これをタップ</span></span><span class="lr-row dim"><span>プリセットを作成</span><span></span></span><span class="lr-row dim"><span>プリセットを管理</span><span></span></span></span>
 </div>
@@ -1411,9 +1429,9 @@ timer=setTimeout(cleanup, 3200);
 <div class="shoot-basic"><h3>④ 守るのは白飛び、攻めるのは黒つぶれ</h3><p>明暗差が大きい場面では両方を救えません。<b>白飛び（ハイライトの階調消失）は現像でも戻りません</b>が、黒つぶれ気味の影は RAW ならかなり戻せます。迷ったら明るい側に露出を合わせ、影は後で起こすのが安全です。ヒストグラムの右端が壁に張り付いていないか、ハイライト警告（ゼブラ）で確認してください。</p></div>
 </div>
 <div class="light-examples">
-<figure class="light-example"><span class="lex-thumb"><img src="assets/img-3c1ed9053bc20523.jpg" alt="窓からの横光を受けるポートレート" loading="lazy" decoding="async"></span><figcaption><b>サイド光 — 立体感と質感</b><span>窓からの横光で顔の片側に影が落ち、輪郭と質感が出た例。光源に近い側が明るく、遠い側が静かに沈みます。</span></figcaption></figure>
-<figure class="light-example"><span class="lex-thumb"><img src="assets/img-af54a030d0a2148c.jpg" alt="夕方の逆光の街角" loading="lazy" decoding="async"></span><figcaption><b>逆光 — 輪郭とシルエット</b><span>夕方の逆光。明るい空に露出を合わせるほど被写体は影に沈み、形と輪郭だけが残ります。</span></figcaption></figure>
-<figure class="light-example"><span class="lex-thumb"><img src="assets/img-b9578b631525b956.jpg" alt="森に差す木漏れ日" loading="lazy" decoding="async"></span><figcaption><b>スポット光 — 光る場所だけが主役</b><span>木漏れ日のように光が当たる範囲が狭い場面では、周りを落とすほど光の部分が際立ちます。</span></figcaption></figure>
+<figure class="light-example"><span class="lex-thumb" style="background:#3a241b"><img src="assets/img-1564e4ec344817ae.webp" data-full="assets/img-3c1ed9053bc20523.jpg" alt="窓からの横光を受けるポートレート" loading="lazy" decoding="async"></span><figcaption><b>サイド光 — 立体感と質感</b><span>窓からの横光で顔の片側に影が落ち、輪郭と質感が出た例。光源に近い側が明るく、遠い側が静かに沈みます。</span></figcaption></figure>
+<figure class="light-example"><span class="lex-thumb" style="background:#433024"><img src="assets/img-c6f134554eed2835.webp" data-full="assets/img-af54a030d0a2148c.jpg" alt="夕方の逆光の街角" loading="lazy" decoding="async"></span><figcaption><b>逆光 — 輪郭とシルエット</b><span>夕方の逆光。明るい空に露出を合わせるほど被写体は影に沈み、形と輪郭だけが残ります。</span></figcaption></figure>
+<figure class="light-example"><span class="lex-thumb" style="background:#41492b"><img src="assets/img-093cab4ff2dbdfe5.webp" data-full="assets/img-b9578b631525b956.jpg" alt="森に差す木漏れ日" loading="lazy" decoding="async"></span><figcaption><b>スポット光 — 光る場所だけが主役</b><span>木漏れ日のように光が当たる範囲が狭い場面では、周りを落とすほど光の部分が際立ちます。</span></figcaption></figure>
 </div>
 <div class="light-note">
 <div class="ln-title">明暗の早見 — 露出補正と測光の目安</div>
@@ -1426,10 +1444,10 @@ timer=setTimeout(cleanup, 3200);
 </table>
 </div>
 <div class="light-cards">
-<button class="card" type="button" data-goto-shoot="light-direction" aria-label="明暗・光の向きで立体感を作る の撮影設定を開く"><span class="thumb"><img src="assets/img-3c1ed9053bc20523.jpg" alt="窓からの横光を受ける人物" loading="lazy" decoding="async"><span class="cat">明暗</span><span class="after-badge">手持ちOK</span></span><span class="body"><h3>明暗・光の向きで立体感を作る（サイド光／斜光）</h3><p>同じ被写体でも、光が横から当たるだけで立体感と質感が出ます。順光・斜光・逆光・サイド光の違いと、立ち位置の変え方をまとめた明暗の基本です。</p><span class="shoot-key"><span>スポット／評価測光</span><span>露出補正 −0.3〜−1.0</span><span>サイド光</span><span class="tripod">手持ちOK</span></span><span class="open">撮影設定と手順をすべて見る →</span></span></button>
-<button class="card" type="button" data-goto-shoot="light-silhouette" aria-label="明暗・逆光シルエットとローキー の撮影設定を開く"><span class="thumb"><img src="assets/img-af54a030d0a2148c.jpg" alt="夕方の逆光に立つ被写体のシルエット" loading="lazy" decoding="async"><span class="cat">明暗</span><span class="after-badge">手持ちOK</span></span><span class="body"><h3>明暗・逆光シルエットとローキー（影を主役に）</h3><p>明るい背景に露出を合わせて被写体を影に落とすシルエットと、画面の大半を暗部に沈めるローキーの撮り方。夕景・窓辺・ステージで使えます。</p><span class="shoot-key"><span>露出補正 −1.0〜−2.0</span><span>ハイライト重点測光</span><span>影を主役に</span><span class="tripod">手持ちOK</span></span><span class="open">撮影設定と手順をすべて見る →</span></span></button>
-<button class="card" type="button" data-goto-shoot="light-highkey" aria-label="明暗・ハイキーと窓光 の撮影設定を開く"><span class="thumb"><img src="assets/img-4daad3e55211fd10.jpg" alt="窓光で明るい室内" loading="lazy" decoding="async"><span class="cat">明暗</span><span class="after-badge">手持ちOK</span></span><span class="body"><h3>明暗・ハイキーと窓光（明るく、柔らかく）</h3><p>影を薄く、画面全体を明るいトーンでまとめるハイキーと、大きな窓を光源にする柔らかい窓光。人物・子ども・料理・室内で清潔感と柔らかさを出します。</p><span class="shoot-key"><span>露出補正 +0.7〜+1.3</span><span>窓際の柔らかい光</span><span>白飛びは少しだけ</span><span class="tripod">手持ちOK</span></span><span class="open">撮影設定と手順をすべて見る →</span></span></button>
-<button class="card" type="button" data-goto-shoot="light-spot" aria-label="明暗・スポット光と木漏れ日 の撮影設定を開く"><span class="thumb"><img src="assets/img-b9578b631525b956.jpg" alt="森に差す木漏れ日" loading="lazy" decoding="async"><span class="cat">明暗</span><span class="after-badge">手持ちOK</span></span><span class="body"><h3>明暗・スポット光と木漏れ日（光が当たる場所だけを撮る）</h3><p>森の木漏れ日、舞台のスポット、ビルの谷間の一筋の光など、「光が当たっている場所だけ」を主役にする撮り方。周りを落とすほど光が際立ちます。</p><span class="shoot-key"><span>スポット測光</span><span>露出補正 −0.7〜−1.7</span><span>光の場所で測る</span><span class="tripod">手持ちOK</span></span><span class="open">撮影設定と手順をすべて見る →</span></span></button>
+<button class="card" type="button" data-goto-shoot="light-direction" aria-label="明暗・光の向きで立体感を作る の撮影設定を開く"><span class="thumb" style="background:#3a241b"><img src="assets/img-27a50eeece55b668.webp" data-full="assets/img-3c1ed9053bc20523.jpg" width="800" height="600" alt="窓からの横光を受ける人物" loading="lazy" decoding="async"><span class="cat">明暗</span><span class="after-badge">手持ちOK</span></span><span class="body"><h3>明暗・光の向きで立体感を作る（サイド光／斜光）</h3><p>同じ被写体でも、光が横から当たるだけで立体感と質感が出ます。順光・斜光・逆光・サイド光の違いと、立ち位置の変え方をまとめた明暗の基本です。</p><span class="shoot-key"><span>スポット／評価測光</span><span>露出補正 −0.3〜−1.0</span><span>サイド光</span><span class="tripod">手持ちOK</span></span><span class="open">撮影設定と手順をすべて見る →</span></span></button>
+<button class="card" type="button" data-goto-shoot="light-silhouette" aria-label="明暗・逆光シルエットとローキー の撮影設定を開く"><span class="thumb" style="background:#433024"><img src="assets/img-c6f134554eed2835.webp" data-full="assets/img-af54a030d0a2148c.jpg" width="800" height="600" alt="夕方の逆光に立つ被写体のシルエット" loading="lazy" decoding="async"><span class="cat">明暗</span><span class="after-badge">手持ちOK</span></span><span class="body"><h3>明暗・逆光シルエットとローキー（影を主役に）</h3><p>明るい背景に露出を合わせて被写体を影に落とすシルエットと、画面の大半を暗部に沈めるローキーの撮り方。夕景・窓辺・ステージで使えます。</p><span class="shoot-key"><span>露出補正 −1.0〜−2.0</span><span>ハイライト重点測光</span><span>影を主役に</span><span class="tripod">手持ちOK</span></span><span class="open">撮影設定と手順をすべて見る →</span></span></button>
+<button class="card" type="button" data-goto-shoot="light-highkey" aria-label="明暗・ハイキーと窓光 の撮影設定を開く"><span class="thumb" style="background:#b2a292"><img src="assets/img-d6c4c1dbfe449f1c.webp" data-full="assets/img-4daad3e55211fd10.jpg" width="800" height="600" alt="窓光で明るい室内" loading="lazy" decoding="async"><span class="cat">明暗</span><span class="after-badge">手持ちOK</span></span><span class="body"><h3>明暗・ハイキーと窓光（明るく、柔らかく）</h3><p>影を薄く、画面全体を明るいトーンでまとめるハイキーと、大きな窓を光源にする柔らかい窓光。人物・子ども・料理・室内で清潔感と柔らかさを出します。</p><span class="shoot-key"><span>露出補正 +0.7〜+1.3</span><span>窓際の柔らかい光</span><span>白飛びは少しだけ</span><span class="tripod">手持ちOK</span></span><span class="open">撮影設定と手順をすべて見る →</span></span></button>
+<button class="card" type="button" data-goto-shoot="light-spot" aria-label="明暗・スポット光と木漏れ日 の撮影設定を開く"><span class="thumb" style="background:#41492b"><img src="assets/img-be327fe3870c8697.webp" data-full="assets/img-b9578b631525b956.jpg" width="800" height="600" alt="森に差す木漏れ日" loading="lazy" decoding="async"><span class="cat">明暗</span><span class="after-badge">手持ちOK</span></span><span class="body"><h3>明暗・スポット光と木漏れ日（光が当たる場所だけを撮る）</h3><p>森の木漏れ日、舞台のスポット、ビルの谷間の一筋の光など、「光が当たっている場所だけ」を主役にする撮り方。周りを落とすほど光が際立ちます。</p><span class="shoot-key"><span>スポット測光</span><span>露出補正 −0.7〜−1.7</span><span>光の場所で測る</span><span class="tripod">手持ちOK</span></span><span class="open">撮影設定と手順をすべて見る →</span></span></button>
 </div>
 <p style="margin:6px 2px 0;font-size:13px;color:var(--ink2)">撮った後の仕上げは、写真全体なら <b>モノクロ・ローキー／ハイキー、ノワール</b> などのプリセット、部分的な明暗の調整は <a href="#maskSec">マスク応用ガイド</a> の「空だけドラマチックに」「スポットライト＆周辺を締める」が対応します。</p>
 </section>
@@ -1777,7 +1795,7 @@ timer=setTimeout(cleanup, 3200);
 <div class="filter-list">
 
 <details class="filter-card" id="filter-protect">
-<summary><img src="assets/img-fed3a6157e73afc5.jpg" alt="屋外に停めた車（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">01 / BASIC</span><h5>保護／UV <span>プロテクター</span></h5><span class="filter-one">写りはほぼ変えず、前玉の代わりに傷・潮・指紋を受ける一枚。</span><span class="filter-tags"><i>海・砂・雨</i><i>サーキット</i><i>日常</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<summary><img src="assets/img-f8c2024ff696b505.webp" data-full="assets/img-fed3a6157e73afc5.jpg" alt="屋外に停めた車（場面イメージ）" loading="lazy" decoding="async" style="background:#8d6d36"><span class="filter-sum"><span class="filter-no">01 / BASIC</span><h5>保護／UV <span>プロテクター</span></h5><span class="filter-one">写りはほぼ変えず、前玉の代わりに傷・潮・指紋を受ける一枚。</span><span class="filter-tags"><i>海・砂・雨</i><i>サーキット</i><i>日常</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
 <div class="filter-body">
 <p class="filter-effect"><b>何が変わるか：</b>デジタルカメラではレンズとセンサー側でも紫外線が抑えられるため、UVによる色の変化は小さめです。主な役目は画作りではなく、拭き傷や飛沫から前玉を守ることです。</p>
 <div class="filter-cols">
@@ -1789,7 +1807,7 @@ timer=setTimeout(cleanup, 3200);
 </details>
 
 <details class="filter-card" id="filter-cpl">
-<summary><img src="assets/img-7f9c5f3e39e631db.jpg" alt="光を受ける車（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">02 / BASIC</span><h5>CPL <span>円偏光フィルター</span></h5><span class="filter-one">ガラス・水面・塗装の反射を選び、色の芯を濃くする。</span><span class="filter-tags"><i>車</i><i>滝・海</i><i>紅葉</i><i>水族館</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<summary><img src="assets/img-4e75cabf83f0a7b2.webp" data-full="assets/img-7f9c5f3e39e631db.jpg" alt="光を受ける車（場面イメージ）" loading="lazy" decoding="async" style="background:#919295"><span class="filter-sum"><span class="filter-no">02 / BASIC</span><h5>CPL <span>円偏光フィルター</span></h5><span class="filter-one">ガラス・水面・塗装の反射を選び、色の芯を濃くする。</span><span class="filter-tags"><i>車</i><i>滝・海</i><i>紅葉</i><i>水族館</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
 <div class="filter-body">
 <p class="filter-effect"><b>何が変わるか：</b>特定方向に偏った反射光を弱めます。車の塗装や葉のテカリが減って色が濃くなり、水中やガラスの向こうも見えやすくなります。明るさは製品により約1〜2段落ちます。</p>
 <div class="filter-cols">
@@ -1801,7 +1819,7 @@ timer=setTimeout(cleanup, 3200);
 </details>
 
 <details class="filter-card" id="filter-nd">
-<summary><img src="assets/img-6fb44f4054aa79c5.jpg" alt="森の中の滝（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">03 / BASIC</span><h5>ND（固定） <span>減光フィルター</span></h5><span class="filter-one">色をなるべく変えずに光だけ減らし、シャッター時間を伸ばす。</span><span class="filter-tags"><i>滝・海</i><i>流し撮り</i><i>日中シンクロ</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<summary><img src="assets/img-000008af333d04e9.webp" data-full="assets/img-6fb44f4054aa79c5.jpg" alt="森の中の滝（場面イメージ）" loading="lazy" decoding="async" style="background:#545343"><span class="filter-sum"><span class="filter-no">03 / BASIC</span><h5>ND（固定） <span>減光フィルター</span></h5><span class="filter-one">色をなるべく変えずに光だけ減らし、シャッター時間を伸ばす。</span><span class="filter-tags"><i>滝・海</i><i>流し撮り</i><i>日中シンクロ</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
 <div class="filter-body">
 <p class="filter-effect"><b>何が変わるか：</b>1段ごとに必要なシャッター時間が2倍になります。ND8は3段、ND64は6段、ND1000は約10段。たとえば1/125秒に6段なら約0.5秒、1/60秒に10段なら約17秒です。</p>
 <div class="filter-cols">
@@ -1815,7 +1833,7 @@ timer=setTimeout(cleanup, 3200);
 </details>
 
 <details class="filter-card" id="filter-vnd">
-<summary><img src="assets/img-f35c2149e82966aa.jpg" alt="走行する車（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">04 / BASIC</span><h5>可変ND <span>回して濃さを変える</span></h5><span class="filter-one">絞りとシャッターを固定したまま、明るさだけをその場で合わせる。</span><span class="filter-tags"><i>動画</i><i>流し撮り</i><i>屋外ポートレート</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<summary><img src="assets/img-5e668ad87d2a9684.webp" data-full="assets/img-f35c2149e82966aa.jpg" alt="走行する車（場面イメージ）" loading="lazy" decoding="async" style="background:#465e5c"><span class="filter-sum"><span class="filter-no">04 / BASIC</span><h5>可変ND <span>回して濃さを変える</span></h5><span class="filter-one">絞りとシャッターを固定したまま、明るさだけをその場で合わせる。</span><span class="filter-tags"><i>動画</i><i>流し撮り</i><i>屋外ポートレート</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
 <div class="filter-body">
 <p class="filter-effect"><b>何が変わるか：</b>2枚の偏光板の角度で減光量を変えます。1〜5段、2〜9段など範囲は製品次第で、最小でも完全な透明にはならないものがほとんどです。</p>
 <div class="filter-cols">
@@ -1827,7 +1845,7 @@ timer=setTimeout(cleanup, 3200);
 </details>
 
 <details class="filter-card" id="filter-gnd">
-<summary><img src="assets/img-a6dcb12168ec502a.jpg" alt="夕方の海と空（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">05 / BASIC</span><h5>ハーフND <span>GND／リバース</span></h5><span class="filter-one">明るい空だけを暗くし、地面の階調を1枚で残す。</span><span class="filter-tags"><i>海の夕景</i><i>山</i><i>雲海</i><i>夜明け</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<summary><img src="assets/img-3f6754dc0d6464f8.webp" data-full="assets/img-a6dcb12168ec502a.jpg" alt="夕方の海と空（場面イメージ）" loading="lazy" decoding="async" style="background:#71624a"><span class="filter-sum"><span class="filter-no">05 / BASIC</span><h5>ハーフND <span>GND／リバース</span></h5><span class="filter-one">明るい空だけを暗くし、地面の階調を1枚で残す。</span><span class="filter-tags"><i>海の夕景</i><i>山</i><i>雲海</i><i>夜明け</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
 <div class="filter-body">
 <p class="filter-effect"><b>何が変わるか：</b>半分だけ濃いNDで、空と地面の明暗差を撮影時に縮めます。リバースGNDは水平線付近が最も濃く、上へ行くほど薄くなる朝夕向けです。</p>
 <div class="filter-cols">
@@ -1863,7 +1881,7 @@ timer=setTimeout(cleanup, 3200);
 <div class="filter-list">
 
 <details class="filter-card" id="filter-black-mist">
-<summary><img src="assets/img-2540858e197066d3.jpg" alt="夜の光の中の車（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">06 / MIST</span><h5>ブラックミスト <span>黒を残すにじみ</span></h5><span class="filter-one">影を白く浮かせにくく、ハイライトと肌の硬さだけをほどく。</span><span class="filter-tags"><i>夜の車</i><i>ネオン</i><i>ポートレート</i><i>動画</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<summary><img src="assets/img-d88701fe6c7c8137.webp" data-full="assets/img-2540858e197066d3.jpg" alt="夜の光の中の車（場面イメージ）" loading="lazy" decoding="async" style="background:#393437"><span class="filter-sum"><span class="filter-no">06 / MIST</span><h5>ブラックミスト <span>黒を残すにじみ</span></h5><span class="filter-one">影を白く浮かせにくく、ハイライトと肌の硬さだけをほどく。</span><span class="filter-tags"><i>夜の車</i><i>ネオン</i><i>ポートレート</i><i>動画</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
 <div class="filter-body">
 <p class="filter-effect"><b>効果の違い：</b>黒い拡散材を使う系統で、ホワイト系より黒が締まったまま光がにじみます。Kenko Black Mist No.05はNo.1の約半分の強さ、Tiffen Black Pro-Mist系は1/8・1/4・1/2などの段階があります。</p>
 <div class="filter-cols">
@@ -1875,7 +1893,7 @@ timer=setTimeout(cleanup, 3200);
 </details>
 
 <details class="filter-card" id="filter-white-mist">
-<summary><img src="assets/img-1ea88a4225d97cbb.jpg" alt="逆光のポートレート（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">07 / MIST</span><h5>ホワイトミスト <span>白く淡いベール</span></h5><span class="filter-one">ハイライトだけでなく影も持ち上げ、色をミルク色へ寄せる。</span><span class="filter-tags"><i>逆光</i><i>桜・雪</i><i>カフェ</i><i>淡い写真</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<summary><img src="assets/img-27d2e6ce198dcfb4.webp" data-full="assets/img-1ea88a4225d97cbb.jpg" alt="逆光のポートレート（場面イメージ）" loading="lazy" decoding="async" style="background:#3e2d22"><span class="filter-sum"><span class="filter-no">07 / MIST</span><h5>ホワイトミスト <span>白く淡いベール</span></h5><span class="filter-one">ハイライトだけでなく影も持ち上げ、色をミルク色へ寄せる。</span><span class="filter-tags"><i>逆光</i><i>桜・雪</i><i>カフェ</i><i>淡い写真</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
 <div class="filter-body">
 <p class="filter-effect"><b>効果の違い：</b>画面全体が白っぽく淡くなり、黒もグレーへ寄ります。Kenko White Mist No.05はNo.1の約半分の強さで、最初の一枚や強い逆光に扱いやすい系統です。</p>
 <div class="filter-cols">
@@ -1887,7 +1905,7 @@ timer=setTimeout(cleanup, 3200);
 </details>
 
 <details class="filter-card" id="filter-fog">
-<summary><img src="assets/img-f007490d603314fb.jpg" alt="霧のある風景（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">08 / MIST</span><h5>ソフト／フォグ系 <span>霧と夢の質感</span></h5><span class="filter-one">光を画面全体へ回し、現実の輪郭を一段遠ざける。</span><span class="filter-tags"><i>森・花</i><i>夢っぽい人物</i><i>イルミネーション</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<summary><img src="assets/img-a2a863ada70eb032.webp" data-full="assets/img-f007490d603314fb.jpg" alt="霧のある風景（場面イメージ）" loading="lazy" decoding="async" style="background:#858879"><span class="filter-sum"><span class="filter-no">08 / MIST</span><h5>ソフト／フォグ系 <span>霧と夢の質感</span></h5><span class="filter-one">光を画面全体へ回し、現実の輪郭を一段遠ざける。</span><span class="filter-tags"><i>森・花</i><i>夢っぽい人物</i><i>イルミネーション</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
 <div class="filter-body">
 <p class="filter-effect"><b>効果の違い：</b>プロソフトン系は芯を残してハイライトをにじませ、フォグ系は白いベールが全体へ広がります。ダブルフォグ系は通常のフォグよりフレアとぼけを抑えつつ、コントラストを大きく下げる方向で、近い被写体の輪郭が残りやすいのが特徴です。</p>
 <div class="filter-cols">
@@ -1899,7 +1917,7 @@ timer=setTimeout(cleanup, 3200);
 </details>
 
 <details class="filter-card" id="filter-cinema-mist">
-<summary><img src="assets/img-531baa2455c7e152.jpg" alt="雨の夜の街（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">09 / MIST</span><h5>シネマ系ディフュージョン <span>CineBloom的な光</span></h5><span class="filter-one">実在の灯りを咲かせ、デジタル映像の硬い輪郭を落とす。</span><span class="filter-tags"><i>動画</i><i>夜の街</i><i>車内</i><i>インタビュー</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<summary><img src="assets/img-0aacc0b4867324a8.webp" data-full="assets/img-531baa2455c7e152.jpg" alt="雨の夜の街（場面イメージ）" loading="lazy" decoding="async" style="background:#45434a"><span class="filter-sum"><span class="filter-no">09 / MIST</span><h5>シネマ系ディフュージョン <span>CineBloom的な光</span></h5><span class="filter-one">実在の灯りを咲かせ、デジタル映像の硬い輪郭を落とす。</span><span class="filter-tags"><i>動画</i><i>夜の街</i><i>車内</i><i>インタビュー</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
 <div class="filter-body">
 <p class="filter-effect"><b>効果の違い：</b>ブラックミストと近い仲間ですが、光源のにじみと映像全体の柔らかさを製品ごとに調整した系統です。実在するMoment CineBloomには5％・10％・20％があり、％は他社の分数表記と直接換算できません。</p>
 <div class="filter-cols">
@@ -1911,7 +1929,7 @@ timer=setTimeout(cleanup, 3200);
 </details>
 
 <details class="filter-card" id="filter-glimmer">
-<summary><img src="assets/img-e5aa0c08bb2ffa05.jpg" alt="光のボケ（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">10 / MIST</span><h5>グリマー／ラメ系 <span>Glimmerglass的な拡散</span></h5><span class="filter-one">見かけのシャープさを残し、反射光へ清いハローを足す。</span><span class="filter-tags"><i>ジュエリー</i><i>イルミネーション</i><i>ビューティー</i><i>車のクローム</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<summary><img src="assets/img-9b49275351cfea8f.webp" data-full="assets/img-e5aa0c08bb2ffa05.jpg" alt="光のボケ（場面イメージ）" loading="lazy" decoding="async" style="background:#8c6542"><span class="filter-sum"><span class="filter-no">10 / MIST</span><h5>グリマー／ラメ系 <span>Glimmerglass的な拡散</span></h5><span class="filter-one">見かけのシャープさを残し、反射光へ清いハローを足す。</span><span class="filter-tags"><i>ジュエリー</i><i>イルミネーション</i><i>ビューティー</i><i>車のクローム</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
 <div class="filter-body">
 <p class="filter-effect"><b>効果の違い：</b>Tiffen Glimmerglassは、反射する微細な粒子で点光源やスペキュラー光へ柔らかいハローを作りながら、全体の芯を残しやすい系統です。写真へラメ粒そのものを描くフィルターではなく、光条が欲しい場合はクロス系です。</p>
 <div class="filter-cols">
@@ -1923,7 +1941,7 @@ timer=setTimeout(cleanup, 3200);
 </details>
 
 <details class="filter-card" id="filter-star-soft">
-<summary><img src="assets/img-afdff77da5184322.jpg" alt="星空と天の川（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">11 / MIST</span><h5>星空用ソフト <span>星座を浮かせる</span></h5><span class="filter-one">明るい星だけを大きくにじませ、星の色と星座の形を見せる。</span><span class="filter-tags"><i>星座</i><i>星景ポートレート</i><i>冬の星空</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<summary><img src="assets/img-692d5f55f18a9fd6.webp" data-full="assets/img-afdff77da5184322.jpg" alt="星空と天の川（場面イメージ）" loading="lazy" decoding="async" style="background:#363c3e"><span class="filter-sum"><span class="filter-no">11 / MIST</span><h5>星空用ソフト <span>星座を浮かせる</span></h5><span class="filter-one">明るい星だけを大きくにじませ、星の色と星座の形を見せる。</span><span class="filter-tags"><i>星座</i><i>星景ポートレート</i><i>冬の星空</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
 <div class="filter-body">
 <p class="filter-effect"><b>効果の違い：</b>デジタルでは点に写り過ぎる星へ明るさの差を戻します。Kenkoプロソフトンはクリア＜A＜B、リア プロソフトンはNo.050・100・150。角型のハーフなら空だけへ効かせられます。</p>
 <div class="filter-cols">
@@ -1935,7 +1953,7 @@ timer=setTimeout(cleanup, 3200);
 </details>
 
 <details class="filter-card" id="filter-skin-soft">
-<summary><img src="assets/img-8cef5aa20ff1d478.jpg" alt="肌の質感を見せるポートレート（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">12 / MIST</span><h5>スキン／ポートレート用ソフト <span>肌の芯を残す</span></h5><span class="filter-one">毛穴や細かなシワの硬さを落とし、目と髪の存在感は残す。</span><span class="filter-tags"><i>ビューティー</i><i>インタビュー</i><i>ウェディング</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<summary><img src="assets/img-8d160e2d6f50ce23.webp" data-full="assets/img-8cef5aa20ff1d478.jpg" alt="肌の質感を見せるポートレート（場面イメージ）" loading="lazy" decoding="async" style="background:#5d5552"><span class="filter-sum"><span class="filter-no">12 / MIST</span><h5>スキン／ポートレート用ソフト <span>肌の芯を残す</span></h5><span class="filter-one">毛穴や細かなシワの硬さを落とし、目と髪の存在感は残す。</span><span class="filter-tags"><i>ビューティー</i><i>インタビュー</i><i>ウェディング</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
 <div class="filter-body">
 <p class="filter-effect"><b>効果の違い：</b>Satin／Black Satin系、弱いGlimmerglass、プロソフトン・クリア級など、光を大きく咲かせるより細部のコントラストを下げることを狙う系統です。肌色のムラやニキビの色そのものを消すものではありません。</p>
 <div class="filter-cols">
@@ -1954,7 +1972,7 @@ timer=setTimeout(cleanup, 3200);
 <div class="filter-list">
 
 <details class="filter-card" id="filter-cross">
-<summary><img src="assets/img-d000eea84ef41b9f.jpg" alt="イルミネーション（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">13 / SPECIAL</span><h5>クロス／トゥインクル <span>光条フィルター</span></h5><span class="filter-one">小さな点光源から、4本・6本・8本などの光の線を伸ばす。</span><span class="filter-tags"><i>イルミネーション</i><i>車のライト</i><i>水面</i><i>ジュエリー</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<summary><img src="assets/img-5e9f35ff7cdf3944.webp" data-full="assets/img-d000eea84ef41b9f.jpg" alt="イルミネーション（場面イメージ）" loading="lazy" decoding="async" style="background:#3e3f38"><span class="filter-sum"><span class="filter-no">13 / SPECIAL</span><h5>クロス／トゥインクル <span>光条フィルター</span></h5><span class="filter-one">小さな点光源から、4本・6本・8本などの光の線を伸ばす。</span><span class="filter-tags"><i>イルミネーション</i><i>車のライト</i><i>水面</i><i>ジュエリー</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
 <div class="filter-body">
 <p class="filter-effect"><b>何が変わるか：</b>ガラス表面の細かな溝で点光源を回折させ、星形の光条を作ります。面で光る看板より、暗い背景にある小さく強い光ほどきれいに出ます。</p>
 <div class="filter-cols">
@@ -1966,7 +1984,7 @@ timer=setTimeout(cleanup, 3200);
 </details>
 
 <details class="filter-card" id="filter-light-pollution">
-<summary><img src="assets/img-5e288aa86865ee53.jpg" alt="夜空と星（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">14 / SPECIAL</span><h5>光害カット <span>星空・天体用</span></h5><span class="filter-one">街明かりの特定の波長を弱め、空のオレンジ被りを減らす。</span><span class="filter-tags"><i>郊外の星空</i><i>天の川</i><i>星景</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<summary><img src="assets/img-ad990839acdb1f43.webp" data-full="assets/img-5e288aa86865ee53.jpg" alt="夜空と星（場面イメージ）" loading="lazy" decoding="async" style="background:#25344f"><span class="filter-sum"><span class="filter-no">14 / SPECIAL</span><h5>光害カット <span>星空・天体用</span></h5><span class="filter-one">街明かりの特定の波長を弱め、空のオレンジ被りを減らす。</span><span class="filter-tags"><i>郊外の星空</i><i>天の川</i><i>星景</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
 <div class="filter-body">
 <p class="filter-effect"><b>何が変わるか：</b>ナトリウム灯や水銀灯など、人工光に多い波長帯を抑えます。ただし白色LEDは波長が広く、星の光と完全に分けられないため、街中が暗い山頂に変わるものではありません。</p>
 <div class="filter-cols">
@@ -1978,7 +1996,7 @@ timer=setTimeout(cleanup, 3200);
 </details>
 
 <details class="filter-card" id="filter-ir">
-<summary><img src="assets/img-b9578b631525b956.jpg" alt="緑の森（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">15 / SPECIAL</span><h5>赤外（IR） <span>720nmなど</span></h5><span class="filter-one">可視光を大きく切り、葉を白く、空を暗くする別世界の色へ。</span><span class="filter-tags"><i>夏の木々</i><i>建築</i><i>モノクロ</i><i>長時間露光</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<summary><img src="assets/img-093cab4ff2dbdfe5.webp" data-full="assets/img-b9578b631525b956.jpg" alt="緑の森（場面イメージ）" loading="lazy" decoding="async" style="background:#41492b"><span class="filter-sum"><span class="filter-no">15 / SPECIAL</span><h5>赤外（IR） <span>720nmなど</span></h5><span class="filter-one">可視光を大きく切り、葉を白く、空を暗くする別世界の色へ。</span><span class="filter-tags"><i>夏の木々</i><i>建築</i><i>モノクロ</i><i>長時間露光</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
 <div class="filter-body">
 <p class="filter-effect"><b>何が変わるか：</b>近赤外線を中心に記録します。590nm級は色を残しやすく、720nmは定番、850nm級はモノクロ寄り。熱を写すサーモグラフィーではありません。</p>
 <div class="filter-cols">
@@ -2237,7 +2255,7 @@ var HSL_COLORS = [
 var PRESETS = [
 {
 id:"teal-orange", name:"シネマティック・ティール＆オレンジ", en:"Cinematic Teal & Orange",
-cat:"シネマ", img:"assets/img-a47bf7159d50b2a9.jpg", alt:"夜の渋谷スクランブル交差点",
+cat:"シネマ", img:"assets/img-a47bf7159d50b2a9.jpg", thumb:"assets/img-0d56dfbd5fbad85e.webp", tone:"#45363e", alt:"夜の渋谷スクランブル交差点",
 desc:"影をティール（青緑）、肌と光をオレンジに寄せる映画の定番ルック。夜景・街・人物が一気に映画のワンシーンになります。",
 best:["夜景","ストリート","人物","車"], profile:"Adobe カラー", treatment:"カラー",
 filter:"contrast(1.14) saturate(1.08) brightness(1.02) hue-rotate(-6deg)",
@@ -2254,7 +2272,7 @@ tips:"肌がオレンジに転びすぎたら、HSLのオレンジ輝度を +10�
 },
 {
 id:"cinema-fade", name:"シネマ・フェード", en:"Cinema Fade",
-cat:"シネマ", img:"assets/img-35f060ef47dac688.jpg", alt:"昼間の街を歩く人々",
+cat:"シネマ", img:"assets/img-35f060ef47dac688.jpg", thumb:"assets/img-d749c09003a74b91.webp", tone:"#86908f", alt:"昼間の街を歩く人々",
 desc:"黒を浮かせてコントラストを抑えた、マットで静かな映画フィルム風。日常のスナップや旅の記録を落ち着いたトーンにまとめます。",
 best:["スナップ","旅","日常","街"], profile:"Adobe カラー", treatment:"カラー",
 filter:"contrast(.88) brightness(1.12) saturate(.78) sepia(.14)",
@@ -2271,7 +2289,7 @@ tips:"ポイントカーブ左端の持ち上げがこのルックの核です�
 },
 {
 id:"kodak-gold", name:"フィルム・ゴールド", en:"Film Gold — Kodak Gold 風",
-cat:"フィルム", img:"assets/img-646d70348913faad.jpg", alt:"夕日の暖かい光を受ける女性",
+cat:"フィルム", img:"assets/img-646d70348913faad.jpg", thumb:"assets/img-14d54a2a510bf3be.webp", tone:"#96653d", alt:"夕日の暖かい光を受ける女性",
 desc:"暖かいゴールドの色乗りと柔らかい階調が特徴の、Kodak Gold 系フィルムシミュレーション。晴れた日の人物・風景に。",
 best:["人物","風景","晴天","旅"], profile:"Adobe カラー", treatment:"カラー",
 filter:"sepia(.28) saturate(1.12) contrast(.96) brightness(1.09) hue-rotate(-6deg)",
@@ -2288,7 +2306,7 @@ tips:"粒子（グレイン）がフィルムらしさの決め手。ISO感を�
 },
 {
 id:"classic-chrome", name:"クラシッククローム風", en:"Classic Negative / Chrome 風",
-cat:"フィルム", img:"assets/img-35f060ef47dac688.jpg", alt:"街のスナップ",
+cat:"フィルム", img:"assets/img-35f060ef47dac688.jpg", thumb:"assets/img-d749c09003a74b91.webp", tone:"#86908f", alt:"街のスナップ",
 desc:"彩度を抑え、青と緑を深く沈めたフィルムシミュレーション風。硬質な光の日の街スナップや建築で真価を発揮します。",
 best:["ストリート","建築","日常"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(.72) contrast(1.08) brightness(1.05) hue-rotate(4deg)",
@@ -2305,7 +2323,7 @@ tips:"曇りの日は色温度を 5800K 前後まで上げると、沈みすぎ�
 },
 {
 id:"mono-hard", name:"モノクロ・ハード", en:"B&W Hard Contrast",
-cat:"モノクロ", img:"assets/img-35f060ef47dac688.jpg", alt:"モノクロの街スナップ",
+cat:"モノクロ", img:"assets/img-35f060ef47dac688.jpg", thumb:"assets/img-d749c09003a74b91.webp", tone:"#86908f", alt:"モノクロの街スナップ",
 desc:"白と黒を際立たせた硬調モノクロ。明瞭度とテクスチャで質感を掘り起こし、街や建築、車の造形を主役にします。",
 best:["街","建築","車","スナップ"], profile:"Adobe モノクローム", treatment:"白黒",
 filter:"grayscale(1) contrast(1.28) brightness(1.06)",
@@ -2322,7 +2340,7 @@ tips:"白黒ミックスのブルーを下げるほど空が黒く締まりま�
 },
 {
 id:"mono-soft", name:"モノクロ・ソフト（銀塩）", en:"B&W Silver Halide",
-cat:"モノクロ", img:"assets/img-8d2efb6fb9132492.jpg", alt:"窓辺の柔らかい光を受ける女性",
+cat:"モノクロ", img:"assets/img-8d2efb6fb9132492.jpg", thumb:"assets/img-254a89fb8be430f2.webp", tone:"#5b4631", alt:"窓辺の柔らかい光を受ける女性",
 desc:"中間調を厚く残した、銀塩プリントのような柔らかいモノクロ。ポートレートや静物、雨の日の景色に。",
 best:["人物","静物","雨の日"], profile:"Adobe モノクローム", treatment:"白黒",
 filter:"grayscale(1) contrast(.94) brightness(1.11) sepia(.06)",
@@ -2339,7 +2357,7 @@ tips:"粒子を強めに効かせているので、大きくプリントする�
 },
 {
 id:"vivid-pop", name:"ビビッド・ポップ", en:"Vivid Pop",
-cat:"ポップ", img:"assets/img-ca813342625e9656.jpg", alt:"青空とカラフルな観覧車",
+cat:"ポップ", img:"assets/img-ca813342625e9656.jpg", thumb:"assets/img-2f87ddf52bc8f7d4.webp", tone:"#2087b8", alt:"青空とカラフルな観覧車",
 desc:"テーマパークやイベントで映える、高彩度で抜けのいいポップな仕上がり。青空を深く、色とりどりの被写体を主役にします。USJのようなカラフルな場所に最適。",
 best:["テーマパーク","イベント","青空","家族写真"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.38) contrast(1.10) brightness(1.10)",
@@ -2356,7 +2374,7 @@ tips:"かすみの除去が空の抜けを作っています。人物の肌が�
 },
 {
 id:"pastel-airy", name:"パステル・エアリー", en:"Pastel Airy",
-cat:"ポートレート", img:"assets/img-3b6242800795c895.jpg", alt:"明るいカフェで淡い色の服を着た女性",
+cat:"ポートレート", img:"assets/img-3b6242800795c895.jpg", thumb:"assets/img-02080d2e985a8fe2.webp", tone:"#a59e9f", alt:"明るいカフェで淡い色の服を着た女性",
 desc:"白を基調にした、透明感のある明るい仕上がり。カフェ、ベビー・キッズ、ふんわりした物撮りや日常の記録に。",
 best:["カフェ","日常","物撮り","子ども"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.19) saturate(.82) contrast(.9) sepia(.05)",
@@ -2373,7 +2391,7 @@ tips:"白飛ばしが心配な写真ではハイライトを −30 まで下げ�
 },
 {
 id:"portrait-skin", name:"ポートレート・クリーンスキン", en:"Portrait Clean Skin",
-cat:"ポートレート", img:"assets/img-8cef5aa20ff1d478.jpg", alt:"カフェで頬杖をついて笑う女性",
+cat:"ポートレート", img:"assets/img-8cef5aa20ff1d478.jpg", thumb:"assets/img-98797177288a8c12.webp", tone:"#5d5552", alt:"カフェで頬杖をついて笑う女性",
 desc:"肌の赤みを整え、質感を残しながら滑らかに見せる人物特化プリセット。テクスチャと明瞭度を下げ、オレンジの輝度で肌を明るくします。",
 best:["人物","家族写真","記念写真"], profile:"Adobe ポートレート", treatment:"カラー",
 filter:"brightness(1.11) saturate(1.02) contrast(.97)",
@@ -2390,7 +2408,7 @@ tips:"男性や質感を残したい場合はテクスチャを −5 まで戻�
 },
 {
 id:"car-metallic", name:"カー・メタリック", en:"Car Metallic Sharp",
-cat:"車・ストリート", img:"assets/img-7f9c5f3e39e631db.jpg", alt:"高速道路を走る黒いスポーツカー",
+cat:"車・ストリート", img:"assets/img-7f9c5f3e39e631db.jpg", thumb:"assets/img-4e75cabf83f0a7b2.webp", tone:"#919295", alt:"高速道路を走る黒いスポーツカー",
 desc:"ボディの面とエッジを際立たせる車撮影専用。テクスチャと明瞭度を強く効かせ、背景の彩度を落として車体を浮かせます。愛車撮影・カーイベントに。",
 best:["車","カーイベント","愛車撮影"], profile:"Adobe カラー", treatment:"カラー",
 filter:"contrast(1.18) saturate(1.05) brightness(1.05)",
@@ -2407,7 +2425,7 @@ tips:"白いボディは白レベル +16 が上限の目安。飛ばし気味な
 },
 {
 id:"night-neon", name:"ナイト・ネオン", en:"Night Neon",
-cat:"夜景", img:"assets/img-a47bf7159d50b2a9.jpg", alt:"ネオンが光る夜の交差点",
+cat:"夜景", img:"assets/img-a47bf7159d50b2a9.jpg", thumb:"assets/img-0d56dfbd5fbad85e.webp", tone:"#45363e", alt:"ネオンが光る夜の交差点",
 desc:"ネオンの色を際立たせ、黒を締める夜景専用。ブルーとマゼンタを強調し、ノイズ軽減を強めにかけて高感度撮影でも破綻させません。",
 best:["夜景","ネオン","街","イルミネーション"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.30) contrast(1.16) brightness(1.03) hue-rotate(-4deg)",
@@ -2424,7 +2442,7 @@ tips:"ハイライト −48 は看板の色飛びを防ぐための設定です�
 },
 {
 id:"sunset-warm", name:"サンセット・ウォーム", en:"Sunset Warm",
-cat:"風景", img:"assets/img-b20981bdeec7046a.jpg", alt:"夕日の海",
+cat:"風景", img:"assets/img-b20981bdeec7046a.jpg", thumb:"assets/img-3ddd5cf4681ae24f.webp", tone:"#995530", alt:"夕日の海",
 desc:"夕日のオレンジを厚くし、空のグラデーションを引き出す夕景専用。ハイライトを抑えて太陽まわりの色を残します。",
 best:["夕景","海","空","旅"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"sepia(.20) saturate(1.22) contrast(1.06) brightness(1.06) hue-rotate(-5deg)",
@@ -2441,7 +2459,7 @@ tips:"太陽が白飛びする写真ではハイライトを −70 まで下げ�
 },
 {
 id:"nature-green", name:"ネイチャー・ディープグリーン", en:"Nature Deep Green",
-cat:"風景", img:"assets/img-b9578b631525b956.jpg", alt:"深い緑の森",
+cat:"風景", img:"assets/img-b9578b631525b956.jpg", thumb:"assets/img-be327fe3870c8697.webp", tone:"#41492b", alt:"深い緑の森",
 desc:"緑を深く多層にし、黄色みを抜いてしっとり見せる風景・森専用。新緑から深い森、庭園や山の写真に。",
 best:["森","山","庭園","新緑"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"saturate(1.12) contrast(1.07) brightness(1.04) hue-rotate(6deg)",
@@ -2458,7 +2476,7 @@ tips:"イエローの色相を左に倒して緑へ寄せるのが要です。�
 },
 {
 id:"retro-70s", name:"レトロ・70s", en:"Retro 70s Fade",
-cat:"フィルム", img:"assets/img-cc0a7a126af5e8f8.jpg", alt:"カフェのテーブル",
+cat:"フィルム", img:"assets/img-cc0a7a126af5e8f8.jpg", thumb:"assets/img-a88734da898e363d.webp", tone:"#4b3726", alt:"カフェのテーブル",
 desc:"褪せた色と浮いた黒、暖かい色かぶりで作る70年代プリント風。日常の何気ないシーンほど味が出ます。",
 best:["日常","カフェ","スナップ","旅"], profile:"Adobe カラー", treatment:"カラー",
 filter:"sepia(.34) saturate(.80) contrast(.90) brightness(1.11) hue-rotate(-8deg)",
@@ -2475,7 +2493,7 @@ tips:"色かぶり補正 +10 が褪せ感の元です。今の写真に合わせ
 },
 {
 id:"cafe-warm", name:"カフェ・ウォームフード", en:"Cafe Warm Food",
-cat:"日常", img:"assets/img-cc0a7a126af5e8f8.jpg", alt:"コーヒーと料理のテーブル",
+cat:"日常", img:"assets/img-cc0a7a126af5e8f8.jpg", thumb:"assets/img-a88734da898e363d.webp", tone:"#4b3726", alt:"コーヒーと料理のテーブル",
 desc:"料理と木の質感を暖かく美味しそうに見せるカフェ・フード専用。白レベルでツヤを出し、緑の彩度を落として料理を主役にします。",
 best:["カフェ","料理","物撮り"], profile:"Adobe カラー", treatment:"カラー",
 filter:"sepia(.14) saturate(1.14) contrast(1.02) brightness(1.11)",
@@ -2492,7 +2510,7 @@ tips:"窓際の青かぶりが強い店内では色温度を 5600K まで上げ�
 },
 {
 id:"urban-cool", name:"アーバン・クール", en:"Urban Cool Blue",
-cat:"車・ストリート", img:"assets/img-a47bf7159d50b2a9.jpg", alt:"青くクールな夜の街",
+cat:"車・ストリート", img:"assets/img-a47bf7159d50b2a9.jpg", thumb:"assets/img-0d56dfbd5fbad85e.webp", tone:"#45363e", alt:"青くクールな夜の街",
 desc:"青を基調に金属とガラスの質感を引き出す、都会的でクールなストリートルック。曇りの日の街や駅、モダンな建築に。",
 best:["街","建築","駅","曇りの日"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(.88) contrast(1.12) brightness(1.06) hue-rotate(8deg)",
@@ -2509,7 +2527,7 @@ tips:"オレンジの彩度を落とすことで、看板や肌の暖色だけ�
 },
 {
 id:"themepark-castle", name:"テーマパーク・キャッスル", en:"Theme Park Castle Day",
-cat:"テーマパーク", img:"assets/img-11a93c4fdfa38fac.jpg", alt:"青空とテーマパークのお城",
+cat:"テーマパーク", img:"assets/img-11a93c4fdfa38fac.jpg", thumb:"assets/img-399a9fc6eab4a6c9.webp", tone:"#8aaaba", alt:"青空とテーマパークのお城",
 desc:"お城やアトラクションの色を鮮やかに、青空を深く抜くテーマパークの昼専用。白い建物の飛ばしを抑え、ピンクやゴールドの装飾を主役にします。パレードやキャラクターとの写真にも。",
 best:["テーマパーク","お城","青空","パレード"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.32) contrast(1.08) brightness(1.09)",
@@ -2526,7 +2544,7 @@ tips:"空が白っぽい日は「空を選択」マスクで空だけ露光量 �
 },
 {
 id:"themepark-night", name:"テーマパーク・ナイト", en:"Theme Park Night Glow",
-cat:"テーマパーク", img:"assets/img-615df4e26bda56bc.jpg", alt:"夜の観覧車とイルミネーション",
+cat:"テーマパーク", img:"assets/img-615df4e26bda56bc.jpg", thumb:"assets/img-17797984c86b6d20.webp", tone:"#273433", alt:"夜の観覧車とイルミネーション",
 desc:"夜のパークのイルミネーションとアトラクションの光を際立たせる夜間専用。黒を締めて光の色を残し、暗部のノイズを抑えます。ショーやパレードの夜景にも。",
 best:["テーマパーク","夜景","イルミネーション","ショー"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.28) contrast(1.15) brightness(1.05) hue-rotate(-3deg)",
@@ -2543,7 +2561,7 @@ tips:"点灯した建物が白飛びする場合はハイライトを −65 ま�
 },
 {
 id:"daily-snap", name:"デイリー・スナップクリア", en:"Daily Snap Clear",
-cat:"日常", img:"assets/img-35f060ef47dac688.jpg", alt:"日常の街角スナップ",
+cat:"日常", img:"assets/img-35f060ef47dac688.jpg", thumb:"assets/img-d749c09003a74b91.webp", tone:"#86908f", alt:"日常の街角スナップ",
 desc:"日常スナップ専用の、盛らずに整えるクリアな仕上がり。色はほぼ見たままに、影だけ起こして空気感を残します。毎日の記録や散歩写真を量産しても疲れない万能型。",
 best:["日常スナップ","散歩","街","記録写真"], profile:"Adobe カラー", treatment:"カラー",
 filter:"contrast(1.05) saturate(1.06) brightness(1.09)",
@@ -2560,7 +2578,7 @@ tips:"迷ったらまずこれを当て、露光量だけ ±0.3 で合わせる�
 },
 {
 id:"night-bluehour", name:"夜景・ブルーモーメント", en:"Night Blue Moment",
-cat:"夜景", img:"assets/img-dd769212778083bb.jpg", alt:"ブルーモーメントの街の夜景",
+cat:"夜景", img:"assets/img-dd769212778083bb.jpg", thumb:"assets/img-9ce66014771ba1b9.webp", tone:"#62737f", alt:"ブルーモーメントの街の夜景",
 desc:"日没後20〜30分の青い空と、灯り始めた街の明かりを両立させる夜景専用。空の青を深く残しつつ、窓明かりのオレンジを温かく引き出します。展望台や橋からの俯瞰に。",
 best:["夜景","ブルーモーメント","俯瞰","街明かり"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.18) contrast(1.12) brightness(1.05) hue-rotate(-4deg)",
@@ -2577,7 +2595,7 @@ tips:"完全な夜より、日没直後の空に青さが残る時間帯が本�
 },
 {
 id:"portrait-landscape", name:"ポートレート・イン・ランドスケープ", en:"Portrait in Landscape",
-cat:"ポートレート", img:"assets/img-9299c5713de11d27.jpg", alt:"山並みを望む場所に立つ白い服の女性",
+cat:"ポートレート", img:"assets/img-9299c5713de11d27.jpg", thumb:"assets/img-6da14b66a24d3d55.webp", tone:"#899897", alt:"山並みを望む場所に立つ白い服の女性",
 desc:"人と風景を一枚に収める旅先ポートレート専用。人物の肌と服は自然に残し、景色側の青と緑を深くして奥行きを作ります。人物が小さく写る引きの構図でも主役が埋もれません。",
 best:["人と風景","旅先ポートレート","山","記念写真"], profile:"Adobe ポートレート", treatment:"カラー",
 filter:"saturate(1.14) contrast(1.08) brightness(1.08)",
@@ -2594,7 +2612,7 @@ tips:"仕上げは人物マスクが決め手です。「被写体を選択」�
 },
 {
 id:"autumn-crimson", name:"紅葉・クリムゾン", en:"Autumn Crimson",
-cat:"風景", img:"assets/img-c70f2c54c7d69597.jpg", alt:"真っ赤な紅葉の林道",
+cat:"風景", img:"assets/img-c70f2c54c7d69597.jpg", thumb:"assets/img-b1070d1fec53d607.webp", tone:"#7b483b", alt:"真っ赤な紅葉の林道",
 desc:"紅葉の赤とオレンジを深く厚くし、緑を静めて赤を引き立てる秋専用。黄葉は金色側へ寄せ、曇りの日の dull な赤も見頃の色に戻します。寺社や庭園、公園の紅葉に。",
 best:["紅葉","秋","寺社","庭園"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"saturate(1.26) contrast(1.10) brightness(1.06) hue-rotate(-4deg)",
@@ -2611,7 +2629,7 @@ tips:"赤が蛍光色っぽく転んだら、レッドの彩度を +16 まで下
 },
 {
 id:"landscape-clear", name:"ランドスケープ・クリア", en:"Landscape Clear Vista",
-cat:"風景", img:"assets/img-cb2a0f988515590a.jpg", alt:"山と湖の景色",
+cat:"風景", img:"assets/img-cb2a0f988515590a.jpg", thumb:"assets/img-32f987cbbce5eaed.webp", tone:"#8a969b", alt:"山と湖の景色",
 desc:"山・湖・空の階調を広く使う、景色そのものが主役の風景専用。かすみ除去で遠景の抜けを作り、水面と空の青緑を清く保ちます。白飛ばしを抑えた広いダイナミックレンジが特徴。",
 best:["景色","山","湖","空"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"saturate(1.16) contrast(1.09) brightness(1.07)",
@@ -2628,7 +2646,7 @@ tips:"空と前景の明暗差が大きい景色は、線形グラデーショ�
 },
 {
 id:"noir-cinema", name:"シネマ・ノワール", en:"Cinema Noir",
-cat:"シネマ", img:"assets/img-a47bf7159d50b2a9.jpg", alt:"影の深い夜の街",
+cat:"シネマ", img:"assets/img-a47bf7159d50b2a9.jpg", thumb:"assets/img-0d56dfbd5fbad85e.webp", tone:"#45363e", alt:"影の深い夜の街",
 desc:"白黒に近い低彩度と潰れた黒で作るフィルム・ノワール風。雨の夜、路地、バーの光など、陰影そのものが主役の写真に。",
 best:["夜の街","雨","路地","バー"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(.42) contrast(1.32) brightness(1.00)",
@@ -2645,7 +2663,7 @@ tips:"色を残しすぎるとノワールになりません。人物の肌だ�
 },
 {
 id:"warm-drama", name:"シネマ・ウォームドラマ", en:"Warm Drama",
-cat:"シネマ", img:"assets/img-7ed0f99ac85c98c2.jpg", alt:"暖かい室内で窓を見る女性",
+cat:"シネマ", img:"assets/img-7ed0f99ac85c98c2.jpg", thumb:"assets/img-026182820f6fae9d.webp", tone:"#786454", alt:"暖かい室内で窓を見る女性",
 desc:"夕方や室内の暖色光を厚くし、肌を主役にする人間ドラマ風。家族の集まり、夕食のシーン、窓辺の人物に。",
 best:["人物","室内","夕方","家族"], profile:"Adobe カラー", treatment:"カラー",
 filter:"sepia(.18) saturate(1.10) contrast(1.08) brightness(1.06)",
@@ -2662,7 +2680,7 @@ tips:"白熱灯下では色温度が上がりすぎるので 5400K まで下げ�
 },
 {
 id:"thriller-blue", name:"シネマ・ブルースリラー", en:"Blue Thriller",
-cat:"シネマ", img:"assets/img-a47bf7159d50b2a9.jpg", alt:"青く冷たい夜の交差点",
+cat:"シネマ", img:"assets/img-a47bf7159d50b2a9.jpg", thumb:"assets/img-0d56dfbd5fbad85e.webp", tone:"#45363e", alt:"青く冷たい夜の交差点",
 desc:"全体を冷たい青に寄せ、ハイライトだけを硬く残すサスペンス／スリラー風。夜の駅、病院、オフィス、雨の都会に。",
 best:["夜景","駅","都会","雨"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(.84) contrast(1.20) brightness(1.02) hue-rotate(10deg)",
@@ -2679,7 +2697,7 @@ tips:"肌が青白くなりすぎたら、HSLオレンジの輝度を +12 まで
 },
 {
 id:"vintage-cinema", name:"シネマ・ビンテージ", en:"Vintage Cinema",
-cat:"シネマ", img:"assets/img-35f060ef47dac688.jpg", alt:"古い映画のような街並み",
+cat:"シネマ", img:"assets/img-35f060ef47dac688.jpg", thumb:"assets/img-d749c09003a74b91.webp", tone:"#86908f", alt:"古い映画のような街並み",
 desc:"褪せたカラーと柔らかいハイライト、周辺の暗さで作る往年の映画風。古い街並み、列車旅、レトロな建物に。",
 best:["古い街並み","旅","建築","スナップ"], profile:"Adobe カラー", treatment:"カラー",
 filter:"sepia(.22) saturate(.86) contrast(.94) brightness(1.10)",
@@ -2696,7 +2714,7 @@ tips:"粒子と周辺減光が要です。デジタルでクリーンすぎる�
 },
 {
 id:"hollywood-glow", name:"ハリウッド・グロウ", en:"Hollywood Glow",
-cat:"シネマ", img:"assets/img-4a314ebe7a19550c.jpg", alt:"暖かい光の中のドレス姿の女性",
+cat:"シネマ", img:"assets/img-4a314ebe7a19550c.jpg", thumb:"assets/img-5880dfe78817874f.webp", tone:"#36271c", alt:"暖かい光の中のドレス姿の女性",
 desc:"ハイライトを柔らかく滲ませ、肌を艶やかに見せる往年のハリウッド風。明瞭度を下げ、暖かいグレーディングで夢のような質感に。ステージやドレスの写真にも。",
 best:["人物","ステージ","ドレス","パーティ"], profile:"Adobe ポートレート", treatment:"カラー",
 filter:"brightness(1.13) saturate(1.06) contrast(.92)",
@@ -2713,7 +2731,7 @@ tips:"明瞭度 −22 がグロウ感の核。Lightroom の効果で物足りな
 },
 {
 id:"film-portra", name:"フィルム・ポートラ風", en:"Film Portra Style",
-cat:"フィルム", img:"assets/img-5c74fb16a5555f27.jpg", alt:"夕方の光の中で寄り添う家族",
+cat:"フィルム", img:"assets/img-5c74fb16a5555f27.jpg", thumb:"assets/img-38a2daeb3b915b7c.webp", tone:"#988974", alt:"夕方の光の中で寄り添う家族",
 desc:"ポートラ系フィルムの特徴である、正確で柔らかい肌色と低いコントラストを再現。ウェディングや家族写真など、肌を一番きれいに見せたい写真に。",
 best:["人物","ウェディング","家族写真"], profile:"Adobe ポートレート", treatment:"カラー",
 filter:"brightness(1.10) saturate(.94) contrast(.92) sepia(.06)",
@@ -2730,7 +2748,7 @@ tips:"肌色の正確さが売りなので、色温度は撮ったままに近�
 },
 {
 id:"film-ektar", name:"フィルム・エクター風", en:"Film Ektar Style",
-cat:"フィルム", img:"assets/img-cb2a0f988515590a.jpg", alt:"鮮やかな色の風景",
+cat:"フィルム", img:"assets/img-cb2a0f988515590a.jpg", thumb:"assets/img-32f987cbbce5eaed.webp", tone:"#8a969b", alt:"鮮やかな色の風景",
 desc:"エクター系の超微粒子と鮮やかな原色再現を狙った風景向けフィルム風。赤と青が特に強く出るので、花・看板・青空の写真に。",
 best:["風景","花","青空","看板"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"saturate(1.30) contrast(1.10) brightness(1.06)",
@@ -2747,7 +2765,7 @@ tips:"肌色が赤く転びやすいフィルムです。人物が主役の写�
 },
 {
 id:"film-cinestill", name:"シネスチル800T風", en:"CineStill 800T Style",
-cat:"フィルム", img:"assets/img-a47bf7159d50b2a9.jpg", alt:"タングステン光の夜景",
+cat:"フィルム", img:"assets/img-a47bf7159d50b2a9.jpg", thumb:"assets/img-0d56dfbd5fbad85e.webp", tone:"#45363e", alt:"タングステン光の夜景",
 desc:"映画用タングステンフィルム由来の、夜の光にハレーションのような暖かい滲みと青い影を持つルック。ネオン、ガソリンスタンド、夜のポートレートに。",
 best:["夜景","ネオン","夜の人物"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.12) contrast(1.06) brightness(1.06) hue-rotate(-4deg)",
@@ -2764,7 +2782,7 @@ tips:"色温度 4300K がタングステンらしさの元。昼間に使うと�
 },
 {
 id:"film-instant", name:"インスタント・ポラ風", en:"Instant Polaroid Style",
-cat:"フィルム", img:"assets/img-cc0a7a126af5e8f8.jpg", alt:"インスタント写真風の日常",
+cat:"フィルム", img:"assets/img-cc0a7a126af5e8f8.jpg", thumb:"assets/img-a88734da898e363d.webp", tone:"#4b3726", alt:"インスタント写真風の日常",
 desc:"インスタントフィルム特有の、浮いた黒・褪せた色・柔らかいシャープネスを再現。友達との日常、旅行のオフショット、ペットの何気ない一枚に。",
 best:["日常","友達","旅","ペット"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.14) saturate(.84) contrast(.86) sepia(.10)",
@@ -2781,7 +2799,7 @@ tips:"四隅が明るいのがインスタントらしさ。周辺光量はプ�
 },
 {
 id:"film-expired", name:"期限切れフィルム風", en:"Expired Film Style",
-cat:"フィルム", img:"assets/img-35f060ef47dac688.jpg", alt:"色の転んだ街のスナップ",
+cat:"フィルム", img:"assets/img-35f060ef47dac688.jpg", thumb:"assets/img-d749c09003a74b91.webp", tone:"#86908f", alt:"色の転んだ街のスナップ",
 desc:"期限切れフィルムの予測不能な色転び——影の緑かぶりとマゼンタのハイライト——を意図的に再現。実験的なスナップや、平凡な写真に引っかかりを作りたいときに。",
 best:["スナップ","実験的","街","日常"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(.90) contrast(.96) brightness(1.08) hue-rotate(6deg)",
@@ -2798,7 +2816,7 @@ tips:"シャドウ色かぶり +14 が緑かぶりの正体。やりすぎと感
 },
 {
 id:"mono-sepia", name:"モノクロ・セピアアーカイブ", en:"B&W Sepia Archive",
-cat:"モノクロ", img:"assets/img-cc0a7a126af5e8f8.jpg", alt:"セピア調の古い写真風",
+cat:"モノクロ", img:"assets/img-cc0a7a126af5e8f8.jpg", thumb:"assets/img-a88734da898e363d.webp", tone:"#4b3726", alt:"セピア調の古い写真風",
 desc:"セピア調色したアーカイブプリント風モノクロ。古い建物、家族の記録、店内の静物など、時間の経過を感じさせたい写真に。",
 best:["建築","記録写真","静物","店内"], profile:"Adobe モノクローム", treatment:"白黒",
 filter:"grayscale(1) sepia(.42) contrast(1.02) brightness(1.09)",
@@ -2815,7 +2833,7 @@ tips:"セピアの濃さはカラーグレーディングの彩度で調整し�
 },
 {
 id:"mono-infrared", name:"モノクロ・赤外風", en:"B&W Infrared Style",
-cat:"モノクロ", img:"assets/img-b9578b631525b956.jpg", alt:"白く光る木々と黒い空の赤外風モノクロ",
+cat:"モノクロ", img:"assets/img-b9578b631525b956.jpg", thumb:"assets/img-be327fe3870c8697.webp", tone:"#41492b", alt:"白く光る木々と黒い空の赤外風モノクロ",
 desc:"赤外写真の特徴——葉が白く光り、空が真っ黒に落ちる——を白黒ミックスで再現。晴天の風景や庭園が、非日常の白黒世界に変わります。",
 best:["風景","庭園","晴天","森"], profile:"Adobe モノクローム", treatment:"白黒",
 filter:"grayscale(1) contrast(1.22) brightness(1.12)",
@@ -2832,7 +2850,7 @@ tips:"グリーン +52／ブルー −40 が赤外感の核。人物が入ると
 },
 {
 id:"mono-lowkey", name:"モノクロ・ローキー", en:"B&W Low Key",
-cat:"モノクロ", img:"assets/img-a47bf7159d50b2a9.jpg", alt:"暗部に沈むローキーなモノクロ",
+cat:"モノクロ", img:"assets/img-a47bf7159d50b2a9.jpg", thumb:"assets/img-0d56dfbd5fbad85e.webp", tone:"#45363e", alt:"暗部に沈むローキーなモノクロ",
 desc:"画面の大半を黒に沈め、光の当たる部分だけを浮かせるローキー・モノクロ。夜の人物、ステージ、静物のドラマチックな表現に。",
 best:["夜の人物","ステージ","静物"], profile:"Adobe モノクローム", treatment:"白黒",
 filter:"grayscale(1) contrast(1.30) brightness(.94)",
@@ -2849,7 +2867,7 @@ tips:"露光量 −0.05 が前提の設計です。写真が暗すぎる場合�
 },
 {
 id:"mono-highkey", name:"モノクロ・ハイキー", en:"B&W High Key",
-cat:"モノクロ", img:"assets/img-b3bd7256a494e159.jpg", alt:"明るい室内で白い服を着た女性",
+cat:"モノクロ", img:"assets/img-b3bd7256a494e159.jpg", thumb:"assets/img-6820cde1c6bfdb5f.webp", tone:"#bdab9f", alt:"明るい室内で白い服を着た女性",
 desc:"白を基調に黒を浅く保つハイキー・モノクロ。明るい室内の人物、赤ちゃん、商品写真など、清潔感と柔らかさが欲しい写真に。",
 best:["人物","赤ちゃん","商品","室内"], profile:"Adobe モノクローム", treatment:"白黒",
 filter:"grayscale(1) contrast(.86) brightness(1.22)",
@@ -2866,7 +2884,7 @@ tips:"白飛ばし寸前まで持ち上げるのがハイキーの作法。ヒ�
 },
 {
 id:"pop-anime", name:"ポップ・アニメカラー", en:"Pop Anime Color",
-cat:"ポップ", img:"assets/img-ca813342625e9656.jpg", alt:"アニメのような青空とカラフルな景色",
+cat:"ポップ", img:"assets/img-ca813342625e9656.jpg", thumb:"assets/img-2f87ddf52bc8f7d4.webp", tone:"#2087b8", alt:"アニメのような青空とカラフルな景色",
 desc:"アニメ背景のような、澄んだ青空とビビッドな緑・原色を強調するポップルック。聖地巡礼、コスプレ、カラフルな街の写真に。",
 best:["青空","アニメ聖地","カラフルな街"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.44) contrast(1.08) brightness(1.11)",
@@ -2883,7 +2901,7 @@ tips:"雲の立体感はテクスチャ +12 が担当。空が単調な日は「
 },
 {
 id:"pop-candy", name:"ポップ・キャンディパステル", en:"Pop Candy Pastel",
-cat:"ポップ", img:"assets/img-ca813342625e9656.jpg", alt:"パステルカラーの遊園地",
+cat:"ポップ", img:"assets/img-ca813342625e9656.jpg", thumb:"assets/img-2f87ddf52bc8f7d4.webp", tone:"#2087b8", alt:"パステルカラーの遊園地",
 desc:"原色をパステルに変換した、甘く柔らかいポップ。スイーツ、雑貨、テーマパークの可愛いエリア、子どもの写真に。",
 best:["スイーツ","雑貨","子ども","テーマパーク"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.16) saturate(1.18) contrast(.92)",
@@ -2900,7 +2918,7 @@ tips:"輝度を全体に上げることで色が粉っぽくなります。色�
 },
 {
 id:"pop-festival", name:"フェスティバル・ライブ", en:"Festival Live",
-cat:"ポップ", img:"assets/img-0cfcde88ca80afc1.jpg", alt:"ライブステージと観客",
+cat:"ポップ", img:"assets/img-0cfcde88ca80afc1.jpg", thumb:"assets/img-8d8c7ba3ef0a3bb2.webp", tone:"#70482b", alt:"ライブステージと観客",
 desc:"ステージ照明の色を最大限に活かす、ライブ・フェス専用。マゼンタとブルーの照明を強調し、暗部のノイズを抑えて高感度でも色を残します。",
 best:["ライブ","フェス","ステージ","イベント"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.36) contrast(1.14) brightness(1.06)",
@@ -2917,7 +2935,7 @@ tips:"照明が単色で顔が色かぶりする場合は、人物マスクで�
 },
 {
 id:"portrait-beauty", name:"ポートレート・ビューティレタッチ", en:"Portrait Beauty",
-cat:"ポートレート", img:"assets/img-1604706eed6fdbbc.jpg", alt:"赤いリップのビューティポートレート",
+cat:"ポートレート", img:"assets/img-1604706eed6fdbbc.jpg", thumb:"assets/img-881f881e73c7ec06.webp", tone:"#c0947f", alt:"赤いリップのビューティポートレート",
 desc:"肌の質感を残しながら、色ムラを整えて艶を出すビューティ寄りポートレート。テクスチャを浅く下げ、オレンジ輝度と白レベルで透明感を作ります。物撮りのような寄りの顔写真に。",
 best:["人物","寄りの顔写真","コスメ"], profile:"Adobe ポートレート", treatment:"カラー",
 filter:"brightness(1.12) saturate(1.04) contrast(.96)",
@@ -2934,7 +2952,7 @@ tips:"目のシャープさは別マスクで戻すのが正解です。「虹�
 },
 {
 id:"portrait-mens", name:"ポートレート・メンズシャープ", en:"Portrait Mens Sharp",
-cat:"ポートレート", img:"assets/img-dac567b2ee8cb5b2.jpg", alt:"髭と肌の質感が見える男性の寄り",
+cat:"ポートレート", img:"assets/img-dac567b2ee8cb5b2.jpg", thumb:"assets/img-b9ba8f6d0385f7c8.webp", tone:"#3a3836", alt:"髭と肌の質感が見える男性の寄り",
 desc:"肌の質感と輪郭を強調する男性向けシャープなポートレート。テクスチャと明瞭度を上げ、彩度を落として硬質に。スーツ、職人、スポーツ選手の写真に。",
 best:["男性人物","スーツ","職人"], profile:"Adobe カラー", treatment:"カラー",
 filter:"contrast(1.16) saturate(.92) brightness(1.06)",
@@ -2951,7 +2969,7 @@ tips:"髭や眉の質感が強すぎる場合はテクスチャを +16 まで下
 },
 {
 id:"portrait-kids", name:"キッズ・スマイル", en:"Kids Smile Bright",
-cat:"ポートレート", img:"assets/img-d5e54e2128db731f.jpg", alt:"屋外で頬を寄せて笑う子ども",
+cat:"ポートレート", img:"assets/img-d5e54e2128db731f.jpg", thumb:"assets/img-2f1cec3623be7da5.webp", tone:"#9a9998", alt:"屋外で頬を寄せて笑う子ども",
 desc:"子どもの肌を明るく柔らかく、色は元気いっぱいに残すキッズ専用。シャドウを大きく起こして日陰の顔も笑顔が主役に。公園や室内の日常写真に。",
 best:["子ども","家族写真","公園"], profile:"Adobe ポートレート", treatment:"カラー",
 filter:"brightness(1.16) saturate(1.14) contrast(.96)",
@@ -2968,7 +2986,7 @@ tips:"動き回る子どもの写真はシャープ量よりノイズ軽減と�
 },
 {
 id:"portrait-wedding", name:"ウェディング・エアリー", en:"Wedding Airy",
-cat:"ポートレート", img:"assets/img-568d242fd70581b0.jpg", alt:"緑の中で寄り添う新郎新婦",
+cat:"ポートレート", img:"assets/img-568d242fd70581b0.jpg", thumb:"assets/img-573db601d410bcd1.webp", tone:"#747354", alt:"緑の中で寄り添う新郎新婦",
 desc:"白ドレスの階調を残しながら、全体を明るく柔らかく包むウェディング専用。ハイライトを丁寧に抑え、グリーンと肌色を優しく整えます。前撮り・当日のスナップに。",
 best:["ウェディング","前撮り","記念写真"], profile:"Adobe ポートレート", treatment:"カラー",
 filter:"brightness(1.15) saturate(.96) contrast(.90) sepia(.05)",
@@ -2985,7 +3003,7 @@ tips:"ドレスのレースの質感が消えたら、被写体マスクでテ�
 },
 {
 id:"portrait-street", name:"ストリート・ポートレート", en:"Street Portrait",
-cat:"ポートレート", img:"assets/img-0854d3321785e7f7.jpg", alt:"街の交差点に立つ女性",
+cat:"ポートレート", img:"assets/img-0854d3321785e7f7.jpg", thumb:"assets/img-3faff47d8e285d76.webp", tone:"#97999b", alt:"街の交差点に立つ女性",
 desc:"街の色と光を背景に活かす、環境ポートレート専用。人物は自然に、背景の色は少しだけドラマチックに。街歩きスナップや旅先の人物写真に。",
 best:["街の人物","旅先","スナップ"], profile:"Adobe カラー", treatment:"カラー",
 filter:"contrast(1.10) saturate(1.08) brightness(1.07)",
@@ -3002,7 +3020,7 @@ tips:"仕上げは被写体マスクで人物 +0.2、背景 −0.15 の分離が
 },
 {
 id:"themepark-fireworks", name:"テーマパーク・花火＆キャッスル", en:"Theme Park Fireworks",
-cat:"テーマパーク", img:"assets/img-8a62b083e2030420.jpg", alt:"夜空に開く花火",
+cat:"テーマパーク", img:"assets/img-8a62b083e2030420.jpg", thumb:"assets/img-b6aac2b24805ce67.webp", tone:"#5d484c", alt:"夜空に開く花火",
 desc:"お城の上で開く花火の色を残し、夜空の黒を締める花火ショー専用。ハイライトの色飛びを抑え、花火の色ごとの分離を HSL で作ります。",
 best:["テーマパーク","花火","夜景","お城"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.24) contrast(1.14) brightness(1.04)",
@@ -3019,7 +3037,7 @@ tips:"花火の芯が白飛びする写真は白レベルを −10 まで下げ�
 },
 {
 id:"themepark-christmas", name:"テーマパーク・クリスマス", en:"Theme Park Christmas",
-cat:"テーマパーク", img:"assets/img-d000eea84ef41b9f.jpg", alt:"クリスマスツリーのイルミネーション",
+cat:"テーマパーク", img:"assets/img-d000eea84ef41b9f.jpg", thumb:"assets/img-d9dbfd28b0da5cad.webp", tone:"#3e3f38", alt:"クリスマスツリーのイルミネーション",
 desc:"ツリーとイルミネーションの暖色と、冬の夜空の青を対比させるクリスマスシーズン専用。赤とゴールドを厚くし、人の肌も暖かく保ちます。",
 best:["テーマパーク","クリスマス","イルミネーション"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.26) contrast(1.10) brightness(1.07)",
@@ -3036,7 +3054,7 @@ tips:"電球の色がオレンジに寄りすぎたら色温度を 4700K まで�
 },
 {
 id:"themepark-rainy", name:"テーマパーク・レイニーデイ", en:"Theme Park Rainy Day",
-cat:"テーマパーク", img:"assets/img-11a93c4fdfa38fac.jpg", alt:"雨上がりのテーマパーク",
+cat:"テーマパーク", img:"assets/img-11a93c4fdfa38fac.jpg", thumb:"assets/img-399a9fc6eab4a6c9.webp", tone:"#8aaaba", alt:"雨上がりのテーマパーク",
 desc:"雨の日・雨上がりのパーク専用。濡れた地面の反射と曇り空の柔らかい光を活かし、くすんだ色を持ち上げて『雨だからこその一枚』にします。",
 best:["テーマパーク","雨の日","反射","曇り"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.20) contrast(1.06) brightness(1.10)",
@@ -3053,7 +3071,7 @@ tips:"地面の反射を主役にするなら、輝度範囲マスクで明る�
 },
 {
 id:"car-nightdrive", name:"カー・ナイトドライブ", en:"Car Night Drive",
-cat:"車・ストリート", img:"assets/img-2540858e197066d3.jpg", alt:"夜の路上の黒いスポーツカー",
+cat:"車・ストリート", img:"assets/img-2540858e197066d3.jpg", thumb:"assets/img-09ac56615b105082.webp", tone:"#393437", alt:"夜の路上の黒いスポーツカー",
 desc:"夜の街灯とネオンをボディに映し込む、夜の愛車撮影専用。黒を締めてボディラインを残し、ライトの色を際立たせます。駐車場や港の夜景と一緒に。",
 best:["車","夜景","愛車撮影"], profile:"Adobe カラー", treatment:"カラー",
 filter:"contrast(1.20) saturate(1.12) brightness(1.03)",
@@ -3070,7 +3088,7 @@ tips:"ヘッドライトが飛ぶ写真はハイライト −60 まで。ボデ�
 },
 {
 id:"car-sunset", name:"カー・サンセットクルーズ", en:"Car Sunset Cruise",
-cat:"車・ストリート", img:"assets/img-fed3a6157e73afc5.jpg", alt:"夕日に映えるスポーツカー",
+cat:"車・ストリート", img:"assets/img-fed3a6157e73afc5.jpg", thumb:"assets/img-f8c2024ff696b505.webp", tone:"#8d6d36", alt:"夕日に映えるスポーツカー",
 desc:"夕日の暖色をボディに乗せ、海や峠の景色と一緒に撮る夕方ドライブ専用。空の焼けと車体のシャープさを両立させます。",
 best:["車","夕景","ドライブ","海"], profile:"Adobe カラー", treatment:"カラー",
 filter:"sepia(.12) saturate(1.16) contrast(1.12) brightness(1.06)",
@@ -3087,7 +3105,7 @@ tips:"逆光で車体が暗い場合は被写体マスクで車だけ +0.35。�
 },
 {
 id:"car-rain", name:"カー・レインリフレクション", en:"Car Rain Reflection",
-cat:"車・ストリート", img:"assets/img-531baa2455c7e152.jpg", alt:"雨に濡れた夜の街路",
+cat:"車・ストリート", img:"assets/img-531baa2455c7e152.jpg", thumb:"assets/img-aac4f5cbf85ca962.webp", tone:"#45434a", alt:"雨に濡れた夜の街路",
 desc:"雨上がりの濡れた路面とボディの艶を主役にする雨天専用。反射の色を残し、曇り空のくすみをかすみ除去で抜きます。",
 best:["車","雨上がり","反射","夜"], profile:"Adobe カラー", treatment:"カラー",
 filter:"contrast(1.14) saturate(1.10) brightness(1.07)",
@@ -3104,7 +3122,7 @@ tips:"路面の反射は下半分だけの線形グラデーションマスク�
 },
 {
 id:"car-detail", name:"カー・ディテールマクロ", en:"Car Detail Macro",
-cat:"車・ストリート", img:"assets/img-c53b1022315ace57.jpg", alt:"赤いスポーツカーのヘッドライトの寄り",
+cat:"車・ストリート", img:"assets/img-c53b1022315ace57.jpg", thumb:"assets/img-7b492f79aa848ab0.webp", tone:"#912231", alt:"赤いスポーツカーのヘッドライトの寄り",
 desc:"エンブレム、ヘッドライト、ホイールなど寄りのディテール撮影専用。シャープとテクスチャを最大級に効かせ、素材の質感——カーボン、クローム、レザー——を掘り起こします。",
 best:["車","パーツ","マクロ","質感"], profile:"Adobe カラー", treatment:"カラー",
 filter:"contrast(1.18) saturate(1.06) brightness(1.06)",
@@ -3121,7 +3139,7 @@ tips:"シャープ量 110 は寄り専用の強さです。引きの写真に使
 },
 {
 id:"street-golden", name:"ストリート・ゴールデンアワー", en:"Street Golden Hour",
-cat:"車・ストリート", img:"assets/img-af54a030d0a2148c.jpg", alt:"夕日の横断歩道と長い影",
+cat:"車・ストリート", img:"assets/img-af54a030d0a2148c.jpg", thumb:"assets/img-c6f134554eed2835.webp", tone:"#433024", alt:"夕日の横断歩道と長い影",
 desc:"夕方の斜光が街を金色に染める時間帯専用。長い影と暖かい光を強調し、影側に青を残して立体感を作ります。帰り道のスナップに。",
 best:["街","夕方","スナップ","影"], profile:"Adobe カラー", treatment:"カラー",
 filter:"sepia(.14) saturate(1.14) contrast(1.10) brightness(1.07)",
@@ -3138,7 +3156,7 @@ tips:"影の青と光の金の対比が命です。影が潰れる写真はシ�
 },
 {
 id:"night-stars", name:"夜景・星空ミルキーウェイ", en:"Night Milky Way",
-cat:"夜景", img:"assets/img-afdff77da5184322.jpg", alt:"雪山に昇る天の川",
+cat:"夜景", img:"assets/img-afdff77da5184322.jpg", thumb:"assets/img-04ebb9221d6b033c.webp", tone:"#363c3e", alt:"雪山に昇る天の川",
 desc:"天の川と星空を際立たせる星景専用。空の色を深くし、星の輝きを白レベルとテクスチャで拾い、地上の明かりかぶりを抑えます。",
 best:["星空","天の川","山","星景"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.16) contrast(1.18) brightness(1.06) hue-rotate(-4deg)",
@@ -3155,7 +3173,7 @@ tips:"色温度 3900K は街明かりのオレンジかぶりを抜くため。�
 },
 {
 id:"night-longexp", name:"夜景・ロングシャッターシティ", en:"Night Long Exposure City",
-cat:"夜景", img:"assets/img-a47bf7159d50b2a9.jpg", alt:"車の光跡が流れる夜の交差点",
+cat:"夜景", img:"assets/img-a47bf7159d50b2a9.jpg", thumb:"assets/img-0d56dfbd5fbad85e.webp", tone:"#45363e", alt:"車の光跡が流れる夜の交差点",
 desc:"光跡や水面の反射など、長時間露光の夜景をシャープに締める専用プリセット。静止部の質感を上げ、光の色をクリーンに保ちます。",
 best:["夜景","光跡","橋","水面反射"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.14) contrast(1.14) brightness(1.05)",
@@ -3172,7 +3190,7 @@ tips:"三脚撮影はノイズが少ない前提なので、輝度ノイズは 2
 },
 {
 id:"night-fireworks", name:"夜景・花火クリア", en:"Night Fireworks Clear",
-cat:"夜景", img:"assets/img-8a62b083e2030420.jpg", alt:"夜空に開く花火",
+cat:"夜景", img:"assets/img-8a62b083e2030420.jpg", thumb:"assets/img-b6aac2b24805ce67.webp", tone:"#5d484c", alt:"夜空に開く花火",
 desc:"花火大会専用。煙で白んだ空を黒く戻し、花火の色の分離を最大化します。打ち上げ花火、仕掛け花火、水面反射のある会場に。",
 best:["花火","夏","水面反射"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.28) contrast(1.16) brightness(1.03)",
@@ -3189,7 +3207,7 @@ tips:"黒レベル −30 が煙の白みを消す要。花火が小さい構図�
 },
 {
 id:"night-illumi-soft", name:"夜景・イルミネーションソフト", en:"Night Illumination Soft",
-cat:"夜景", img:"assets/img-d000eea84ef41b9f.jpg", alt:"青く光るイルミネーションツリー",
+cat:"夜景", img:"assets/img-d000eea84ef41b9f.jpg", thumb:"assets/img-d9dbfd28b0da5cad.webp", tone:"#3e3f38", alt:"青く光るイルミネーションツリー",
 desc:"イルミネーションを硬くせず、ふんわりした輝きで残す冬の夜専用。明瞭度を浅く下げ、暖色の光を厚くします。デートや家族との夜の散歩写真に。",
 best:["イルミネーション","冬","夜の散歩"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.18) contrast(1.04) brightness(1.09)",
@@ -3206,7 +3224,7 @@ tips:"玉ボケを活かす写真ではシャープ量を 40 まで下げると�
 },
 {
 id:"landscape-mountain", name:"ランドスケープ・マウンテン", en:"Landscape Mountain Sharp",
-cat:"風景", img:"assets/img-2a473b9c84bc29aa.jpg", alt:"湖に映る山並み",
+cat:"風景", img:"assets/img-2a473b9c84bc29aa.jpg", thumb:"assets/img-60d5c75cc88b0ab2.webp", tone:"#758689", alt:"湖に映る山並み",
 desc:"山の稜線と岩肌の質感を最大限に引き出す山岳専用。かすみ除去とテクスチャを強く効かせ、遠景の抜けと近景の岩の両方を立てます。登山・展望台の写真に。",
 best:["山","登山","展望台","稜線"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"saturate(1.14) contrast(1.12) brightness(1.06)",
@@ -3223,7 +3241,7 @@ tips:"かすみ除去 +30 が上限の目安。これ以上は稜線にハロが
 },
 {
 id:"landscape-ocean", name:"ランドスケープ・オーシャン", en:"Landscape Ocean Blue",
-cat:"風景", img:"assets/img-e84d3d66fbec8a8d.jpg", alt:"空から見た青い海と砂浜",
+cat:"風景", img:"assets/img-e84d3d66fbec8a8d.jpg", thumb:"assets/img-fcab9964ddd60a39.webp", tone:"#496c6a", alt:"空から見た青い海と砂浜",
 desc:"海の青緑と空の青を分離して深くする、海辺専用の風景プリセット。波の白をクリーンに保ち、水の透明感をアクアの輝度で作ります。島旅・海岸ドライブに。",
 best:["海","海岸","島","空"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"saturate(1.22) contrast(1.08) brightness(1.08)",
@@ -3240,7 +3258,7 @@ tips:"浅瀬のエメラルド感はアクア輝度 +4 が作っています。�
 },
 {
 id:"landscape-desert", name:"ランドスケープ・デザート", en:"Landscape Desert Warm",
-cat:"風景", img:"assets/img-a6aebdcda8c21817.jpg", alt:"夕光に染まる砂丘",
+cat:"風景", img:"assets/img-a6aebdcda8c21817.jpg", thumb:"assets/img-0326dba90ffe56ac.webp", tone:"#b48049", alt:"夕光に染まる砂丘",
 desc:"砂漠・荒野・夕方の大地など、暖色の地形を主役にする風景プリセット。地形の影をテクスチャで掘り、空の青との対比を強めます。渓谷や土の景色にも。",
 best:["大地","渓谷","夕景","荒野"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"sepia(.10) saturate(1.18) contrast(1.12) brightness(1.06)",
@@ -3257,7 +3275,7 @@ tips:"地形の影が潰れる写真はシャドウ +32 まで。空が画面の
 },
 {
 id:"landscape-waterfall", name:"ランドスケープ・滝と渓流", en:"Landscape Waterfall",
-cat:"風景", img:"assets/img-6fb44f4054aa79c5.jpg", alt:"森の滝と渓流",
+cat:"風景", img:"assets/img-6fb44f4054aa79c5.jpg", thumb:"assets/img-451245f6888643f1.webp", tone:"#545343", alt:"森の滝と渓流",
 desc:"滝と渓流専用。水の白をクリーンに、周囲の緑を深くしっとりと。スローシャッターの絹のような水流と、苔の質感を両立させます。",
 best:["滝","渓流","森","苔"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"saturate(1.12) contrast(1.06) brightness(1.06) hue-rotate(4deg)",
@@ -3274,7 +3292,7 @@ tips:"水が飛ぶ写真はハイライト −55 まで下げてください。�
 },
 {
 id:"landscape-morning", name:"ランドスケープ・朝霧モーニング", en:"Landscape Morning Mist",
-cat:"風景", img:"assets/img-f007490d603314fb.jpg", alt:"朝霧の森",
+cat:"風景", img:"assets/img-f007490d603314fb.jpg", thumb:"assets/img-c337fd0f71067f2b.webp", tone:"#858879", alt:"朝霧の森",
 desc:"朝霧と朝の柔らかい光を活かす、早朝の風景専用。コントラストを抑えて霧の階調を残し、朝日の暖色だけを薄く乗せます。雲海や湖畔の朝にも。",
 best:["朝霧","雲海","湖畔","早朝"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"brightness(1.11) saturate(.94) contrast(.92)",
@@ -3291,7 +3309,7 @@ tips:"霧を消すプリセットではありません。かすみ除去は +6 �
 },
 {
 id:"daily-window", name:"デイリー・窓辺の光", en:"Daily Window Light",
-cat:"日常", img:"assets/img-574351724e9570df.jpg", alt:"窓辺で本を読む女性",
+cat:"日常", img:"assets/img-574351724e9570df.jpg", thumb:"assets/img-9050b46d871ec8a8.webp", tone:"#c0b3ac", alt:"窓辺で本を読む女性",
 desc:"窓辺の柔らかい光で撮る日常専用。ハイライトを丸く抑え、影を起こして部屋の空気感を残します。読書、手仕事、植物のある窓辺に。",
 best:["窓辺","室内","植物","読書"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.13) saturate(.98) contrast(.94)",
@@ -3308,7 +3326,7 @@ tips:"窓の外が飛ぶ写真はハイライト −40 まで。カーテン越�
 },
 {
 id:"daily-station", name:"デイリー・駅と電車", en:"Daily Station & Train",
-cat:"日常", img:"assets/img-809f39432e2b3edf.jpg", alt:"夕方の駅ホームと電車",
+cat:"日常", img:"assets/img-809f39432e2b3edf.jpg", thumb:"assets/img-941a84e14773cdaa.webp", tone:"#575653", alt:"夕方の駅ホームと電車",
 desc:"通勤・通学路の駅や電車の日常を、少しだけ映画寄りに整えるプリセット。蛍光灯の緑かぶりを抜き、金属とガラスの質感を立てます。",
 best:["駅","電車","通勤路","街"], profile:"Adobe カラー", treatment:"カラー",
 filter:"contrast(1.10) saturate(1.02) brightness(1.07)",
@@ -3325,7 +3343,7 @@ tips:"色かぶり +6 は蛍光灯対策です。LED照明の新しい駅では 
 },
 {
 id:"food-sweets", name:"フード・スイーツパステル", en:"Food Sweets Pastel",
-cat:"日常", img:"assets/img-e8871eedfc0dde14.jpg", alt:"ベリーをのせたパンケーキ",
+cat:"日常", img:"assets/img-e8871eedfc0dde14.jpg", thumb:"assets/img-5869d6d9742c609a.webp", tone:"#a0989d", alt:"ベリーをのせたパンケーキ",
 desc:"ケーキやパフェなどスイーツ専用。白いクリームの階調を残し、フルーツの色をみずみずしく。甘さを色で表現する、明るい物撮りプリセット。",
 best:["スイーツ","カフェ","物撮り"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.14) saturate(1.16) contrast(.97)",
@@ -3342,7 +3360,7 @@ tips:"チョコレートなど茶色のスイーツでは露光量を +0.15 下�
 },
 {
 id:"food-grill", name:"フード・グリル＆ダイニング", en:"Food Grill & Dining",
-cat:"日常", img:"assets/img-cf36856ea4edf66a.jpg", alt:"グリルステーキのプレート",
+cat:"日常", img:"assets/img-cf36856ea4edf66a.jpg", thumb:"assets/img-2288d613a7d799a1.webp", tone:"#704a34", alt:"グリルステーキのプレート",
 desc:"焼き目と照りを主役にする、肉料理・居酒屋・バーベキュー向けフードプリセット。暖色を厚くし、白レベルでツヤを足します。湯気の立つ料理にも。",
 best:["料理","居酒屋","肉料理","夕食"], profile:"Adobe カラー", treatment:"カラー",
 filter:"sepia(.10) saturate(1.18) contrast(1.06) brightness(1.08)",
@@ -3359,7 +3377,7 @@ tips:"白レベル +16 が照りの正体。マットな煮物など照りが不
 },
 {
 id:"daily-market", name:"デイリー・商店街マーケット", en:"Daily Local Market",
-cat:"日常", img:"assets/img-88e5977eba8b9914.jpg", alt:"市場の通路と屋台",
+cat:"日常", img:"assets/img-88e5977eba8b9914.jpg", thumb:"assets/img-f7114b0947c4cca6.webp", tone:"#63473c", alt:"市場の通路と屋台",
 desc:"商店街や市場の賑わいを、色ごとに整理して見せる日常プリセット。看板や食材の色は活かし、全体のコントラストは浅くして情報量の多さを楽しみます。",
 best:["商店街","市場","街歩き","看板"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.18) contrast(1.04) brightness(1.09)",
@@ -3376,7 +3394,7 @@ tips:"情報量が多い写真ほど、効かせすぎないのがコツ。全�
 },
 {
 id:"spring-sakura", name:"春・サクラピンク", en:"Spring Sakura Pink",
-cat:"季節", img:"assets/img-1807bb37b5a276d5.jpg", alt:"青空と満開の桜",
+cat:"季節", img:"assets/img-1807bb37b5a276d5.jpg", thumb:"assets/img-6e44e49f30fbe613.webp", tone:"#897d6f", alt:"青空と満開の桜",
 desc:"桜のピンクを濁らせず、ふんわりと厚くする春専用。マゼンタとレッドの輝度で花の階調を作り、空の青との補色対比を活かします。夜桜以外の昼の桜に。",
 best:["桜","春","花","公園"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.11) saturate(1.16) contrast(.98)",
@@ -3393,7 +3411,7 @@ tips:"曇りの日の桜は色温度を 5800K まで上げるとピンクが戻�
 },
 {
 id:"spring-freshgreen", name:"春・新緑フレッシュ", en:"Spring Fresh Green",
-cat:"季節", img:"assets/img-b9578b631525b956.jpg", alt:"若い緑の葉が光る新緑",
+cat:"季節", img:"assets/img-b9578b631525b956.jpg", thumb:"assets/img-be327fe3870c8697.webp", tone:"#41492b", alt:"若い緑の葉が光る新緑",
 desc:"新緑の黄緑を、蛍光色にせずみずみずしく見せる晩春〜初夏専用。イエローを緑側へ寄せ、光の透過感を輝度で作ります。若葉、茶畑、苔庭に。",
 best:["新緑","若葉","庭園","茶畑"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"saturate(1.16) contrast(1.04) brightness(1.09) hue-rotate(4deg)",
@@ -3410,7 +3428,7 @@ tips:"イエロー色相 −26 が新緑の若さを決めます。深い森の�
 },
 {
 id:"summer-tropical", name:"夏・トロピカルサマー", en:"Summer Tropical",
-cat:"季節", img:"assets/img-b20981bdeec7046a.jpg", alt:"強い日差しの夏の海と空",
+cat:"季節", img:"assets/img-b20981bdeec7046a.jpg", thumb:"assets/img-3ddd5cf4681ae24f.webp", tone:"#995530", alt:"強い日差しの夏の海と空",
 desc:"強い日差しと濃い影の夏専用。ハイライトの白飛びを丁寧に抑え、青と緑を南国らしく濃くします。海、プール、ひまわり、夏祭りの昼に。",
 best:["夏","海","プール","ひまわり"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.28) contrast(1.10) brightness(1.08)",
@@ -3427,7 +3445,7 @@ tips:"白い服や砂浜が飛ぶ日は白レベルを 0 まで下げてくだ�
 },
 {
 id:"autumn-goldleaf", name:"秋・ゴールデンリーフ", en:"Autumn Golden Leaf",
-cat:"季節", img:"assets/img-928b98418ae94d15.jpg", alt:"金色に色づいた黄葉",
+cat:"季節", img:"assets/img-928b98418ae94d15.jpg", thumb:"assets/img-584eacafd0c5d6fc.webp", tone:"#a05f39", alt:"金色に色づいた黄葉",
 desc:"イチョウやカエデの黄葉を金色に寄せる、紅葉とは別軸の秋プリセット。赤のクリムゾンと対になる、黄葉・銀杏並木専用の設計です。",
 best:["黄葉","イチョウ","秋","並木道"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"sepia(.08) saturate(1.22) contrast(1.08) brightness(1.08)",
@@ -3444,7 +3462,7 @@ tips:"赤い紅葉と混ざる並木では、カラー範囲で黄〜オレン�
 },
 {
 id:"winter-frost", name:"冬・フロストブルー", en:"Winter Frost Blue",
-cat:"季節", img:"assets/img-336d8b38399f4570.jpg", alt:"雪山の稜線と冬空",
+cat:"季節", img:"assets/img-336d8b38399f4570.jpg", thumb:"assets/img-096d72c3dba03df4.webp", tone:"#8a9aa3", alt:"雪山の稜線と冬空",
 desc:"雪と氷の白に青の影を残す、冬の景色専用。白飛ばしを抑えて雪の質感を残し、空気の冷たさを色温度とグレーディングで表現します。雪山、凍った湖、冬の街にも。",
 best:["雪景色","冬","山","凍結"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"saturate(.96) contrast(1.08) brightness(1.10) hue-rotate(4deg)",
@@ -3461,7 +3479,7 @@ tips:"色温度 6200K は雪の青かぶりを打ち消すための高め設定�
 },
 {
 id:"pet-dog", name:"ペット・ドッグスマイル", en:"Pet Dog Smile",
-cat:"動物・ペット", img:"assets/img-cbe60cbea6ab6b32.jpg", alt:"芝生で笑う犬",
+cat:"動物・ペット", img:"assets/img-cbe60cbea6ab6b32.jpg", thumb:"assets/img-41a19409ba4217bc.webp", tone:"#637149", alt:"芝生で笑う犬",
 desc:"犬の毛色と目の輝きを活かすペット専用。毛の質感をテクスチャで残し、背景の彩度を落として主役を浮かせます。散歩、ドッグラン、室内の日常に。",
 best:["犬","ペット","散歩","ドッグラン"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.10) contrast(1.06) brightness(1.10)",
@@ -3478,7 +3496,7 @@ tips:"白い毛の犬は白レベルを 0 まで下げると毛の階調が残�
 },
 {
 id:"pet-cat", name:"ペット・キャットウィンドウ", en:"Pet Cat Window",
-cat:"動物・ペット", img:"assets/img-25056c0211ab2bad.jpg", alt:"窓辺で外を見る猫",
+cat:"動物・ペット", img:"assets/img-25056c0211ab2bad.jpg", thumb:"assets/img-5dda2bc4c93e9ff4.webp", tone:"#8e8d82", alt:"窓辺で外を見る猫",
 desc:"窓辺の猫の柔らかい毛並みと、瞳の色を主役にする室内ペット専用。明瞭度を浅く下げて毛をふんわり、瞳の色だけ HSL で立てる設計です。",
 best:["猫","ペット","室内","窓辺"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.11) saturate(1.08) contrast(.98)",
@@ -3495,7 +3513,7 @@ tips:"ヒゲのシャープさは残したいので、シャープのマスク�
 },
 {
 id:"wild-bird", name:"ワイルド・バード＆動物園", en:"Wild Bird & Zoo",
-cat:"動物・ペット", img:"assets/img-9ceded35e5aecc0b.jpg", alt:"空を飛ぶカモメ",
+cat:"動物・ペット", img:"assets/img-9ceded35e5aecc0b.jpg", thumb:"assets/img-6f2965e18e1ba61f.webp", tone:"#64b8d9", alt:"空を飛ぶカモメ",
 desc:"野鳥や動物園の動物の、羽毛・毛並みの質感と目の輝きを引き出す望遠撮影向け。背景の緑を整理し、被写体の色を正確に残します。",
 best:["野鳥","動物園","望遠","自然"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"saturate(1.12) contrast(1.08) brightness(1.07)",
@@ -3512,7 +3530,7 @@ tips:"高感度の望遠写真では輝度ノイズ 26 が羽の質感とノイ�
 },
 {
 id:"arch-modern", name:"建築・モダンジオメトリ", en:"Architecture Modern Geometry",
-cat:"建築・インテリア", img:"assets/img-e8da1de6b2e0be8d.jpg", alt:"幾何学的な近代建築の外壁",
+cat:"建築・インテリア", img:"assets/img-e8da1de6b2e0be8d.jpg", thumb:"assets/img-a4f94a5482386de3.webp", tone:"#9d9d9d", alt:"幾何学的な近代建築の外壁",
 desc:"ガラスとコンクリートの直線・反射を際立たせるモダン建築専用。歪曲補正を前提に、青とグレーの階調をクリーンに整理します。駅ビル、美術館、タワーに。",
 best:["建築","ビル","美術館","駅"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(.92) contrast(1.14) brightness(1.07)",
@@ -3529,7 +3547,7 @@ tips:"垂直が傾く写真は、変形パネルの『自動（垂直）』を�
 },
 {
 id:"arch-classic", name:"建築・クラシックストーン", en:"Architecture Classic Stone",
-cat:"建築・インテリア", img:"assets/img-11a93c4fdfa38fac.jpg", alt:"石造りのクラシックな建物",
+cat:"建築・インテリア", img:"assets/img-11a93c4fdfa38fac.jpg", thumb:"assets/img-399a9fc6eab4a6c9.webp", tone:"#8aaaba", alt:"石造りのクラシックな建物",
 desc:"石造りやレンガの重みと歴史感を引き出すクラシック建築専用。暖色の石の色を厚くし、影を深くして彫刻の陰影を残します。寺社、洋館、城に。",
 best:["寺社","洋館","城","石造り"], profile:"Adobe カラー", treatment:"カラー",
 filter:"sepia(.08) saturate(1.06) contrast(1.10) brightness(1.06)",
@@ -3546,7 +3564,7 @@ tips:"石の質感はテクスチャ +24 が担当。雨上がりの石畳は白
 },
 {
 id:"interior-cozy", name:"インテリア・コージールーム", en:"Interior Cozy Room",
-cat:"建築・インテリア", img:"assets/img-4daad3e55211fd10.jpg", alt:"観葉植物のある明るいリビング",
+cat:"建築・インテリア", img:"assets/img-4daad3e55211fd10.jpg", thumb:"assets/img-d6c4c1dbfe449f1c.webp", tone:"#b2a292", alt:"観葉植物のある明るいリビング",
 desc:"部屋やカフェの内観を、照明の暖かさを活かして居心地よく見せるインテリア専用。窓の青い光と室内の暖色を分離し、白壁の色かぶりを整えます。",
 best:["室内","カフェ内観","部屋","ホテル"], profile:"Adobe カラー", treatment:"カラー",
 filter:"sepia(.06) saturate(1.04) contrast(1.0) brightness(1.10)",
@@ -3563,7 +3581,7 @@ tips:"色温度 4800K は室内照明基準。窓からの青い光が強い部�
 },
 {
 id:"sports-action", name:"スポーツ・アクション", en:"Sports Action Freeze",
-cat:"スポーツ", img:"assets/img-6fd59e19906f87a4.jpg", alt:"サッカーの競り合い",
+cat:"スポーツ", img:"assets/img-6fd59e19906f87a4.jpg", thumb:"assets/img-ad81d894fe2277ed.webp", tone:"#85a387", alt:"サッカーの競り合い",
 desc:"動きのある被写体を止めて見せるスポーツ専用。シャープとテクスチャを強く、ユニフォームの色を鮮やかに。子どもの運動会から車の流し撮りの静止部にも。",
 best:["スポーツ","運動会","動きもの"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.16) contrast(1.12) brightness(1.08)",
@@ -3580,7 +3598,7 @@ tips:"流し撮りでは背景のブレにシャープが乗らないよう、�
 },
 {
 id:"sports-stadium", name:"スポーツ・スタジアムナイト", en:"Sports Stadium Night",
-cat:"スポーツ", img:"assets/img-4b36b41ee33fa535.jpg", alt:"夜の野球スタジアム",
+cat:"スポーツ", img:"assets/img-4b36b41ee33fa535.jpg", thumb:"assets/img-ccc65a4ce2b9f179.webp", tone:"#6b6357", alt:"夜の野球スタジアム",
 desc:"ナイター照明下のスタジアム専用。照明の色かぶりを抜き、芝の緑とユニフォームの色を分離します。夜の野球・サッカー観戦写真に。",
 best:["スタジアム","ナイター","観戦"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.18) contrast(1.10) brightness(1.09)",
@@ -3597,7 +3615,7 @@ tips:"芝の色はイエロー色相 −10 で緑側へ寄せています。芝�
 },
 {
 id:"cinema-wes-pastel", name:"シネマ・シンメトリーパステル", en:"Cinema Symmetry Pastel",
-cat:"シネマ", img:"assets/img-11a93c4fdfa38fac.jpg", alt:"左右対称でパステルカラーの建物",
+cat:"シネマ", img:"assets/img-11a93c4fdfa38fac.jpg", thumb:"assets/img-399a9fc6eab4a6c9.webp", tone:"#8aaaba", alt:"左右対称でパステルカラーの建物",
 desc:"左右対称の構図と淡いパステルカラーで作る、絵本のような映画風ルック。彩度は色ごとに残し、黒を少し浮かせて平面的で可愛い世界にします。テーマパークの建物、ホテル、カフェの正面写真に。",
 best:["建物正面","テーマパーク","ホテル","対称構図"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.08) contrast(.92) brightness(1.12) sepia(.08)",
@@ -3614,7 +3632,7 @@ tips:"主役は構図の対称性です。まず切り抜きと変形で建物�
 },
 {
 id:"cinema-cyberpunk", name:"シネマ・サイバーパンクネオン", en:"Cinema Cyberpunk Neon",
-cat:"シネマ", img:"assets/img-a47bf7159d50b2a9.jpg", alt:"ピンクと青のネオンが光る近未来の夜景",
+cat:"シネマ", img:"assets/img-a47bf7159d50b2a9.jpg", thumb:"assets/img-0d56dfbd5fbad85e.webp", tone:"#45363e", alt:"ピンクと青のネオンが光る近未来の夜景",
 desc:"マゼンタとシアンを対立させる近未来SF風。黒を締めてネオンの発光感を際立たせ、緑だけを落として色の世界を2色に整理します。夜の繁華街、ゲームセンター、雨の路地に。",
 best:["ネオン","夜の繁華街","雨の夜","SF風"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.34) contrast(1.20) brightness(1.02) hue-rotate(-8deg)",
@@ -3631,7 +3649,7 @@ tips:"ネオンの色が2色に寄るのが狙いです。緑の看板が多い�
 },
 {
 id:"cinema-kdrama", name:"シネマ・Kドラマエアリー", en:"Cinema K-Drama Airy",
-cat:"シネマ", img:"assets/img-a05a1ffb6385d037.jpg", alt:"明るいカフェで見つめ合う二人",
+cat:"シネマ", img:"assets/img-a05a1ffb6385d037.jpg", thumb:"assets/img-755e29fc65df2ab9.webp", tone:"#8c8885", alt:"明るいカフェで見つめ合う二人",
 desc:"韓国ドラマのような、明るく透明感のある肌と柔らかい背景色が特徴のルック。コントラストを抑えて白を清く保ち、カフェや街での2人シーン、日常の恋愛ドラマ風スナップに。",
 best:["人物","カフェ","2人シーン","日常ドラマ風"], profile:"Adobe ポートレート", treatment:"カラー",
 filter:"brightness(1.16) saturate(1.02) contrast(.90)",
@@ -3648,7 +3666,7 @@ tips:"白い服や白壁が飛びやすい設定です。ハイライトを −3
 },
 {
 id:"cinema-roadmovie", name:"シネマ・ロードムービー", en:"Cinema Road Movie",
-cat:"シネマ", img:"assets/img-1cbef886606055cf.jpg", alt:"旅の途中の道と景色",
+cat:"シネマ", img:"assets/img-1cbef886606055cf.jpg", thumb:"assets/img-3d1d716a764e7841.webp", tone:"#5e7d84", alt:"旅の途中の道と景色",
 desc:"乾いた空気と強い日差し、少し褪せた青空で作るロードムービー風。車窓の景色、田舎道、ドライブの記録を映画の旅シーンに変えます。FK8でのツーリング記録にも。",
 best:["ドライブ","車窓","田舎道","旅"], profile:"Adobe カラー", treatment:"カラー",
 filter:"sepia(.12) saturate(1.06) contrast(1.10) brightness(1.06)",
@@ -3665,7 +3683,7 @@ tips:"かすみ除去 +18 が乾いた空気感の元です。フロントガラ
 },
 {
 id:"film-fuji400h", name:"フィルム・フジ400H風", en:"Film Fuji 400H Style",
-cat:"フィルム", img:"assets/img-73c57e60d559b9c8.jpg", alt:"緑の中で目を閉じる白い服の女性",
+cat:"フィルム", img:"assets/img-73c57e60d559b9c8.jpg", thumb:"assets/img-6ad4812c01b91df6.webp", tone:"#4d4a41", alt:"緑の中で目を閉じる白い服の女性",
 desc:"フジ系プロ用フィルムの特徴である、正確な緑と上品な肌色、柔らかいハイライトを再現。ウェディング、家族写真、緑の多い屋外ポートレートで肌と緑を両立させます。",
 best:["人物","緑の屋外","ウェディング","家族写真"], profile:"Adobe ポートレート", treatment:"カラー",
 filter:"saturate(.98) contrast(.94) brightness(1.09) hue-rotate(4deg)",
@@ -3682,7 +3700,7 @@ tips:"緑の色相を守るのがこのフィルムの個性です。芝生が�
 },
 {
 id:"film-crossprocess", name:"フィルム・クロスプロセス風", en:"Film Cross Process Style",
-cat:"フィルム", img:"assets/img-35f060ef47dac688.jpg", alt:"色の転んだ個性的な街スナップ",
+cat:"フィルム", img:"assets/img-35f060ef47dac688.jpg", thumb:"assets/img-d749c09003a74b91.webp", tone:"#86908f", alt:"色の転んだ個性的な街スナップ",
 desc:"リバーサルフィルムをネガ現像するクロスプロセスの、緑に寄る影と黄色いハイライト、強めのコントラストを再現。ファッションスナップや広告風の写真に強い個性を与えます。",
 best:["ファッション","スナップ","広告風","街"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.18) contrast(1.18) brightness(1.06) hue-rotate(8deg)",
@@ -3699,7 +3717,7 @@ tips:"色転びが個性なので、色温度はオートのまま当てて出�
 },
 {
 id:"film-bleachbypass", name:"フィルム・銀残し（ブリーチバイパス）風", en:"Film Bleach Bypass Style",
-cat:"フィルム", img:"assets/img-7f9c5f3e39e631db.jpg", alt:"低彩度で硬質な車の写真",
+cat:"フィルム", img:"assets/img-7f9c5f3e39e631db.jpg", thumb:"assets/img-4e75cabf83f0a7b2.webp", tone:"#919295", alt:"低彩度で硬質な車の写真",
 desc:"銀残し現像の、低彩度・高コントラスト・金属的な質感を再現。戦争映画や近未来映画で使われる硬いルックで、車、バイク、工業地帯、曇りの街が異様に映えます。",
 best:["車","工業地帯","曇りの街","バイク"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(.58) contrast(1.26) brightness(1.04)",
@@ -3716,7 +3734,7 @@ tips:"彩度 −30 が核です。色をもう少し残したい場合は彩度�
 },
 {
 id:"mono-trix", name:"モノクロ・トライX粒子", en:"B&W Tri-X Grain",
-cat:"モノクロ", img:"assets/img-35f060ef47dac688.jpg", alt:"粒子のある硬調モノクロの街",
+cat:"モノクロ", img:"assets/img-35f060ef47dac688.jpg", thumb:"assets/img-d749c09003a74b91.webp", tone:"#86908f", alt:"粒子のある硬調モノクロの街",
 desc:"報道・ドキュメンタリーで愛されたトライX系の、荒い粒子と締まった黒、粘る中間調を再現。街のスナップ、ライブ、夜の人物など、空気のざらつきまで写し取ります。",
 best:["スナップ","ライブ","夜の人物","報道風"], profile:"Adobe モノクローム", treatment:"白黒",
 filter:"grayscale(1) contrast(1.20) brightness(1.06)",
@@ -3733,7 +3751,7 @@ tips:"粒子量 44 が命です。小さく表示すると粒子が潰れるの�
 },
 {
 id:"mono-fog", name:"モノクロ・霧の階調", en:"B&W Fog Tones",
-cat:"モノクロ", img:"assets/img-f007490d603314fb.jpg", alt:"霧に包まれた森",
+cat:"モノクロ", img:"assets/img-f007490d603314fb.jpg", thumb:"assets/img-c337fd0f71067f2b.webp", tone:"#858879", alt:"霧に包まれた森",
 desc:"霧や雨でコントラストが落ちた景色を、階調の厚みで見せるモノクロ。黒を無理に作らず、白からグレーへのグラデーションで静けさを表現します。山の霧、湖畔、雪の吹雪にも。",
 best:["霧","山","湖畔","静かな景色"], profile:"Adobe モノクローム", treatment:"白黒",
 filter:"grayscale(1) contrast(.86) brightness(1.14)",
@@ -3750,7 +3768,7 @@ tips:"黒レベルを下げて無理に締めると霧が消えます。締め�
 },
 {
 id:"mono-architect", name:"モノクロ・建築シャドウ", en:"B&W Architecture Shadow",
-cat:"モノクロ", img:"assets/img-11a93c4fdfa38fac.jpg", alt:"光と影が作る建築のモノクロ",
+cat:"モノクロ", img:"assets/img-11a93c4fdfa38fac.jpg", thumb:"assets/img-399a9fc6eab4a6c9.webp", tone:"#8aaaba", alt:"光と影が作る建築のモノクロ",
 desc:"建築の直線と、光が作る影の形を主役にするモノクロ。白黒ミックスで空を落とし、コンクリートとガラスの階調差を最大化します。階段、回廊、高層ビルの見上げに。",
 best:["建築","階段","見上げ","光と影"], profile:"Adobe モノクローム", treatment:"白黒",
 filter:"grayscale(1) contrast(1.30) brightness(1.06)",
@@ -3767,7 +3785,7 @@ tips:"ブルー −32 で空を落とすのが核です。まず変形パネル�
 },
 {
 id:"pop-y2k", name:"ポップ・Y2Kフラッシュ", en:"Pop Y2K Flash",
-cat:"ポップ", img:"assets/img-35f060ef47dac688.jpg", alt:"フラッシュで撮ったY2K風スナップ",
+cat:"ポップ", img:"assets/img-35f060ef47dac688.jpg", thumb:"assets/img-d749c09003a74b91.webp", tone:"#86908f", alt:"フラッシュで撮ったY2K風スナップ",
 desc:"2000年代のコンパクトカメラ＋直フラッシュ風。硬い光、少し浮いた黒、鮮やかな原色で、友達との夜スナップやパーティ写真を当時の空気に戻します。",
 best:["夜スナップ","パーティ","友達","フラッシュ写真"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.22) contrast(1.14) brightness(1.11)",
@@ -3784,7 +3802,7 @@ tips:"フラッシュ写真でなくても、白レベル +16 とシャドウ +3
 },
 {
 id:"pop-harajuku", name:"ポップ・原宿ストリートカラー", en:"Pop Harajuku Street Color",
-cat:"ポップ", img:"assets/img-ca813342625e9656.jpg", alt:"カラフルなファッションのストリート",
+cat:"ポップ", img:"assets/img-ca813342625e9656.jpg", thumb:"assets/img-2f87ddf52bc8f7d4.webp", tone:"#2087b8", alt:"カラフルなファッションのストリート",
 desc:"カラフルなファッションと看板の色を全部主役にする、原宿系ストリートポップ。色相をほぼ動かさず彩度と輝度で色の分離を作るので、服の色が正確なまま派手になります。",
 best:["ファッション","ストリート","看板","推し活"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.36) contrast(1.08) brightness(1.10)",
@@ -3801,7 +3819,7 @@ tips:"肌が色に負ける場合は、人物マスクで肌だけ自然な彩�
 },
 {
 id:"pop-vaporwave", name:"ポップ・ヴェイパーウェーブ", en:"Pop Vaporwave",
-cat:"ポップ", img:"assets/img-b20981bdeec7046a.jpg", alt:"ピンクと紫に染まる夕景のヴェイパーウェーブ風",
+cat:"ポップ", img:"assets/img-b20981bdeec7046a.jpg", thumb:"assets/img-3ddd5cf4681ae24f.webp", tone:"#995530", alt:"ピンクと紫に染まる夕景のヴェイパーウェーブ風",
 desc:"夕焼けをピンクと紫に寄せ、水色の影を重ねるヴェイパーウェーブ／シティポップ風。海辺の夕景、プール、80年代風の被写体やジャケット写真のような1枚に。",
 best:["夕景","海辺","プール","レトロポップ"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.24) contrast(1.02) brightness(1.09) hue-rotate(-10deg)",
@@ -3818,7 +3836,7 @@ tips:"中間調のパープルが世界観の核です。夕焼けが弱い日�
 },
 {
 id:"portrait-waso", name:"ポートレート・和装しっとり", en:"Portrait Waso Kimono",
-cat:"ポートレート", img:"assets/img-09cea40b1d62b30f.jpg", alt:"白い花の木の前に立つ着物姿の女性",
+cat:"ポートレート", img:"assets/img-09cea40b1d62b30f.jpg", thumb:"assets/img-cd7393d05e7ba0fb.webp", tone:"#5e5953", alt:"白い花の木の前に立つ着物姿の女性",
 desc:"着物や浴衣の色と質感を上品に残す和装専用。彩度は着物の色だけに残し、肌は柔らかく、背景の緑や紅葉は静かに沈めて人物を引き立てます。七五三、成人式、お祭りに。",
 best:["和装","七五三","成人式","お祭り"], profile:"Adobe ポートレート", treatment:"カラー",
 filter:"saturate(1.04) contrast(1.02) brightness(1.09) sepia(.05)",
@@ -3835,7 +3853,7 @@ tips:"帯や小物の金色はイエロー輝度 +6 で品よく光ります。�
 },
 {
 id:"portrait-business", name:"ポートレート・ビジネスプロフィール", en:"Portrait Business Profile",
-cat:"ポートレート", img:"assets/img-1ea20d99ba171e01.jpg", alt:"スーツ姿でカメラを見る男性",
+cat:"ポートレート", img:"assets/img-1ea20d99ba171e01.jpg", thumb:"assets/img-f2b8d98eefd6034e.webp", tone:"#4c423e", alt:"スーツ姿でカメラを見る男性",
 desc:"プロフィール写真・宣材専用の、清潔で信頼感のある仕上がり。肌の質感は残したまま赤みだけを整え、背景色を静かにして顔の印象を最優先にします。就活、SNSアイコン、名刺写真に。",
 best:["プロフィール","宣材","就活","ビジネス"], profile:"Adobe ポートレート", treatment:"カラー",
 filter:"brightness(1.12) saturate(1.0) contrast(1.04)",
@@ -3852,7 +3870,7 @@ tips:"シャツの白が色かぶりしていないか最初に確認してく�
 },
 {
 id:"portrait-cosplay", name:"ポートレート・コスプレ＆推し活", en:"Portrait Cosplay Vivid",
-cat:"ポートレート", img:"assets/img-7d025c85fc14790e.jpg", alt:"青いウィッグとカラフルな衣装のコスプレ",
+cat:"ポートレート", img:"assets/img-7d025c85fc14790e.jpg", thumb:"assets/img-6f49cdc38e879c09.webp", tone:"#7b96a1", alt:"青いウィッグとカラフルな衣装のコスプレ",
 desc:"衣装とウィッグの色を正確に鮮やかに残すコスプレ専用。色相を動かさず彩度と輝度で色を分離し、肌はアニメ寄りに滑らかに。イベント会場の蛍光灯かぶりも色温度で整えます。",
 best:["コスプレ","イベント","衣装","推し活"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.24) contrast(1.06) brightness(1.11)",
@@ -3869,7 +3887,7 @@ tips:"衣装の色再現が最優先なので、色温度は会場光に合わ�
 },
 {
 id:"portrait-couple", name:"ポートレート・カップル＆フレンド", en:"Portrait Couple & Friends",
-cat:"ポートレート", img:"assets/img-c63710c2e3853a69.jpg", alt:"街で笑い合うカップル",
+cat:"ポートレート", img:"assets/img-c63710c2e3853a69.jpg", thumb:"assets/img-30dbbd09feacfb32.webp", tone:"#5b4f48", alt:"街で笑い合うカップル",
 desc:"2人の肌色の違いを揃えながら、思い出の景色も残すカップル・友達写真専用。肌のオレンジを中心に整え、全体は少し暖かく、夕方寄りの光で統一します。旅行、記念日、卒業に。",
 best:["カップル","友達","記念日","旅先"], profile:"Adobe ポートレート", treatment:"カラー",
 filter:"sepia(.07) saturate(1.08) contrast(1.0) brightness(1.10)",
@@ -3886,7 +3904,7 @@ tips:"2人の顔の明るさが違う場合は、暗い方の顔だけ人物マ�
 },
 {
 id:"themepark-halloween", name:"テーマパーク・ハロウィン", en:"Theme Park Halloween Night",
-cat:"テーマパーク", img:"assets/img-68dc328e811d81f7.jpg", alt:"満月とお化け屋敷のハロウィン",
+cat:"テーマパーク", img:"assets/img-68dc328e811d81f7.jpg", thumb:"assets/img-bc65e93473c05d7f.webp", tone:"#351508", alt:"満月とお化け屋敷のハロウィン",
 desc:"ハロウィンのオレンジと紫を主役にする、秋の夜のパーク専用。黒を締めてカボチャの灯りを際立たせ、紫のライトで非日常感を足します。ホラーエリアやヴィランのショーにも。",
 best:["テーマパーク","ハロウィン","夜景","イベント"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.26) contrast(1.16) brightness(1.04) hue-rotate(-4deg)",
@@ -3903,7 +3921,7 @@ tips:"カボチャのオレンジが飛ぶ場合はハイライトを −60 ま�
 },
 {
 id:"themepark-splash", name:"テーマパーク・サマースプラッシュ", en:"Theme Park Summer Splash",
-cat:"テーマパーク", img:"assets/img-ca813342625e9656.jpg", alt:"水しぶきが上がる夏のパーク",
+cat:"テーマパーク", img:"assets/img-ca813342625e9656.jpg", thumb:"assets/img-2f87ddf52bc8f7d4.webp", tone:"#2087b8", alt:"水しぶきが上がる夏のパーク",
 desc:"夏の水かけイベントやウォーターアトラクション専用。水の透明感と青空を清くし、水しぶきの白を飛ばさず立体的に残します。びしょ濡れの笑顔と水のキラキラが主役です。",
 best:["テーマパーク","夏イベント","水しぶき","青空"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.24) contrast(1.08) brightness(1.11)",
@@ -3920,7 +3938,7 @@ tips:"水しぶきはテクスチャ +16 で粒立ちます。逆光の水は白
 },
 {
 id:"car-classic", name:"カー・クラシックカー", en:"Car Classic Vintage",
-cat:"車・ストリート", img:"assets/img-f193dabd23c70115.jpg", alt:"クラシックカーのフロント",
+cat:"車・ストリート", img:"assets/img-f193dabd23c70115.jpg", thumb:"assets/img-70fa3ab4fdeaba94.webp", tone:"#89755e", alt:"クラシックカーのフロント",
 desc:"旧車・クラシックカーの塗装とクロームの重みを引き出す専用プリセット。彩度を少し抑えて色を深くし、メッキのハイライトを硬く残します。旧車イベント、博物館、ガレージ撮影に。",
 best:["クラシックカー","旧車イベント","ガレージ","愛車撮影"], profile:"Adobe カラー", treatment:"カラー",
 filter:"sepia(.10) saturate(1.02) contrast(1.14) brightness(1.06)",
@@ -3937,7 +3955,7 @@ tips:"クロームが白飛びする場合は白レベルを +4 まで下げて�
 },
 {
 id:"bike-touring", name:"バイク・ツーリングシャープ", en:"Bike Touring Sharp",
-cat:"車・ストリート", img:"assets/img-acc0542607250ba9.jpg", alt:"山の展望路に停めたバイク",
+cat:"車・ストリート", img:"assets/img-acc0542607250ba9.jpg", thumb:"assets/img-2392f2a6c665311c.webp", tone:"#5f6869", alt:"山の展望路に停めたバイク",
 desc:"バイクとライダーを景色の中で際立たせるツーリング専用。ヘルメットとタンクの質感をテクスチャで掘り、山や海の景色は少しだけ落として主役を分けます。峠、海岸線、キャンプツーリングに。",
 best:["バイク","ツーリング","峠","ライダー"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.12) contrast(1.12) brightness(1.07)",
@@ -3954,7 +3972,7 @@ tips:"停車ポーズ写真は car-metallic よりこちらが景色と馴染み
 },
 {
 id:"car-motorsport", name:"カー・モータースポーツ", en:"Car Motorsport Panning",
-cat:"車・ストリート", img:"assets/img-5f972ca324e1da87.jpg", alt:"サーキットを走るレーシングカー",
+cat:"車・ストリート", img:"assets/img-5f972ca324e1da87.jpg", thumb:"assets/img-49460352e4172f93.webp", tone:"#907b5f", alt:"サーキットを走るレーシングカー",
 desc:"サーキットと流し撮りのためのモータースポーツ専用。車体のシャープと色は最大級に、背景のブレは滑らかに残すバランス設計。ドリフト、レース、走行会の写真に。DRIFT系イベントの本命です。",
 best:["サーキット","ドリフト","流し撮り","レース"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.20) contrast(1.16) brightness(1.07)",
@@ -3971,7 +3989,7 @@ tips:"シャープのマスク 30 が流し撮り対応の要です（背景の�
 },
 {
 id:"car-race-panning", name:"流し撮り・レースサーキット", en:"Race Panning — Circuit",
-cat:"車・ストリート", img:"assets/img-5f972ca324e1da87.jpg", alt:"サーキットのコーナーを流し撮りで捉えたレーシングカー",
+cat:"車・ストリート", img:"assets/img-5f972ca324e1da87.jpg", thumb:"assets/img-49460352e4172f93.webp", tone:"#907b5f", alt:"サーキットのコーナーを流し撮りで捉えたレーシングカー",
 desc:"SUPER GT・F1・耐久レースなど、サーキットの高速流し撮り専用。マシンだけをピンと止めて見せ、背景と路面は一方向に流す設計。スポンサーカラーとゼッケンを鮮やかに、タイヤと路面の質感は残します。",
 best:["レース","サーキット","流し撮り","SUPER GT"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.24) contrast(1.18) brightness(1.08)",
@@ -3988,7 +4006,7 @@ tips:"シャープのマスク 35 が要です（流れた背景にシャープ�
 },
 {
 id:"car-street-panning", name:"流し撮り・ストリートカー", en:"Street Car Panning — City & Night",
-cat:"車・ストリート", img:"assets/img-2540858e197066d3.jpg", alt:"夜の街を流し撮りで走り抜けるスポーツカー",
+cat:"車・ストリート", img:"assets/img-2540858e197066d3.jpg", thumb:"assets/img-09ac56615b105082.webp", tone:"#393437", alt:"夜の街を流し撮りで走り抜けるスポーツカー",
 desc:"公道を走る車の流し撮り専用（昼の街・夕方・夜のネオン街）。速度はレースより穏やかな分、シャッターを長めに開けた滑らかな流れと、街の光の色を活かす設計。愛車の走行写真、峠、首都高・湾岸の夜にも。",
 best:["流し撮り","走行写真","愛車","夜の街"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.18) contrast(1.14) brightness(1.07) hue-rotate(-3deg)",
@@ -4005,7 +4023,7 @@ tips:"夜はシャープのマスク 32 で、流れたネオンにシャープ�
 },
 {
 id:"street-rain-reflection", name:"ストリート・雨上がりリフレクション", en:"Street Rain Reflection",
-cat:"車・ストリート", img:"assets/img-531baa2455c7e152.jpg", alt:"雨の夜の街と傘",
+cat:"車・ストリート", img:"assets/img-531baa2455c7e152.jpg", thumb:"assets/img-aac4f5cbf85ca962.webp", tone:"#45434a", alt:"雨の夜の街と傘",
 desc:"雨上がりの濡れた路面に映る光と色を主役にするストリート専用。暗部の色を残したまま反射の彩度を上げ、路面の質感をテクスチャで掘ります。夜の繁華街、駅前、横断歩道に。",
 best:["雨上がり","リフレクション","夜の街","駅前"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.22) contrast(1.14) brightness(1.06) hue-rotate(-3deg)",
@@ -4022,7 +4040,7 @@ tips:"反射は画面下半分だけに効かせたいので、線形グラデ�
 },
 {
 id:"night-factory", name:"夜景・工場夜景メタリック", en:"Night Factory Metallic",
-cat:"夜景", img:"assets/img-93f4a3819606826a.jpg", alt:"ライトアップされた夜の工場プラント",
+cat:"夜景", img:"assets/img-93f4a3819606826a.jpg", thumb:"assets/img-081eb14eec7c649d.webp", tone:"#444a4d", alt:"ライトアップされた夜の工場プラント",
 desc:"工場夜景の配管・タンク・蒸気と、オレンジと青の照明対比を際立たせる専用プリセット。金属の質感をテクスチャで掘り、空は深く落として構造物を浮かせます。川崎・四日市・室蘭タイプの夜景に。",
 best:["工場夜景","工業地帯","配管","港湾"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.16) contrast(1.18) brightness(1.03)",
@@ -4039,7 +4057,7 @@ tips:"蒸気や煙は明瞭度を上げると汚く見えます。煙の部分�
 },
 {
 id:"night-harbor", name:"夜景・港と灯り", en:"Night Harbor Lights",
-cat:"夜景", img:"assets/img-828723db30b2e0ff.jpg", alt:"夕暮れの港と漁船の灯り",
+cat:"夜景", img:"assets/img-828723db30b2e0ff.jpg", thumb:"assets/img-7785c0b0e1505c78.webp", tone:"#8c6352", alt:"夕暮れの港と漁船の灯り",
 desc:"港やベイエリアの、水面に伸びる光の筋を主役にする夜景プリセット。ブルーモーメントの空を残しながら、船と建物の暖かい灯りを厚くします。観覧車、桟橋、クルーズ船の写真に。",
 best:["港","ベイエリア","観覧車","水面の反射"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.18) contrast(1.12) brightness(1.06) hue-rotate(-3deg)",
@@ -4056,7 +4074,7 @@ tips:"長時間露光の水面はテクスチャを上げると波が立ちま�
 },
 {
 id:"night-yozakura", name:"夜景・夜桜ライトアップ", en:"Night Yozakura Light-up",
-cat:"夜景", img:"assets/img-e506ddb4ea838e04.jpg", alt:"ライトアップされた夜桜",
+cat:"夜景", img:"assets/img-e506ddb4ea838e04.jpg", thumb:"assets/img-8c704b660d4e3121.webp", tone:"#8b5f50", alt:"ライトアップされた夜桜",
 desc:"ライトアップされた夜桜専用。照明の黄色かぶりの中でピンクを取り戻し、空は深い藍に落として花を浮かせます。お城と桜、川沿いの桜並木、神社の夜桜に。",
 best:["夜桜","ライトアップ","お城と桜","春の夜"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.20) contrast(1.12) brightness(1.07) hue-rotate(-4deg)",
@@ -4073,7 +4091,7 @@ tips:"桜の色はカラー範囲マスク（sakura-color）でピンクだけ�
 },
 {
 id:"landscape-terrace", name:"ランドスケープ・棚田と田園", en:"Landscape Rice Terrace",
-cat:"風景", img:"assets/img-116bc3a089250ad3.jpg", alt:"棚田と山里の風景",
+cat:"風景", img:"assets/img-116bc3a089250ad3.jpg", thumb:"assets/img-f1613d3075e9b4e7.webp", tone:"#5e6a44", alt:"棚田と山里の風景",
 desc:"棚田や田園の、水面の反射と稲の緑の階調を主役にする風景プリセット。夕映えの空を水田に映す構図で真価を発揮し、畦の緑は蛍光させずに深く残します。里山、農村、夕方の散歩道に。",
 best:["棚田","田園","里山","夕映え"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"saturate(1.14) contrast(1.08) brightness(1.07)",
@@ -4090,7 +4108,7 @@ tips:"水面の反射は空の色そのものです。空マスクで空を整�
 },
 {
 id:"landscape-flowerfield", name:"ランドスケープ・花畑ワイド", en:"Landscape Flower Field",
-cat:"風景", img:"assets/img-22ad181b413fd226.jpg", alt:"チューリップの花畑",
+cat:"風景", img:"assets/img-22ad181b413fd226.jpg", thumb:"assets/img-19e12c8ef900bfd9.webp", tone:"#ad576c", alt:"チューリップの花畑",
 desc:"ラベンダー、菜の花、コスモスなど花畑一面の色を、ベタ塗りにせず花の粒立ちを残して見せる風景プリセット。色ごとに輝度を分けて奥行きを作ります。北海道の丘、公園の花壇、フラワーパークに。",
 best:["花畑","フラワーパーク","丘","一面の花"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"saturate(1.22) contrast(1.06) brightness(1.09)",
@@ -4107,7 +4125,7 @@ tips:"花の色が1色に潰れる場合は、その色の輝度だけを ±8 �
 },
 {
 id:"landscape-camp", name:"ランドスケープ・キャンプサイト", en:"Landscape Camp Site",
-cat:"風景", img:"assets/img-77624e5af291e1ab.jpg", alt:"星空の下で光るテント",
+cat:"風景", img:"assets/img-77624e5af291e1ab.jpg", thumb:"assets/img-7dce640763f4a5a9.webp", tone:"#453935", alt:"星空の下で光るテント",
 desc:"キャンプサイトの、テントの灯りと森の緑と夕空を1枚に収めるアウトドア専用。暖かいランタンの光を厚くし、森の緑は深く、空の青は静かに残します。焚き火、星空キャンプの夕方にも。",
 best:["キャンプ","テント","焚き火","アウトドア"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"sepia(.08) saturate(1.12) contrast(1.08) brightness(1.06)",
@@ -4124,7 +4142,7 @@ tips:"テントの灯りは輝度範囲マスクで拾い、白レベル +18 を
 },
 {
 id:"daily-rainyday", name:"デイリー・雨の日の室内", en:"Daily Rainy Day Indoors",
-cat:"日常", img:"assets/img-cc0a7a126af5e8f8.jpg", alt:"雨の日に窓辺で過ごす室内",
+cat:"日常", img:"assets/img-cc0a7a126af5e8f8.jpg", thumb:"assets/img-a88734da898e363d.webp", tone:"#4b3726", alt:"雨の日に窓辺で過ごす室内",
 desc:"雨の日の室内の、青く静かな光と暖かい照明の対比を活かす日常プリセット。窓の外の青を清く残し、手元の暖色を厚くして「雨の日の心地よさ」を作ります。読書、カフェ、家時間の記録に。",
 best:["雨の日","室内","窓辺","家時間"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(.94) contrast(1.02) brightness(1.09) hue-rotate(4deg)",
@@ -4141,7 +4159,7 @@ tips:"窓と室内の分離は interior-window マスクが本命です。この
 },
 {
 id:"food-steam", name:"フード・湯気とシズル", en:"Food Steam & Sizzle",
-cat:"日常", img:"assets/img-cc0a7a126af5e8f8.jpg", alt:"湯気の立つ熱々の料理",
+cat:"日常", img:"assets/img-cc0a7a126af5e8f8.jpg", thumb:"assets/img-a88734da898e363d.webp", tone:"#4b3726", alt:"湯気の立つ熱々の料理",
 desc:"ラーメン、鉄板焼き、鍋など、湯気と熱感が主役の料理専用。暖色を厚くして照りを出し、背景を落として湯気の白を浮かせます。カウンター席のライブ感のある1枚に。",
 best:["ラーメン","鉄板焼き","鍋","熱々の料理"], profile:"Adobe カラー", treatment:"カラー",
 filter:"sepia(.12) saturate(1.16) contrast(1.06) brightness(1.09)",
@@ -4158,7 +4176,7 @@ tips:"湯気は明瞭度を下げると消え、上げると汚れます。湯�
 },
 {
 id:"product-still", name:"物撮り・プロダクトクリーン", en:"Product Still Clean",
-cat:"日常", img:"assets/img-028823813ce5a68e.jpg", alt:"香水瓶のプロダクト写真",
+cat:"日常", img:"assets/img-028823813ce5a68e.jpg", thumb:"assets/img-764a7d8b785a41d4.webp", tone:"#dac7b6", alt:"香水瓶のプロダクト写真",
 desc:"フリマ出品やSNS物撮りのための、背景を清く整えて商品の色を正確に見せる物撮り専用。白背景の色かぶりを抜き、商品の質感だけをテクスチャで残します。時計、コスメ、ハンドメイド作品に。",
 best:["物撮り","商品写真","出品写真","ハンドメイド"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.14) saturate(1.04) contrast(1.02)",
@@ -4175,7 +4193,7 @@ tips:"色の正確さが命なので、グレーや白い紙を一緒に写し�
 },
 {
 id:"rainy-hydrangea", name:"梅雨・アジサイしっとり", en:"Rainy Season Hydrangea",
-cat:"季節", img:"assets/img-cc495fb4bc12260d.jpg", alt:"雨粒をまとうアジサイ",
+cat:"季節", img:"assets/img-cc495fb4bc12260d.jpg", thumb:"assets/img-1e98166d5f32dee0.webp", tone:"#6a2377", alt:"雨粒をまとうアジサイ",
 desc:"梅雨のアジサイ専用。雨に濡れた青・紫の花と深い緑を、しっとりと階調豊かに見せます。曇りの柔らかい光を活かし、花の色だけを静かに厚くします。鎌倉の寺、公園の紫陽花ロードに。",
 best:["アジサイ","梅雨","雨の日","寺と花"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"saturate(1.14) contrast(1.04) brightness(1.08) hue-rotate(5deg)",
@@ -4192,7 +4210,7 @@ tips:"濡れた花びらは白レベルを上げるとツヤが出ますが、�
 },
 {
 id:"summer-sunflower", name:"夏・ヒマワリビビッド", en:"Summer Sunflower Vivid",
-cat:"季節", img:"assets/img-53082f168779bdc7.jpg", alt:"青空のヒマワリ畑",
+cat:"季節", img:"assets/img-53082f168779bdc7.jpg", thumb:"assets/img-68dc170e3d5bcfb1.webp", tone:"#5a9580", alt:"青空のヒマワリ畑",
 desc:"ヒマワリの黄色を金色に寄せ、青空との補色対比を最大化する真夏専用。黄色の輝度で花の立体感を作り、葉の緑は深く沈めて花を前に出します。ひまわり畑、夏休みの家族写真に。",
 best:["ヒマワリ","夏","青空","花畑"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"saturate(1.28) contrast(1.10) brightness(1.09)",
@@ -4209,7 +4227,7 @@ tips:"黄色が蛍光色になったらイエロー彩度を +8 まで下げ、�
 },
 {
 id:"autumn-cosmos", name:"秋・コスモスソフト", en:"Autumn Cosmos Soft",
-cat:"季節", img:"assets/img-9ace52219c694920.jpg", alt:"一面のコスモス畑",
+cat:"季節", img:"assets/img-9ace52219c694920.jpg", thumb:"assets/img-b2d751563a5a87e9.webp", tone:"#7c765d", alt:"一面のコスモス畑",
 desc:"コスモスの淡いピンクと白を、秋の柔らかい光でふんわり見せる専用プリセット。明瞭度を浅く下げて花の柔らかさを残し、秋空の青は静かに添えます。夕方のコスモス畑のポートレートにも。",
 best:["コスモス","秋の花畑","夕方","花と人物"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"brightness(1.12) saturate(1.10) contrast(.96) sepia(.04)",
@@ -4226,7 +4244,7 @@ tips:"花だけに sakura-color マスク（カラー範囲）を流用すると
 },
 {
 id:"animal-horse", name:"アニマル・馬と草原", en:"Animal Horse & Meadow",
-cat:"動物・ペット", img:"assets/img-9aceff5068aef192.jpg", alt:"曠野を駆ける馬の群れ",
+cat:"動物・ペット", img:"assets/img-9aceff5068aef192.jpg", thumb:"assets/img-6a5295d1d8b39016.webp", tone:"#7e695c", alt:"曠野を駆ける馬の群れ",
 desc:"馬の毛並みと筋肉の陰影、草原の緑を主役にする動物ポートレート専用。テクスチャで毛の流れを掘り、たてがみのハイライトを残します。牧場、乗馬クラブ、競走馬の観戦写真に。",
 best:["馬","牧場","乗馬","草原"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.12) contrast(1.10) brightness(1.07)",
@@ -4243,7 +4261,7 @@ tips:"瞳は pet-eyes マスクがそのまま使えます。白毛の馬は白�
 },
 {
 id:"aquarium-deep", name:"水族館・アクアリウムディープ", en:"Aquarium Deep Blue",
-cat:"水族館", img:"assets/img-79217f5cea1ca717.jpg", alt:"青い水槽を泳ぐサメ",
+cat:"水族館", img:"assets/img-79217f5cea1ca717.jpg", thumb:"assets/img-eb9a603bed18381a.webp", tone:"#097999", alt:"青い水槽を泳ぐサメ",
 desc:"水族館の水槽の青を深く清くし、魚の色と光の筋を際立たせる専用プリセット。水の緑かぶりを抜き、暗部のノイズを抑えて大水槽の没入感を作ります。青さをあえて残す屋内向けで、明るく素直に仕上げたい大水槽は「水族館・屋内 大水槽クリア」、屋外のショーは屋外用の3件が合います。",
 best:["水族館","魚","クラゲ","大水槽"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.20) contrast(1.12) brightness(1.06) hue-rotate(6deg)",
@@ -4260,7 +4278,7 @@ tips:"ガラスの反射は現像では消えません。反射が強い面は�
 },
 {
 id:"arch-shrine", name:"建築・神社仏閣と木組み", en:"Architecture Shrine & Temple",
-cat:"建築・インテリア", img:"assets/img-3773b1e3f79235bc.jpg", alt:"朱塗りの寺院建築",
+cat:"建築・インテリア", img:"assets/img-3773b1e3f79235bc.jpg", thumb:"assets/img-029a58069597b0a1.webp", tone:"#417b7f", alt:"朱塗りの寺院建築",
 desc:"神社仏閣の朱色、木組みの茶、金の装飾を、森の緑の中で際立たせる建築プリセット。緑を静めて建造物を前に出し、木の質感をテクスチャで残します。参道、五重塔、門前町の写真に。",
 best:["神社仏閣","寺社","木造建築","参道"], profile:"Adobe カラー", treatment:"カラー",
 filter:"sepia(.06) saturate(1.10) contrast(1.08) brightness(1.07)",
@@ -4277,7 +4295,7 @@ tips:"朱色が蛍光したらレッド彩度を +4 まで下げてください�
 },
 {
 id:"sports-soccer", name:"スポーツ・サッカー＆球技", en:"Sports Soccer & Ball Games",
-cat:"スポーツ", img:"assets/img-6fd59e19906f87a4.jpg", alt:"ボールを競るサッカー選手",
+cat:"スポーツ", img:"assets/img-6fd59e19906f87a4.jpg", thumb:"assets/img-ad81d894fe2277ed.webp", tone:"#85a387", alt:"ボールを競るサッカー選手",
 desc:"ピッチの芝の緑とユニフォームの色を分離し、ボールの白を飛ばさず残す球技専用。曇りの日の色の濁りを抜き、選手の動きをシャープに止めます。子どもの試合からJリーグ観戦まで。",
 best:["サッカー","球技","ピッチ","子どもの試合"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.18) contrast(1.11) brightness(1.09)",
@@ -4294,7 +4312,7 @@ tips:"芝はイエロー色相 −11 で緑に寄せています。人工芝の�
 },
 {
 id:"sports-surf", name:"スポーツ・サーフ＆マリン", en:"Sports Surf & Marine",
-cat:"スポーツ", img:"assets/img-1faf125d10308fed.jpg", alt:"大波に乗るサーファー",
+cat:"スポーツ", img:"assets/img-1faf125d10308fed.jpg", thumb:"assets/img-bbcc7cbc5544fdfc.webp", tone:"#497798", alt:"大波に乗るサーファー",
 desc:"波の白と海の青緑のコントラストを最大化するマリンスポーツ専用。水しぶきの粒立ちをテクスチャで掘り、サーファーを波から分離します。SUP、ボディボード、海水浴の躍動感にも。",
 best:["サーフィン","海","マリンスポーツ","水しぶき"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.22) contrast(1.13) brightness(1.08)",
@@ -4311,7 +4329,7 @@ tips:"波の白は白レベル +10 が上限の目安です。サーファーが
 },
 {
 id:"night-startrail", name:"星空・スタートレイル（星の軌跡）", en:"Night Star Trails",
-cat:"夜景", img:"assets/img-4b50c38789324851.jpg", alt:"同心円を描く星の軌跡",
+cat:"夜景", img:"assets/img-4b50c38789324851.jpg", thumb:"assets/img-58b3d72cee733ed7.webp", tone:"#152432", alt:"同心円を描く星の軌跡",
 desc:"長時間露光や比較明合成で撮った星の軌跡専用。軌跡の線を際立たせながら、空の明るさを抑えて線が白飛びしないよう整えます。北極星を中心にした同心円の構図に。",
 best:["星空","星の軌跡","長時間露光","比較明合成"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.10) contrast(1.20) brightness(1.04) hue-rotate(-3deg)",
@@ -4328,7 +4346,7 @@ tips:"軌跡が太く白飛びする場合は白レベルを 0 まで下げて�
 },
 {
 id:"night-milkyway-portrait", name:"星空・星景ポートレート", en:"Night Milky Way Portrait",
-cat:"夜景", img:"assets/img-46f35f2ce74a910d.jpg", alt:"天の川の下の岩に立つ人物",
+cat:"夜景", img:"assets/img-46f35f2ce74a910d.jpg", thumb:"assets/img-9c0deb65d87fdc35.webp", tone:"#392940", alt:"天の川の下の岩に立つ人物",
 desc:"天の川と人物のシルエットを1枚に収める星景ポートレート専用。空の深さは保ちながら、人物の輪郭が空に埋もれないよう地上側の黒を少しだけ残します。",
 best:["星空","天の川","人物","シルエット"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.14) contrast(1.16) brightness(1.07) hue-rotate(-4deg)",
@@ -4345,7 +4363,7 @@ tips:"人物が真っ黒に潰れる場合は、被写体マスクで人物だ�
 },
 {
 id:"night-star-clear", name:"星空・クリアスカイ", en:"Night Clear Starry Sky",
-cat:"夜景", img:"assets/img-77624e5af291e1ab.jpg", alt:"星空の下のテントと山並み",
+cat:"夜景", img:"assets/img-77624e5af291e1ab.jpg", thumb:"assets/img-7dce640763f4a5a9.webp", tone:"#453935", alt:"星空の下のテントと山並み",
 desc:"天の川を主役にせず、澄んだ星空そのものを清く残す高感度向け。ノイズ軽減を強めにかけながら、小さい星が消えないようシャープと白レベルで星の粒立ちを守ります。星座・冬の星空に。",
 best:["星空","星座","冬の星空","高感度"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.08) contrast(1.12) brightness(1.08) hue-rotate(-2deg)",
@@ -4362,7 +4380,7 @@ tips:"ノイズを消しすぎると小さい星まで消えます。ザラつ�
 },
 {
 id:"night-meteor", name:"星空・流星群", en:"Night Meteor Shower",
-cat:"夜景", img:"assets/img-5e288aa86865ee53.jpg", alt:"流星群と天の川",
+cat:"夜景", img:"assets/img-5e288aa86865ee53.jpg", thumb:"assets/img-637098b70c7fe64a.webp", tone:"#25344f", alt:"流星群と天の川",
 desc:"流星群の夜に連写・インターバルで撮った写真専用。流星の尾の輝きを白レベルで拾い、空の色を深く保ちます。複数枚を比較明合成した仕上げにもそのまま使えます。",
 best:["星空","流星群","流れ星","インターバル撮影"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.18) contrast(1.17) brightness(1.06) hue-rotate(-4deg)",
@@ -4379,7 +4397,7 @@ tips:"流星が写った1枚だけを主役にするのが基本。合成する�
 },
 {
 id:"dark-lift", name:"暗め写真・明るさリフト", en:"Dark Photo Bright Lift",
-cat:"暗め写真", img:"assets/img-2540858e197066d3.jpg", alt:"暗く撮れた夜の車の写真",
+cat:"暗め写真", img:"assets/img-2540858e197066d3.jpg", thumb:"assets/img-09ac56615b105082.webp", tone:"#393437", alt:"暗く撮れた夜の車の写真",
 desc:"暗く撮れてしまった写真を持ち上げるレスキュー系。露光量 +1.45 とシャドウの大幅アップで暗部を開き、ハイライトは抑えて光源の白飛びを防ぎます。持ち上げで目立つノイズに備え、輝度ノイズ軽減も強めに設定。暗さを活かしたい場合は対の「暗め写真・ダークムード」をどうぞ。",
 best:["夜景","室内","曇天","アンダー写真"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.36) contrast(.95) saturate(1.05)",
@@ -4396,7 +4414,7 @@ tips:"主役は露光量 +1.45 とシャドウ +85 の組み合わせです。�
 },
 {
 id:"dark-mood", name:"暗め写真・ダークムード", en:"Dark Photo Moody Low Key",
-cat:"暗め写真", img:"assets/img-531baa2455c7e152.jpg", alt:"雨の夜の暗い街並み",
+cat:"暗め写真", img:"assets/img-531baa2455c7e152.jpg", thumb:"assets/img-aac4f5cbf85ca962.webp", tone:"#45434a", alt:"雨の夜の暗い街並み",
 desc:"暗さを欠点ではなく雰囲気として活かす、カラー版ローキー。黒レベルとシャドウを沈めて光の当たる部分だけを残し、影に青を差して映画のような夜の空気感に仕上げます。明るく起こしたい場合は対の「暗め写真・明るさリフト」をどうぞ。",
 best:["夜景","人物","街","車"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(.94) contrast(1.24) saturate(.86)",
@@ -4413,7 +4431,7 @@ tips:"黒レベル −38 とシャドウ −37 で暗さを保ち、露光量は
 },
 {
 id:"pale-mist", name:"淡い・ミストホワイト", en:"Pale Mist White",
-cat:"淡い・ふんわり", img:"assets/img-f007490d603314fb.jpg", alt:"霧に包まれた白っぽい風景",
+cat:"淡い・ふんわり", img:"assets/img-f007490d603314fb.jpg", thumb:"assets/img-c337fd0f71067f2b.webp", tone:"#858879", alt:"霧に包まれた白っぽい風景",
 desc:"かすみの除去を −38 と大きくマイナスに振り、写真全体に白い霞がかかったような淡い仕上がり。コントラストと明瞭度も落として輪郭を柔らかくし、黒浮かしカーブで影まで白く持ち上げます。霧の日でなくても、ふんわり夢のような空気感に変えられます。",
 best:["風景","街","人物","霧"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.18) contrast(.78) saturate(.72)",
@@ -4430,7 +4448,7 @@ tips:"主役はかすみの除去 −38 と明瞭度 −22 です。霞が強す
 },
 {
 id:"pale-sakura", name:"淡い・桜ミルク", en:"Pale Sakura Milk",
-cat:"淡い・ふんわり", img:"assets/img-1807bb37b5a276d5.jpg", alt:"淡いピンクに包まれた桜",
+cat:"淡い・ふんわり", img:"assets/img-1807bb37b5a276d5.jpg", thumb:"assets/img-6e44e49f30fbe613.webp", tone:"#897d6f", alt:"淡いピンクに包まれた桜",
 desc:"かすみの除去 −30 で全体をミルク色に溶かし、ピンクの輝度を上げて桜や花を淡く発光させる春の淡色系。影にほんのり青を残すことで、甘くなりすぎず透明感のある仕上がりにします。",
 best:["桜","花","人物","春"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.16) contrast(.84) saturate(.88)",
@@ -4447,7 +4465,7 @@ tips:"桜のピンクが薄いと感じたら、HSLマゼンタの彩度を +14 
 },
 {
 id:"pale-mint", name:"淡い・ミントエアリー", en:"Pale Mint Airy",
-cat:"淡い・ふんわり", img:"assets/img-b9578b631525b956.jpg", alt:"淡い緑に包まれた森",
+cat:"淡い・ふんわり", img:"assets/img-b9578b631525b956.jpg", thumb:"assets/img-be327fe3870c8697.webp", tone:"#41492b", alt:"淡い緑に包まれた森",
 desc:"かすみの除去 −34 で緑の階調をほぐし、グリーンをミント寄りにずらした清涼感のある淡色系。森や公園、新緑の写真が、湿度の低い朝の空気のような軽さになります。",
 best:["森","新緑","公園","人物"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.17) contrast(.80) saturate(.80) hue-rotate(4deg)",
@@ -4464,7 +4482,7 @@ tips:"グリーンの色相 −18 がミント寄せの核です。緑が青く�
 },
 {
 id:"pale-cream", name:"淡い・クリームラテ", en:"Pale Cream Latte",
-cat:"淡い・ふんわり", img:"assets/img-e8871eedfc0dde14.jpg", alt:"クリーム色の淡いスイーツ写真",
+cat:"淡い・ふんわり", img:"assets/img-e8871eedfc0dde14.jpg", thumb:"assets/img-5869d6d9742c609a.webp", tone:"#a0989d", alt:"クリーム色の淡いスイーツ写真",
 desc:"かすみの除去 −26 と暖かい色温度で、カフェやスイーツをクリーム色に包む淡色系。彩度を落としすぎず、食べ物の色味は残しながら、全体をミルクがかった柔らかい光にまとめます。",
 best:["カフェ","スイーツ","物撮り","室内"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.15) contrast(.85) saturate(.86) sepia(.10)",
@@ -4481,7 +4499,7 @@ tips:"色温度 5850K の暖かさが前提です。蛍光灯の店内で緑っ�
 },
 {
 id:"pale-sky", name:"淡い・空色ベール", en:"Pale Sky Veil",
-cat:"淡い・ふんわり", img:"assets/img-e84d3d66fbec8a8d.jpg", alt:"淡い空色の海と空",
+cat:"淡い・ふんわり", img:"assets/img-e84d3d66fbec8a8d.jpg", thumb:"assets/img-fcab9964ddd60a39.webp", tone:"#496c6a", alt:"淡い空色の海と空",
 desc:"かすみの除去 −32 で空と海に薄いベールをかけ、ブルーの彩度を落として輝度を上げた淡色系。夏の強い日差しで硬くなった写真も、朝の光のような柔らかさに変えられます。",
 best:["海","空","旅","人物"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.17) contrast(.81) saturate(.78)",
@@ -4498,7 +4516,7 @@ tips:"ブルーの輝度 +12 で空を持ち上げているので、青空は白
 },
 {
 id:"vivid-max", name:"ポップ・ビビッドMAX", en:"Pop Vivid Max",
-cat:"ポップ", img:"assets/img-53082f168779bdc7.jpg", alt:"鮮やかなヒマワリ畑",
+cat:"ポップ", img:"assets/img-53082f168779bdc7.jpg", thumb:"assets/img-68dc170e3d5bcfb1.webp", tone:"#5a9580", alt:"鮮やかなヒマワリ畑",
 desc:"淡い系とは正反対の、色を限界まで立てるMAX系。かすみの除去 +48 と明瞭度で輪郭を締め、彩度と自然な彩度を両方大きく上げて、花・祭り・テーマパークをポスターのような鮮やかさにします。",
 best:["花","祭り","テーマパーク","夏"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.45) contrast(1.16) brightness(1.06)",
@@ -4515,7 +4533,7 @@ tips:"彩度 +26 と自然な彩度 +32 の二段上げが前提で、人物の�
 },
 {
 id:"film-pola", name:"フィルム・褪色ポラロイド", en:"Film Faded Polaroid",
-cat:"フィルム", img:"assets/img-1cbef886606055cf.jpg", alt:"褪色した旅のスナップ",
+cat:"フィルム", img:"assets/img-1cbef886606055cf.jpg", thumb:"assets/img-3d1d716a764e7841.webp", tone:"#5e7d84", alt:"褪色した旅のスナップ",
 desc:"強い黒浮かしと暖色への色転びで、時間が経って褪色したポラロイドのような仕上がり。彩度を落として粒子を足し、旅や日常のスナップに「昔のアルバム」の空気を与えます。",
 best:["旅","スナップ","日常","街"], profile:"Adobe カラー", treatment:"カラー",
 filter:"sepia(.28) contrast(.82) brightness(1.13) saturate(.74)",
@@ -4532,7 +4550,7 @@ tips:"ポイントカーブの黒浮かし（強）が核で、黒は完全に�
 },
 {
 id:"snow-white", name:"冬・雪景ホワイト", en:"Winter Snow White",
-cat:"季節", img:"assets/img-336d8b38399f4570.jpg", alt:"明るい雪景色",
+cat:"季節", img:"assets/img-336d8b38399f4570.jpg", thumb:"assets/img-096d72c3dba03df4.webp", tone:"#8a9aa3", alt:"明るい雪景色",
 desc:"雪の白を飛ばさず明るく保ち、影に青を差して雪景色の透明感を出す冬専用。ハイライトを大きく抑えて雪の質感を残し、露光量と白レベルで画面全体を明るく開きます。",
 best:["雪景","冬","風景","人物"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"brightness(1.16) contrast(1.02) saturate(.90)",
@@ -4549,7 +4567,7 @@ tips:"雪景色はカメラが暗く写しがちなので、露光量 +0.85 を�
 },
 {
 id:"portrait-sheer", name:"ポートレート・透明ハイキー", en:"Portrait Sheer High Key",
-cat:"ポートレート", img:"assets/img-07558848daed946e.jpg", alt:"白背景と白シャツの女性",
+cat:"ポートレート", img:"assets/img-07558848daed946e.jpg", thumb:"assets/img-48eceacfb22caf23.webp", tone:"#d5c7bf", alt:"白背景と白シャツの女性",
 desc:"スタジオの白背景のような、明るく抜けるハイキーポートレート。かすみの除去を −18 にして肌を柔らかく溶かし、テクスチャと明瞭度を落として肌の粗を目立たなくします。プロファイルは Adobe ポートレートです。",
 best:["人物","スタジオ","ウェディング","子ども"], profile:"Adobe ポートレート", treatment:"カラー",
 filter:"brightness(1.20) contrast(.86) saturate(.88)",
@@ -4566,7 +4584,7 @@ tips:"テクスチャ −22 とマスク 42 の組み合わせで肌を滑らか
 },
 {
 id:"night-twilight", name:"夜景・トワイライトグラデーション", en:"Night Twilight Gradient",
-cat:"夜景", img:"assets/img-dd769212778083bb.jpg", alt:"夕暮れのグラデーションの空",
+cat:"夜景", img:"assets/img-dd769212778083bb.jpg", thumb:"assets/img-9ce66014771ba1b9.webp", tone:"#62737f", alt:"夕暮れのグラデーションの空",
 desc:"日没直後の、空にオレンジと青のグラデーションが残る時間帯専用。ブルーの中間調を持ち上げて空の青を深くし、レッドのハイライトで残照のオレンジを際立たせます。街の灯りが点き始めた写真に。",
 best:["夕景","街","海","旅"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.16) contrast(1.12) brightness(1.04)",
@@ -4583,7 +4601,7 @@ tips:"色温度 4850K で空の青を残すのが前提です。残照が弱い�
 },
 {
 id:"light-studio", name:"ライティング・スタジオクリーン", en:"Lighting Studio Clean",
-cat:"ライティング", img:"assets/img-c3b7a94ce7299c6c.jpg", alt:"明るい背景のスタジオポートレート",
+cat:"ライティング", img:"assets/img-c3b7a94ce7299c6c.jpg", thumb:"assets/img-6bbfa72b6eaee40c.webp", tone:"#c7bab3", alt:"明るい背景のスタジオポートレート",
 desc:"ソフトボックスの柔らかい光で撮った写真を、清潔感のある素直な色に整えるスタジオの標準仕上げ。ストロボ撮影は色が安定しているので、肌の色を正確に残し、ハイライトのテカリだけを抑えます。宣材写真やプロフィール写真に。",
 best:["人物","スタジオ","宣材写真","プロフィール"], profile:"Adobe ポートレート", treatment:"カラー",
 filter:"brightness(1.10) contrast(1.02) saturate(.96)",
@@ -4600,7 +4618,7 @@ tips:"ストロボの光は色温度が安定しているので、ホワイト�
 },
 {
 id:"light-dramatic", name:"ライティング・ドラマチック（硬い1灯）", en:"Lighting Dramatic Hard Light",
-cat:"ライティング", img:"assets/img-50b42498155fb184.jpg", alt:"硬い横光で顔の半分が影になった男性",
+cat:"ライティング", img:"assets/img-50b42498155fb184.jpg", thumb:"assets/img-10e52b97c6e91e28.webp", tone:"#3c2f25", alt:"硬い横光で顔の半分が影になった男性",
 desc:"修飾具なし〜小さめの光源で作る「硬い光」のドラマチックな1灯仕上げ。影を深く沈めて黒を締め、テクスチャと明瞭度で質感を立たせます。男性ポートレートや作品撮り、舞台寄りの表現に。",
 best:["人物","男性ポートレート","作品撮り","舞台"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(.97) contrast(1.28) saturate(.88)",
@@ -4617,7 +4635,7 @@ tips:"影が潰れすぎる写真はシャドウを −25 まで戻してくだ�
 },
 {
 id:"light-gel", name:"ライティング・カラージェル", en:"Lighting Color Gel",
-cat:"ライティング", img:"assets/img-79e21e292158ac47.jpg", alt:"青とマゼンタの光に照らされた女性",
+cat:"ライティング", img:"assets/img-79e21e292158ac47.jpg", thumb:"assets/img-d1040884c9777bdb.webp", tone:"#2b1e58", alt:"青とマゼンタの光に照らされた女性",
 desc:"カラージェル（色セロハン）やRGBライトで色の光を当てた写真専用。冷たい色温度を土台に、マゼンタ〜青の階調を残しながら色を際立たせます。ライブ、作品撮り、夜のポートレートに。",
 best:["人物","ライブ","作品撮り","夜"], profile:"Adobe カラー", treatment:"カラー",
 filter:"saturate(1.28) contrast(1.14) brightness(1.03) hue-rotate(-6deg)",
@@ -4634,7 +4652,7 @@ tips:"色温度 4300K の冷たい土台に、マゼンタ〜紫のグレーデ�
 },
 {
 id:"light-product", name:"ライティング・物撮り（プロダクト）", en:"Lighting Product Shot",
-cat:"ライティング", img:"assets/img-028823813ce5a68e.jpg", alt:"ライティングで撮った商品写真",
+cat:"ライティング", img:"assets/img-028823813ce5a68e.jpg", thumb:"assets/img-764a7d8b785a41d4.webp", tone:"#dac7b6", alt:"ライティングで撮った商品写真",
 desc:"ストロボや定常光でライティングした物撮り・商品写真の標準仕上げ。ハイライトを抑えてツヤのある素材の白飛びを守り、テクスチャとシャープで質感を立てます。EC用の商品写真や作品としての物撮りに。",
 best:["物撮り","商品写真","EC","小物"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.08) contrast(1.10) saturate(1.04)",
@@ -4651,7 +4669,7 @@ tips:"ハイライト −26 は、金属・ガラス・樹脂などツヤのあ�
 },
 {
 id:"light-nightflash", name:"ライティング・夜ストロボ（スローシンクロ）", en:"Lighting Night Flash Slow Sync",
-cat:"ライティング", img:"assets/img-f2de9ab3a01a23d1.jpg", alt:"ネオンの夜の街に立つ男性",
+cat:"ライティング", img:"assets/img-f2de9ab3a01a23d1.jpg", thumb:"assets/img-e0a35b6c7e188a41.webp", tone:"#a78158", alt:"ネオンの夜の街に立つ男性",
 desc:"シャッターを遅くして夜景を写し込み、ストロボで人物を止める「スローシンクロ」専用。夜の青さを残しながら人物の肌を自然に戻し、背景の灯りの白飛びを抑えます。夜景ポートレートの定番仕上げです。",
 best:["夜景","人物","街","テーマパーク"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.07) contrast(1.10) saturate(1.12)",
@@ -4668,7 +4686,7 @@ tips:"背景の明るさは撮影時のシャッター速度で決まるため�
 },
 {
 id:"aquarium-indoor-tank", name:"水族館・屋内 大水槽クリア", en:"Aquarium Indoor Large Tank Clear",
-cat:"水族館", img:"assets/img-61dbd4b2d1e51bca.jpg", alt:"光の筋が差す大水槽を泳ぐ魚の群れ",
+cat:"水族館", img:"assets/img-61dbd4b2d1e51bca.jpg", thumb:"assets/img-0ed93708d5be2dd0.webp", tone:"#067ba8", alt:"光の筋が差す大水槽を泳ぐ魚の群れ",
 desc:"屋内の大水槽・トンネル水槽の基本形。青被りと緑かぶりを色温度で戻し、ガラス越しの眠さをかすみ除去と明瞭度で切って、魚と光の筋を見た目の明るさに近づけます。ジンベエザメ、エイ、回遊魚の大水槽に。",
 best:["屋内","大水槽","ジンベエザメ","トンネル水槽"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.14) contrast(1.10) saturate(1.14)",
@@ -4685,7 +4703,7 @@ tips:"屋内水族館の3件で迷ったら、まずこれです。色温度 680
 },
 {
 id:"aquarium-indoor-jelly", name:"水族館・屋内 クラゲ発光", en:"Aquarium Indoor Jellyfish Glow",
-cat:"水族館", img:"assets/img-e1732c6732477c11.jpg", alt:"暗い水槽で光るクラゲの群れ",
+cat:"水族館", img:"assets/img-e1732c6732477c11.jpg", thumb:"assets/img-1033d34a6295431a.webp", tone:"#213628", alt:"暗い水槽で光るクラゲの群れ",
 desc:"暗いクラゲ水槽専用。黒い背景は締めたままクラゲの明るさと透明感を持ち上げ、明瞭度を浅く下げて傘と触手の発光感を残します。暗くし過ぎないよう露光量とシャドウはしっかり足しています。",
 best:["屋内","クラゲ","暗い水槽","発光"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.16) contrast(1.08) saturate(1.16)",
@@ -4702,7 +4720,7 @@ tips:"クラゲの傘が白飛びする写真は、ハイライトを −50 ま�
 },
 {
 id:"aquarium-indoor-tropical", name:"水族館・屋内 熱帯魚カラー", en:"Aquarium Indoor Tropical Color",
-cat:"水族館", img:"assets/img-3fee185e9f7bfbd4.jpg", alt:"水槽を泳ぐカクレクマノミ",
+cat:"水族館", img:"assets/img-3fee185e9f7bfbd4.jpg", thumb:"assets/img-602066e703fd2963.webp", tone:"#988d7a", alt:"水槽を泳ぐカクレクマノミ",
 desc:"クマノミやサンゴなど、色の濃い小水槽・熱帯魚水槽用。青いLED照明で潰れた赤とオレンジを色温度とHSLで戻し、ガラス越しの眠さを切って魚の色を主役にします。",
 best:["屋内","熱帯魚","クマノミ","サンゴ"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.10) contrast(1.09) saturate(1.18)",
@@ -4719,7 +4737,7 @@ tips:"魚のオレンジが蛍光したら、オレンジ彩度を +8 まで下�
 },
 {
 id:"aquarium-outdoor-dolphin", name:"水族館・屋外 イルカショー", en:"Aquarium Outdoor Dolphin Show",
-cat:"水族館", img:"assets/img-45c5da0813f09bfb.jpg", alt:"屋外プールでそろってジャンプするイルカ",
+cat:"水族館", img:"assets/img-45c5da0813f09bfb.jpg", thumb:"assets/img-951c050305a587e1.webp", tone:"#569495", alt:"屋外プールでそろってジャンプするイルカ",
 desc:"日中の屋外プールで行うイルカショーの基本形。明るい水面と水しぶきの白飛びをハイライトで守りながら、イルカの体の陰影とプールの青を爽やかに立てます。屋内用の青被り補正は入れていません。",
 best:["屋外","イルカショー","イルカ","プール"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.07) contrast(1.09) saturate(1.14)",
@@ -4736,7 +4754,7 @@ tips:"ハイライト −62 と白レベル −12 は、水しぶきと水面の
 },
 {
 id:"aquarium-outdoor-penguin", name:"水族館・屋外 ペンギン日和", en:"Aquarium Outdoor Penguin Daylight",
-cat:"水族館", img:"assets/img-6babc3561cc442a3.jpg", alt:"屋外のプールサイドに並ぶペンギン",
+cat:"水族館", img:"assets/img-6babc3561cc442a3.jpg", thumb:"assets/img-9f60588440d8c887.webp", tone:"#5c7067", alt:"屋外のプールサイドに並ぶペンギン",
 desc:"白いお腹と黒い背中の明暗差が大きいペンギン・アシカ・オットセイの屋外展示用。白飛びを抑えて黒い羽毛の質感を持ち上げ、コンクリートと水の色を清潔に整えます。",
 best:["屋外","ペンギン","アシカ","オットセイ"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.08) contrast(1.07) saturate(1.10)",
@@ -4753,7 +4771,7 @@ tips:"ペンギンの白いお腹が飛ぶ晴天では、ハイライトを −7
 },
 {
 id:"aquarium-outdoor-splash", name:"水族館・屋外 水しぶきアクション", en:"Aquarium Outdoor Splash Action",
-cat:"水族館", img:"assets/img-df542d5fa845d807.jpg", alt:"水しぶきを上げてジャンプするシャチ",
+cat:"水族館", img:"assets/img-df542d5fa845d807.jpg", thumb:"assets/img-17c01907b7a95d70.webp", tone:"#596876", alt:"水しぶきを上げてジャンプするシャチ",
 desc:"シャチの大ジャンプや水しぶきが主役の決定的瞬間用。水滴の白を飛ばさずにテクスチャで粒立たせ、黒い体と青いプールの対比を強めて迫力を出します。",
 best:["屋外","シャチ","水しぶき","ジャンプ"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.07) contrast(1.13) saturate(1.15)",
@@ -4770,7 +4788,7 @@ tips:"水滴を止めた高速シャッターの写真で真価を発揮しま�
 },
 {
 id:"dark-backlight", name:"暗め写真・逆光リカバリー", en:"Dark Photo Backlight Recovery",
-cat:"暗め写真", img:"assets/img-1ea88a4225d97cbb.jpg", alt:"夕日の逆光で街を渡る人物",
+cat:"暗め写真", img:"assets/img-1ea88a4225d97cbb.jpg", thumb:"assets/img-cdc331969c4ec848.webp", tone:"#3e2d22", alt:"夕日の逆光で街を渡る人物",
 desc:"逆光で主役だけ真っ黒になった写真専用の救済。ハイライトを −78 と大きく引いて空と光源の階調を守りながら、シャドウ +88 で影側の顔や車体を開きます。全体を持ち上げる「明るさリフト」と違い、明暗差そのものを圧縮する設計です。",
 best:["逆光","夕景","人物","車","シルエット"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.22) contrast(.94) saturate(1.08)",
@@ -4787,7 +4805,7 @@ tips:"影を持ち上げるとフレアで全体が眠くなるため、かす�
 },
 {
 id:"dark-highiso", name:"暗め写真・高感度クリーン", en:"Dark Photo High ISO Clean",
-cat:"暗め写真", img:"assets/img-0cfcde88ca80afc1.jpg", alt:"暗いライブ会場のステージと観客",
+cat:"暗め写真", img:"assets/img-0cfcde88ca80afc1.jpg", thumb:"assets/img-8d8c7ba3ef0a3bb2.webp", tone:"#70482b", alt:"暗いライブ会場のステージと観客",
 desc:"ISO 6400 以上で撮ったザラつきの強い写真を、明るくしつつ滑らかにする設定。輝度ノイズ軽減 68 とシャープのマスク 42 で、平坦な暗部は均し、輪郭だけを残します。ライブ・夜の室内・体育館の「撮れたけど荒い」1枚に。",
 best:["高感度","ライブ","室内","夜","ノイズ"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.18) contrast(1.02) saturate(1.06)",
@@ -4804,7 +4822,7 @@ tips:"ノイズ軽減を強くすると肌や髪がのっぺりするので、�
 },
 {
 id:"animal-zoo", name:"動物・動物園クリア", en:"Zoo Clear",
-cat:"動物・ペット", img:"assets/img-f3c9e284400cf05e.jpg", alt:"動物園の放飼場に立つゾウ",
+cat:"動物・ペット", img:"assets/img-f3c9e284400cf05e.jpg", thumb:"assets/img-e18cbc981f4ad82f.webp", tone:"#75725e", alt:"動物園の放飼場に立つゾウ",
 desc:"柵越し・ガラス越し・日陰の放飼場で眠くなった動物園写真を立て直します。かすみの除去 +26 で金網やガラスの白っぽさを引き、テクスチャ +24 で毛と皮膚の質感を戻します。背景の緑は少し落として動物を前に出します。",
 best:["動物園","ゾウ","柵越し","ガラス越し","望遠"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.10) contrast(1.10) saturate(1.10)",
@@ -4821,7 +4839,7 @@ tips:"金網が前ボケで白く被っている写真ほど、かすみの除�
 },
 {
 id:"pet-run", name:"ペット・かけっこアクション", en:"Pet Running Action",
-cat:"動物・ペット", img:"assets/img-d89bca22bfc7f494.jpg", alt:"芝生をこちらへ駆けてくる犬",
+cat:"動物・ペット", img:"assets/img-d89bca22bfc7f494.jpg", thumb:"assets/img-b7dfa14060b8787c.webp", tone:"#82835a", alt:"芝生をこちらへ駆けてくる犬",
 desc:"走る犬・飛ぶ猫など、動きの速いペット写真用。シャープ量 86 とテクスチャ +18 で毛並みと瞳を立て、芝生の緑は輝度を落として主役との明暗差を作ります。連写で選んだ「一番いい瞬間」を仕上げる設定です。",
 best:["犬","猫","かけっこ","ドッグラン","連写"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.10) contrast(1.08) saturate(1.14)",
@@ -4838,7 +4856,7 @@ tips:"ピントが瞳から少し外れた写真は、シャープを上げて�
 },
 {
 id:"arch-bridge", name:"建築・橋の夜景リフレクション", en:"Bridge Night Reflection",
-cat:"建築・インテリア", img:"assets/img-a7ed61c0aae862fa.jpg", alt:"水面に灯りが映る夜の斜張橋",
+cat:"建築・インテリア", img:"assets/img-a7ed61c0aae862fa.jpg", thumb:"assets/img-a018e71a1dc35561.webp", tone:"#282b30", alt:"水面に灯りが映る夜の斜張橋",
 desc:"ライトアップされた橋と水面の反射を主役にする夜景設定。ハイライト −62 で照明の芯を残し、明瞭度 +18 でケーブルと桁の線を立てます。影には青を少し入れて、水面の黒が締まって見えるようにしています。",
 best:["橋","夜景","リフレクション","長時間露光","川"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.12) contrast(1.12) saturate(1.14)",
@@ -4855,7 +4873,7 @@ tips:"三脚の長時間露光で水面が滑らかになった写真ほど、�
 },
 {
 id:"interior-bright", name:"インテリア・明るい部屋", en:"Bright Room Interior",
-cat:"建築・インテリア", img:"assets/img-4daad3e55211fd10.jpg", alt:"大きな窓のある明るいリビング",
+cat:"建築・インテリア", img:"assets/img-4daad3e55211fd10.jpg", thumb:"assets/img-d6c4c1dbfe449f1c.webp", tone:"#b2a292", alt:"大きな窓のある明るいリビング",
 desc:"ホテル・民泊・自宅の部屋を、実際より明るく広く見せる室内専用。露光量 +0.65 とシャドウ +62 で隅の暗さを開き、ハイライト −58 で窓の外を残します。色は中立に寄せ、白い壁が黄ばまないようにしています。",
 best:["室内","ホテル","民泊","部屋","不動産"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.20) contrast(.96) saturate(1.02)",
@@ -4872,7 +4890,7 @@ tips:"周辺光量は +8 と逆に明るくして、部屋の隅が落ちない�
 },
 {
 id:"sports-indoor", name:"スポーツ・屋内体育館", en:"Indoor Gym Sports",
-cat:"スポーツ", img:"assets/img-e93aa3a0804a9ccc.jpg", alt:"体育館のコートでボールを運ぶ選手",
+cat:"スポーツ", img:"assets/img-e93aa3a0804a9ccc.jpg", thumb:"assets/img-07ffaed69d3ae4d5.webp", tone:"#72583f", alt:"体育館のコートでボールを運ぶ選手",
 desc:"体育館・屋内コートの、緑被りと暗さとノイズをまとめて直す設定。色温度 4300 で蛍光灯の色を中和し、露光量 +0.60 とノイズ軽減で高感度の荒さを抑えます。ユニフォームの色だけはしっかり残します。",
 best:["体育館","バスケ","バレー","屋内","高感度"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.16) contrast(1.08) saturate(1.10)",
@@ -4889,7 +4907,7 @@ tips:"体育館ごとに照明の色が違うので、白いユニフォーム�
 },
 {
 id:"sports-skate", name:"スポーツ・スケート＆ストリート", en:"Skate Street Grit",
-cat:"スポーツ", img:"assets/img-921c6f10a53b27df.jpg", alt:"コンクリートの壁の前で跳ぶスケートボーダー",
+cat:"スポーツ", img:"assets/img-921c6f10a53b27df.jpg", thumb:"assets/img-6655a6b3ad1c87f5.webp", tone:"#a1a5a5", alt:"コンクリートの壁の前で跳ぶスケートボーダー",
 desc:"スケート・BMX・パルクールなど、街の硬い質感ごと見せたい競技用。明瞭度 +24 とコントラストでコンクリートの粒を立て、色は少し引いて粒子を足した、雑誌の1ページのような仕上がりです。",
 best:["スケート","BMX","ストリート","コンクリート","アクション"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.06) contrast(1.16) saturate(.92)",
@@ -4906,7 +4924,7 @@ tips:"青空まで硬くなりすぎたら、HSLのブルー輝度を +10 前後
 },
 {
 id:"winter-bokeh", name:"冬・イルミネーション玉ボケ", en:"Winter Illumination Bokeh",
-cat:"季節", img:"assets/img-e5aa0c08bb2ffa05.jpg", alt:"玉ボケになった冬のイルミネーション",
+cat:"季節", img:"assets/img-e5aa0c08bb2ffa05.jpg", thumb:"assets/img-d85ce487055bf86c.webp", tone:"#8c6542", alt:"玉ボケになった冬のイルミネーション",
 desc:"前ボケ・玉ボケを主役にしたイルミネーション写真用。明瞭度とテクスチャを下げてボケの縁を柔らかくし、ハイライトを引いて光の玉の中の色を残します。全体を締める「イルミネーションソフト」より、ボケそのものを見せる設計です。",
 best:["イルミネーション","玉ボケ","冬","クリスマス","単焦点"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.12) contrast(.98) saturate(1.16)",
@@ -4923,7 +4941,7 @@ tips:"玉ボケの縁が二重線に見えるレンズでは、明瞭度を −3
 },
 {
 id:"summer-rainbow", name:"夏・雨上がりの虹", en:"Rainbow After Rain",
-cat:"季節", img:"assets/img-1a6e1df359622aaf.jpg", alt:"雨上がりの空に架かる虹",
+cat:"季節", img:"assets/img-1a6e1df359622aaf.jpg", thumb:"assets/img-c790a40604aeb817.webp", tone:"#8d897d", alt:"雨上がりの空に架かる虹",
 desc:"撮ると薄く写りがちな虹を、空の階調ごと引き出す設定。かすみの除去 +20 と自然な彩度 +34 で虹の帯を濃くし、ハイライトを引いて雲の白飛びを防ぎます。夕立のあと、滝のしぶき、噴水の虹にも使えます。",
 best:["虹","雨上がり","夏","夕立","空"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"brightness(1.08) contrast(1.10) saturate(1.22)",
@@ -4940,7 +4958,7 @@ tips:"虹がまだ薄いときは、全体ではなく「空を選択」マス�
 },
 {
 id:"car-drift", name:"車・ドリフトスモーク", en:"Drift Smoke",
-cat:"車・ストリート", img:"assets/img-f35c2149e82966aa.jpg", alt:"白煙を上げてドリフトする競技車両",
+cat:"車・ストリート", img:"assets/img-f35c2149e82966aa.jpg", thumb:"assets/img-5552109cee29148f.webp", tone:"#465e5c", alt:"白煙を上げてドリフトする競技車両",
 desc:"タイヤの白煙が画面を埋めるドリフト写真専用。煙は放っておくと真っ白に飛ぶので、ハイライト −52 と白レベルの引きで煙の中の渦を残し、かすみの除去 +24 で煙の奥の車体を立て直します。",
 best:["ドリフト","白煙","モータースポーツ","サーキット"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.08) contrast(1.14) saturate(1.12)",
@@ -4956,7 +4974,7 @@ lens:{dist:0, vig:100},
 tips:"煙が灰色に沈んだら白レベルを +10 まで戻してください。逆に車体が煙に埋もれた写真は、かすみの除去を +35 まで上げると輪郭が戻ります。流し撮りで背景を流した1枚には「流し撮り・レースサーキット」と使い分けてください。"
 },{
 id:"street-motion", name:"ストリート・人の流れ", en:"Street Crowd Motion",
-cat:"車・ストリート", img:"assets/img-91c98884310aeec2.jpg", alt:"スローシャッターで流れる交差点の人の流れ",
+cat:"車・ストリート", img:"assets/img-91c98884310aeec2.jpg", thumb:"assets/img-d34c6a1267fc172c.webp", tone:"#514f51", alt:"スローシャッターで流れる交差点の人の流れ",
 desc:"交差点や駅の人をスローシャッターで流した写真用。止まっている建物と看板の線は明瞭度で立て、流れた人はテクスチャを抑えて滑らかな帯のまま残します。都市の速さそのものを見せる仕上げです。",
 best:["スローシャッター","交差点","駅","人混み","長秒"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.10) contrast(1.12) saturate(1.10)",
@@ -4973,7 +4991,7 @@ tips:"1/4〜1秒で人が帯になった写真が一番合います。建物ま�
 },
 {
 id:"portrait-flare", name:"ポートレート・逆光フレア", en:"Backlit Flare Portrait",
-cat:"ポートレート", img:"assets/img-5f67ab5cf24eafa4.jpg", alt:"夕日のフレアに包まれた女性",
+cat:"ポートレート", img:"assets/img-5f67ab5cf24eafa4.jpg", thumb:"assets/img-c00cbb950c386872.webp", tone:"#cead99", alt:"夕日のフレアに包まれた女性",
 desc:"レンズフレアと髪の透け感を、消さずに主役にする逆光ポートレート用。かすみの除去をマイナスに振って光のヴェールを残し、シャドウで顔だけ読み取れる明るさまで開きます。救済ではなく、フレアありきの表現です。",
 best:["逆光","フレア","夕方","髪","単焦点"], profile:"Adobe ポートレート", treatment:"カラー",
 filter:"brightness(1.14) contrast(.96) saturate(1.08) sepia(.10)",
@@ -4990,7 +5008,7 @@ tips:"顔が影に沈みすぎたら「逆光リカバリー」の方が向い�
 },
 {
 id:"portrait-snow", name:"ポートレート・雪景ポートレート", en:"Snow Portrait",
-cat:"ポートレート", img:"assets/img-bdf6b8e5ad88c74c.jpg", alt:"雪景色の中で白い帽子をかぶった女性",
+cat:"ポートレート", img:"assets/img-bdf6b8e5ad88c74c.jpg", thumb:"assets/img-31a2020112d5053a.webp", tone:"#bdc8d8", alt:"雪景色の中で白い帽子をかぶった女性",
 desc:"雪の白さに引っ張られて顔が暗く、青く転んだ冬のポートレートを直します。露光量 +0.70 で雪を白に戻し、ハイライト −46 で雪面の階調を守り、色温度を上げて肌の青被りを取ります。",
 best:["雪","冬","ポートレート","白","曇天"], profile:"Adobe ポートレート", treatment:"カラー",
 filter:"brightness(1.18) contrast(.98) saturate(1.04)",
@@ -5007,7 +5025,7 @@ tips:"雪の日はカメラが自動で暗く撮るので、撮影時に +1 前�
 },
 {
 id:"landscape-longexp", name:"風景・海の長時間露光", en:"Long Exposure Seascape",
-cat:"風景", img:"assets/img-a6dcb12168ec502a.jpg", alt:"長時間露光で絹のようになった岩場の波",
+cat:"風景", img:"assets/img-a6dcb12168ec502a.jpg", thumb:"assets/img-e06e7550e53a85aa.webp", tone:"#71624a", alt:"長時間露光で絹のようになった岩場の波",
 desc:"NDフィルターで波を絹にした海景用。水の滑らかさは明瞭度を下げて守り、岩の質感だけテクスチャで残します。色は青緑に寄せ、朝夕の空の暖かさと対比させます。",
 best:["長時間露光","海","NDフィルター","岩場","朝夕"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"brightness(1.10) contrast(1.08) saturate(1.12)",
@@ -5024,7 +5042,7 @@ tips:"NDフィルターの色被り（緑やマゼンタ）が残る個体では
 },
 {
 id:"landscape-cloudsea", name:"風景・雲海と日の出", en:"Sea of Clouds Sunrise",
-cat:"風景", img:"assets/img-e624e4185d2552e4.jpg", alt:"山並みを埋める雲海と昇る太陽",
+cat:"風景", img:"assets/img-e624e4185d2552e4.jpg", thumb:"assets/img-845b57282f0b03dd.webp", tone:"#97866d", alt:"山並みを埋める雲海と昇る太陽",
 desc:"雲海の白と朝焼けの金、山の影の青を同時に残す設定。ハイライト −68 で太陽周りの階調を守り、カラーグレーディングで光に金、影に青を分けて入れます。雲の立体感はテクスチャで出します。",
 best:["雲海","日の出","山","朝焼け","高所"], profile:"Adobe ランドスケープ", treatment:"カラー",
 filter:"brightness(1.10) contrast(1.08) saturate(1.14)",
@@ -5041,7 +5059,7 @@ tips:"太陽が画面に入った写真は、ハイライトをさらに −85 �
 },
 {
 id:"food-sushi", name:"フード・和食クリーン", en:"Japanese Food Clean",
-cat:"日常", img:"assets/img-274652500ec1aa7a.jpg", alt:"皿に並んだ寿司の盛り合わせ",
+cat:"日常", img:"assets/img-274652500ec1aa7a.jpg", thumb:"assets/img-8ed6a5a990950e4f.webp", tone:"#b79e8c", alt:"皿に並んだ寿司の盛り合わせ",
 desc:"寿司・刺身・和食の、白い皿とネタの色を濁らせない設定。色温度を中立に置いてシャリの黄ばみを取り、赤とオレンジの彩度でネタの鮮度を、テクスチャで切り身の筋を見せます。粒子は入れない、清潔な仕上がりです。",
 best:["寿司","和食","刺身","海鮮","店内"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.12) contrast(1.06) saturate(1.16)",
@@ -5058,7 +5076,7 @@ tips:"店の照明が暖色のときは、皿の白が白く見えるまで色�
 },
 {
 id:"night-moon", name:"夜景・月明かり", en:"Moonlight City",
-cat:"夜景", img:"assets/img-776582c45add217b.jpg", alt:"街の上に昇る大きな満月",
+cat:"夜景", img:"assets/img-776582c45add217b.jpg", thumb:"assets/img-e81b2687683768b4.webp", tone:"#1a1f1e", alt:"街の上に昇る大きな満月",
 desc:"月と街・月と山など、月の模様と地上の明るさを両立させる設定。ハイライト −72 で月の表面の階調を残し、シャドウで地上を開きます。月だけの望遠写真にも、模様を出すテクスチャと明瞭度が効きます。",
 best:["満月","月","夜景","望遠","街"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.10) contrast(1.12) saturate(1.10)",
@@ -5075,7 +5093,7 @@ tips:"月が真っ白に飛んだ写真は、ハイライトを引いても模�
 },
 {
 id:"film-disposable", name:"フィルム・レンズ付きフィルム風", en:"Disposable Camera Film",
-cat:"フィルム", img:"assets/img-35f060ef47dac688.jpg", alt:"昼の横断歩道を渡る人々と長い影",
+cat:"フィルム", img:"assets/img-35f060ef47dac688.jpg", thumb:"assets/img-d749c09003a74b91.webp", tone:"#86908f", alt:"昼の横断歩道を渡る人々と長い影",
 desc:"写ルンですのようなレンズ付きフィルムの、硬いコントラスト・緑がかった影・強い粒子・四隅の落ちを再現します。丁寧なフィルムシミュレーションとは逆に、雑さそのものを味にする設定です。友達との日常や旅のスナップに。",
 best:["写ルンです","スナップ","旅","日常","粒子"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.08) contrast(1.14) saturate(1.10) sepia(.12)",
@@ -5092,7 +5110,7 @@ tips:"周辺光量補正を 40 に下げて、レンズの四隅の落ちを残�
 },
 {
 id:"themepark-ride", name:"テーマパーク・青空ライド", en:"Theme Park Blue Sky Ride",
-cat:"テーマパーク", img:"assets/img-5099592e8314f4e6.jpg", alt:"青空の下で回るカラフルな遊園地のライド",
+cat:"テーマパーク", img:"assets/img-5099592e8314f4e6.jpg", thumb:"assets/img-55cf37a4f9aab387.webp", tone:"#76706b", alt:"青空の下で回るカラフルな遊園地のライド",
 desc:"昼のパークの、青空とライドやパレードの色を同時に立てる設定。ブルーの輝度を落として空を濃くし、自然な彩度で衣装と装飾の色を前に出します。逆光気味でも顔と装飾が影に沈まないよう、シャドウはしっかり開けています。",
 best:["テーマパーク","ライド","パレード","青空","昼"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.10) contrast(1.08) saturate(1.20)",
@@ -5109,7 +5127,7 @@ tips:"曇りの日は空が灰色のまま濃くなるので、「テーマパ�
 },
 {
 id:"pale-snow", name:"淡い・雪ミルク", en:"Pale Snow Milk",
-cat:"淡い・ふんわり", img:"assets/img-336d8b38399f4570.jpg", alt:"雪に覆われた山並みと冬空",
+cat:"淡い・ふんわり", img:"assets/img-336d8b38399f4570.jpg", thumb:"assets/img-096d72c3dba03df4.webp", tone:"#8a9aa3", alt:"雪に覆われた山並みと冬空",
 desc:"雪景色を、青白く淡いミルク色に包む設定。かすみの除去 −30 と黒浮かしカーブで影まで白く持ち上げ、コントラストを落として雪と空の境目を柔らかくします。凛とした「雪景ホワイト」とは逆の、静かで夢のような冬です。",
 best:["雪","冬","淡い","風景","曇天"], profile:"Adobe カラー", treatment:"カラー",
 filter:"brightness(1.18) contrast(.82) saturate(.76)",
@@ -5134,7 +5152,7 @@ steps は <b> を含んでよい。presetIds: 仕上げにおすすめのプリ�
 var SHOOT = [
 {
 id:"stars-milkyway", title:"星空・天の川（1枚撮り）", scene:"星空",
-img:"assets/img-afdff77da5184322.jpg", alt:"雪山に昇る天の川",
+img:"assets/img-afdff77da5184322.jpg", thumb:"assets/img-04ebb9221d6b033c.webp", tone:"#363c3e", alt:"雪山に昇る天の川",
 summary:"暗い場所で、天の川を点の星のまま1枚で撮る基本形。星空撮影の入口はここです。",
 key:["15〜20秒","F2.8 開放","ISO 3200"], tripod:"三脚必須",
 settings:[["撮影モード","M（マニュアル）"],["シャッター速度","15〜20秒（500ルール内）"],["絞り","F1.4〜F2.8・開放寄り"],["ISO","1600〜3200（暗い場所は3200）"],["ホワイトバランス","3800〜4200K"],["フォーカス","MF・無限遠（ライブビュー拡大で一番明るい星に合わせる）"],["レンズの目安","14〜24mm・明るい広角"],["手ブレ補正","オフ（三脚使用時）"],["シャッター","レリーズ or 2秒タイマー"],["その他","長秒時ノイズ低減はオフ推奨（待ち時間が倍になるため）。月齢は新月前後が理想"]],
@@ -5144,7 +5162,7 @@ presetIds:["night-stars","night-star-clear"]
 },
 {
 id:"stars-trails", title:"星空・星の軌跡（スタートレイル）", scene:"星空",
-img:"assets/img-4b50c38789324851.jpg", alt:"同心円を描く星の軌跡",
+img:"assets/img-4b50c38789324851.jpg", thumb:"assets/img-58b3d72cee733ed7.webp", tone:"#152432", alt:"同心円を描く星の軌跡",
 summary:"星の動きを線で描く長時間露光。1枚で長く開ける方法と、連写して合成する方法の2通りがあります。",
 key:["30秒 × 連写","F2.8〜F4","ISO 800〜1600"], tripod:"三脚必須",
 settings:[["撮影モード","M（マニュアル）"],["シャッター速度","30秒を繰り返す連写が基本（合計30分〜2時間分）"],["絞り","F2.8〜F4"],["ISO","800〜1600（1枚が明るくなりすぎない値）"],["ホワイトバランス","3800〜4300K"],["フォーカス","MF・無限遠（明るい星で合わせて固定）"],["レンズの目安","14〜24mm 広角。北を向けると同心円、南は弧になる"],["手ブレ補正","オフ"],["シャッター","インターバル撮影／レリーズロックで連続撮影"],["その他","バッテリーは満充電＋予備必須。比較明合成は Lightroom ではなく Photoshop 等で重ねる"]],
@@ -5154,7 +5172,7 @@ presetIds:["night-startrail","night-stars"]
 },
 {
 id:"stars-portrait", title:"星空・人物と天の川（星景ポートレート）", scene:"星空",
-img:"assets/img-f1d2aad56eb03159.jpg", alt:"天の川を見上げる人物のシルエット",
+img:"assets/img-f1d2aad56eb03159.jpg", thumb:"assets/img-4189140abe09fe61.webp", tone:"#1f363e", alt:"天の川を見上げる人物のシルエット",
 summary:"人物のシルエットと天の川を1枚に。人物は「止まってもらう」のが最大のコツです。",
 key:["13〜20秒","F2.8 開放","ISO 3200"], tripod:"三脚必須",
 settings:[["撮影モード","M（マニュアル）"],["シャッター速度","13〜20秒（人物がブレない上限）"],["絞り","F1.4〜F2.8・開放"],["ISO","3200〜6400"],["ホワイトバランス","3900〜4200K"],["フォーカス","MF・星に合わせる（人物は星と同じ距離扱い）"],["レンズの目安","20〜24mm（人物と空を両方入れる）"],["手ブレ補正","オフ"],["シャッター","レリーズ or 2秒タイマー＋合図してから露光"],["その他","人物を照らす場合は弱いライトを一瞬だけ。懐中電灯の直射は強すぎるので手で減光する"]],
@@ -5164,7 +5182,7 @@ presetIds:["night-milkyway-portrait","night-stars"]
 },
 {
 id:"night-city", title:"夜景・街と光跡（長時間露光）", scene:"夜景",
-img:"assets/img-a47bf7159d50b2a9.jpg", alt:"車の光跡が流れる夜の交差点",
+img:"assets/img-a47bf7159d50b2a9.jpg", thumb:"assets/img-0d56dfbd5fbad85e.webp", tone:"#45363e", alt:"車の光跡が流れる夜の交差点",
 summary:"三脚で数秒開け、車のライトを線に、街をシャープに撮る夜景の基本形です。",
 key:["4〜15秒","F8〜F11","ISO 100"], tripod:"三脚必須",
 settings:[["撮影モード","M または Tv／S（シャッター優先）"],["シャッター速度","4〜15秒（光跡の長さで調整）"],["絞り","F8〜F11（光が星形に割れる）"],["ISO","100（固定寄り）"],["ホワイトバランス","4000〜4800K または白熱灯"],["フォーカス","AFで明るい建物に合わせ、決まったらMFに固定"],["レンズの目安","24〜35mm（街並み）／望遠で圧縮も可"],["手ブレ補正","オフ（三脚使用時）"],["シャッター","2秒タイマー or レリーズ"],["その他","NDフィルターがあると日没直後でも秒数を稼げる"]],
@@ -5174,7 +5192,7 @@ presetIds:["night-longexp","night-neon"]
 },
 {
 id:"fireworks", title:"花火（打ち上げ・仕掛け）", scene:"夜景",
-img:"assets/img-8a62b083e2030420.jpg", alt:"夜空に開く花火",
+img:"assets/img-8a62b083e2030420.jpg", thumb:"assets/img-b6aac2b24805ce67.webp", tone:"#5d484c", alt:"夜空に開く花火",
 summary:"バルブ撮影で「開く瞬間から消えるまで」を自分のタイミングで切り取るのが花火の基本です。",
 key:["バルブ 3〜8秒","F8〜F13","ISO 100"], tripod:"三脚必須",
 settings:[["撮影モード","M＋バルブ（BULB）"],["シャッター速度","1発あたり3〜8秒（開いて消えたら閉じる）"],["絞り","F8〜F13"],["ISO","100"],["ホワイトバランス","3800〜4500K または太陽光"],["フォーカス","MF・最初の1発で合わせて固定"],["レンズの目安","24〜50mm（会場との距離で調整）"],["手ブレ補正","オフ"],["シャッター","レリーズ必須（押している間だけ開ける）"],["その他","黒い厚紙でレンズを覆うと、1回の露光で複数発を重ねられる"]],
@@ -5184,7 +5202,7 @@ presetIds:["night-fireworks","themepark-fireworks"]
 },
 {
 id:"car-day", title:"車・愛車撮影（昼〜夕方／静止）", scene:"車",
-img:"assets/img-fed3a6157e73afc5.jpg", alt:"夕方の光に停めたスポーツカー",
+img:"assets/img-fed3a6157e73afc5.jpg", thumb:"assets/img-f8c2024ff696b505.webp", tone:"#8d6d36", alt:"夕方の光に停めたスポーツカー",
 summary:"停まっている愛車をきれいに撮る基本。光の向きと背景の整理で8割決まります。",
 key:["1/250秒以上","F4〜F8","ISO 100〜400"], tripod:"手持ちOK",
 settings:[["撮影モード","Av／A（絞り優先）"],["シャッター速度","1/250秒以上を確保"],["絞り","F4〜F8（全体はF8、ボケはF2.8〜F4）"],["ISO","100〜400"],["ホワイトバランス","太陽光 または 5200〜5500K"],["フォーカス","AF・ヘッドライト／エンブレムに1点で"],["レンズの目安","35〜85mm（広角すぎるとボディが歪む）"],["手ブレ補正","オン"],["シャッター","通常"],["その他","偏光（PL／CPL）フィルターでボディの映り込みと空の反射を調整できる"]],
@@ -5194,7 +5212,7 @@ presetIds:["car-metallic","car-detail"]
 },
 {
 id:"car-panning", title:"車・流し撮り（モータースポーツ）", scene:"車",
-img:"assets/img-5f972ca324e1da87.jpg", alt:"背景を流して走るレーシングカー",
+img:"assets/img-5f972ca324e1da87.jpg", thumb:"assets/img-49460352e4172f93.webp", tone:"#907b5f", alt:"背景を流して走るレーシングカー",
 summary:"背景を流して速度感を出す撮影。シャッターを落とし、車と一緒にカメラを振ります。",
 key:["1/30〜1/80秒","F8〜F16","ISO 100"], tripod:"手持ちOK",
 settings:[["撮影モード","Tv／S（シャッター優先）"],["シャッター速度","1/30〜1/80秒（速い被写体ほど速めから）"],["絞り","カメラ自動（結果としてF8〜F16が多い）"],["ISO","100（明るい日はNDがあると落としやすい）"],["ホワイトバランス","太陽光 またはオート"],["フォーカス","AFサーボ／コンティニュアスAF・車体中央"],["レンズの目安","70〜200mm 望遠（サーキット）"],["手ブレ補正","流し撮りモード（モード2）があればそれ"],["シャッター","連写（中速）"],["その他","日差しが強い日はND8〜ND64でシャッターを落とす"]],
@@ -5204,7 +5222,7 @@ presetIds:["car-race-panning","car-street-panning","car-motorsport"]
 },
 {
 id:"race-panning", title:"レース・流し撮り（サーキット）", scene:"レース",
-img:"assets/img-5f972ca324e1da87.jpg", alt:"サーキットを走るレーシングカーの流し撮り",
+img:"assets/img-5f972ca324e1da87.jpg", thumb:"assets/img-49460352e4172f93.webp", tone:"#907b5f", alt:"サーキットを走るレーシングカーの流し撮り",
 summary:"サーキットの高速マシンを流す専用ガイド。一般の車より速い分、シャッターは速めから始め、望遠と一脚で振りを安定させます。",
 key:["1/60〜1/125秒","F8〜F13","ISO 100〜400"], tripod:"手持ちOK（一脚推奨）",
 settings:[["撮影モード","Tv／S（シャッター優先）"],["シャッター速度","1/125秒から開始 → 慣れたら1/80〜1/60秒（コーナー出口など速度が落ちる場所は1/50秒も可）"],["絞り","カメラ自動（結果としてF8〜F13が多い）"],["ISO","100〜400（曇天・夕方はオート上限800）"],["ホワイトバランス","太陽光 またはオート"],["フォーカス","AFサーボ／コンティニュアスAF・ゾーンAFでマシン中央"],["レンズの目安","100〜400mm 望遠（フェンス越しは長め、コーナー内側は70〜200mm）"],["手ブレ補正","流し撮りモード（モード2）。一脚使用時はオンのまま"],["シャッター","連写（高速）・真横の前後を中心に"],["その他","晴天はND8〜ND32でシャッターを落とす。フェンスの網目は開放寄り＋網目に近づいて消す"]],
@@ -5214,7 +5232,7 @@ presetIds:["car-race-panning","car-motorsport"]
 },
 {
 id:"street-panning", title:"車・流し撮り（公道・ストリート／夕方〜夜）", scene:"車",
-img:"assets/img-2540858e197066d3.jpg", alt:"夜の街を走る車の流し撮り",
+img:"assets/img-2540858e197066d3.jpg", thumb:"assets/img-09ac56615b105082.webp", tone:"#393437", alt:"夜の街を走る車の流し撮り",
 summary:"公道を走る愛車・街の車を流すガイド。レースより速度が穏やかな分、シャッターを長めに開けて街の光ごと流します。撮影は安全な歩道・私有地から。",
 key:["1/15〜1/40秒","F5.6〜F11","ISO 100〜800"], tripod:"手持ちOK",
 settings:[["撮影モード","Tv／S（シャッター優先）"],["シャッター速度","昼 1/30〜1/40秒 ／ 夕方〜夜 1/15〜1/25秒（車速が遅い分、長めに開ける）"],["絞り","カメラ自動（夜はF5.6〜F8になることが多い）"],["ISO","昼 100 ／ 夜 400〜800（シャッターを稼ぐため）"],["ホワイトバランス","昼：太陽光 ／ 夜：4200〜4800K またはオート"],["フォーカス","AFサーボ／コンティニュアスAF・車体中央（夜はヘッドライトに引っ張られないようゾーンを狭く）"],["レンズの目安","35〜85mm（街並みも入れる）／ 望遠は圧縮が効く場所で"],["手ブレ補正","流し撮りモード（モード2）があればそれ"],["シャッター","連写（中速）"],["その他","夜はND不要。昼に1/30秒まで落とせない日はND8〜ND64を使う"]],
@@ -5224,7 +5242,7 @@ presetIds:["car-street-panning","car-nightdrive"]
 },
 {
 id:"portrait-landscape", title:"人と風景のポートレート", scene:"ポートレート",
-img:"assets/img-8dd543704ad74d93.jpg", alt:"山と湖を望む岩場に立つ人物",
+img:"assets/img-8dd543704ad74d93.jpg", thumb:"assets/img-47afccebc6566f2b.webp", tone:"#697f8a", alt:"山と湖を望む岩場に立つ人物",
 summary:"人物も景色も両方見せたい旅先ポートレート。絞りと立つ位置でバランスを取ります。",
 key:["1/250秒以上","F2.8〜F5.6","ISO 100〜400"], tripod:"手持ちOK",
 settings:[["撮影モード","Av／A（絞り優先）"],["シャッター速度","1/250秒以上（人物ブレ防止）"],["絞り","F2.8〜F4で背景を少し残す／F5.6で景色までくっきり"],["ISO","100〜400"],["ホワイトバランス","太陽光 またはオート"],["フォーカス","瞳AF／顔認識AF（なければ目に1点AF）"],["レンズの目安","35mm（環境ごと）〜85mm（人物寄り）"],["手ブレ補正","オン"],["シャッター","連写（低速）で表情の当たりを拾う"],["その他","逆光では露出補正 +0.7〜+1.3、または顔にレフ／日陰を使う"]],
@@ -5234,7 +5252,7 @@ presetIds:["portrait-landscape","portrait-skin"]
 },
 {
 id:"sunset-landscape", title:"夕景・風景（山・海・展望台）", scene:"風景",
-img:"assets/img-b20981bdeec7046a.jpg", alt:"夕日の海と空",
+img:"assets/img-b20981bdeec7046a.jpg", thumb:"assets/img-3ddd5cf4681ae24f.webp", tone:"#995530", alt:"夕日の海と空",
 summary:"夕景は「日の入り前後の30分」が本番。絞って、固定して、空と地上の明暗差を前提に撮ります。",
 key:["1/15〜1秒","F8〜F11","ISO 100"], tripod:"三脚推奨",
 settings:[["撮影モード","Av／A または M"],["シャッター速度","明るさ次第（日没後は1秒前後も）"],["絞り","F8〜F11"],["ISO","100"],["ホワイトバランス","5500〜6500K（焼けを厚くするなら高め）"],["フォーカス","AFで手前1/3の距離にあるものへ"],["レンズの目安","16〜35mm 広角／圧縮したい景色は望遠"],["手ブレ補正","三脚時はオフ"],["シャッター","2秒タイマーでも可"],["その他","空が明るく地上が暗い場合は、空に露出を合わせて地上は現像で起こすのが基本"]],
@@ -5244,7 +5262,7 @@ presetIds:["sunset-warm","landscape-mountain"]
 },
 {
 id:"themepark-night", title:"テーマパーク夜・イルミネーション（手持ち）", scene:"テーマパーク",
-img:"assets/img-615df4e26bda56bc.jpg", alt:"夜の観覧車とイルミネーション",
+img:"assets/img-615df4e26bda56bc.jpg", thumb:"assets/img-17797984c86b6d20.webp", tone:"#273433", alt:"夜の観覧車とイルミネーション",
 summary:"三脚が使いにくい場所での夜撮影。シャッターの下限とISOの上限を先に決めるのがコツです。",
 key:["1/60秒以上","F1.8〜F2.8 開放","ISO 1600〜3200"], tripod:"手持ちOK",
 settings:[["撮影モード","Av／A＋ISO上限設定、またはM"],["シャッター速度","人物入りは1/125秒、景色だけなら1/60秒が下限"],["絞り","開放（F1.8〜F2.8）"],["ISO","オート（上限3200〜6400）"],["ホワイトバランス","オート または 4200〜4800K"],["フォーカス","顔認識AF／明るいイルミネーションにAF"],["レンズの目安","24〜35mm・明るい単焦点が強い"],["手ブレ補正","オン"],["シャッター","連写（低速）でブレの少ない1枚を選ぶ"],["その他","人物と撮る場合は、イルミネーションを背景にし、顔には近くの光が当たる立ち位置を選ぶ"]],
@@ -5254,7 +5272,7 @@ presetIds:["themepark-night","night-illumi-soft"]
 },
 {
 id:"snap-street", title:"日常スナップ・ストリート", scene:"日常",
-img:"assets/img-35f060ef47dac688.jpg", alt:"日常の街角スナップ",
+img:"assets/img-35f060ef47dac688.jpg", thumb:"assets/img-d749c09003a74b91.webp", tone:"#86908f", alt:"日常の街角スナップ",
 summary:"散歩しながら撮るスナップは、設定を固定して「決定的な瞬間に遅れない」ことが最優先です。",
 key:["1/250秒以上","F5.6〜F8","ISO オート"], tripod:"手持ちOK",
 settings:[["撮影モード","Av／A＋最低シャッター速度、またはM＋ISOオート"],["シャッター速度","1/250秒以上（歩く人まで止めるなら1/500秒）"],["絞り","F5.6〜F8（広い範囲にピントを残す）"],["ISO","オート（上限1600〜3200）"],["ホワイトバランス","オート"],["フォーカス","AF・中央〜顔認識。ゾーンフォーカスも可"],["レンズの目安","28〜35mm（見た目に近い画角）"],["手ブレ補正","オン"],["シャッター","単写＋撮りたい瞬間に連写"],["その他","露出補正はダイヤルに指を置いたまま。白い壁では＋、黒い影では−に即動かす"]],
@@ -5264,7 +5282,7 @@ presetIds:["daily-snap","classic-chrome"]
 },
 {
 id:"food-cafe", title:"カフェ・料理と物撮り", scene:"日常",
-img:"assets/img-cc0a7a126af5e8f8.jpg", alt:"コーヒーと料理のテーブル",
+img:"assets/img-cc0a7a126af5e8f8.jpg", thumb:"assets/img-a88734da898e363d.webp", tone:"#4b3726", alt:"コーヒーと料理のテーブル",
 summary:"料理は窓際の柔らかい光と、角度の選び方で決まります。フラッシュは使いません。",
 key:["1/125秒以上","F2.8〜F4","ISO 400〜800"], tripod:"手持ちOK",
 settings:[["撮影モード","Av／A（絞り優先）"],["シャッター速度","1/125秒以上（手ブレの下限）"],["絞り","F2.8〜F4（1品なら開放寄り、テーブル全体ならF5.6）"],["ISO","400〜800（店内の明るさ次第）"],["ホワイトバランス","オート または 4800〜5200K"],["フォーカス","AF・一番美味しそうな部分（具材の手前側）"],["レンズの目安","35〜50mm（スマホは1倍＝広角すぎない倍率）"],["手ブレ補正","オン"],["シャッター","通常"],["その他","窓から横〜斜め後ろの光が基本。真上ライトだけの席では白いハンカチ等をレフ代わりに"]],
@@ -5274,7 +5292,7 @@ presetIds:["cafe-warm","food-sweets"]
 },
 {
 id:"light-strobe", title:"ライティング・ストロボ1灯入門（オフカメラ発光）", scene:"ライティング",
-img:"assets/img-f94834505b6f65f7.jpg", alt:"スタジオでモデルを撮影する1灯ライティング",
+img:"assets/img-f94834505b6f65f7.jpg", thumb:"assets/img-7479f2f244a78c35.webp", tone:"#7a807c", alt:"スタジオでモデルを撮影する1灯ライティング",
 summary:"クリップオンストロボをカメラから離し、ソフトボックス越しに当てる「1灯」の基本形。光の位置と角度を自分で決められるのが、カメラ任せの発光との一番の違いです。",
 key:["1/200秒","F8・ISO 100","マニュアル発光"], tripod:"手持ちOK",
 settings:[["撮影モード","M（マニュアル）"],["シャッター速度","1/160〜1/200秒（同調速度の上限付近）"],["絞り","F5.6〜F8"],["ISO","100"],["ホワイトバランス","フラッシュ または 5500K 固定"],["ストロボ","マニュアル発光 1/16〜1/4 から試す（TTLで当たりを付けてからマニュアル固定も可）"],["配置","被写体の斜め45°・目線より少し上・距離 1〜1.5m"],["修飾具","ソフトボックス or 透過アンブレラ（光を大きく・柔らかくする）"],["発光の伝え方","ワイヤレストリガー（ストロボと同じメーカー・システム）"],["その他","背景の明るさはシャッター速度、被写体の明るさは絞りと発光量で、別々に決める"]],
@@ -5284,7 +5302,7 @@ presetIds:["light-studio","light-dramatic","light-product"]
 },
 {
 id:"light-gel", title:"ライティング・カラージェルと2灯目（色で光を作る）", scene:"ライティング",
-img:"assets/img-0cfcde88ca80afc1.jpg", alt:"色のついた照明のステージ",
+img:"assets/img-0cfcde88ca80afc1.jpg", thumb:"assets/img-8d8c7ba3ef0a3bb2.webp", tone:"#70482b", alt:"色のついた照明のステージ",
 summary:"2灯目にカラージェル（色セロハン）を付けて、背景や輪郭に色を足す応用編。メインの光は白いまま、色は「足す場所」を決めてから入れるのが順番です。",
 key:["メインは白い光","色は背景か輪郭へ","WB 4300K前後"], tripod:"手持ちOK",
 settings:[["撮影モード","M（マニュアル）"],["シャッター速度","1/160〜1/200秒"],["絞り","F5.6〜F8"],["ISO","100〜200"],["ホワイトバランス","4300〜4800K（青側に寄せると色光が締まる）"],["メイン灯","1灯目・白い光・斜め45°（ストロボ1灯入門と同じ配置）"],["サブ灯","2灯目にカラージェル（マゼンタ／シアン／オレンジ等）。背景に当てるか、被写体の後ろから輪郭に当てる"],["発光量の比","サブはメインの 1/2〜1/4 から（色が主役を食わない量で）"],["修飾具","サブ灯はグリッドやスヌートで当たる範囲を絞ると色が締まる"],["その他","ジェルはストロボ前面に耐熱タイプを。LED定常光なら色温度／RGB の変更で代用できます"]],
@@ -5294,7 +5312,7 @@ presetIds:["light-gel","light-nightflash"]
 },
 {
 id:"light-direction", title:"明暗・光の向きで立体感を作る（サイド光／斜光）", scene:"明暗",
-img:"assets/img-3c1ed9053bc20523.jpg", alt:"窓からの横光で顔の片側に影が落ちた女性",
+img:"assets/img-3c1ed9053bc20523.jpg", thumb:"assets/img-27a50eeece55b668.webp", tone:"#3a241b", alt:"窓からの横光で顔の片側に影が落ちた女性",
 summary:"同じ被写体でも、光が横から当たるだけで立体感と質感が出ます。順光・斜光・逆光・サイド光の違いと、立ち位置の変え方をまとめた明暗の基本です。",
 key:["スポット／評価測光","露出補正 −0.3〜−1.0","サイド光"], tripod:"手持ちOK",
 settings:[["撮影モード","Av／A（絞り優先）または M"],["シャッター速度","1/125秒以上（人物）／風景は手ブレしない範囲"],["絞り","F2.8〜F5.6（人物）／ F8前後（風景・建築）"],["ISO","100〜800（オート上限 1600）"],["ホワイトバランス","太陽光 またはオート"],["測光","評価測光を基本に、明暗差が大きい場面はスポット測光で明るい側を測る"],["露出補正","−0.3〜−1.0（影側を締め、光の当たる面を主役にする）"],["フォーカス","AF・目／主役の明るい面に1点で"],["レンズの目安","35〜85mm（質感は中望遠が拾いやすい）"],["手ブレ補正","オン"],["その他","窓辺なら被写体を窓に対して横向きに立たせると、自然なサイド光になる"]],
@@ -5304,7 +5322,7 @@ presetIds:["daily-window","warm-drama","mono-hard"]
 },
 {
 id:"light-silhouette", title:"明暗・逆光シルエットとローキー（影を主役に）", scene:"明暗",
-img:"assets/img-af54a030d0a2148c.jpg", alt:"夕方の逆光に立つ被写体のシルエット",
+img:"assets/img-af54a030d0a2148c.jpg", thumb:"assets/img-c6f134554eed2835.webp", tone:"#433024", alt:"夕方の逆光に立つ被写体のシルエット",
 summary:"明るい背景に露出を合わせて被写体を影に落とすシルエットと、画面の大半を暗部に沈めるローキーの撮り方。夕景・窓辺・ステージで使えます。",
 key:["露出補正 −1.0〜−2.0","ハイライト重点測光","影を主役に"], tripod:"手持ちOK",
 settings:[["撮影モード","Av／A（絞り優先）＋露出補正、慣れたら M"],["シャッター速度","背景の明るさ次第（手ブレしない範囲で）"],["絞り","F5.6〜F11（輪郭をシャープに残す）"],["ISO","100〜400"],["ホワイトバランス","太陽光 または 5500〜6500K（夕景の色を残す）"],["測光","ハイライト重点測光、またはスポット測光で明るい背景を測る"],["露出補正","−1.0〜−2.0（シルエットの濃さで調整）"],["フォーカス","AF・被写体の輪郭の縁に1点で（暗い面では合いにくいので明暗の境界で合わせる）"],["レンズの目安","24〜85mm（輪郭の形が読みやすい画角）"],["手ブレ補正","オン"],["その他","レンズフードを付け、太陽を画面外に置くとフレアとゴーストが減る"]],
@@ -5314,7 +5332,7 @@ presetIds:["mono-lowkey","noir-cinema","sunset-warm"]
 },
 {
 id:"light-highkey", title:"明暗・ハイキーと窓光（明るく、柔らかく）", scene:"明暗",
-img:"assets/img-4daad3e55211fd10.jpg", alt:"窓光で明るい室内",
+img:"assets/img-4daad3e55211fd10.jpg", thumb:"assets/img-d6c4c1dbfe449f1c.webp", tone:"#b2a292", alt:"窓光で明るい室内",
 summary:"影を薄く、画面全体を明るいトーンでまとめるハイキーと、大きな窓を光源にする柔らかい窓光。人物・子ども・料理・室内で清潔感と柔らかさを出します。",
 key:["露出補正 +0.7〜+1.3","窓際の柔らかい光","白飛びは少しだけ"], tripod:"手持ちOK",
 settings:[["撮影モード","Av／A（絞り優先）＋露出補正"],["シャッター速度","1/125秒以上（人物・手持ち）"],["絞り","F2.0〜F4（背景も明るく溶かす）"],["ISO","100〜800"],["ホワイトバランス","オート または 5200〜5600K"],["測光","評価測光（顔が暗い場合は顔にスポット測光）"],["露出補正","+0.7〜+1.3（白飛びの量を見ながら）"],["フォーカス","瞳AF／顔認識AF"],["レンズの目安","35〜85mm・明るい単焦点が強い"],["手ブレ補正","オン"],["その他","直射日光が入る窓はレースカーテンで拡散させる。白い壁側に立つとレフ板代わりになる"]],
@@ -5324,7 +5342,7 @@ presetIds:["mono-highkey","pastel-airy","daily-window"]
 },
 {
 id:"light-spot", title:"明暗・スポット光と木漏れ日（光が当たる場所だけを撮る）", scene:"明暗",
-img:"assets/img-b9578b631525b956.jpg", alt:"森に差す木漏れ日",
+img:"assets/img-b9578b631525b956.jpg", thumb:"assets/img-be327fe3870c8697.webp", tone:"#41492b", alt:"森に差す木漏れ日",
 summary:"森の木漏れ日、舞台のスポット、ビルの谷間の一筋の光など、「光が当たっている場所だけ」を主役にする撮り方。周りを落とすほど光が際立ちます。",
 key:["スポット測光","露出補正 −0.7〜−1.7","光の場所で測る"], tripod:"手持ちOK",
 settings:[["撮影モード","Av／A＋露出補正、または M"],["シャッター速度","手ブレしない範囲（森・屋内は 1/60秒以上を確保）"],["絞り","F4〜F8（光の範囲と被写界深度のバランス）"],["ISO","100〜1600（暗い周りに合わせず、光の部分基準で決める）"],["ホワイトバランス","オート または太陽光"],["測光","スポット測光（光が当たっている部分を測る）"],["露出補正","−0.7〜−1.7（周りを落とす量で調整）"],["フォーカス","AF・光が当たっている被写体に1点で"],["レンズの目安","35〜135mm（光の範囲だけを切り取るなら望遠寄り）"],["手ブレ補正","オン"],["その他","光の筋（光条）は、太陽に少し霧・湿気がある朝や、絞り F11 前後で形が出やすい"]],
@@ -5385,7 +5403,7 @@ notes: [項目名, 設定テキスト]（範囲・ぼかしなど数値バーに
 var MASKS = [
 {
 id:"sky-drama", title:"空だけドラマチックに", type:"空を選択",
-img:"assets/img-2a473b9c84bc29aa.jpg", alt:"山と湖の空",
+img:"assets/img-2a473b9c84bc29aa.jpg", thumb:"assets/img-60d5c75cc88b0ab2.webp", tone:"#758689", alt:"山と湖の空",
 demo:"linear-gradient(180deg, rgba(228,38,48,.48), rgba(228,38,48,0) 52%)",
 forTags:["風景","夕景","テーマパーク","青空"],
 purpose:"全体プリセットでは空と地上を別々にできない、という風景の定番の悩みを解くレシピ。空だけを暗く・青く・立体的にして、地上の明るさはそのまま保ちます。",
@@ -5396,7 +5414,7 @@ tips:"テーマパークのお城やタワーなど空に突き出す被写体�
 },
 {
 id:"subject-pop", title:"主役だけ浮かせる＋背景を落とす", type:"被写体を選択",
-img:"assets/img-7f9c5f3e39e631db.jpg", alt:"高速道路を走る黒いスポーツカー",
+img:"assets/img-7f9c5f3e39e631db.jpg", thumb:"assets/img-4e75cabf83f0a7b2.webp", tone:"#919295", alt:"高速道路を走る黒いスポーツカー",
 demo:"radial-gradient(ellipse 52% 34% at 62% 56%, rgba(228,38,48,.5), rgba(228,38,48,0) 72%)",
 forTags:["車","人物","テーマパーク","スナップ"],
 purpose:"車・人物・キャラクターなど主役にだけ明るさと質感を足し、背景側は逆に落として分離する、最も出番の多い組み合わせ。マスク2枚で作ります。",
@@ -5407,7 +5425,7 @@ tips:"背景を落としすぎると切り貼り感が出ます。背景の露�
 },
 {
 id:"face-lift", title:"逆光の顔起こし（人物マスク）", type:"人物を選択",
-img:"assets/img-cfa05b00086a8987.jpg", alt:"逆光で顔が影になった女性",
+img:"assets/img-cfa05b00086a8987.jpg", thumb:"assets/img-36a0548a228e749c.webp", tone:"#5f4631", alt:"逆光で顔が影になった女性",
 demo:"radial-gradient(ellipse 34% 54% at 63% 31%, rgba(228,38,48,.55), rgba(228,38,48,0) 72%)",
 forTags:["ポートレート","人と風景","テーマパーク","記念写真"],
 purpose:"逆光や日陰で沈んだ顔だけを持ち上げるレシピ。「人物」マスクは顔の肌・目・髪などを部位ごとに選べるので、全体の露光を上げずに顔だけ救済できます。",
@@ -5418,7 +5436,7 @@ tips:"人と風景の写真では、先に「被写体を選択」で全身を +
 },
 {
 id:"linear-horizon", title:"空と前景の明暗差を整える", type:"線形グラデーション",
-img:"assets/img-b20981bdeec7046a.jpg", alt:"夕日の海",
+img:"assets/img-b20981bdeec7046a.jpg", thumb:"assets/img-3ddd5cf4681ae24f.webp", tone:"#995530", alt:"夕日の海",
 demo:"linear-gradient(180deg, rgba(228,38,48,.45), rgba(228,38,48,0) 58%)",
 forTags:["夕景","風景","夜景","海"],
 purpose:"画面を上下に分けて効かせる、最も基本のグラデーション応用。夕景の「空は明るすぎ、前景は真っ黒」を、2枚の線形グラデーションで同時に整えます。",
@@ -5429,7 +5447,7 @@ tips:"「空を選択」より線形グラデーションの方が境目を自�
 },
 {
 id:"radial-spot", title:"スポットライト＆周辺を締める", type:"円形グラデーション",
-img:"assets/img-cc0a7a126af5e8f8.jpg", alt:"カフェのテーブル",
+img:"assets/img-cc0a7a126af5e8f8.jpg", thumb:"assets/img-a88734da898e363d.webp", tone:"#4b3726", alt:"カフェのテーブル",
 demo:"radial-gradient(circle at 40% 56%, rgba(228,38,48,.5), rgba(228,38,48,0) 46%)",
 forTags:["カフェ","日常スナップ","静物","人物"],
 purpose:"被写体の周りだけを明るくし、外側へ向かって自然に落とす「なんちゃってライティング」。カフェの料理、日常の小物、人物の顔周りなど、視線を集めたい一点がある写真に。",
@@ -5440,7 +5458,7 @@ tips:"効果パネルの周辺光量（ビネット）と違い、中心を被�
 },
 {
 id:"color-autumn", title:"紅葉だけ色を深める", type:"カラー範囲",
-img:"assets/img-928b98418ae94d15.jpg", alt:"金色の落ち葉に埋もれた森",
+img:"assets/img-928b98418ae94d15.jpg", thumb:"assets/img-584eacafd0c5d6fc.webp", tone:"#a05f39", alt:"金色の落ち葉に埋もれた森",
 demo:"radial-gradient(circle at 28% 22%, rgba(228,38,48,.5), rgba(228,38,48,0) 48%), radial-gradient(circle at 74% 30%, rgba(228,38,48,.5), rgba(228,38,48,0) 42%), radial-gradient(circle at 50% 58%, rgba(228,38,48,.45), rgba(228,38,48,0) 36%)",
 forTags:["紅葉","秋","花","テーマパーク"],
 purpose:"色で範囲を決めるマスク。紅葉の赤〜オレンジだけを拾えば、空や幹、地面の色を変えずに色づきだけを深められます。桜や花畑、看板の色など「この色だけ」の場面全般に応用できます。",
@@ -5451,7 +5469,7 @@ tips:"全体プリセットで既に彩度を上げている場合は、マス�
 },
 {
 id:"luminance-night", title:"夜景の光だけ際立たせる", type:"輝度範囲",
-img:"assets/img-a47bf7159d50b2a9.jpg", alt:"ネオンが光る夜の交差点",
+img:"assets/img-a47bf7159d50b2a9.jpg", thumb:"assets/img-0d56dfbd5fbad85e.webp", tone:"#45363e", alt:"ネオンが光る夜の交差点",
 demo:"radial-gradient(circle at 22% 30%, rgba(228,38,48,.55), rgba(228,38,48,0) 12%), radial-gradient(circle at 55% 22%, rgba(228,38,48,.55), rgba(228,38,48,0) 10%), radial-gradient(circle at 78% 40%, rgba(228,38,48,.55), rgba(228,38,48,0) 13%), radial-gradient(circle at 40% 55%, rgba(228,38,48,.5), rgba(228,38,48,0) 11%), radial-gradient(circle at 66% 68%, rgba(228,38,48,.5), rgba(228,38,48,0) 10%)",
 forTags:["夜景","イルミネーション","テーマパーク","ネオン"],
 purpose:"明るさで範囲を決めるマスク。夜景で「明るい部分＝光源とその反射」だけを拾い、暗部を持ち上げずに光の色と輝きだけを強調します。イルミネーションや観覧車のライトにも。",
@@ -5462,7 +5480,7 @@ tips:"逆の使い方も有効です。輝度範囲で暗部側（0〜30）だ�
 },
 {
 id:"brush-detail", title:"部分を磨くブラシ仕上げ", type:"ブラシ",
-img:"assets/img-c53b1022315ace57.jpg", alt:"ヘッドライトとボディの寄り",
+img:"assets/img-c53b1022315ace57.jpg", thumb:"assets/img-7b492f79aa848ab0.webp", tone:"#912231", alt:"ヘッドライトとボディの寄り",
 demo:"linear-gradient(172deg, rgba(228,38,48,0) 30%, rgba(228,38,48,.48) 52%, rgba(228,38,48,0) 78%)",
 forTags:["車","看板","料理","建築"],
 purpose:"AI マスクで拾えない細部を手で塗る最終仕上げ用。車のボディ面やヘッドライト、看板の文字、料理のツヤなど、「ここだけもう少し」をピンポイントで足します。",
@@ -5473,7 +5491,7 @@ tips:"ブラシは「全体プリセット＋AIマスクで8割決めてから�
 },
 {
 id:"sakura-color", title:"桜・花だけ色と柔らかさを足す", type:"カラー範囲",
-img:"assets/img-1807bb37b5a276d5.jpg", alt:"満開の桜",
+img:"assets/img-1807bb37b5a276d5.jpg", thumb:"assets/img-6e44e49f30fbe613.webp", tone:"#897d6f", alt:"満開の桜",
 demo:"radial-gradient(circle at 30% 24%, rgba(228,38,48,.5), rgba(228,38,48,0) 44%), radial-gradient(circle at 72% 28%, rgba(228,38,48,.5), rgba(228,38,48,0) 40%), radial-gradient(circle at 52% 50%, rgba(228,38,48,.42), rgba(228,38,48,0) 34%)",
 forTags:["桜","春","花","テーマパーク"],
 purpose:"カラー範囲でピンクだけを拾い、空や幹の色を変えずに花の厚みとふんわり感だけを足すレシピ。桜のほか、紫陽花・コスモスなど『この花の色だけ』にもそのまま使えます。",
@@ -5484,7 +5502,7 @@ tips:"夜桜ではこのマスクに色温度 +8 を足すと、ライトの黄�
 },
 {
 id:"pet-eyes", title:"ペット・動物の瞳を輝かせる", type:"ブラシ",
-img:"assets/img-cbe60cbea6ab6b32.jpg", alt:"犬のポートレート",
+img:"assets/img-cbe60cbea6ab6b32.jpg", thumb:"assets/img-41a19409ba4217bc.webp", tone:"#637149", alt:"犬のポートレート",
 demo:"radial-gradient(circle at 45% 24%, rgba(228,38,48,.55), rgba(228,38,48,0) 9%), radial-gradient(circle at 52% 24%, rgba(228,38,48,.55), rgba(228,38,48,0) 9%)",
 forTags:["犬","猫","野鳥","動物園"],
 purpose:"瞳だけに光とシャープさを足して、ペット・動物写真の生命感を決める仕上げ。全体プリセットでは届かない、最後の数ミリの仕事です。",
@@ -5495,7 +5513,7 @@ tips:"白目や毛に色が乗って不自然になったら、ブラシの消�
 },
 {
 id:"snow-luma", title:"雪の質感を残して白くする", type:"輝度範囲",
-img:"assets/img-336d8b38399f4570.jpg", alt:"雪山の稜線",
+img:"assets/img-336d8b38399f4570.jpg", thumb:"assets/img-096d72c3dba03df4.webp", tone:"#8a9aa3", alt:"雪山の稜線",
 demo:"linear-gradient(180deg, rgba(228,38,48,.38), rgba(228,38,48,.38)), radial-gradient(ellipse 70% 40% at 50% 78%, rgba(228,38,48,.45), rgba(228,38,48,0) 70%)",
 forTags:["雪景色","冬","山","白い被写体"],
 purpose:"明るい部分＝雪だけを拾い、真っ白に飛ばさず質感を残したまま清い白にするレシピ。白ドレス、白い車、白い毛のペットなど『白いものの白さ』全般に応用できます。",
@@ -5506,7 +5524,7 @@ tips:"冬プリセット（フロストブルー）と組で使う設計です�
 },
 {
 id:"interior-window", title:"窓の外と室内を分けて整える", type:"線形グラデーション",
-img:"assets/img-4daad3e55211fd10.jpg", alt:"大きな窓のあるリビング",
+img:"assets/img-4daad3e55211fd10.jpg", thumb:"assets/img-d6c4c1dbfe449f1c.webp", tone:"#b2a292", alt:"大きな窓のあるリビング",
 demo:"linear-gradient(270deg, rgba(228,38,48,.45), rgba(228,38,48,0) 46%)",
 forTags:["室内","カフェ内観","窓辺","ホテル"],
 purpose:"窓の外（明るい・青い）と室内（暗い・暖かい）の明暗と色温度を別々に整える、インテリア撮影の定番レシピ。窓を飛ばさず、部屋の暖かさも残します。",
@@ -5517,7 +5535,7 @@ tips:"interior-cozy プリセットで全体の色を決めてから、このマ
 },
 {
 id:"reflection-wet", title:"濡れた路面・水面の反射だけ際立たせる", type:"輝度範囲＋線形グラデーション",
-img:"assets/img-531baa2455c7e152.jpg", alt:"雨の夜の街と路面の反射",
+img:"assets/img-531baa2455c7e152.jpg", thumb:"assets/img-aac4f5cbf85ca962.webp", tone:"#45434a", alt:"雨の夜の街と路面の反射",
 demo:"linear-gradient(180deg, rgba(228,38,48,0) 52%, rgba(228,38,48,.48) 78%, rgba(228,38,48,.48))",
 forTags:["雨上がり","夜景","港","リフレクション"],
 purpose:"雨上がりの路面や水面に伸びる光の反射だけを持ち上げるレシピ。画面の下半分に範囲を絞ってから輝度で反射だけを拾う、二段マスクの応用です。",
@@ -5528,7 +5546,7 @@ tips:"street-rain-reflection や night-harbor と組で使う設計です。全�
 },
 {
 id:"hair-shine", title:"髪のツヤと立体感を足す（人物マスク）", type:"人物を選択",
-img:"assets/img-8d98cf5e2444d94d.jpg", alt:"髪をなびかせた女性",
+img:"assets/img-8d98cf5e2444d94d.jpg", thumb:"assets/img-2e57b9cf9aef1b26.webp", tone:"#695e5a", alt:"髪をなびかせた女性",
 demo:"radial-gradient(ellipse 72% 50% at 59% 36%, rgba(228,38,48,.5), rgba(228,38,48,0) 72%), radial-gradient(ellipse 34% 58% at 68% 72%, rgba(228,38,48,.45), rgba(228,38,48,0) 72%)",
 forTags:["ポートレート","和装","ウェディング","コスプレ"],
 purpose:"人物マスクの部位「髪」だけに光と質感を足し、顔に触らず髪のツヤと立体感を作るレシピ。ロングヘア、巻き髪、ウィッグなど、髪が印象を決める写真の仕上げです。",
@@ -5539,7 +5557,7 @@ tips:"portrait-waso や portrait-cosplay と特に相性が良いレシピです
 },
 {
 id:"product-clean", title:"物撮りの背景だけ白く整える", type:"被写体を選択（反転）",
-img:"assets/img-028823813ce5a68e.jpg", alt:"香水瓶の物撮り",
+img:"assets/img-028823813ce5a68e.jpg", thumb:"assets/img-764a7d8b785a41d4.webp", tone:"#dac7b6", alt:"香水瓶の物撮り",
 demo:"radial-gradient(ellipse 44% 40% at 50% 52%, rgba(228,38,48,0) 55%, rgba(228,38,48,.45) 78%)",
 forTags:["物撮り","商品写真","出品写真","スイーツ"],
 purpose:"被写体マスクを反転して「商品以外＝背景」だけを白く整える物撮り専用レシピ。背景の色かぶりと影を消し、商品の色は一切触らないのがポイントです。",
@@ -5550,7 +5568,7 @@ tips:"product-still プリセットで全体を整えてから使う順番が基
 },
 {
 id:"concert-stage", title:"ステージのスポット光と煙を際立たせる", type:"輝度範囲",
-img:"assets/img-0cfcde88ca80afc1.jpg", alt:"ライブステージの光",
+img:"assets/img-0cfcde88ca80afc1.jpg", thumb:"assets/img-8d8c7ba3ef0a3bb2.webp", tone:"#70482b", alt:"ライブステージの光",
 demo:"radial-gradient(circle at 50% 30%, rgba(228,38,48,.55), rgba(228,38,48,0) 26%), radial-gradient(circle at 26% 22%, rgba(228,38,48,.45), rgba(228,38,48,0) 18%), radial-gradient(circle at 76% 22%, rgba(228,38,48,.45), rgba(228,38,48,0) 18%)",
 forTags:["ライブ","ステージ","フェス","ダンス"],
 purpose:"輝度範囲でスポットライトと煙の光だけを拾い、ライブ・ステージ写真の空気感を濃くするレシピ。暗い客席や背景は持ち上げず、光の筋だけを強調します。",
@@ -6153,20 +6171,27 @@ if(!curQ) return true;
 var hay=(p.name+" "+p.en+" "+p.cat+" "+p.desc+" "+p.best.join(" ")).toLowerCase();
 return hay.indexOf(curQ)>=0;
 }
-function renderGrid(){
-var list=PRESETS.filter(matches);
-grid.innerHTML="";
-list.forEach(function(p){
+/* カードはプリセットごとに1回だけ作って使い回す。検索・カテゴリの絞り込みや
+   タブの行き来で作り直さないので、読み込み済みのプレビューが再読み込みにならない。
+   プレビューは軽量サムネイル＋遅延読み込みで、画面に近づいた分だけ読む。 */
+var presetCards={};
+function presetCard(p){
+if(presetCards[p.id]) return presetCards[p.id];
 var card=document.createElement("button");
 card.className="card"; card.setAttribute("aria-label", p.name+" の詳細を開く");
 card.innerHTML =
-'<span class="thumb"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy" decoding="async" style="filter:'+p.filter+'"><span class="ovl" style="background:'+p.overlay+'"></span><span class="cat">'+p.cat+'</span>'+((typeof IMG_SUBJ!=="undefined" && IMG_SUBJ[p.img])? '<span class="subj">見本：'+IMG_SUBJ[p.img]+'</span>': "")+'<span class="after-badge">AFTER・適用後</span></span>'+
+'<span class="thumb" style="background:'+(p.tone||"#333")+'"><img src="'+(p.thumb||p.img)+'" data-full="'+p.img+'" width="800" height="600" alt="'+p.alt+'" loading="lazy" decoding="async" style="filter:'+p.filter+'"><span class="ovl" style="background:'+p.overlay+'"></span><span class="cat">'+p.cat+'</span>'+((typeof IMG_SUBJ!=="undefined" && IMG_SUBJ[p.img])? '<span class="subj">見本：'+IMG_SUBJ[p.img]+'</span>': "")+'<span class="after-badge">AFTER・適用後</span></span>'+
 '<span class="body"><h3>'+p.name+'<span class="en">'+p.en+'</span></h3><p>'+p.desc+'</p>'+
 '<span class="meta">'+p.best.map(function(b){return '<span class="tag">'+b+'</span>';}).join("")+'</span>'+
 '<span class="open">数値をすべて見る →</span></span>';
 card.addEventListener("click", function(){ openPreset(p.id, true);});
-grid.appendChild(card);
-});
+presetCards[p.id]=card;
+return card;
+}
+function renderGrid(){
+var list=PRESETS.filter(matches);
+grid.innerHTML="";
+list.forEach(function(p){ grid.appendChild(presetCard(p)); });
 emptyEl.hidden = list.length>0;
 var escQ = curQ.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 countLine.innerHTML = "<b class=\"num\">"+list.length+"</b> / "+PRESETS.length+" 件のプリセット" + (curCat!=="すべて"? "（"+curCat+"）": "") + (curQ? " ―「"+escQ+"」で検索中": "");
@@ -6207,6 +6232,10 @@ var panelsHTML = PANELS.map(function(panel, i){
 return '<div class="panel"><div class="panel-head"><h3>'+panel.title+'<span class="en">'+panel.en+'</span></h3>'+
 '<button class="copy-mini" data-panel="'+i+'">このパネルをコピー</button></div>'+panel.fn(p)+'</div>';
 }).join("");
+/* 大きなBefore/Afterは元の鮮明な写真。タップして開いたときだけ優先して読み、
+   初期表示で裏に置かれる詳細（scroll=false）では遅延読み込みにして読みに行かない。
+   BeforeとAfterは同じURLなので、取得は1回だけ。 */
+var cmpLoad = scroll? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
 detailCard.innerHTML =
 '<div class="detail-head"><span class="cat">'+p.cat+' ／ '+p.profile+'</span>'+
 '<h2>'+p.name+'<span class="en">'+p.en+'</span></h2><p>'+p.desc+'</p>'+
@@ -6221,9 +6250,9 @@ detailCard.innerHTML =
 '<p class="xmp-note"><b>XMPの保存と読み込み方：</b>保存は上の<b>「ZIPを保存／共有」「XMPを保存／共有」</b>が基本です。どちらのボタンも、押した瞬間に<b>このページの中でファイルそのものを作って</b>渡します（サーバー上のファイルを取りに行く方式は、届く途中で12バイトの別データに化けることがあったため廃止しました）。共有シートが開いたら<b>「ファイルに保存」</b>を選んでください。共有シートが使えない環境では、ボタンの下に<b>「新しいタブで開いて保存」</b>のリンクが出ます。開いたタブには保存用ページが表示され、そこの「ダウンロード」ボタンから<b>正しいファイル名のまま</b>保存できます（ファイル本体を直接タブで開く開き方は、Safariでファイル名が「Unknown」になり拡張子が消えてしまうため廃止しました）。<b>以前に「Unknown」という名前で保存されたファイルは、中身は正しいファイルです。</b>「ファイル」アプリで長押し→「名前を変更」で、<b>「ZIPを保存／共有」で保存したものは '+p.id+'.zip</b>、<b>「XMPを保存／共有」で保存したものは '+p.id+'.xmp</b> に変えれば、そのまま使えます。<b>中身と違う拡張子（.zip と .xmp の逆）にすると開けない</b>ので、保存したボタンに合わせて変えてください。リネームの途中で「拡張子を変更しますか？」と聞かれたら「.zipを使用」／「.xmpを使用」を選んでください。<b>ZIP</b>は <span class="xmp-fname">'+p.id+'.zip</span>（中に '+p.id+'.xmp が1つ入り、約4.1KB）、<b>XMP</b>は <span class="xmp-fname">'+p.id+'.xmp</span>（約4KB）です。保存先は通常、端末の<b>「ダウンロード」フォルダ</b>（iPhone／iPad は「ファイル」アプリ → ブラウズ → ダウンロード）です。<b>パソコン版 Lightroom は ZIP のまま読み込める</b>ので解凍は不要で、<b>Lightroom Classic</b> なら現像モジュールのプリセットパネル「＋」→「読み込み」、<b>Lightroom（デスクトップ）</b>ならプリセットパネルの「…」→「プリセットを読み込み」で ZIP を選ぶだけです。<b>iPhone版 Lightroom</b>はパソコンなしで読み込めます：この詳細で保存したあと、Lightroomで写真を開いて<b>「プリセット」→「あなた」→「…」→「プリセットを読み込む」</b>で、ファイルアプリに保存した <b>.xmp</b> を選ぶだけです（「プリセットを読み込む」は<b>「あなた」の最上位でのみ</b>表示されます。グループの中に入っていると出てこないので、上部の「‹」で戻ってから開いてください）（モバイル版は ZIP のままでは読み込めません。ZIP で保存した場合は、先に「ファイル」アプリで ZIP をタップして解凍し、中の .xmp を選んでください）（詳しくは <a href="#howtoIphone">iPhone版の読み込み方</a>）。<b>その他のモバイル版</b>はデスクトップで読み込むと自動で同期されます。<b>注意：以前にダウンロードした ZIP が12バイト前後しかない場合、それはZIPではない壊れたファイルです。</b>そのファイルは「ファイル」アプリで削除して、この詳細の「ZIPを保存／共有」か「XMPを保存／共有」から保存し直してください。保存先が見つからないときは <a href="#howtoXmpSave">XMPの保存先の確認方法</a>、アプリごとの詳しい手順は <a href="#howtoXmp">XMPの読み込み手順</a> を見てください。</p>'+
 '<p class="xmp-done" id="xmpDone" hidden></p>'+
 '</div>'+
-'<div class="compare" id="cmp">'+
-'<img src="'+p.img+'" alt="'+p.alt+'（補正前）" decoding="async">'+
-'<span class="after-wrap" id="cmpAfter" style="clip-path:inset(0 0 0 50%)"><img src="'+p.img+'" alt="" decoding="async" style="filter:'+p.filter+'"></span>'+
+'<div class="compare" id="cmp" style="background:'+(p.tone||"#333")+'">'+
+'<img src="'+p.img+'" alt="'+p.alt+'（補正前）" '+cmpLoad+' decoding="async">'+
+'<span class="after-wrap" id="cmpAfter" style="clip-path:inset(0 0 0 50%)"><img src="'+p.img+'" alt="" '+cmpLoad+' decoding="async" style="filter:'+p.filter+'"></span>'+
 '<span class="ovl" style="position:absolute;inset:0;background:'+p.overlay+';clip-path:inset(0 0 0 50%)" id="cmpOvl"></span>'+
 '<span class="lbl b">BEFORE</span><span class="lbl a">AFTER（近似）</span>'+
 '<span class="handle" id="cmpHandle" style="left:50%"></span><span class="knob" id="cmpKnob" style="left:50%">‹ ›</span>'+
@@ -6427,7 +6456,7 @@ MASKS.forEach(function(m){
 var card=document.createElement("button");
 card.className="card"; card.setAttribute("aria-label", m.title+" のレシピを開く");
 card.innerHTML =
-'<span class="mask-demo"><img src="'+m.img+'" alt="'+m.alt+'" loading="lazy" decoding="async"><span class="md-ovl" style="background:'+m.demo+'"></span><span class="md-type">'+m.type+'</span></span>'+
+'<span class="mask-demo" style="background:'+(m.tone||"#333")+'"><img src="'+(m.thumb||m.img)+'" data-full="'+m.img+'" width="800" height="600" alt="'+m.alt+'" loading="lazy" decoding="async"><span class="md-ovl" style="background:'+m.demo+'"></span><span class="md-type">'+m.type+'</span></span>'+
 '<span class="body"><h3>'+m.title+'</h3><p>'+m.purpose+'</p>'+
 '<span class="meta">'+m.forTags.map(function(b){return '<span class="tag">'+b+'</span>';}).join("")+'</span>'+
 '<span class="open">手順と数値をすべて見る →</span></span>';
@@ -6494,7 +6523,7 @@ SHOOT.forEach(function(s){
 var card=document.createElement("button");
 card.className="card"; card.setAttribute("aria-label", s.title+" の撮影設定を開く");
 card.innerHTML =
-'<span class="thumb"><img src="'+s.img+'" alt="'+s.alt+'" loading="lazy" decoding="async"><span class="cat">'+s.scene+'</span><span class="after-badge">'+s.tripod+'</span></span>'+
+'<span class="thumb" style="background:'+(s.tone||"#333")+'"><img src="'+(s.thumb||s.img)+'" data-full="'+s.img+'" width="800" height="600" alt="'+s.alt+'" loading="lazy" decoding="async"><span class="cat">'+s.scene+'</span><span class="after-badge">'+s.tripod+'</span></span>'+
 '<span class="body"><h3>'+s.title+'</h3><p>'+s.summary+'</p>'+
 '<span class="shoot-key">'+s.key.map(function(k){return '<span>'+k+'</span>';}).join("")+'<span class="tripod">'+s.tripod+'</span></span>'+
 '<span class="open">撮影設定と手順をすべて見る →</span></span>';
@@ -6796,9 +6825,11 @@ var shown=0;
 featured.forEach(function(id){
 var p=null; PRESETS.forEach(function(x){ if(x.id===id) p=x; });
 if(!p || shown>=8) return; shown++;
+/* 最初に目に入る数枚だけ先に読み、残りは画面に近づいてから */
+var homeLoad = shown<=2? 'loading="eager" fetchpriority="high"' : (shown<=4? 'loading="eager"' : 'loading="lazy"');
 var card=document.createElement("button");
 card.className="card"; card.type="button"; card.setAttribute("aria-label", p.name+" の詳細を検索画面で開く");
-card.innerHTML='<span class="thumb"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy" decoding="async" style="filter:'+p.filter+'"><span class="ovl" style="background:'+p.overlay+'"></span><span class="cat">'+p.cat+'</span>'+((typeof IMG_SUBJ!=="undefined" && IMG_SUBJ[p.img])? '<span class="subj">見本：'+IMG_SUBJ[p.img]+'</span>': "")+'<span class="after-badge">AFTER・適用後</span></span><span class="body"><h3>'+p.name+'<span class="en">'+p.en+'</span></h3><p>'+p.desc+'</p><span class="meta">'+p.best.map(function(b){return '<span class="tag">'+b+'</span>';}).join("")+'</span><span class="open">詳細と数値を見る →</span></span>';
+card.innerHTML='<span class="thumb" style="background:'+(p.tone||"#333")+'"><img src="'+(p.thumb||p.img)+'" data-full="'+p.img+'" width="800" height="600" alt="'+p.alt+'" '+homeLoad+' decoding="async" style="filter:'+p.filter+'"><span class="ovl" style="background:'+p.overlay+'"></span><span class="cat">'+p.cat+'</span>'+((typeof IMG_SUBJ!=="undefined" && IMG_SUBJ[p.img])? '<span class="subj">見本：'+IMG_SUBJ[p.img]+'</span>': "")+'<span class="after-badge">AFTER・適用後</span></span><span class="body"><h3>'+p.name+'<span class="en">'+p.en+'</span></h3><p>'+p.desc+'</p><span class="meta">'+p.best.map(function(b){return '<span class="tag">'+b+'</span>';}).join("")+'</span><span class="open">詳細と数値を見る →</span></span>';
 card.addEventListener("click", function(){ setView("search", false); if(window.openPreset) window.openPreset(p.id, true); });
 homeGrid.appendChild(card);
 });
@@ -7025,7 +7056,7 @@ if(!sec) return;
 var SCENES=[
 {id:"panning", cat:"車", name:"流し撮り", title:"車・流し撮り — 車を止めて、背景だけ流す",
 lead:"成功率は設定より「立つ場所」と「振り方」で決まります。車が真横を通る場所で、カメラを車と同じ速度で振り続けるのが全部です。",
-img:"assets/img-2540858e197066d3.jpg", alt:"夜の道路を走る黒い車のリアビュー",
+img:"assets/img-2540858e197066d3.jpg", thumb:"assets/img-09ac56615b105082.webp", tone:"#393437", alt:"夜の道路を走る黒い車のリアビュー",
 focus:[50,51], focusLabel:"車体の明暗差がある場所（図ではテールランプ周り）",
 zone:[30,22,42,58], zoneLabel:"AFゾーンは車体に重ね続ける",
 arrow:[14,92,86,92], arrowLabel:"シャッターが閉じた後も振り続ける",
@@ -7037,7 +7068,7 @@ fix:["<b>車までブレる</b> → シャッターを1段速くして、止ま�
 guides:[["car-panning","流し撮りの設定"],["race-panning","サーキットの設定"],["street-panning","公道・夜の設定"]]},
 {id:"car-static", cat:"車", name:"愛車・静止", title:"愛車撮影（静止） — 斜め45°と低いカメラ",
 lead:"停まっている車は、場所と光とカメラの高さで8割決まります。ピントは手前の角に置くのが基本です。",
-img:"assets/img-f193dabd23c70115.jpg", alt:"街角に停めたクリーム色のクラシックカー",
+img:"assets/img-f193dabd23c70115.jpg", thumb:"assets/img-70fa3ab4fdeaba94.webp", tone:"#89755e", alt:"街角に停めたクリーム色のクラシックカー",
 focus:[90,66], focusLabel:"手前の角（図ではフロントのヘッドライト周り）",
 af:["AF-S（一度合わせて固定）","1点（小さめ）","認識AFは切ってもOK。置く場所を自分で決めます"],
 where:"一番手前にある角です。フロントなら手前のヘッドライト、リアならテールランプやエンブレム周り。全体を見せたいときも、絞ったうえで手前角に置くと車が締まって見えます。",
@@ -7047,7 +7078,7 @@ fix:["<b>のっぺりする</b> → 順光を避けて、朝夕の斜めの光�
 guides:[["car-day","愛車撮影の設定"]]},
 {id:"portrait", cat:"人物", name:"ポートレート", title:"ポートレート — 瞳に置いて、背景を離す",
 lead:"人物写真のピントは瞳がすべてです。あとは背景との距離と光の向きで、写真の印象がほぼ決まります。",
-img:"assets/img-5ee760a96b5e4088.jpg", alt:"緑の中でカメラを見る女性",
+img:"assets/img-5ee760a96b5e4088.jpg", thumb:"assets/img-f6b33e531b71eeb0.webp", tone:"#a8a07c", alt:"緑の中でカメラを見る女性",
 focus:[45,32], focusSize:30, focusLabel:"手前の瞳",
 af:["AF-C（立っていても人は前後に揺れます）","顔の周りのゾーン、またはワイド","瞳AF（人物認識）をON"],
 where:"手前側の瞳です。顔全体の枠に任せると鼻や前髪に合うことがあります。瞳AFがない機種は、1点を目かまつげの上に置きます。",
@@ -7057,7 +7088,7 @@ fix:["<b>瞳が甘い</b> → 絞りを開けすぎか、瞳ではなく顔に�
 guides:[["portrait-landscape","人と風景の設定"],["light-direction","光の向きの設定"]]},
 {id:"stars", cat:"夜", name:"星空", title:"星空 — AFは使わず、星を拡大してMF",
 lead:"星空で一番多い失敗はピンボケです。暗くてAFは合わないので、一番明るい星を拡大して手で合わせ、固定します。",
-img:"assets/img-afdff77da5184322.jpg", alt:"山並みの上に昇る天の川",
+img:"assets/img-afdff77da5184322.jpg", thumb:"assets/img-04ebb9221d6b033c.webp", tone:"#363c3e", alt:"山並みの上に昇る天の川",
 focus:[52,27], focusLabel:"一番明るい星（拡大して最小になる位置）",
 zone:[37,6,30,42], zoneLabel:"ライブビューで拡大する範囲の目安",
 af:["MF（マニュアル）で固定","ライブビューを最大まで拡大","ピーキングは切るか弱く。星の大きさそのもので判断します"],
@@ -7068,7 +7099,7 @@ fix:["<b>星が大きくぼやける</b> → ピントが合っていません�
 guides:[["stars-milkyway","天の川の設定"],["stars-trails","星の軌跡の設定"]]},
 {id:"night", cat:"夜", name:"夜景・光跡", title:"夜景・光跡 — 明るい看板で合わせて固定",
 lead:"三脚の夜景は、ピントを最初に決めて固定してしまうのが近道です。暗くなってからAFし直すと迷います。",
-img:"assets/img-a47bf7159d50b2a9.jpg", alt:"濡れた路面にネオンが反射する夜の路地",
+img:"assets/img-a47bf7159d50b2a9.jpg", thumb:"assets/img-0d56dfbd5fbad85e.webp", tone:"#45363e", alt:"濡れた路面にネオンが反射する夜の路地",
 focus:[44,28], focusLabel:"明るい看板や建物の縁",
 af:["AF-Sで合わせてからMFに切り替えて固定","1点","三脚使用時は手ブレ補正オフ"],
 where:"明るい看板、建物の縁、橋の欄干など、明暗差のはっきりした場所です。真っ暗な空や、水面の反射そのものに置くとAFが迷い、ピントもずれます。",
@@ -7078,7 +7109,7 @@ fix:["<b>AFが迷う</b> → 一番明るい場所で合わせて固定。ライ
 guides:[["night-city","夜景・光跡の設定"]]},
 {id:"landscape", cat:"風景", name:"風景", title:"風景 — 手前1/3に置いて、奥まで入れる",
 lead:"風景のピントは山頂ではなく、画面の手前寄りです。絞りと置く場所の組み合わせで、前景から遠景まで入ります。",
-img:"assets/img-2a473b9c84bc29aa.jpg", alt:"湖に山並みが映る風景",
+img:"assets/img-2a473b9c84bc29aa.jpg", thumb:"assets/img-60d5c75cc88b0ab2.webp", tone:"#758689", alt:"湖に山並みが映る風景",
 focus:[31,44], focusLabel:"質感のある中景（図では湖畔の山肌）",
 af:["AF-S","1点","水準器を表示して水平を確認"],
 where:"奥行きの手前1/3あたりにある、岩肌や木々など質感のある場所が目安です。遠くの山頂だけに置くと手前が甘くなります。前景の花や岩が主役なら、迷わず前景に置いてください。",
@@ -7088,7 +7119,7 @@ fix:["<b>手前がぼける</b> → ピントが遠すぎます。手前寄り�
 guides:[["sunset-landscape","夕景・風景の設定"]]},
 {id:"themepark", cat:"夜", name:"テーマパーク", title:"テーマパーク — 人の瞳か、光る構造物か",
 lead:"三脚が使いにくい場所の夜撮影です。人物入りなら瞳、景色だけなら光っている構造物。先にどちらか決めます。",
-img:"assets/img-615df4e26bda56bc.jpg", alt:"色とりどりに光る夜の観覧車",
+img:"assets/img-615df4e26bda56bc.jpg", thumb:"assets/img-17797984c86b6d20.webp", tone:"#273433", alt:"色とりどりに光る夜の観覧車",
 focus:[66,67], focusLabel:"景色だけの日は光る中心や塔の輪郭",
 af:["人物入りはAF-C／景色だけはAF-S","人物は顔の周りのゾーン、景色は1点","人物・瞳認識をON"],
 where:"人物が入るなら瞳が絶対に優先です。景色だけの日は、観覧車の中心や城の塔など、光っていて輪郭のはっきりした場所。真っ暗な空に置くとAFが迷います。",
@@ -7098,7 +7129,7 @@ fix:["<b>人物がブレる</b> → シャッターが遅すぎます。ISOを�
 guides:[["themepark-night","テーマパーク夜の設定"]]},
 {id:"fireworks", cat:"夜", name:"花火", title:"花火 — 花火には合わせず、事前に固定",
 lead:"花火そのものは一瞬で消えるので、ピントの相手にはなりません。明るいうちに遠景で合わせて固定し、構図は広めに取ります。",
-img:"assets/img-8a62b083e2030420.jpg", alt:"夜空いっぱいに開く花火",
+img:"assets/img-8a62b083e2030420.jpg", thumb:"assets/img-b6aac2b24805ce67.webp", tone:"#5d484c", alt:"夜空いっぱいに開く花火",
 focus:[46,34], focusLabel:"花火が開く空（ピント自体は事前に固定）",
 zone:[8,2,84,66], zoneLabel:"最初は広めに構えて、1発目で調整",
 af:["MFで固定","事前に遠い建物や橋で合わせる","レリーズ＋バルブ"],
@@ -7109,7 +7140,7 @@ fix:["<b>はみ出す</b> → 広角側に寄せて広めに。迫力は現像�
 guides:[["fireworks","花火の設定"]]},
 {id:"snap", cat:"日常", name:"スナップ", title:"スナップ — 光の場所で待って、輪郭に置く",
 lead:"スナップは追いかけるより、いい光と背景の場所を先に決めて待つ方が歩留まりが上がります。設定は固定して、遅れない状態を作ります。",
-img:"assets/img-531baa2455c7e152.jpg", alt:"雨の夜、傘をさす人のシルエットと街の灯り",
+img:"assets/img-531baa2455c7e152.jpg", thumb:"assets/img-aac4f5cbf85ca962.webp", tone:"#45434a", alt:"雨の夜、傘をさす人のシルエットと街の灯り",
 focus:[42,55], focusLabel:"主役の輪郭（図では傘と人の境目）",
 zone:[28,38,30,50], zoneLabel:"主役が通る場所にゾーンを置いて待つ",
 af:["AF-C","中央寄りのゾーン、またはトラッキング","人物認識をON"],
@@ -7120,7 +7151,7 @@ fix:["<b>いつも遅れる</b> → 設定をいじる時間をなくします�
 guides:[["snap-street","スナップの設定"]]},
 {id:"food", cat:"日常", name:"料理・カフェ", title:"料理・カフェ — 一番食べたい場所に置く",
 lead:"料理のピントは皿の縁ではなく、断面やベリーなど「一番食べたい場所」です。光は窓際の横光が基本です。",
-img:"assets/img-e8871eedfc0dde14.jpg", alt:"ベリーと蜂蜜のパンケーキ",
+img:"assets/img-e8871eedfc0dde14.jpg", thumb:"assets/img-5869d6d9742c609a.webp", tone:"#a0989d", alt:"ベリーと蜂蜜のパンケーキ",
 focus:[58,46], focusSize:36, focusLabel:"ベリーと蜂蜜の境目",
 af:["AF-S","1点（小さめ）、またはタッチ","近距離では測距点を正確に"],
 where:"断面、ベリー、黄身、湯気の奥の具など、目が最初に行く場所です。手前の皿の縁に合うと、料理全体が甘く見えます。",
@@ -7130,7 +7161,7 @@ fix:["<b>色が黄色い</b> → 店内の照明です。窓の光を主にし�
 guides:[["food-cafe","カフェ・料理の設定"]]},
 {id:"bird", cat:"生きもの", name:"野鳥", title:"野鳥 — 広く掴んで、頭を追い続ける",
 lead:"野鳥は「見つけて、掴んで、追い続ける」の順番です。いきなり最大望遠で探すと、空の中で見失います。",
-img:"assets/img-9ceded35e5aecc0b.jpg", alt:"青空を飛ぶカモメ",
+img:"assets/img-9ceded35e5aecc0b.jpg", thumb:"assets/img-6f2965e18e1ba61f.webp", tone:"#64b8d9", alt:"青空を飛ぶカモメ",
 focus:[36,48], focusSize:36, focusLabel:"頭・瞳",
 zone:[28,10,36,78], zoneLabel:"最初は広めのゾーンで体ごと掴む",
 arrow:[78,90,24,90], arrowLabel:"飛ぶ先に余白を残して振る",
@@ -7142,7 +7173,7 @@ fix:["<b>空で見失う</b> → ズームを広く戻して探し直します�
 guides:[]},
 {id:"sports", cat:"動き", name:"スポーツ", title:"スポーツ — 主役を決めて、プレーの前から追う",
 lead:"スポーツはボールではなく人を追います。プレーが起きてから探すのでは遅いので、主役を決めて前から追い続けます。",
-img:"assets/img-6fd59e19906f87a4.jpg", alt:"グラウンドでボールを追う選手",
+img:"assets/img-6fd59e19906f87a4.jpg", thumb:"assets/img-ad81d894fe2277ed.webp", tone:"#85a387", alt:"グラウンドでボールを追う選手",
 focus:[30,52], focusLabel:"主役の胴体（顔が見えれば顔）",
 zone:[16,26,28,68], zoneLabel:"主役の周りだけのゾーン",
 arrow:[72,92,30,92], arrowLabel:"進む先に余白を残す",
@@ -7154,7 +7185,7 @@ fix:["<b>別の選手に移る</b> → ゾーンを狭め、追尾の粘りを�
 guides:[]},
 {id:"pet", cat:"生きもの", name:"ペット・動物", title:"ペット・動物 — 目の高さまで下がって瞳へ",
 lead:"ペット写真は、立ったまま見下ろすのをやめるだけで変わります。カメラを目の高さまで下げ、瞳に置きます。",
-img:"assets/img-25056c0211ab2bad.jpg", alt:"窓辺でこちらを見る猫",
+img:"assets/img-25056c0211ab2bad.jpg", thumb:"assets/img-5dda2bc4c93e9ff4.webp", tone:"#8e8d82", alt:"窓辺でこちらを見る猫",
 focus:[44,38], focusSize:34, focusLabel:"手前の瞳",
 af:["AF-C（急に動きます）","動物瞳AF＋ゾーン","短い連写"],
 where:"手前の瞳です。鼻に合うと目が甘くなって、なんとなく眠い写真になります。瞳AFが毛色で迷う子は、1点を目の上に置きます。",
@@ -7164,7 +7195,7 @@ fix:["<b>瞳を認識しない</b> → 黒い子や顔の模様で迷うこと�
 guides:[]},
 {id:"product", cat:"物撮り", name:"物撮り", title:"物撮り — ラベルの文字に置いて、全体を入れる",
 lead:"物撮りは動かない分、ほこり・傾き・写り込みまで写ります。ピントはラベルの文字、仕上げは撮る前の準備です。",
-img:"assets/img-028823813ce5a68e.jpg", alt:"手のひらに載せた白いボトル",
+img:"assets/img-028823813ce5a68e.jpg", thumb:"assets/img-764a7d8b785a41d4.webp", tone:"#dac7b6", alt:"手のひらに載せた白いボトル",
 focus:[59,48], focusSize:36, focusLabel:"キャップとラベルの境目",
 af:["AF-S、決まったらMFでもOK","1点","三脚＋拡大確認"],
 where:"ラベルの文字やロゴの縁です。ツヤのある面の反射そのものに置くと、AFが迷ったり、文字が甘くなったりします。",
@@ -7222,10 +7253,13 @@ return '<a class="link-chip" href="#shootSec" data-goto-shoot="'+g[0]+'">'+g[1]+
 }else{
 links='<span class="tech-links-note">このシーンは撮影設定ガイドに専用の項目がないため、シャッター速度の目安は上の手順の中に入れています。</span>';
 }
+/* ファインダー図は大きく見るので元の鮮明な写真。シーンを選んだときだけ優先して読み、
+   初期表示で裏に置かれる分（scroll=false）は遅延読み込みにする */
+var finderLoad = scroll? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
 detail.innerHTML=
 '<div class="tech-detail-head"><span class="tech-cat">'+s.cat+'</span><h3>'+s.title+'</h3><p>'+s.lead+'</p></div>'
 +'<div class="tech-main">'
-+'<figure class="tech-finder"><div class="tech-finder-frame"><img src="'+s.img+'" alt="'+s.alt+'" decoding="async">'+finderSvg(s)+'<span class="tech-finder-tag">ファインダー図</span></div>'
++'<figure class="tech-finder"><div class="tech-finder-frame" style="background:'+(s.tone||"#333")+'"><img src="'+s.img+'" alt="'+s.alt+'" '+finderLoad+' decoding="async">'+finderSvg(s)+'<span class="tech-finder-tag">ファインダー図</span></div>'
 +'<figcaption class="tech-legend">'+legend+'</figcaption></figure>'
 +'<div class="tech-af"><h4><span class="tech-af-dot" aria-hidden="true"></span>AFの設定</h4>'
 +'<div class="tech-af-row"><span class="tech-af-lab">モード</span><span class="tech-af-val">'+s.af[0]+'</span></div>'
@@ -7246,7 +7280,7 @@ var b=document.createElement("button");
 b.className="tech-tile"; b.type="button"; b.setAttribute("data-tech-id", s.id);
 b.setAttribute("aria-pressed","false");
 b.setAttribute("aria-label", s.title+" の撮り方を見る");
-b.innerHTML='<span class="tech-tile-img"><img src="'+s.img+'" alt="" loading="lazy" decoding="async"></span><span class="tech-tile-name"><small>'+s.cat+'</small>'+s.name+'</span>';
+b.innerHTML='<span class="tech-tile-img" style="background:'+(s.tone||"#333")+'"><img src="'+(s.thumb||s.img)+'" data-full="'+s.img+'" width="800" height="600" alt="" loading="lazy" decoding="async"></span><span class="tech-tile-name"><small>'+s.cat+'</small>'+s.name+'</span>';
 b.addEventListener("click", function(){ renderScene(s, true); });
 picker.appendChild(b);
 });
@@ -7560,10 +7594,10 @@ if(!sec || typeof PRESETS==="undefined") return;
 var C=window.__capImg, esc=C.esc;
 var PAGE=24;
 var SAMPLES=[
-{src:"assets/img-cb2a0f988515590a.jpg", name:"見本：山と湖の風景", label:"風景"},
-{src:"assets/img-7f9c5f3e39e631db.jpg", name:"見本：スポーツカー", label:"車"},
-{src:"assets/img-7ed0f99ac85c98c2.jpg", name:"見本：ポートレート", label:"ポートレート"},
-{src:"assets/img-a47bf7159d50b2a9.jpg", name:"見本：夜の街", label:"夜景"}
+{src:"assets/img-cb2a0f988515590a.jpg", thumb:"assets/img-32f987cbbce5eaed.webp", tone:"#8a969b", name:"見本：山と湖の風景", label:"風景"},
+{src:"assets/img-7f9c5f3e39e631db.jpg", thumb:"assets/img-4e75cabf83f0a7b2.webp", tone:"#919295", name:"見本：スポーツカー", label:"車"},
+{src:"assets/img-7ed0f99ac85c98c2.jpg", thumb:"assets/img-026182820f6fae9d.webp", tone:"#786454", name:"見本：ポートレート", label:"ポートレート"},
+{src:"assets/img-a47bf7159d50b2a9.jpg", thumb:"assets/img-0d56dfbd5fbad85e.webp", tone:"#45363e", name:"見本：夜の街", label:"夜景"}
 ];
 var photo=null; /* {thumbUrl, largeUrl, w, h, name, own, sampleSrc} */
 var curCat="すべて", shown=PAGE, selectedId=null, busy=false;
@@ -7695,7 +7729,7 @@ var b=document.createElement("button");
 b.type="button"; b.className="try-sample"; b.setAttribute("data-src",s.src);
 b.setAttribute("aria-pressed","false");
 b.setAttribute("aria-label", s.name+" で試着する");
-b.innerHTML='<img src="'+s.src+'" alt="" loading="lazy" decoding="async"><span>見本：'+esc(s.label)+'</span>';
+b.innerHTML='<img src="'+(s.thumb||s.src)+'" data-full="'+s.src+'" width="800" height="600" alt="" loading="lazy" decoding="async" style="background:'+(s.tone||"#333")+'"><span>見本：'+esc(s.label)+'</span>';
 b.addEventListener("click",async function(){
 if(busy) return; busy=true;
 setStatus("見本写真を読み込んでいます…");
