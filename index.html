@@ -468,6 +468,90 @@ a.btn{text-decoration:none}
 .gear-sec-head p{margin:0; color:var(--ink2); max-width:52em}
 .gear-h{font-size:17px; margin:22px 0 0; line-height:1.4}
 .gear-price{display:inline-block; font-size:12px; font-weight:800; background:var(--accent-soft); color:var(--accent-ink); border-radius:999px; padding:2px 10px; margin-left:6px; vertical-align:1px; white-space:nowrap}
+/* ---------- レンズフィルターガイド ---------- */
+.filter-guide{margin-top:34px; scroll-margin-top:96px}
+.filter-guide .filter-title{font-size:clamp(20px,3.6vw,26px); margin:0 0 7px}
+.filter-lead{margin:0; color:var(--ink2); max-width:54em; font-size:14.5px; line-height:1.75}
+.filter-lead b{color:var(--ink)}
+.filter-photo-note{margin:9px 0 0; color:var(--ink3); font-size:12.5px; line-height:1.65}
+.filter-nav{display:grid; grid-template-columns:repeat(4,1fr); gap:9px; margin:17px 0 4px}
+.filter-nav a{display:flex; flex-direction:column; justify-content:center; min-height:58px; padding:9px 13px; border:1px solid var(--line); border-radius:11px; background:var(--panel2); color:var(--ink); text-decoration:none; line-height:1.35}
+.filter-nav a b{font-size:14px}
+.filter-nav a span{font-size:11.5px; color:var(--ink3); margin-top:2px}
+.filter-nav a:hover{border-color:var(--accent)}
+.filter-group{margin-top:28px; scroll-margin-top:96px}
+.filter-group-head{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:11px}
+.filter-group-head h4{font-size:18px; margin:0; line-height:1.4}
+.filter-group-head p{margin:0; color:var(--ink2); font-size:13px}
+.filter-list{display:grid; gap:10px}
+.filter-card{background:var(--panel); border:1px solid var(--line2); border-radius:14px; overflow:hidden; scroll-margin-top:96px}
+.filter-card>summary{display:grid; grid-template-columns:152px minmax(0,1fr) 34px; min-height:106px; cursor:pointer; list-style:none}
+.filter-card>summary::-webkit-details-marker{display:none}
+.filter-card>summary:focus-visible{outline:3px solid var(--accent); outline-offset:-3px}
+.filter-card>summary img{width:100%; height:100%; min-height:106px; object-fit:cover; display:block; background:var(--bg2)}
+.filter-sum{display:flex; flex-direction:column; justify-content:center; min-width:0; padding:13px 8px 13px 17px}
+.filter-no{font-size:11px; font-weight:800; letter-spacing:.08em; color:var(--accent-ink)}
+.filter-sum h5{font-size:17px; line-height:1.4; margin:1px 0 3px}
+.filter-sum h5 span{font-size:12.5px; color:var(--ink3); font-weight:700; margin-left:5px}
+.filter-one{font-size:13.5px; line-height:1.55; color:var(--ink2)}
+.filter-tags{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px}
+.filter-tags i{font-style:normal; font-size:11px; font-weight:700; line-height:1.35; color:var(--ink2); border:1px solid var(--line2); background:var(--panel2); border-radius:999px; padding:2px 8px}
+.filter-chevron{align-self:center; width:26px; height:26px; display:flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:50%; color:var(--accent-ink); font-size:17px; line-height:1; transition:transform .18s ease}
+.filter-card[open] .filter-chevron{transform:rotate(180deg)}
+.filter-body{border-top:1px solid var(--line2); padding:17px 19px 19px}
+.filter-effect{margin:0 0 16px; padding:12px 14px; border-radius:10px; background:var(--accent-soft); color:var(--ink2); font-size:13.5px; line-height:1.7}
+.filter-effect b{color:var(--ink)}
+.filter-cols{display:grid; grid-template-columns:1fr 1fr; gap:18px 30px}
+.filter-cols section{min-width:0}
+.filter-label{display:flex; align-items:center; gap:8px; margin:0 0 6px; font-size:13.5px; font-weight:800; color:var(--ink)}
+.filter-label::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--accent); flex:none}
+.filter-cols ul,.filter-cols ol{margin:0; padding-left:1.25em; display:grid; gap:5px; color:var(--ink2); font-size:13.5px; line-height:1.68}
+.filter-cols b{color:var(--ink)}
+.filter-cols .is-caution .filter-label::before{background:#c47a12}
+.filter-inline-link{display:inline-flex; align-items:center; min-height:42px; margin-top:14px; padding:8px 14px; border-radius:9px; background:var(--accent); color:#fff; font-size:13.5px; font-weight:800; text-decoration:none}
+.filter-inline-link:hover{filter:brightness(1.06)}
+.filter-table-wrap{margin:14px 0 16px; background:var(--panel2); border:1px solid var(--line2); border-radius:12px; padding:6px 16px 10px}
+.filter-table{width:100%; border-collapse:collapse; font-size:13.5px; line-height:1.65}
+.filter-table th,.filter-table td{text-align:left; vertical-align:top; padding:9px 10px 9px 0; border-top:1px solid var(--line2)}
+.filter-table tr:first-child th,.filter-table tr:first-child td{border-top:0}
+.filter-table th{width:13em; color:var(--ink); font-size:13.5px}
+.filter-table td{color:var(--ink2)}
+.filter-table td b{color:var(--ink)}
+.filter-table a{font-weight:800; text-decoration:none}
+.filter-table a:hover{text-decoration:underline}
+.filter-principles{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 16px}
+.filter-principles div{background:var(--panel); border:1px solid var(--line2); border-radius:11px; padding:12px 14px}
+.filter-principles b{display:block; font-size:13.5px; margin-bottom:3px}
+.filter-principles span{display:block; color:var(--ink2); font-size:12.5px; line-height:1.65}
+.filter-common{margin-top:30px; scroll-margin-top:96px}
+.filter-common>h4{font-size:18px; margin:0 0 5px}
+.filter-common>.filter-lead{font-size:13.5px}
+.filter-common h5{font-size:15px; margin:21px 0 0}
+.filter-calc-cta{display:flex; align-items:center; justify-content:space-between; gap:18px; margin-top:18px; padding:16px 18px; border-radius:12px; background:#17181a; color:#c9c9cd}
+@media (prefers-color-scheme: dark){.filter-calc-cta{background:#0e0e10; border:1px solid var(--line)}}
+.filter-calc-cta b{display:block; color:#fff; font-size:15px; margin-bottom:2px}
+.filter-calc-cta span{font-size:13px; line-height:1.65}
+.filter-calc-cta a{flex:none; display:inline-flex; align-items:center; min-height:46px; padding:9px 16px; border-radius:9px; background:var(--accent); color:#fff; font-weight:800; font-size:13.5px; text-decoration:none}
+@media (max-width:760px){
+.filter-nav{grid-template-columns:1fr 1fr}
+.filter-cols{grid-template-columns:1fr; gap:16px}
+.filter-principles{grid-template-columns:1fr}
+.filter-card>summary{grid-template-columns:92px minmax(0,1fr) 32px; min-height:112px}
+.filter-card>summary img{min-height:112px}
+.filter-sum{padding:11px 4px 11px 12px}
+.filter-sum h5{font-size:15.5px}
+.filter-sum h5 span{display:block; margin:1px 0 0; font-size:11.5px}
+.filter-one{font-size:12.5px}
+.filter-tags{display:none}
+.filter-body{padding:15px 15px 17px}
+.filter-table-wrap{padding:4px 14px 8px}
+.filter-table tr{display:block; border-top:1px solid var(--line2); padding:9px 0 7px}
+.filter-table tr:first-child{border-top:0}
+.filter-table th,.filter-table td{display:block; width:auto; border-top:0; padding:0}
+.filter-table th{margin-bottom:2px}
+.filter-calc-cta{align-items:flex-start; flex-direction:column; gap:12px}
+.filter-calc-cta a{width:100%; justify-content:center}
+}
 .light-examples{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:18px 0 4px}
 @media (max-width:820px){.light-examples{grid-template-columns:1fr}}
 .light-example{margin:0; background:var(--panel); border:1px solid var(--line2); border-radius:12px; overflow:hidden}
@@ -1050,6 +1134,7 @@ timer=setTimeout(cleanup, 3200);
 <section class="news" id="newsSec" aria-labelledby="newsTitle">
 <div class="news-head"><h2 id="newsTitle">お知らせ</h2><span class="news-badge">更新情報</span></div>
 <ul class="news-list">
+<li class="news-item"><time datetime="2026-12-11">2026.12.11</time><p><b>カメラタブに「フィルターの使い方」を追加しました。</b><a href="#filterSec">周辺機材とストロボ解説の間</a>に、<b>保護／UV・CPL・固定ND・可変ND・ハーフND</b>、クロス／トゥインクル・光害カット・赤外までを、フィルターごとに開閉できるカードでまとめました。各カードに<b>何が変わるか、ベストな場面、数値つきの基本、応用、向かない場面</b>を入れ、車の反射を消す／残す、NDで人を薄くする・流し撮り・日中シンクロ、クロスの回転まで載せています。ミスト系は特に厚く、<b>ブラックミスト／ホワイトミスト／ソフト・フォグ／シネマ系／グリマー系／星空用ソフト／スキン用ソフトの7系統</b>に分け、強さの選び方と早見表、望遠・開放で強く見えること、後処理との違いも追加しました。最後には組み合わせ、口径とステップアップリング、ねじ込み式と角型、用途別の最初の一枚、<a href="#calcNd">ND計算機</a>へのリンクがあります。</p></li>
 <li class="news-item"><time datetime="2026-12-11">2026.12.11</time><p><b>「ツール」タブを追加しました — 自分の写真でプリセット試着と、撮影計算機4種。</b><a href="#tryonSec">試着</a>は、写真を1枚選ぶと<b>全170プリセットの雰囲気をその写真で見比べられる</b>機能です。カテゴリで絞り込み、気になるカードをタップすると大きな Before / After が開き、そのまま詳細とXMP保存へ進めます。写真がなくても見本写真4種で試せます。<b>写真はサーバーへ送信されず</b>、表示用に縮小してブラウザの中だけで処理します。表示は Lightroom の仕上がりと完全一致ではなく<b>雰囲気の近似</b>なので、最終確認は Lightroom で当ててみてください。<a href="#calcSec">撮影計算機</a>は、<b>星空のシャッター上限</b>（500ルールと厳しめの200ルール）、<b>NDフィルターの長時間露光</b>、<b>被写界深度と過焦点距離</b>、<b>流し撮りのシャッター目安</b>（速度と距離と焦点距離から範囲で提示）の4種で、入力するとその場で計算します。前提と公式も各カードに書いてあります。ホームの上部にも入口を置きました。</p></li>
 <li class="news-item"><time datetime="2026-12-11">2026.12.11</time><p><b>「フォトブック」を、Instagram / X 投稿用の「ポートフォリオ」作成に置き換えました。</b>印刷用PDFのフォトブックは終了し、<a href="#portfolioSec">ポートフォリオ</a>タブになりました。代表作（最大20枚）と<b>名前・アカウント名・撮影ジャンル・ひとこと・使用機材</b>を入れると、<b>表紙 → 写真ページ → プロフィール／機材ページ</b>の画像一式が作れます。サイズは <b>Instagram縦 4:5（1080×1350）／正方形 1:1／ストーリーズ 9:16／X投稿 16:9／Xヘッダー 3:1</b>、テーマは<b>ダーク／ライト／雑誌風／ネイビー</b>、写真ページは<b>1枚大きく／2枚／主役＋2枚／4枚グリッド</b>から選べます。写真ごとに順番・キャプション・切り抜き位置（中央／上／下／左／右）・画面いっぱい／全体表示も調整できます。完成した各ページは <b>JPEG／PNG画像として保存</b>でき、対応している環境では全ページまとめて共有シートから保存できます（直接投稿やログイン連携はありません）。<b>写真はサーバーへ送信されず</b>、読み込みから書き出しまでブラウザの中だけです。iPhoneで重くならないよう、少しずつ追加・軽いサムネイル・進行表示にし、書き出しのときだけ必要な解像度で処理します。まずは「見本写真で試す」で最後までどうぞ。</p></li>
 <li class="news-item"><time datetime="2026-12-10">2026.12.10</time><p><b>プリセットを21件追加して全170件にし、粗かったプレビュー写真45枚を鮮明なものに差し替えました。</b>追加したのは、薄かったジャンルと出番の多いシーンが中心です：<b>暗め写真</b>に逆光リカバリーと高感度クリーン、<b>動物</b>に動物園クリアとかけっこアクション、<b>建築・インテリア</b>に橋の夜景リフレクションと明るい部屋、<b>スポーツ</b>に屋内体育館とスケート＆ストリート、<b>季節</b>に冬のイルミネーション玉ボケと雨上がりの虹、<b>車・ストリート</b>にドリフトスモークと人の流れ（スローシャッター）、<b>ポートレート</b>に逆光フレアと雪景ポートレート、<b>風景</b>に海の長時間露光と雲海と日の出、ほかに和食クリーン、月明かり、レンズ付きフィルム風、テーマパークの青空ライド、淡い・雪ミルクです。どれも既存と同じ8パネルの数値つきで、数値コピーとXMP／ZIPの保存まで使えます。プレビュー写真は全画像を点検し、詳細画面で拡大すると荒く見えた小さい写真（ポートレート・車・桜・星空・水族館など45枚）を、同じ被写体の鮮明なPexelsのフリー素材に差し替えました。車の写真は用途に合わせて、ディテールの寄り・サーキットの走行・夕方の静止に分けました。新しいプリセット用の写真16枚も同じ基準で選んでいます。読み込みが重くならないよう、表示サイズに合わせて圧縮し、遅延読み込みはそのままです。</p></li>
@@ -1385,7 +1470,7 @@ timer=setTimeout(cleanup, 3200);
 <section class="gear-sec" id="cameraSec">
 <div class="gear-sec-head">
 <h2>各社カメラ・機材ガイド — マウントで選ぶと失敗しない</h2>
-<p>カメラ選びで一番大切なのは、ボディの性能よりも<b>「どのマウント（レンズの規格）を選ぶか」</b>です。レンズはメーカーのマウントごとに決まっていて、他社のレンズは基本的にそのままでは付きません（変換アダプターで付く組み合わせはあります）。つまり最初に選ぶのは「カメラ」ではなく「レンズの世界」です。下に主要メーカーの特徴と代表機、そのマウントで揃えたいレンズ・機材をまとめました。<b>今の主流はミラーレスですが、一眼レフも現役の選択肢として同じ条件で比べられる</b>よう、一眼レフの代表機とレンズ資産も載せています。まずは下の<b>絞り込み</b>で「欲しい機材のタイプ」を選ぶと、自分に合う候補だけが残ります（価格は2026年12月時点の実勢価格の目安で、セールや為替で変動します。一眼レフは生産終了モデルが多く、中古価格の目安を併記しています）。また、<b>ストロボなどのライティング機材はカメラメーカーごとに対応が分かれる</b>ため、このセクションの末尾に <a href="#strobeSec">「ストロボ・ライティング機材 — カメラに合わせて選ぶ」</a>（選び方と使い方）もまとめました。</p>
+<p>カメラ選びで一番大切なのは、ボディの性能よりも<b>「どのマウント（レンズの規格）を選ぶか」</b>です。レンズはメーカーのマウントごとに決まっていて、他社のレンズは基本的にそのままでは付きません（変換アダプターで付く組み合わせはあります）。つまり最初に選ぶのは「カメラ」ではなく「レンズの世界」です。下に主要メーカーの特徴と代表機、そのマウントで揃えたいレンズ・機材をまとめました。<b>今の主流はミラーレスですが、一眼レフも現役の選択肢として同じ条件で比べられる</b>よう、一眼レフの代表機とレンズ資産も載せています。まずは下の<b>絞り込み</b>で「欲しい機材のタイプ」を選ぶと、自分に合う候補だけが残ります（価格は2026年12月時点の実勢価格の目安で、セールや為替で変動します。一眼レフは生産終了モデルが多く、中古価格の目安を併記しています）。周辺機材の後には <a href="#filterSec">「フィルターの使い方」</a>（CPL・NDからミスト系7系統まで）を置き、また、<b>ストロボなどのライティング機材はカメラメーカーごとに対応が分かれる</b>ため、このセクションの末尾に <a href="#strobeSec">「ストロボ・ライティング機材 — カメラに合わせて選ぶ」</a>（選び方と使い方）もまとめました。</p>
 </div>
 <div class="vs-grid" aria-label="ミラーレスと一眼レフの違い">
 <div class="vs-card mirrorless">
@@ -1570,12 +1655,289 @@ timer=setTimeout(cleanup, 3200);
 <h3 class="gear-h">どのメーカーでも共通で揃えたい周辺機材</h3>
 <div class="shoot-basics">
 <div class="shoot-basic"><h3>三脚<span class="gear-price">目安 約1.5万円〜</span></h3><p>星空・夜景・流し撮りの要。カーボン製は軽くて冬でも冷たくならず、アルミ製は安くて丈夫です。雲台は自由雲台が万能。高さは「自分の目線近くまで伸びる」ものを選ぶと姿勢が楽です。</p></div>
-<div class="shoot-basic"><h3>フィルター（ND／PL）<span class="gear-price">目安 約5,000円〜</span></h3><p>ND は晴天の流し撮りと動画のシャッター固定に、PL（円偏光）は車のボディやガラスの反射を消すのに必須級です。レンズごとに口径が違うので、最大口径で買ってステップアップリングで使い回すのが定石です。</p></div>
+<div class="shoot-basic"><h3>フィルター（ND／PL）<span class="gear-price">目安 約5,000円〜</span></h3><p>ND は晴天の流し撮りと動画のシャッター固定に、PL（円偏光）は車のボディやガラスの反射を消すのに必須級です。レンズごとに口径が違うので、最大口径で買ってステップアップリングで使い回すのが定石です。種類ごとの使い方は下の <a href="#filterSec">フィルターの使い方</a> にまとめました。</p></div>
 <div class="shoot-basic"><h3>予備バッテリー・充電器<span class="gear-price">目安 約8,000円〜</span></h3><p>ミラーレスは電池の減りが早めなので予備1〜2個と USB 充電器があると安心です。一眼レフは1個で1,000枚超持つ機種が多く、予備は1個で足りることが多いのも違いです。寒い星空撮影ではどちらも電池が急に減るので、ポケットで温めておくのが実践テクです。</p></div>
 <div class="shoot-basic"><h3>カメラバッグ／ストラップ<span class="gear-price">目安 約1万円〜</span></h3><p>機材を守る最初の投資。速写ストラップ（ピークデザインなど）と、カメラを固定できるキャプチャークリップがあると、撮影の機動力が上がります。バッグは「今の機材＋レンズ1本」で選ぶと大きくなりすぎません。</p></div>
 <div class="shoot-basic"><h3>メンテナンス用品<span class="gear-price">目安 約3,000円〜</span></h3><p>ブロワー、レンズペン、クリーニング液、センサークリーニング用のスワブ。レンズ交換式カメラはセンサーにゴミが付くものなので、ブロワーは常にバッグへ。防湿庫までは不要でも、乾燥剤入りの保管ケースはあると安心です。</p></div>
 <div class="shoot-basic"><h3>記録メディアと保険<span class="gear-price">目安 約1万円〜</span></h3><p>カードは連写・動画の速度に合った規格（UHS-II／CFexpress）を。データのバックアップは「撮ったその日」が鉄則です。高額な機材には動産保険やメーカーの補償プランも検討を。落下・水没は保証外のことが多いので契約内容を確認してください。</p></div>
 </div>
+<div class="filter-guide" id="filterSec">
+<h3 class="gear-h filter-title">フィルターの使い方 — 光を、撮る前に変える</h3>
+<p class="filter-lead">レンズフィルターは、現像では取り戻しにくい<b>反射・シャッター速度・光のにじみ</b>を撮影時に決める機材です。ここでは基本の5種、種類の違いがややこしい<b>ミスト／ディフュージョン系7系統</b>、特殊効果と夜の3種を、効果・ベストな場面・基本・応用・向かない場面まで分けてまとめました。気になるカードだけ開いてください。</p>
+<p class="filter-photo-note">カードの写真は、既存のフリー素材による「使う場面のイメージ」です。フィルターを付けた作例や効果のシミュレーションではありません。強さの表記もメーカーごとに基準が違うため、数字だけで他社同士を単純比較しないでください。</p>
+<nav class="filter-nav" aria-label="フィルターガイドの目次">
+<a href="#filterBasic"><b>基本と露出</b><span>保護／CPL／ND／ハーフND</span></a>
+<a href="#filterMist"><b>ミスト系 7系統</b><span>ブラックから星空・肌まで</span></a>
+<a href="#filterSpecial"><b>特殊効果・夜</b><span>クロス／光害／赤外</span></a>
+<a href="#filterCommon"><b>組み合わせと選び方</b><span>口径・重ね付け・最初の一枚</span></a>
+</nav>
+
+<div class="filter-group" id="filterBasic">
+<div class="filter-group-head"><h4>基本と露出の5種</h4><p>反射を消す、時間を伸ばす、明暗差をならす。</p></div>
+<div class="filter-list">
+
+<details class="filter-card" id="filter-protect">
+<summary><img src="assets/img-fed3a6157e73afc5.jpg" alt="屋外に停めた車（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">01 / BASIC</span><h5>保護／UV <span>プロテクター</span></h5><span class="filter-one">写りはほぼ変えず、前玉の代わりに傷・潮・指紋を受ける一枚。</span><span class="filter-tags"><i>海・砂・雨</i><i>サーキット</i><i>日常</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<div class="filter-body">
+<p class="filter-effect"><b>何が変わるか：</b>デジタルカメラではレンズとセンサー側でも紫外線が抑えられるため、UVによる色の変化は小さめです。主な役目は画作りではなく、拭き傷や飛沫から前玉を守ることです。</p>
+<div class="filter-cols">
+<section><p class="filter-label">ベストな場面</p><ul><li>海辺の潮風、砂浜、雨や雪、砂ぼこりの立つサーキット。</li><li>子ども・ペットに近づく撮影、レンズキャップを外したまま移動するスナップ。</li><li>前玉が大きく、修理費が気になる望遠・大口径レンズ。</li></ul></section>
+<section><p class="filter-label">基本の使い方</p><ul><li><b>マルチコートで薄枠</b>のものを選び、軽く当たる程度に締めます。強く締めると温度変化で外れにくくなります。</li><li>衝撃にはレンズフードの方が効くので、フィルターだけで安心しないこと。</li><li>汚れはまずブロワーで飛ばしてから拭きます。汚れた保護フィルターは、逆光でコントラストを落とします。</li></ul></section>
+<section><p class="filter-label">応用の使い方</p><ul><li>悪天候専用に1枚用意し、雨滴が付いたら素早く拭く「交換できる前玉」として使う。</li><li>予備の安価な保護フィルターなら、夜景で細かな水滴を残して玉ボケのように光らせる表現もできます。レンズ本体では試さず、終わったらすぐ拭いてください。</li><li>大事な夜景や星空では外し、移動中だけ付ける使い分けが一番きれいです。</li></ul></section>
+<section class="is-caution"><p class="filter-label">向かない場面・注意</p><ul><li>街灯・ヘッドライト・星のような強い点光源では、<b>ゴーストや二重像</b>の原因になります。</li><li>安価な無コート品はフレアが増えやすく、重ね付けは広角でケラレやすくなります。</li><li>落下時に割れたガラスが前玉を傷つけることもあり、完全な保険ではありません。</li></ul></section>
+</div></div>
+</details>
+
+<details class="filter-card" id="filter-cpl">
+<summary><img src="assets/img-7f9c5f3e39e631db.jpg" alt="光を受ける車（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">02 / BASIC</span><h5>CPL <span>円偏光フィルター</span></h5><span class="filter-one">ガラス・水面・塗装の反射を選び、色の芯を濃くする。</span><span class="filter-tags"><i>車</i><i>滝・海</i><i>紅葉</i><i>水族館</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<div class="filter-body">
+<p class="filter-effect"><b>何が変わるか：</b>特定方向に偏った反射光を弱めます。車の塗装や葉のテカリが減って色が濃くなり、水中やガラスの向こうも見えやすくなります。明るさは製品により約1〜2段落ちます。</p>
+<div class="filter-cols">
+<section><p class="filter-label">ベストな場面</p><ul><li><b>車の静止撮影</b>：フロントガラスの映り込みを減らし、内装とボディ色を見せる。</li><li>滝・渓流・海、雨上がりの葉や紅葉、青空を濃くしたい風景。</li><li>水族館は斜めから見る水槽で効くことがあります。ただし暗くなるので、映り込みとISOの交換条件です。</li></ul></section>
+<section><p class="filter-label">基本の使い方</p><ul><li>ライブビューを見ながら前枠をゆっくり回し、反射が一番弱い位置を探します。90°回すと、ほぼ反対の状態になります。</li><li>青空は<b>太陽に対して約90°の方向</b>で最も濃くなります。順光・逆光では効きが弱めです。</li><li>水面やガラスは、面に対して約30〜40°の角度で見ると反射を消しやすいのが目安です。</li></ul></section>
+<section><p class="filter-label">応用の使い方</p><ul><li>車では最大まで消さず、<b>反射を少し残す</b>と塗装の曲面とツヤが残ります。窓だけ消したい日と、空の映り込みを模様にしたい日で回し量を変えます。</li><li>三脚固定で「反射あり／なし」を撮り、後で窓とボディだけ合成する。</li><li>虹は回す方向で濃さが変わります。消えてしまったら約90°回してください。</li></ul></section>
+<section class="is-caution"><p class="filter-label">向かない場面・注意</p><ul><li>24mmより広い広角では空の濃さが帯状にムラになりやすいです。</li><li>素地の金属反射や、正面からの水槽ガラスには効きにくいことがあります。</li><li>液晶画面が黒く見えたり、暗所でAFが遅くなったりします。AF・測光対応のため直線PLではなく<b>CPL</b>を選びます。</li></ul></section>
+</div></div>
+</details>
+
+<details class="filter-card" id="filter-nd">
+<summary><img src="assets/img-6fb44f4054aa79c5.jpg" alt="森の中の滝（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">03 / BASIC</span><h5>ND（固定） <span>減光フィルター</span></h5><span class="filter-one">色をなるべく変えずに光だけ減らし、シャッター時間を伸ばす。</span><span class="filter-tags"><i>滝・海</i><i>流し撮り</i><i>日中シンクロ</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<div class="filter-body">
+<p class="filter-effect"><b>何が変わるか：</b>1段ごとに必要なシャッター時間が2倍になります。ND8は3段、ND64は6段、ND1000は約10段。たとえば1/125秒に6段なら約0.5秒、1/60秒に10段なら約17秒です。</p>
+<div class="filter-cols">
+<section><p class="filter-label">ベストな場面</p><ul><li>滝を糸のように、海や雲をなめらかにする長時間露光。</li><li>晴天の車・電車の流し撮り、絞りを開けたままの屋外ポートレート。</li><li>観光地で動き続ける人を薄くする、昼間のストロボ撮影。</li></ul></section>
+<section><p class="filter-label">基本の使い方</p><ul><li>目安は<b>3段＝流し撮り・動画、6段＝日陰の滝、10段＝昼の海や人の流れ</b>。</li><li>濃いNDは付ける前に構図とピントを決め、MFに固定してから装着します。</li><li>三脚・レリーズを使い、一眼レフはアイピースからの光漏れも塞ぎます。30秒超はバルブで計ります。</li></ul></section>
+<section><p class="filter-label">応用の使い方</p><ul><li><b>人を消す：</b>30秒〜2分ほど開けると動き続ける人は薄くなります。立ち止まった人は残るので、複数枚から選ぶと確実です。</li><li><b>流し撮り：</b>晴天でも1/30〜1/125秒へ落とし、絞り込み過ぎを避けます。</li><li><b>ND＋ストロボ：</b>同調速度内で背景だけ暗くし、人物はストロボで起こします。HSSとは違う、光量を活かしやすい方法です。</li></ul></section>
+<section class="is-caution"><p class="filter-label">向かない場面・注意</p><ul><li>濃いNDではAFと構図確認が難しく、安価なものは緑・マゼンタの色被りが出やすいです。</li><li>長時間露光は熱ノイズと風ブレが増えます。重ね付けや広角ではケラレも確認を。</li><li>通常のNDは太陽撮影用ではありません。太陽を直接のぞく用途には使わないでください。</li></ul></section>
+</div>
+<a class="filter-inline-link" href="#calcNd">ツールタブのND計算機で露光時間を出す →</a>
+</div>
+</details>
+
+<details class="filter-card" id="filter-vnd">
+<summary><img src="assets/img-f35c2149e82966aa.jpg" alt="走行する車（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">04 / BASIC</span><h5>可変ND <span>回して濃さを変える</span></h5><span class="filter-one">絞りとシャッターを固定したまま、明るさだけをその場で合わせる。</span><span class="filter-tags"><i>動画</i><i>流し撮り</i><i>屋外ポートレート</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<div class="filter-body">
+<p class="filter-effect"><b>何が変わるか：</b>2枚の偏光板の角度で減光量を変えます。1〜5段、2〜9段など範囲は製品次第で、最小でも完全な透明にはならないものがほとんどです。</p>
+<div class="filter-cols">
+<section><p class="filter-label">ベストな場面</p><ul><li>24p／30p動画で1/50〜1/60秒前後を保ちたいとき。</li><li>雲で明るさが変わるサーキットの流し撮り、F1.8前後で撮る昼のポートレート。</li><li>レンズ交換やフィルター交換を減らしたい旅行・イベント撮影。</li></ul></section>
+<section><p class="filter-label">基本の使い方</p><ul><li>先にISO・絞り・シャッターを決め、最後に可変NDを回して露出を合わせます。</li><li>表示の最大まで回さず、使うレンズの広角端で<b>ムラが出ない上限</b>を事前に確認します。</li><li>動画では、回転が止まる位置や段数表示のある製品が再現しやすいです。</li></ul></section>
+<section><p class="filter-label">応用の使い方</p><ul><li>流し撮りでシャッターを1/60秒に固定し、日なたと日陰を回転だけで追う。</li><li>屋外インタビューで背景のボケ量を変えず、雲の出入りに対応する。</li><li>ミスト系と組み合わせれば、動画のシャッターと光のにじみを同時に決められます。</li></ul></section>
+<section class="is-caution"><p class="filter-label">向かない場面・注意</p><ul><li>濃くし過ぎると<b>X字の濃淡ムラ</b>が出ます。広角ほど早く現れます。</li><li>偏光の副作用で空・肌・液晶の見え方が変わり、色被りも固定NDより出やすいです。</li><li>厚い枠が多くケラレやすいため、正確な長時間露光や風景の本番は固定NDが安定します。</li></ul></section>
+</div></div>
+</details>
+
+<details class="filter-card" id="filter-gnd">
+<summary><img src="assets/img-a6dcb12168ec502a.jpg" alt="夕方の海と空（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">05 / BASIC</span><h5>ハーフND <span>GND／リバース</span></h5><span class="filter-one">明るい空だけを暗くし、地面の階調を1枚で残す。</span><span class="filter-tags"><i>海の夕景</i><i>山</i><i>雲海</i><i>夜明け</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<div class="filter-body">
+<p class="filter-effect"><b>何が変わるか：</b>半分だけ濃いNDで、空と地面の明暗差を撮影時に縮めます。リバースGNDは水平線付近が最も濃く、上へ行くほど薄くなる朝夕向けです。</p>
+<div class="filter-cols">
+<section><p class="filter-label">ベストな場面</p><ul><li>水平線のある海、湖、雪原の朝夕。</li><li>山並みや雲海など、空は明るいのに手前も見せたい風景。</li><li>波や雲が動いて、露出ブラケット合成で継ぎ目が出やすい長時間露光。</li></ul></section>
+<section><p class="filter-label">基本の使い方</p><ul><li>最初は<b>2〜3段（0.6〜0.9）</b>。山並みは境界の柔らかいソフト、平らな海はハード、日の出直後はリバースが目安です。</li><li>角型をホルダーで上下させ、境界を水平線や稜線に合わせます。</li><li>絞るほど境界が見えやすくなるので、実際の絞りでライブビュー確認を。</li></ul></section>
+<section><p class="filter-label">応用の使い方</p><ul><li>斜めの谷や海岸線に合わせて角型自体を回し、明るい側だけを落とす。</li><li>固定NDと重ねて、波を伸ばしながら空の白飛びも守る。</li><li>ブルーアワーの街では、空を少しだけ落として建物の灯りを相対的に強く見せます。</li></ul></section>
+<section class="is-caution"><p class="filter-label">向かない場面・注意</p><ul><li>建物・木・山の頂上が境界を横切ると、上部だけ不自然に暗くなります。</li><li>ねじ込み式は境界がほぼ中央固定で、構図の自由度が低めです。</li><li>静止した風景ならRAWの段階露出の方が自然なことも多いです。角型は反射と光漏れにも注意します。</li></ul></section>
+</div></div>
+</details>
+
+</div>
+</div>
+
+<div class="filter-group" id="filterMist">
+<div class="filter-group-head"><h4>ミスト／ディフュージョン系 7系統</h4><p>同じ「にじみ」でも、黒の残り方と肌・点光源の出方が違います。</p></div>
+<div class="filter-table-wrap" aria-label="ミスト系の選び方早見表">
+<table class="filter-table">
+<tr><th>黒を残して光だけにじませたい</th><td><a href="#filter-black-mist" data-filter-jump>ブラックミスト</a>。夜の車、ネオン、動画の最初の候補。</td></tr>
+<tr><th>全体を淡く、白くしたい</th><td><a href="#filter-white-mist" data-filter-jump>ホワイトミスト</a>。逆光ポートレート、桜、雪、カフェ。</td></tr>
+<tr><th>霧や夢のようなベールが欲しい</th><td><a href="#filter-fog" data-filter-jump>ソフト／フォグ系</a>。フォグは全体、ダブルフォグは輪郭を残してコントラストを大きく下げる方向。</td></tr>
+<tr><th>夜の街や動画を映画寄りに</th><td><a href="#filter-cinema-mist" data-filter-jump>シネマ系ディフュージョン</a>。実在の光源のにじみと、デジタルらしい硬さの緩和。</td></tr>
+<tr><th>シャープさを残してきらめきを</th><td><a href="#filter-glimmer" data-filter-jump>グリマー／ラメ系</a>。ジュエリー、イルミネーション、ビューティー。</td></tr>
+<tr><th>明るい星と星座を浮かせたい</th><td><a href="#filter-star-soft" data-filter-jump>星空用ソフト</a>。地上まで柔らかくしない弱め・ハーフ・リアも選択肢。</td></tr>
+<tr><th>肌だけを自然に和らげたい</th><td><a href="#filter-skin-soft" data-filter-jump>スキン／ポートレート用ソフト</a>。弱い強さから、目の芯を残す。</td></tr>
+</table>
+</div>
+<div class="filter-principles">
+<div><b>望遠・開放ほど強く見える</b><span>一般に焦点距離が長いほど、また絞りを開けるほど拡散が目立ちます。24mmで弱く感じた1枚が、85mmでは十分強いことがあります。</span></div>
+<div><b>明暗差が効果を作る</b><span>暗い背景に小さく明るい光があると最大限に働きます。曇天の平坦な場面では、ただ眠く見えるだけになりがちです。</span></div>
+<div><b>後処理との違い</b><span>かすみの除去マイナスは全体のコントラスト調整が中心。光学フィルターは実際のハイライトから光を広げますが、付けた効果は後で完全には消せません。</span></div>
+</div>
+<p class="filter-lead" style="margin:0 0 15px;font-size:13.5px">後処理で淡さを足すなら、<a href="#searchControls" data-open-cat="淡い・ふんわり"><b>プリセット検索の「淡い・ふんわり」</b></a>も比較できます。フィルターと強い淡色プリセットを重ねると白く潰れやすいので、どちらかを弱めにしてください。</p>
+<div class="filter-list">
+
+<details class="filter-card" id="filter-black-mist">
+<summary><img src="assets/img-2540858e197066d3.jpg" alt="夜の光の中の車（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">06 / MIST</span><h5>ブラックミスト <span>黒を残すにじみ</span></h5><span class="filter-one">影を白く浮かせにくく、ハイライトと肌の硬さだけをほどく。</span><span class="filter-tags"><i>夜の車</i><i>ネオン</i><i>ポートレート</i><i>動画</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<div class="filter-body">
+<p class="filter-effect"><b>効果の違い：</b>黒い拡散材を使う系統で、ホワイト系より黒が締まったまま光がにじみます。Kenko Black Mist No.05はNo.1の約半分の強さ、Tiffen Black Pro-Mist系は1/8・1/4・1/2などの段階があります。</p>
+<div class="filter-cols">
+<section><p class="filter-label">ベストな場面</p><ul><li>ヘッドライトやテールランプのある夜の車、雨上がりの街、ネオン。</li><li>高解像レンズの硬さを落としたいポートレートと動画。</li><li>逆光でも服や背景の黒を残したい場面。</li></ul></section>
+<section><p class="filter-label">強さと基本設定</p><ul><li>分数表記は<b>1/8＝ほぼ常時、1/4＝標準、1/2＝はっきり</b>が入口。Kenkoなら夜・逆光はNo.05、光が弱い日中はNo.1も候補です。</li><li>光源が大きい夜は露出補正−0.3〜−0.7から試すと、白い塊になりにくくなります。</li><li>85mm以上の望遠では、広角より一段弱い強さから。</li></ul></section>
+<section><p class="filter-label">応用の使い方</p><ul><li>夜ポートレートで後ろの街灯をにじませ、顔は弱いストロボやLEDで芯を残す。</li><li>車のライトを点けた静止撮影で、光の輪郭だけを柔らかくする。</li><li>動画では弱めを付けっぱなしにして、肌とハイライトのデジタル感をそろえます。</li></ul></section>
+<section class="is-caution"><p class="filter-label">向かない場面・注意</p><ul><li>文字・建築・物撮りなど、細部の正確さが主役の撮影。</li><li>強い光源が画面に多いと光同士がつながり、星空では星が太り過ぎることがあります。</li><li>暗所ではコントラスト低下でAFが迷う場合があるので、明るい境界でピントを取ります。</li></ul></section>
+</div></div>
+</details>
+
+<details class="filter-card" id="filter-white-mist">
+<summary><img src="assets/img-1ea88a4225d97cbb.jpg" alt="逆光のポートレート（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">07 / MIST</span><h5>ホワイトミスト <span>白く淡いベール</span></h5><span class="filter-one">ハイライトだけでなく影も持ち上げ、色をミルク色へ寄せる。</span><span class="filter-tags"><i>逆光</i><i>桜・雪</i><i>カフェ</i><i>淡い写真</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<div class="filter-body">
+<p class="filter-effect"><b>効果の違い：</b>画面全体が白っぽく淡くなり、黒もグレーへ寄ります。Kenko White Mist No.05はNo.1の約半分の強さで、最初の一枚や強い逆光に扱いやすい系統です。</p>
+<div class="filter-cols">
+<section><p class="filter-label">ベストな場面</p><ul><li>夕方の逆光ポートレート、窓辺、白い服やウェディング。</li><li>桜・雪・海・カフェなど、淡い・ふんわり系の色作り。</li><li>回想シーンのような動画、オールドレンズ風の低コントラスト。</li></ul></section>
+<section><p class="filter-label">強さと基本設定</p><ul><li>強い逆光や望遠は<b>No.05級の弱め</b>、日陰で効果をはっきり出したいならNo.1級。</li><li>露出補正＋0.3〜＋0.7で淡さが伸びますが、肌と白い服の白飛びはヒストグラムで確認を。</li><li>太陽を画面の端へ置くと、全面のフレアを避けながら髪の輪郭を光らせられます。</li></ul></section>
+<section><p class="filter-label">応用の使い方</p><ul><li>桜や雪では色温度を少し暖かくし、白を冷たいグレーにしない。</li><li>ストロボを弱く正面から足すと、背景は淡いまま目と肌の芯だけ戻ります。</li><li>淡いプリセットと合わせる場合は、かすみの除去マイナスを半分ほどへ戻すと破綻しにくいです。</li></ul></section>
+<section class="is-caution"><p class="filter-label">向かない場面・注意</p><ul><li>黒い車、夜景、ローキーなど、黒の締まりが主役の写真。</li><li>曇天の平坦な光では色が濁り、ピントが外れたように見えやすいです。</li><li>直接太陽を入れるとフレアで顔の階調が消えることがあります。</li></ul></section>
+</div></div>
+</details>
+
+<details class="filter-card" id="filter-fog">
+<summary><img src="assets/img-f007490d603314fb.jpg" alt="霧のある風景（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">08 / MIST</span><h5>ソフト／フォグ系 <span>霧と夢の質感</span></h5><span class="filter-one">光を画面全体へ回し、現実の輪郭を一段遠ざける。</span><span class="filter-tags"><i>森・花</i><i>夢っぽい人物</i><i>イルミネーション</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<div class="filter-body">
+<p class="filter-effect"><b>効果の違い：</b>プロソフトン系は芯を残してハイライトをにじませ、フォグ系は白いベールが全体へ広がります。ダブルフォグ系は通常のフォグよりフレアとぼけを抑えつつ、コントラストを大きく下げる方向で、近い被写体の輪郭が残りやすいのが特徴です。</p>
+<div class="filter-cols">
+<section><p class="filter-label">ベストな場面</p><ul><li>木漏れ日の森、花畑、湯気や朝霧を強調したい風景。</li><li>夢・回想のようなポートレート、テーマパークの夜。</li><li>イルミネーションを点ではなく、光の空気として見せたいとき。</li></ul></section>
+<section><p class="filter-label">強さと基本設定</p><ul><li>Kenkoならプロソフトンは<b>クリア＜A＜B</b>、フォギーは<b>Aが弱・Bが強</b>。最初は弱い側が安全です。</li><li>明暗差のある場面で使い、露出は0〜＋0.3から。平坦な曇天で強くすると眠さだけが残ります。</li><li>ピントは目や花の芯へ正確に。ソフト効果とピント外れは別物です。</li></ul></section>
+<section><p class="filter-label">応用の使い方</p><ul><li>クロスフィルターと重ねると、光条の周囲に霧の輪ができます。光源は少なめに。</li><li>逆光の湯気・雨・噴水では、実際の水滴とフィルターの拡散が重なって空気感が増します。</li><li>動画の回想シーンだけ強めへ替え、現在シーンとの質感差を作ります。</li></ul></section>
+<section class="is-caution"><p class="filter-label">向かない場面・注意</p><ul><li>商品・建築・集合写真など、細部と文字を正確に見せる撮影。</li><li>強い夜景では街灯が巨大な白い円になり、建物の形が消えます。</li><li>望遠・開放では想像以上に強いので、本番前に同じ焦点距離で試してください。</li></ul></section>
+</div></div>
+</details>
+
+<details class="filter-card" id="filter-cinema-mist">
+<summary><img src="assets/img-531baa2455c7e152.jpg" alt="雨の夜の街（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">09 / MIST</span><h5>シネマ系ディフュージョン <span>CineBloom的な光</span></h5><span class="filter-one">実在の灯りを咲かせ、デジタル映像の硬い輪郭を落とす。</span><span class="filter-tags"><i>動画</i><i>夜の街</i><i>車内</i><i>インタビュー</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<div class="filter-body">
+<p class="filter-effect"><b>効果の違い：</b>ブラックミストと近い仲間ですが、光源のにじみと映像全体の柔らかさを製品ごとに調整した系統です。実在するMoment CineBloomには5％・10％・20％があり、％は他社の分数表記と直接換算できません。</p>
+<div class="filter-cols">
+<section><p class="filter-label">ベストな場面</p><ul><li>街灯・看板・車のライトが入る夜の動画とスナップ。</li><li>窓や実用光を背景にしたインタビュー、音楽・車内の撮影。</li><li>高性能レンズの解像感を、少しフィルム寄りへ戻したいとき。</li></ul></section>
+<section><p class="filter-label">強さと基本設定</p><ul><li>CineBloomなら<b>5％＝控えめ、10％＝標準、20％＝強い演出</b>が目安です。</li><li>動画は24pで1/50秒、30pで1/60秒前後を基準にし、昼はNDで露出を合わせます。</li><li>顔の露出を先に決め、背景の灯りが白い塊になるなら強さか光源の大きさを下げます。</li></ul></section>
+<section><p class="filter-label">応用の使い方</p><ul><li>可変NDと組み合わせ、シャッターと絞りを固定したまま昼夜の質感をそろえる。</li><li>雨の路面とヘッドライトでは、少しアンダーに撮ると黒の中でにじみだけが浮きます。</li><li>逆光インタビューでは、窓の輪郭を柔らかくしつつ顔へ弱いキーライトを足します。</li></ul></section>
+<section class="is-caution"><p class="filter-label">向かない場面・注意</p><ul><li>光源のない平坦な昼景では、価格ほど変化を感じにくいことがあります。</li><li>20％級の強いものは夜の看板や白い服がにじみ過ぎます。</li><li>製品名が違えば同じ「シネマ系」でも色とフレアが違うので、作例は同じ製品・強さで比べてください。</li></ul></section>
+</div></div>
+</details>
+
+<details class="filter-card" id="filter-glimmer">
+<summary><img src="assets/img-e5aa0c08bb2ffa05.jpg" alt="光のボケ（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">10 / MIST</span><h5>グリマー／ラメ系 <span>Glimmerglass的な拡散</span></h5><span class="filter-one">見かけのシャープさを残し、反射光へ清いハローを足す。</span><span class="filter-tags"><i>ジュエリー</i><i>イルミネーション</i><i>ビューティー</i><i>車のクローム</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<div class="filter-body">
+<p class="filter-effect"><b>効果の違い：</b>Tiffen Glimmerglassは、反射する微細な粒子で点光源やスペキュラー光へ柔らかいハローを作りながら、全体の芯を残しやすい系統です。写真へラメ粒そのものを描くフィルターではなく、光条が欲しい場合はクロス系です。</p>
+<div class="filter-cols">
+<section><p class="filter-label">ベストな場面</p><ul><li>ジュエリー、時計、車のクロームやホイールなど、小さな反射が主役の撮影。</li><li>イルミネーション前のポートレート、ステージや結婚式の灯り。</li><li>肌を和らげたいけれど、ブラックミストほど光を大きくしたくない動画。</li></ul></section>
+<section><p class="filter-label">強さと基本設定</p><ul><li>製品ラインにより段階は異なりますが、<b>1/4〜1/2は控えめ、1前後ではっきり</b>が入口です。</li><li>反射光があって初めて働くので、物撮りでは小さなライトや白カードの位置を先に作ります。</li><li>色が少し落ち着くことがあるため、現像で彩度を戻す前提で白飛びを避けます。</li></ul></section>
+<section><p class="filter-label">応用の使い方</p><ul><li>ストロボの硬い反射をジュエリーへ当て、芯を残したまま周囲だけ光らせる。</li><li>雨滴やイルミネーションの玉ボケへ、クロスほど主張しないきらめきを足す。</li><li>星空では弱めなら明るい星を少し浮かせられますが、星座を主役にするなら星空用ソフトの方が素直です。</li></ul></section>
+<section class="is-caution"><p class="filter-label">向かない場面・注意</p><ul><li>反射のない曇天やマットな被写体では変化が分かりにくいです。</li><li>強い段階では明るい色がくすみ、細部も柔らかくなります。</li><li>同じ1/4でもBlack Pro-Mistと強さは同じではありません。系統内の数字として見てください。</li></ul></section>
+</div></div>
+</details>
+
+<details class="filter-card" id="filter-star-soft">
+<summary><img src="assets/img-afdff77da5184322.jpg" alt="星空と天の川（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">11 / MIST</span><h5>星空用ソフト <span>星座を浮かせる</span></h5><span class="filter-one">明るい星だけを大きくにじませ、星の色と星座の形を見せる。</span><span class="filter-tags"><i>星座</i><i>星景ポートレート</i><i>冬の星空</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<div class="filter-body">
+<p class="filter-effect"><b>効果の違い：</b>デジタルでは点に写り過ぎる星へ明るさの差を戻します。Kenkoプロソフトンはクリア＜A＜B、リア プロソフトンはNo.050・100・150。角型のハーフなら空だけへ効かせられます。</p>
+<div class="filter-cols">
+<section><p class="filter-label">ベストな場面</p><ul><li>オリオン座など、明るい星の並びと色を見せたい星座写真。</li><li>人物や車を入れた星景で、空の主役をはっきりさせたいとき。</li><li>SNSサイズでも星の存在感を残したい夜空。</li></ul></section>
+<section><p class="filter-label">強さと基本設定</p><ul><li>14〜24mmはクリア／A、35mm以上は効果が強くなるので弱めから。地上も大事ならクリア級です。</li><li>リアフィルターはピント位置が少し動くため、<b>付けた状態で明るい星へMF</b>します。</li><li>露出は通常の星空設定から始め、明るい星が白い円になるならISOか時間を少し下げます。</li></ul></section>
+<section><p class="filter-label">応用の使い方</p><ul><li><b>ハーフソフト</b>で地上はシャープ、空だけにじませる。境界は山並みや建物の少し上へ。</li><li>三脚を動かさず「ソフトあり／なし」を撮り、空と地上を後で分けるのが最も確実です。</li><li>角型なら、バルブ露光の最後の2〜3割だけ差し込む方法もあります。操作中は黒いカードでレンズ前を覆い、振動と余計な光を避けてください。</li></ul></section>
+<section class="is-caution"><p class="filter-label">向かない場面・注意</p><ul><li>天の川の細かな濃淡や、地上の細部まで解像させたい写真。</li><li>前付けソフトを広角で使うと、周辺の明るい星が放射状に伸びることがあります。リア型はこの点で有利です。</li><li>月・街灯・光害のにじみも大きくなり、結露すると一気に白く曇ります。</li></ul></section>
+</div></div>
+</details>
+
+<details class="filter-card" id="filter-skin-soft">
+<summary><img src="assets/img-8cef5aa20ff1d478.jpg" alt="肌の質感を見せるポートレート（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">12 / MIST</span><h5>スキン／ポートレート用ソフト <span>肌の芯を残す</span></h5><span class="filter-one">毛穴や細かなシワの硬さを落とし、目と髪の存在感は残す。</span><span class="filter-tags"><i>ビューティー</i><i>インタビュー</i><i>ウェディング</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<div class="filter-body">
+<p class="filter-effect"><b>効果の違い：</b>Satin／Black Satin系、弱いGlimmerglass、プロソフトン・クリア級など、光を大きく咲かせるより細部のコントラストを下げることを狙う系統です。肌色のムラやニキビの色そのものを消すものではありません。</p>
+<div class="filter-cols">
+<section><p class="filter-label">ベストな場面</p><ul><li>高解像カメラと硬いレンズで撮る、寄りのビューティーやインタビュー。</li><li>ストロボの質感を少しだけ滑らかにしたいウェディング・プロフィール。</li><li>動画で、後処理の美肌補正ほど不自然にしたくないとき。</li></ul></section>
+<section><p class="filter-label">強さと基本設定</p><ul><li>その製品の<b>最弱〜1/4級</b>から。50〜85mm、F2〜F4前後で目へ正確にピントを置きます。</li><li>先に大きなソフトボックスや窓光で影を柔らかくし、フィルターは最後の数％として使います。</li><li>顔が小さい全身では効果が見えにくく、寄るほど弱い強さでも十分です。</li></ul></section>
+<section><p class="filter-label">応用の使い方</p><ul><li>オフカメラストロボ＋弱いソフトで、肌は滑らか、キャッチライトと髪の輪郭は残す。</li><li>動画では同じ強さを全カットでそろえ、レンズが替わっても肌の硬さの差を減らします。</li><li>逆光では顔へ弱いフィルライトを足すと、にじみの中で目だけが沈みません。</li></ul></section>
+<section class="is-caution"><p class="filter-label">向かない場面・注意</p><ul><li>メイクの質感、ジュエリー、衣装の細部を正確に見せる商業撮影。</li><li>強くし過ぎると目・まつ毛・髪まで眠くなり、ピント外れに見えます。</li><li>暗所の瞳AFは迷うことがあるので、必要ならAFエリアを目元へ絞ります。</li></ul></section>
+</div></div>
+</details>
+
+</div>
+</div>
+
+<div class="filter-group" id="filterSpecial">
+<div class="filter-group-head"><h4>特殊効果と夜の3種</h4><p>光条を作る、街明かりを弱める、見えない波長で撮る。</p></div>
+<div class="filter-list">
+
+<details class="filter-card" id="filter-cross">
+<summary><img src="assets/img-d000eea84ef41b9f.jpg" alt="イルミネーション（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">13 / SPECIAL</span><h5>クロス／トゥインクル <span>光条フィルター</span></h5><span class="filter-one">小さな点光源から、4本・6本・8本などの光の線を伸ばす。</span><span class="filter-tags"><i>イルミネーション</i><i>車のライト</i><i>水面</i><i>ジュエリー</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<div class="filter-body">
+<p class="filter-effect"><b>何が変わるか：</b>ガラス表面の細かな溝で点光源を回折させ、星形の光条を作ります。面で光る看板より、暗い背景にある小さく強い光ほどきれいに出ます。</p>
+<div class="filter-cols">
+<section><p class="filter-label">ベストな場面</p><ul><li>イルミネーション、クリスマスツリー、夜の観覧車。</li><li>車のヘッドライトを主役にする静止撮影、ジュエリーや水面のきらめき。</li><li>光源の数が少なく、線の向きまで構図にできる場面。</li></ul></section>
+<section><p class="filter-label">基本の使い方</p><ul><li>F4〜F8前後から試し、光条の長さは露出と光源の強さで調整します。</li><li>回転枠のある製品は、ライブビューで線を<b>十字にするかX字にするか</b>決めてから撮ります。</li><li>汚れや指紋でも線が乱れるので、夜の前に表面をきれいにします。</li></ul></section>
+<section><p class="filter-label">応用の使い方</p><ul><li>車の左右ライトから伸びる線を、ボディのラインや道路の消失点へそろえる。</li><li>弱いフォグ系と重ねると、鋭い光条の周囲に柔らかな輪ができます。</li><li>昼の水面では短いシャッターで小さな反射を止め、画面いっぱいのきらめきにします。</li></ul></section>
+<section class="is-caution"><p class="filter-label">向かない場面・注意</p><ul><li>光源が多い繁華街では線同士が交差し、主役が分からなくなります。</li><li>ポートレートの目や肌の反射にも線が出ることがあります。</li><li>明るい昼景では全体のコントラスト低下とフレアだけが目立ちやすいです。</li></ul></section>
+</div></div>
+</details>
+
+<details class="filter-card" id="filter-light-pollution">
+<summary><img src="assets/img-5e288aa86865ee53.jpg" alt="夜空と星（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">14 / SPECIAL</span><h5>光害カット <span>星空・天体用</span></h5><span class="filter-one">街明かりの特定の波長を弱め、空のオレンジ被りを減らす。</span><span class="filter-tags"><i>郊外の星空</i><i>天の川</i><i>星景</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<div class="filter-body">
+<p class="filter-effect"><b>何が変わるか：</b>ナトリウム灯や水銀灯など、人工光に多い波長帯を抑えます。ただし白色LEDは波長が広く、星の光と完全に分けられないため、街中が暗い山頂に変わるものではありません。</p>
+<div class="filter-cols">
+<section><p class="filter-label">ベストな場面</p><ul><li>市街地の明かりが地平線に残る郊外、海岸、峠の星景。</li><li>オレンジ色の空を現像で無理に引いている天の川撮影。</li><li>同じ場所で、あり／なしの差を確認できる固定撮影。</li></ul></section>
+<section><p class="filter-label">基本の使い方</p><ul><li>RAWで撮り、ホワイトバランスは3800〜4500K前後から現場に合わせて調整します。</li><li>製品により少し暗くなるので、通常設定からISOや時間を1/3〜1段ほど見直します。</li><li>最初に同じ構図で付け外しを比べ、空だけでなく地上の色も確認してください。</li></ul></section>
+<section><p class="filter-label">応用の使い方</p><ul><li>弱い星空用ソフトと組み合わせ、光害を抑えながら明るい星だけを浮かせる。</li><li>街明かりの方向を背にして使い、フィルター任せにせず構図でも光害を減らします。</li><li>リア型やクリップ型なら、前玉にねじ込みフィルターを付けにくい広角でも使える場合があります。</li></ul></section>
+<section class="is-caution"><p class="filter-label">向かない場面・注意</p><ul><li>白色LED中心の場所、月明かり、すでに十分暗い空では利点が小さめです。</li><li>緑やマゼンタの色被り、広角での色ムラが出る製品があります。干渉型は入射角の影響も受けます。</li><li>オーロラや地上の色まで変えることがあるので、色が主役の日は外した1枚も残します。</li></ul></section>
+</div></div>
+</details>
+
+<details class="filter-card" id="filter-ir">
+<summary><img src="assets/img-b9578b631525b956.jpg" alt="緑の森（場面イメージ）" loading="lazy" decoding="async"><span class="filter-sum"><span class="filter-no">15 / SPECIAL</span><h5>赤外（IR） <span>720nmなど</span></h5><span class="filter-one">可視光を大きく切り、葉を白く、空を暗くする別世界の色へ。</span><span class="filter-tags"><i>夏の木々</i><i>建築</i><i>モノクロ</i><i>長時間露光</i></span></span><span class="filter-chevron" aria-hidden="true">⌄</span></summary>
+<div class="filter-body">
+<p class="filter-effect"><b>何が変わるか：</b>近赤外線を中心に記録します。590nm級は色を残しやすく、720nmは定番、850nm級はモノクロ寄り。熱を写すサーモグラフィーではありません。</p>
+<div class="filter-cols">
+<section><p class="filter-label">ベストな場面</p><ul><li>晴れた夏の木々、神社や城、雲のある空。</li><li>白い葉と暗い空で作る、雪景色のような風景やモノクロ。</li><li>未改造カメラの長い露光を活かし、雲や水を流す撮影。</li></ul></section>
+<section><p class="filter-label">基本の使い方</p><ul><li>通常のカメラは内部で赤外線を強く切るため、昼でも数秒〜数分かかることがあります。三脚が前提です。</li><li>付ける前に構図を決め、ライブビューでピントを再確認します。赤外ではピント位置が少しずれます。</li><li>RAWで撮り、葉やグレーの面でカスタムホワイトバランスを取り、必要なら現像でチャンネルを入れ替えます。</li></ul></section>
+<section><p class="filter-label">応用の使い方</p><ul><li>720nmで空を青へ戻す色赤外、850nm級で階調だけのモノクロ、と波長で作風を分ける。</li><li>未改造機の長秒を逆手に取り、観光地の人を薄くして白い木々だけを残す。</li><li>本格的に続けるなら赤外改造カメラで手持ち撮影も可能ですが、通常撮影用のボディとは分けて考えます。</li></ul></section>
+<section class="is-caution"><p class="filter-label">向かない場面・注意</p><ul><li>AF・測光は当てにならず、動く人物や車には不向きです。</li><li>レンズにより画面中央が明るくなる<b>ホットスポット</b>が出ます。絞りを開けると軽くなる場合があります。</li><li>暗いフィルター越しでも太陽を直接のぞかないでください。赤外線は見えなくても目へ届きます。</li></ul></section>
+</div></div>
+</details>
+
+</div>
+</div>
+
+<div class="filter-common" id="filterCommon">
+<h4>共通編 — 組み合わせと選び方</h4>
+<p class="filter-lead">フィルターは枚数を増やすほど偉いのではなく、<b>目的ごとに1〜2枚へ絞る</b>ほど失敗が減ります。保護フィルターは、他のフィルターを使う日は基本的に外してください。</p>
+
+<h5>組み合わせの定番</h5>
+<div class="filter-table-wrap">
+<table class="filter-table">
+<tr><th>CPL＋固定ND</th><td><b>滝・渓流の本命。</b>反射を消してから水を伸ばします。ねじ込みならCPLを前側にすると回しやすい一方、広角ではケラレ確認が必要です。</td></tr>
+<tr><th>固定ND＋ストロボ</th><td><b>昼の背景を落とす。</b>同調速度内で環境光を減らし、人物はストロボで作ります。発光量と距離の余裕を確認してください。</td></tr>
+<tr><th>ブラックミスト＋夜ポートレート</th><td><b>背景の灯りだけにじませる。</b>顔へ弱いLEDやストロボを入れると、目と肌の芯が残ります。</td></tr>
+<tr><th>ハーフND＋固定ND</th><td><b>海の長時間露光。</b>波をなめらかにしながら、空の白飛びも守ります。角型同士なら位置調整が楽です。</td></tr>
+<tr><th>クロス＋弱いフォグ</th><td><b>イルミネーションの演出。</b>光条と霧の輪を重ねます。光源が多い場所では、どちらか1枚の方がすっきりします。</td></tr>
+<tr><th>光害カット＋星空ソフト</th><td><b>郊外の星座。</b>空の被りを抑えて明るい星を浮かせます。色ムラと周辺の星の形を、広角端で必ず試してください。</td></tr>
+</table>
+</div>
+<p class="filter-lead" style="font-size:13.5px"><b>重ね付けの注意：</b>原則2枚まで。薄枠を選び、最も広い焦点距離・開放付近で四隅を確認します。可変NDへCPLを重ねると偏光同士でムラや色の変化が読みにくくなるため避け、ミスト系を何枚も重ねるより、最初から合う系統と強さを選ぶ方がきれいです。</p>
+
+<h5>口径と形式の選び方</h5>
+<div class="shoot-basics">
+<div class="shoot-basic"><h3>口径は「φ」の数字</h3><p>レンズ前面やキャップ裏の <b>φ67、φ77、φ82</b> などがフィルター径です。焦点距離の67mmとは別物です。前玉が飛び出した超広角や魚眼は、ねじ込み自体が使えない場合があります。</p></div>
+<div class="shoot-basic"><h3>最大口径＋ステップアップ</h3><p>複数レンズで使うなら最大口径で買い、<b>67→77mm</b>のようなステップアップリングで使い回します。ただしフードが付かないことがあります。小さいフィルターを付けるステップダウンはケラレやすいので避けます。</p></div>
+<div class="shoot-basic"><h3>ねじ込み式</h3><p>CPL・ND・ミストの定番。軽く、フードと併用しやすく、車や人物や動画で素早く使えます。ハーフNDだけは境界位置の自由度が低めです。</p></div>
+<div class="shoot-basic"><h3>角型・ホルダー式</h3><p>ハーフNDやハーフソフトを上下・回転できる風景向け。複数枚の組み合わせも整理しやすい反面、大きく、反射や光漏れへの対策が必要です。</p></div>
+<div class="shoot-basic"><h3>マグネット・リア型</h3><p>マグネット式は動画やND交換が速く、リア型は超広角や星空で便利です。対応レンズ、保持力、ピント移動を製品ごとに確認してください。</p></div>
+<div class="shoot-basic"><h3>コートと枠も見る</h3><p>夜景や逆光ではマルチコート、広角では薄枠が効きます。撥水・防汚コートは海や雨で拭きやすくなりますが、効果の強さそのものとは別です。</p></div>
+</div>
+
+<h5>最初に買うなら、用途別に1枚</h5>
+<div class="filter-table-wrap">
+<table class="filter-table">
+<tr><th>車・風景</th><td><b>CPL。</b>反射は現像で消せないため、最も撮影時にしかできない変化があります。</td></tr>
+<tr><th>滝・海・流し撮り</th><td><b>固定ND 6段前後。</b>昼の海や人を消す撮影までやるなら、次に10段級を足します。</td></tr>
+<tr><th>動画</th><td><b>可変ND。</b>シャッターと絞りを固定できます。広角でのXムラが出ない範囲を先に確認してください。</td></tr>
+<tr><th>ポートレート・夜の街</th><td><b>弱いブラックミスト。</b>1/8〜1/4級、またはNo.05級から。淡さが目的の日だけホワイト系へ。</td></tr>
+<tr><th>星空</th><td><b>弱い星空用ソフト。</b>クリア級やリアの弱めから。光害カットは撮影地の照明で差が大きいため二枚目候補です。</td></tr>
+<tr><th>とにかくレンズを守りたい</th><td><b>マルチコートの保護フィルター＋フード。</b>ただし夜景・星空・強い逆光では外す習慣までセットです。</td></tr>
+</table>
+</div>
+
+<div class="filter-calc-cta">
+<div><b>NDを付けたら、シャッターは何秒？</b><span>NDなしのシャッター速度と段数を入れるだけで、必要な露光時間を計算できます。現場では計算値を出発点に、夕方など光が変わる場面では少し短めから試してください。</span></div>
+<a href="#calcNd">ND計算機を開く →</a>
+</div>
+</div>
+</div>
+
 <h3 class="gear-h" id="strobeSec">ストロボ・ライティング機材 — カメラに合わせて選ぶ</h3>
 <p style="margin:0 2px 14px;font-size:14px;line-height:1.75">ストロボはレンズと同じく、<b>カメラメーカーごとに「ホットシューの接点と TTL（自動調光）の規格」が違います</b>。同じ Godox のストロボでもソニー用／キヤノン用…と対応モデルが分かれていて、違うメーカー用では TTL が効かない（機種によっては発光自体しない）ため、<b>ストロボは「カメラを決めてから、そのメーカー対応品を選ぶ」のが鉄則</b>です。だからこそ、機材情報はカメラ選びとセットでここにまとめました。逆に、発光量を自分で固定するマニュアル発光だけならメーカーを問わない機種も多く、トリガー側だけを自分のカメラ用にすれば大きなストロボ（AD200Pro II など）はメーカー共通で使えます。</p>
 <div class="shoot-basics">
@@ -6478,9 +6840,9 @@ if(a){
 var hash=a.getAttribute("href");
 if(hash==="#starSched"){ ev.preventDefault(); setView("schedule", false); scrollToId("starSched"); return; }
 if(hash==="#newsSec"){ ev.preventDefault(); setView("news", false); scrollToId("newsSec"); return; }
-if(hash==="#cameraSec"){ ev.preventDefault(); setView("camera", false); scrollToId("cameraSec"); return; }
+if(hash==="#cameraSec" || hash==="#filterSec" || hash==="#strobeSec"){ ev.preventDefault(); setView("camera", false); scrollToId(hash.slice(1)); return; }
 if(hash==="#photobookSec" || hash==="#portfolioSec"){ ev.preventDefault(); setView("portfolio", false); scrollToId("portfolioSec"); return; }
-if(hash==="#toolsSec" || hash==="#tryonSec" || hash==="#calcSec"){ ev.preventDefault(); setView("tools", false); scrollToId(hash.slice(1)); return; }
+if(hash==="#toolsSec" || hash==="#tryonSec" || hash==="#calcSec" || hash==="#calcNd"){ ev.preventDefault(); setView("tools", false); scrollToId(hash.slice(1)); return; }
 if(hash==="#techniqueSec"){ ev.preventDefault(); setView("technique", false); scrollToId("techniqueSec"); return; }
 if(hash==="#gearSec"){ ev.preventDefault(); ev.stopPropagation(); showGear(); return; }
 if(hash==="#shootSec" || hash==="#maskSec" || hash==="#lightSec"){ ev.preventDefault(); setView("home", false); scrollToId(hash.slice(1)); return; }
@@ -6496,9 +6858,9 @@ var h=location.hash;
 if(h==="#starSched") setView("schedule", false);
 else if(h==="#gearSec") showGear();
 else if(h==="#newsSec") setView("news", false);
-else if(h==="#cameraSec") setView("camera", false);
+else if(h==="#cameraSec" || h==="#filterSec" || h==="#strobeSec") setView("camera", false);
 else if(h==="#photobookSec" || h==="#portfolioSec") setView("portfolio", false);
-else if(h==="#toolsSec" || h==="#tryonSec" || h==="#calcSec") setView("tools", false);
+else if(h==="#toolsSec" || h==="#tryonSec" || h==="#calcSec" || h==="#calcNd") setView("tools", false);
 else if(h==="#techniqueSec") setView("technique", false);
 else if(h==="#searchControls" || h==="#grid" || h==="#detail") setView("search", false);
 else if(h==="#howtoSec" || h==="#howtoXmp" || h==="#howtoXmpSave" || h==="#howtoIphone" || h==="#howtoVisual" || h==="#howtoBrowser") setView("howto", false);
@@ -8222,6 +8584,35 @@ var start=window.__capOpeningStart;
 if(!start){ kill(); return; }
 var left=3200-(Date.now()-start);
 if(left<=0) kill(); else setTimeout(kill, left+100);
+})();
+</script>
+<script>
+"use strict";
+/* フィルター早見表：対象カードを開いてから移動する。淡いプリセットへの導線もここでつなぐ。 */
+(function(){
+document.querySelectorAll("[data-filter-jump]").forEach(function(a){
+a.addEventListener("click", function(ev){
+var id=(a.getAttribute("href")||"").slice(1);
+var el=document.getElementById(id);
+if(!el) return;
+ev.preventDefault();
+if(window.__setView) window.__setView("camera", false);
+if(el.tagName==="DETAILS") el.open=true;
+setTimeout(function(){ el.scrollIntoView({behavior:"smooth", block:"start"}); }, 60);
+});
+});
+document.querySelectorAll("[data-open-cat]").forEach(function(a){
+a.addEventListener("click", function(ev){
+ev.preventDefault();
+if(window.__setView) window.__setView("search", false);
+var cat=a.getAttribute("data-open-cat");
+document.querySelectorAll("#chips .chip").forEach(function(ch){ if(ch.textContent===cat) ch.click(); });
+setTimeout(function(){
+var el=document.getElementById("grid")||document.getElementById("searchControls");
+if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
+}, 140);
+});
+});
 })();
 </script>
 </body>
