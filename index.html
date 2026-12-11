@@ -432,7 +432,7 @@ a.btn{text-decoration:none}
 .tips p{margin:0; color:var(--ink)}
 @media (max-width:820px){.tips{margin:6px 14px 16px}}
 /* ---------- masks ---------- */
-.mask-sec{padding:10px 0 8px}
+.mask-sec{margin-top:20px; padding:0 0 8px; scroll-margin-top:96px}
 .mask-sec-head h2{font-size:clamp(22px,4.4vw,30px); margin:0 0 6px; line-height:1.3}
 .mask-sec-head p{margin:0; color:var(--ink2); max-width:52em}
 .mask-basics{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; margin:16px 0 4px}
@@ -444,7 +444,27 @@ a.btn{text-decoration:none}
 .mask-demo img{width:100%; height:100%; object-fit:cover; display:block}
 .mask-demo .md-ovl{position:absolute; inset:0; pointer-events:none}
 .mask-demo .md-type{position:absolute; left:10px; top:10px; background:rgba(160,20,30,.85); color:#fff; font-size:11.5px; font-weight:700; letter-spacing:.05em; padding:4px 10px; border-radius:999px}
-.mask-detail{padding:6px 0 34px}
+.mask-detail{padding:6px 0 34px; scroll-margin-top:96px}
+.mask-basics-h{font-size:17px; margin:26px 0 0; line-height:1.45}
+.mask-back-row{margin:6px 22px 22px}
+@media (max-width:820px){.mask-back-row{margin:6px 14px 16px}.mask-back-row .btn{width:100%; justify-content:center}}
+a.stat{text-decoration:none}
+a.stat:hover{border-color:var(--accent); color:var(--accent-ink)}
+/* ホーム：マスクレシピの代表カード */
+.home-mask{margin-top:26px; padding-top:22px; border-top:1px solid var(--line2)}
+.home-mask-head{display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px 18px}
+.home-mask-head h3{margin:0 0 4px; font-size:clamp(18px,3.4vw,22px); line-height:1.35}
+.home-mask-head p{margin:0; color:var(--ink2); font-size:13.5px; max-width:44em}
+.home-mask-head .btn{margin-left:auto; text-decoration:none; flex:none}
+@media (max-width:640px){.home-mask-head .btn{margin-left:0; width:100%; justify-content:center}}
+.home-mask-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; padding:14px 0 4px}
+@media (max-width:900px){.home-mask-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.home-mask-grid{gap:10px}}
+.home-mask-card .body{padding:10px 12px 12px; gap:4px}
+.home-mask-card h3{font-size:14.5px; line-height:1.45}
+.home-mask-card .hm-tags{font-size:12px; color:var(--ink2); line-height:1.55}
+.home-mask-card .open{margin-top:6px; font-size:12.5px}
+.home-mask-card .mask-demo .md-type{font-size:10.5px; padding:3px 8px; left:8px; top:8px}
 .mask-steps{margin:0; padding-left:1.35em; display:grid; gap:7px; color:var(--ink2); font-size:14px}
 .mask-steps b{color:var(--ink)}
 .mask-cols{display:grid; grid-template-columns:1fr 1fr; gap:0 34px; padding:6px 22px 4px}
@@ -668,7 +688,7 @@ footer p{margin:4px 0}
 .tab-btn:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
 .nav-slide-hint{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:6px 4px 0; font-size:11.5px; font-weight:700; color:var(--ink3); line-height:1.4}
 .nav-slide-hint .nav-arrows{letter-spacing:.18em; color:var(--accent-ink); font-weight:800}
-@media (max-width:640px){.main-nav{top:6px; padding:6px; border-radius:14px}.tab-btn{flex-basis:124px; min-width:124px; min-height:56px; padding:9px 12px 8px; font-size:14px; gap:2px}.tab-btn small{font-size:11px}.tab-btn svg{width:20px; height:20px}}
+@media (max-width:640px){.main-nav{top:6px; padding:6px; border-radius:14px}.tab-btn{flex-basis:116px; min-width:116px; min-height:56px; padding:9px 8px 8px; font-size:14px; gap:2px}.tab-btn small{font-size:11px}.tab-btn svg{width:20px; height:20px}}
 @media (min-width:1080px){.nav-slide-hint{display:none}}
 /* ビュー切り替え：選択中以外の区分は隠す */
 body[data-view="home"] #searchControls,body[data-view="home"] #grid,body[data-view="home"] #empty,body[data-view="home"] #detail,body[data-view="home"] .news,body[data-view="home"] .howto,body[data-view="home"] #starSched,body[data-view="home"] #gearSec,body[data-view="home"] #cameraSec{display:none!important}
@@ -678,6 +698,8 @@ body[data-view="news"] #homePreview,body[data-view="news"] .sched-launcher,body[
 body[data-view="schedule"] #homePreview,body[data-view="schedule"] .sched-launcher,body[data-view="schedule"] .howto,body[data-view="schedule"] .news,body[data-view="schedule"] #searchControls,body[data-view="schedule"] #grid,body[data-view="schedule"] #empty,body[data-view="schedule"] #detail,body[data-view="schedule"] #lightSec,body[data-view="schedule"] #gearSec,body[data-view="schedule"] #shootSec,body[data-view="schedule"] #maskSec,body[data-view="schedule"] #cameraSec{display:none!important}
 body[data-view="howto"] #homePreview,body[data-view="howto"] .sched-launcher,body[data-view="howto"] .news,body[data-view="howto"] #searchControls,body[data-view="howto"] #grid,body[data-view="howto"] #empty,body[data-view="howto"] #detail,body[data-view="howto"] #starSched,body[data-view="howto"] #lightSec,body[data-view="howto"] #gearSec,body[data-view="howto"] #shootSec,body[data-view="howto"] #maskSec,body[data-view="howto"] #cameraSec{display:none!important}
 body[data-view="camera"] #homePreview,body[data-view="camera"] .sched-launcher,body[data-view="camera"] .news,body[data-view="camera"] .howto,body[data-view="camera"] #searchControls,body[data-view="camera"] #grid,body[data-view="camera"] #empty,body[data-view="camera"] #detail,body[data-view="camera"] #starSched,body[data-view="camera"] #lightSec,body[data-view="camera"] #gearSec,body[data-view="camera"] #shootSec,body[data-view="camera"] #maskSec{display:none!important}
+body:not([data-view="mask"]) #maskSec{display:none!important}
+body[data-view="mask"] #homePreview,body[data-view="mask"] .sched-launcher,body[data-view="mask"] .news,body[data-view="mask"] .howto,body[data-view="mask"] #searchControls,body[data-view="mask"] #grid,body[data-view="mask"] #empty,body[data-view="mask"] #detail,body[data-view="mask"] #starSched,body[data-view="mask"] #lightSec,body[data-view="mask"] #gearSec,body[data-view="mask"] #shootSec,body[data-view="mask"] #cameraSec{display:none!important}
 /* ---------- カメラ・機材ガイド ---------- */
 .cam-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:12px; margin:16px 0 4px}
 @media (max-width:640px){.cam-grid{grid-template-columns:1fr}}
@@ -1133,6 +1155,7 @@ timer=setTimeout(cleanup, 3200);
 <div class="main-nav-grid" role="tablist" aria-label="表示する区分を選ぶ">
 <button class="tab-btn" type="button" role="tab" id="tab-home" data-view-btn="home" aria-selected="true" aria-controls="homePreview"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>ホーム<small>プレビュー</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-search" data-view-btn="search" aria-selected="false" aria-controls="searchControls"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>検索<small>プリセットを探す</small></button>
+<button class="tab-btn" type="button" role="tab" id="tab-mask" data-view-btn="mask" aria-selected="false" aria-controls="maskSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3.2 3.4"/><circle cx="12" cy="12" r="3.4" fill="currentColor" stroke="none"/></svg>マスク<small>部分補正16レシピ</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-tools" data-view-btn="tools" aria-selected="false" aria-controls="toolsSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="15" cy="6" r="2.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="12" r="2.4" fill="currentColor" stroke="none"/><circle cx="17" cy="18" r="2.4" fill="currentColor" stroke="none"/></svg>ツール<small>試着・撮影計算機</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-technique" data-view-btn="technique" aria-selected="false" aria-controls="techniqueSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><circle cx="12" cy="12" r="3.2"/></svg>撮り方<small>シーン別・フィルター</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-camera" data-view-btn="camera" aria-selected="false" aria-controls="cameraSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h2.2l1.7-2.5h8.2L17.8 8H20a1.5 1.5 0 0 1 1.5 1.5V18a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9.5A1.5 1.5 0 0 1 4 8Z"/><circle cx="12" cy="13.5" r="3.6"/></svg>カメラ<small>各社と機材</small></button>
@@ -1150,6 +1173,10 @@ timer=setTimeout(cleanup, 3200);
 <button class="home-tool" type="button" data-tools-go="calcSec"><span class="tj-icon dark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="5.5" y="3" width="13" height="18" rx="2"/><path d="M8.8 7h6.4"/><path d="M9 11.2h.01M12 11.2h.01M15 11.2h.01M9 14.6h.01M12 14.6h.01M15 14.6h.01M9 18h.01M12 18h.01M15 18h.01" stroke-width="2.6"/></svg></span><span><strong>撮影計算機</strong><small>星空・ND・被写界深度・流し撮り</small></span><span class="tj-go">開く →</span></button>
 </div>
 <div class="home-grid" id="homeGrid"></div>
+<div class="home-mask">
+<div class="home-mask-head"><div><h3>マスクレシピ — 部分だけを仕上げる</h3><p>空だけ、顔だけ、主役だけ。全体のプリセットを決めた後に重ねる部分補正で、作り方の手順とスライダー数値つきです。カードの赤い部分が、マスクが効く範囲のイメージです。</p></div><a class="btn primary" href="#maskSec">16レシピすべて見る →</a></div>
+<div class="home-mask-grid" id="homeMaskGrid"></div>
+</div>
 </section>
 <button class="sched-launcher" id="schedLauncher" type="button" aria-expanded="false" aria-controls="starSched">
 <span class="sched-launcher-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.8v3.4M16 2.8v3.4"/><circle cx="8.2" cy="13.2" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="13.2" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.8" cy="13.2" r="1.15" fill="currentColor" stroke="none"/><circle cx="8.2" cy="16.8" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="16.8" r="1.15" fill="currentColor" stroke="none"/></svg></span>
@@ -1159,6 +1186,7 @@ timer=setTimeout(cleanup, 3200);
 <section class="news" id="newsSec" aria-labelledby="newsTitle">
 <div class="news-head"><h2 id="newsTitle">お知らせ</h2><span class="news-badge">更新情報</span></div>
 <ul class="news-list">
+<li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>マスクレシピ16件を、上のタブに独立させました。</b>これまでホームの一番下にあった「マスク応用ガイド」を、<b>「検索」のすぐ隣の「マスク」タブ</b>に移し、空だけ・顔だけ・主役だけといった部分補正のレシピ16件が、開いた瞬間にすべてカードで見えるようにしました。タップすれば従来どおり作り方の手順とスライダー数値が開きます。ホームのおすすめプリセットの下にも、代表4レシピと一覧への入口を置きました。レシピの中身とプリセット検索（全179件）に変更はありません。<a href="#maskSec">マスクレシピを見る</a>。</p></li>
 <li class="news-item"><time datetime="2026-12-11">2026.12.11</time><p><b>フィルターを装着して撮った写真専用のプリセット9件を追加し、新カテゴリ「フィルター」を作りました（全179件）。</b>これまでの「淡い・ミストホワイト」や「風景・海の長時間露光」は、フィルターなしの写真を後処理でそれっぽくする側でした。今回の9件は逆で、<b>効果は撮影時点で既に入っている前提</b>で、フィルターで落ちた要素だけを戻します。<b>ブラックミスト仕上げ</b>は光のにじみを残して黒とコントラストを戻し、<b>ホワイトミスト仕上げ</b>は白被りを黒レベルとカーブで締めます。<b>CPL風景</b>は濃くなりすぎた空の青を少し抑えてムラを目立ちにくくし、<b>CPL車</b>は反射を消した塗装にメタリックの芯を戻します。<b>ND長時間（海）</b>は色転びを補正しやすい中庸な色温度から静止部に質感を、<b>ND長時間（滝・渓流）</b>は白糸を飛ばさず緑を深く、<b>ハーフND夕景</b>は守れた空を後処理でさらに潰さず夕色を活かします。ほかに光条を黒の上に立たせる<b>クロス夜景</b>と、空の背景をニュートラルに寄せる<b>光害カット星空</b>です。どれも既存と同じ8パネルの数値つきで、数値コピー・XMP／ZIP保存・<a href="#tryonSec">試着</a>まで使えます。検索のカテゴリ「フィルター」か、<a href="#filterSec">撮り方タブのフィルターガイド</a>のリンクから開けます。プレビュー写真は従来どおりPexelsのフリー素材です。あわせて、<b>プリセット検索を直しました</b>。被写体名がプリセット名に入っていないものが出てこないことがあったため、全プリセットに被写体・シーンのキーワードを補い、ひらがな／カタカナ・漢字と読み（「くるま」「ほしぞら」「さくら」など）・全角半角・スペース区切りの複数語（例：「車 夜」）でも絞り込めるようにしました。</p></li>
 <li class="news-item"><time datetime="2026-12-11">2026.12.11</time><p><b>「撮り方」タブに「フィルターの使い方」を追加しました。</b><a href="#filterSec">シーン別ガイドの後</a>に、<b>保護／UV・CPL・固定ND・可変ND・ハーフND</b>、クロス／トゥインクル・光害カット・赤外までを、フィルターごとに開閉できるカードでまとめました。各カードに<b>何が変わるか、ベストな場面、数値つきの基本、応用、向かない場面</b>を入れ、車の反射を消す／残す、NDで人を薄くする・流し撮り・日中シンクロ、クロスの回転まで載せています。ミスト系は特に厚く、<b>ブラックミスト／ホワイトミスト／ソフト・フォグ／シネマ系／グリマー系／星空用ソフト／スキン用ソフトの7系統</b>に分け、強さの選び方と早見表、望遠・開放で強く見えること、後処理との違いも追加しました。最後には組み合わせ、口径とステップアップリング、ねじ込み式と角型、用途別の最初の一枚、<a href="#calcNd">ND計算機</a>へのリンクがあります。</p></li>
 <li class="news-item"><time datetime="2026-12-11">2026.12.11</time><p><b>「ツール」タブを追加しました — 自分の写真でプリセット試着と、撮影計算機4種。</b><a href="#tryonSec">試着</a>は、写真を1枚選ぶと<b>全170プリセットの雰囲気をその写真で見比べられる</b>機能です。カテゴリで絞り込み、気になるカードをタップすると大きな Before / After が開き、そのまま詳細とXMP保存へ進めます。写真がなくても見本写真4種で試せます。<b>写真はサーバーへ送信されず</b>、表示用に縮小してブラウザの中だけで処理します。表示は Lightroom の仕上がりと完全一致ではなく<b>雰囲気の近似</b>なので、最終確認は Lightroom で当ててみてください。<a href="#calcSec">撮影計算機</a>は、<b>星空のシャッター上限</b>（500ルールと厳しめの200ルール）、<b>NDフィルターの長時間露光</b>、<b>被写界深度と過焦点距離</b>、<b>流し撮りのシャッター目安</b>（速度と距離と焦点距離から範囲で提示）の4種で、入力するとその場で計算します。前提と公式も各カードに書いてあります。ホームの上部にも入口を置きました。</p></li>
@@ -1212,7 +1240,7 @@ timer=setTimeout(cleanup, 3200);
 <li><b>数値を合わせる</b> — 「基本補正」から「キャリブレーション」まで、パネルごとに Lightroom と同じ項目名・同じ並びで数値を載せています。0 の項目も含め、色と階調を再現するのに必要なスライダーはすべて載せています（マスクなど写真ごとに作る項目は除きます）。</li>
 <li><b>XMPでまとめて入れる</b> — その前に、<b>このページを Muse アプリや LINE などのアプリの中で開いている場合は、Safari（Androidは Chrome）で開き直してください</b>。アプリの中ではダウンロードが止められて保存できないことがあります（詳しくは「<a href="#howtoBrowser">保存できないときは</a>」）。手入力の代わりに、各プリセット詳細の<b>「XMPを保存／共有」</b>（.xmp 単体）か<b>「ZIPを保存／共有」</b>（.xmp 入りのZIP）から保存して Lightroom に読み込めば（パソコン版は ZIPのまま読み込めます。iPhone版は下の iPhone 向け手順どおり .xmp を使います）、同じ設定がそのままプリセットとして入ります。どちらのボタンも、押した瞬間にこのページの中でファイルを作って渡すので、共有シートで「ファイルに保存」するか、共有できない環境では結果欄に出る「新しいタブで開いて保存」から保存します。保存先は通常、端末の<b>「ダウンロード」フォルダ</b>です（詳しくは下の「<a href="#howtoXmpSave">XMPの保存先</a>」）。保存後はサイズを確認してください（ZIP約4.1KB／.xmp約4KB）。12バイト前後しかないファイルは壊れているので削除して保存し直してください。読み込み方はアプリで少し違うので、下の「XMPの読み込み手順」にまとめました。<b>iPhone版はパソコンなしで読み込める</b>ので、手順は「<a href="#howtoIphone">iPhone版 Lightroom の読み込み方</a>」を見てください。</li>
 <li><b>仕上げに微調整</b> — 最後に露光量と色温度だけを自分の写真に合わせて動かすと、どんな写真でも破綻しにくくなります。</li>
-<li><b>部分補正はマスクで</b> — 空だけ、顔だけ、紅葉だけといった部分補正はプリセットには含まれません。下の「マスク応用ガイド」に、作り方の手順とスライダー数値つきのレシピを用意しました。各プリセットの詳細からも、相性のいいマスクへ飛べます。</li>
+<li><b>部分補正はマスクで</b> — 空だけ、顔だけ、紅葉だけといった部分補正はプリセットには含まれません。上の「<a href="#maskSec">マスク</a>」タブに、作り方の手順とスライダー数値つきのレシピ16件を用意しました。各プリセットの詳細からも、相性のいいマスクへ飛べます。</li>
 <li><b>撮る前は撮影設定ガイドで</b> — 「この写真、そもそもどう撮るの？」はプリセット一覧の下の「撮影設定ガイド」へ。星空・花火・流し撮り（レース／車）・明暗の使い方・ライティングなど20シーンについて、カメラ設定の目安と現場の手順をまとめました。光と影の考え方は専用の「<a href="#lightSec">明暗を活かした撮影</a>」にもまとめています。各プリセットの詳細からも、対応する撮影ガイドへ飛べます。</li>
 </ol>
 <div class="pwa-guide" id="pwaGuide">
@@ -1740,20 +1768,21 @@ timer=setTimeout(cleanup, 3200);
 </div>
 </section>
 
-<section class="mask-sec" id="maskSec">
+<section class="mask-sec" id="maskSec" aria-labelledby="maskTitle">
 <div class="mask-sec-head">
-<h2>マスク応用ガイド</h2>
+<h2 id="maskTitle">マスクレシピ（全16件）</h2>
 <p>プリセットは写真全体にかけるもの。マスクは「空だけ」「顔だけ」「紅葉だけ」といった部分にだけ効かせる仕上げの道具です。全体のプリセットを決めてから、気になる部分に下のレシピを重ねるのが基本の順番です。各レシピに、Lightroom のマスクパネルでそのまま使える作成手順とスライダー数値を載せています。カードの赤い部分が、マスクが効く範囲のイメージです。</p>
 </div>
+<div class="mask-grid" id="maskGrid"></div>
+<div class="mask-detail" id="maskDetail" hidden aria-live="polite">
+<div class="detail-card" id="maskCard"></div>
+</div>
+<h3 class="mask-basics-h">マスクの基本 — 4つのコツ</h3>
 <div class="mask-basics">
 <div class="mask-basic"><h3>作り方の基本</h3><p>現像パネル上部の「マスク」→「新規マスクを作成」。AI の「被写体を選択」「空を選択」「人物」はワンクリックで範囲が決まり、手作業は「ブラシ」「線形／円形グラデーション」が担います。</p></div>
 <div class="mask-basic"><h3>絞り込みと反転</h3><p>マスク名の「…」から「マスクと交差／減算」で範囲を絞れます。例：被写体を選択 → カラー範囲で減算すると服だけ、空を選択 → 反転すると空以外すべて、といった切り分けができます。</p></div>
 <div class="mask-basic"><h3>境界は「ぼかし」で馴染ませる</h3><p>境目がパキッと見えたらマスクの「ぼかし（フェザー）」を上げるのが先決。グラデーション系は 50〜100、ブラシは自動マスクを切ってぼかし 40 前後が目安です。</p></div>
 <div class="mask-basic"><h3>効きすぎたら「量」</h3><p>各マスクには全体の「量（Amount）」があります。数値を決め打ちするより、少し強めに作って量を 70〜85 に落とす方が、写真ごとに調整しやすく破綻しません。</p></div>
-</div>
-<div class="mask-grid" id="maskGrid"></div>
-<div class="mask-detail" id="maskDetail" hidden aria-live="polite">
-<div class="detail-card" id="maskCard"></div>
 </div>
 </section>
 
@@ -6271,7 +6300,7 @@ document.getElementById("stats").innerHTML =
 '<span class="stat"><b class="num">'+PRESETS.length+'</b>プリセット</span>'+
 '<span class="stat"><b class="num">8</b>現像パネル分</span>'+
 '<span class="stat"><b class="num">86</b>項目の数値／1プリセット</span>'+
-'<span class="stat"><b class="num">'+MASKS.length+'</b>マスク応用レシピ</span>'+
+'<a class="stat" href="#maskSec"><b class="num">'+MASKS.length+'</b>マスクレシピ →</a>'+
 '<span class="stat"><b class="num">'+SHOOT.length+'</b>撮影設定ガイド</span>'+
 '<span class="stat"><b class="num">14</b>シーンの撮り方・ピント</span>'+
 '<span class="stat"><b class="num">'+(CATS.length-1)+'</b>カテゴリ</span>'+
@@ -6740,7 +6769,7 @@ detailCard.innerHTML =
 '<div class="tips"><h3>合わせ方のコツ</h3><p>'+p.tips+'</p></div>'+
 '<div class="tips" style="background:var(--panel2);border:1px solid var(--line2)"><h3 style="color:var(--ink)">このプリセットと合わせたいマスク（部分補正）</h3><div class="rel-masks">'+
 (MASK_REL[p.id]||[]).map(function(mid){ var m=null; MASKS.forEach(function(x){ if(x.id===mid) m=x;}); return m? '<button class="link-chip" data-mask="'+m.id+'">'+m.title+'（'+m.type+'）</button>': "";}).join("")+
-'</div><p style="margin:8px 0 0;font-size:12.5px;color:var(--ink2)">全体にこのプリセットをかけた後、マスクで部分だけを仕上げると一段階上がります。タップするとマスク応用ガイドのレシピが開きます。</p></div>'+
+'</div><p style="margin:8px 0 0;font-size:12.5px;color:var(--ink2)">全体にこのプリセットをかけた後、マスクで部分だけを仕上げると一段階上がります。タップすると「マスク」タブでレシピが開きます。</p></div>'+
 ((PRESET_SHOOT[p.id]||[]).length? '<div class="tips" style="background:var(--panel2);border:1px solid var(--line2)"><h3 style="color:var(--ink)">この写真を撮る時の撮影設定</h3><div class="rel-masks">'+
 (PRESET_SHOOT[p.id]||[]).map(function(sid){ var s=null; SHOOT.forEach(function(x){ if(x.id===sid) s=x;}); return s? '<button class="link-chip" data-shoot="'+s.id+'">'+s.title+'（'+s.key.join(" ・ ")+'）</button>': "";}).join("")+
 '</div><p style="margin:8px 0 0;font-size:12.5px;color:var(--ink2)">撮る時のシャッター速度・絞り・ISOなどの目安です。タップすると撮影設定ガイドが開きます。</p></div>': "")+
@@ -6953,7 +6982,7 @@ maskCard.innerHTML =
 '<div class="meta">'+m.forTags.map(function(b){return '<span class="tag">'+b+'</span>';}).join("")+'</div>'+
 '<div class="actions">'+
 '<button class="btn primary" id="btnMaskCopy">このレシピをコピー</button>'+
-'<button class="btn" id="btnMaskClose">閉じる</button>'+
+'<button class="btn" id="btnMaskClose">一覧に戻る</button>'+
 '</div></div>'+
 '<div class="mask-cols">'+
 '<div class="panel"><div class="panel-head"><h3>作り方の手順<span class="en">Steps</span></h3></div><ol class="mask-steps">'+
@@ -6965,15 +6994,18 @@ slidersHTML+notesHTML+
 '<div class="tips"><h3>応用のコツ</h3><p>'+m.tips+'</p></div>'+
 (relPresets.length? '<div class="tips" style="background:var(--panel2);border:1px solid var(--line2)"><h3 style="color:var(--ink)">相性のいいプリセット</h3><div class="rel-masks">'+
 relPresets.map(function(pid){ var p=presetById(pid); return p? '<button class="link-chip" data-preset="'+p.id+'">'+p.name+'</button>': "";}).join("")+
-'</div></div>': "");
+'</div></div>': "")+
+'<div class="mask-back-row"><button class="btn" id="btnMaskCloseBottom">← マスクレシピ一覧に戻る</button></div>';
 maskDetailEl.hidden=false;
 document.getElementById("btnMaskCopy").addEventListener("click", function(){
 copyText(maskCopyText(m), "マスクレシピをコピーしました");
 });
-document.getElementById("btnMaskClose").addEventListener("click", function(){
+function closeMaskDetail(){
 maskDetailEl.hidden=true;
 document.getElementById("maskSec").scrollIntoView({behavior:"smooth", block:"start"});
-});
+}
+document.getElementById("btnMaskClose").addEventListener("click", closeMaskDetail);
+document.getElementById("btnMaskCloseBottom").addEventListener("click", closeMaskDetail);
 maskCard.querySelectorAll("[data-preset]").forEach(function(btn){
 btn.addEventListener("click", function(){ openPreset(btn.getAttribute("data-preset"), true);});
 });
@@ -7320,6 +7352,19 @@ card.addEventListener("click", function(){ setView("search", false); if(window.o
 homeGrid.appendChild(card);
 });
 }
+/* ホーム：マスクレシピの代表カード（タップでマスクタブの詳細へ） */
+var homeMaskGrid=document.getElementById("homeMaskGrid");
+if(homeMaskGrid && typeof MASKS!=="undefined"){
+["sky-drama","subject-pop","face-lift","luminance-night"].forEach(function(id){
+var m=null; MASKS.forEach(function(x){ if(x.id===id) m=x; });
+if(!m) return;
+var card=document.createElement("button");
+card.className="card home-mask-card"; card.type="button"; card.setAttribute("aria-label", m.title+" のレシピをマスクタブで開く");
+card.innerHTML='<span class="mask-demo" style="background:'+(m.tone||"#333")+'"><img src="'+(m.thumb||m.img)+'" data-full="'+m.img+'" width="800" height="600" alt="'+m.alt+'" loading="lazy" decoding="async"><span class="md-ovl" style="background:'+m.demo+'"></span><span class="md-type">'+m.type+'</span></span><span class="body"><h3>'+m.title+'</h3><span class="hm-tags">'+m.forTags.join("・")+'</span><span class="open">手順と数値を見る →</span></span>';
+card.addEventListener("click", function(){ if(window.openMask) window.openMask(m.id, true); });
+homeMaskGrid.appendChild(card);
+});
+}
 /* 詳細を開くときは、所属する区分へ自動で切り替える */
 if(typeof window.openPreset==="function"){
 var origPreset=window.openPreset;
@@ -7327,7 +7372,7 @@ window.openPreset=function(id, scroll){ if(currentView()!=="search") setView("se
 }
 if(typeof window.openMask==="function"){
 var origMask=window.openMask;
-window.openMask=function(id, scroll){ if(currentView()!=="home") setView("home", false); origMask(id, scroll); };
+window.openMask=function(id, scroll){ if(currentView()!=="mask") setView("mask", false); origMask(id, scroll); };
 }
 if(typeof window.openShoot==="function"){
 var origShoot=window.openShoot;
@@ -7374,7 +7419,8 @@ if(hash==="#photobookSec" || hash==="#portfolioSec"){ ev.preventDefault(); setVi
 if(hash==="#toolsSec" || hash==="#tryonSec" || hash==="#calcSec" || hash==="#calcNd"){ ev.preventDefault(); setView("tools", false); scrollToId(hash.slice(1)); return; }
 if(hash==="#techniqueSec" || hash==="#techScenes" || hash==="#filterSec" || hash==="#filterBasic" || hash==="#filterMist" || hash==="#filterSpecial" || hash==="#filterCommon"){ ev.preventDefault(); setView("technique", false); scrollToId(hash.slice(1)); return; }
 if(hash==="#gearSec"){ ev.preventDefault(); ev.stopPropagation(); showGear(); return; }
-if(hash==="#shootSec" || hash==="#maskSec" || hash==="#lightSec"){ ev.preventDefault(); setView("home", false); scrollToId(hash.slice(1)); return; }
+if(hash==="#maskSec"){ ev.preventDefault(); setView("mask", false); scrollToId("maskSec"); return; }
+if(hash==="#shootSec" || hash==="#lightSec"){ ev.preventDefault(); setView("home", false); scrollToId(hash.slice(1)); return; }
 if(hash==="#howtoSec" || hash==="#howtoXmp" || hash==="#howtoXmpSave" || hash==="#howtoIphone" || hash==="#howtoVisual" || hash==="#howtoBrowser"){
 ev.preventDefault();
 if(currentView()!=="howto") setView("howto", false);
@@ -7391,6 +7437,7 @@ else if(h==="#cameraSec" || h==="#strobeSec") setView("camera", false);
 else if(h==="#photobookSec" || h==="#portfolioSec") setView("portfolio", false);
 else if(h==="#toolsSec" || h==="#tryonSec" || h==="#calcSec" || h==="#calcNd") setView("tools", false);
 else if(h==="#techniqueSec" || h==="#techScenes" || h==="#filterSec" || h==="#filterBasic" || h==="#filterMist" || h==="#filterSpecial" || h==="#filterCommon") setView("technique", false);
+else if(h==="#maskSec") setView("mask", false);
 else if(h==="#searchControls" || h==="#grid" || h==="#detail") setView("search", false);
 else if(h==="#howtoSec" || h==="#howtoXmp" || h==="#howtoXmpSave" || h==="#howtoIphone" || h==="#howtoVisual" || h==="#howtoBrowser") setView("howto", false);
 else setView("home", false);
