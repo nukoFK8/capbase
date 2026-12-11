@@ -1382,7 +1382,7 @@ timer=setTimeout(cleanup, 3200);
 <button class="clear-btn" id="clearSearch" type="button" aria-label="検索をクリア" hidden>×</button>
 </div>
 </div>
-<p class="search-hint">例：車（くるま）、車 夜、流し撮り、レース、花火、星空、桜、滝、ND、CPL、ミスト、水族館、イルカ、猫、バイク — ひらがなでも、スペースで複数語でも探せます</p>
+<p class="search-hint">例：街並み、車（くるま）、車 夜、乗り物、風景、人物、動物、食べ物、建物、星空、桜、ND、ミスト、水族館、猫 — 被写体名や言い換え、ひらがな、スペースで複数語でも探せます</p>
 <p class="chips-label" id="chipsLabel">カテゴリで絞り込む</p>
 <div class="chips" id="chips" role="group" aria-labelledby="chipsLabel"></div>
 <p class="count-line" id="countLine" aria-live="polite"></p>
@@ -6330,187 +6330,190 @@ renderGrid(); searchInput.focus();
 /* プリセットごとの被写体・シーンのキーワード。
 プリセット名が雰囲気系で被写体名を含まないもの（例：流し撮り＝車、キッズ＝子ども、
 ハリウッド＝人物）でも、被写体名で検索して出てくるように全件分を用意した。
+人が検索しそうな一般語（街並み・乗り物・水辺・風景・人物・動物・建物・季節など）も、
+被写体として本当に関係するものにだけ付けてある（下の SEARCH_GROUPS がこの一般語を引く）。
+新しいプリセットを足すときは、具体的な被写体名と一緒にこの一般語も付けること。
 カテゴリ名はそのまま検索対象にしない：「車・ストリート」を含めると「車」で
 街スナップやバイクまで出てしまうため、カテゴリ由来の語は CAT_KW で選んで足す。 */
 var PRESET_KW = {
-"teal-orange":"車 人物 ポートレート 夜 街 ネオン 映画",
-"cinema-fade":"街 スナップ 旅 日常 人",
+"teal-orange":"車 人物 ポートレート 夜 街 ネオン 映画 街並み 夜の街 乗り物",
+"cinema-fade":"街 スナップ 旅 日常 人 街並み",
 "kodak-gold":"人物 ポートレート 女性 風景 夕日 晴天 旅 フィルム",
-"classic-chrome":"街 スナップ 建築 建物 日常 フィルム",
-"mono-hard":"車 街 建築 建物 スナップ 白黒",
+"classic-chrome":"街 スナップ 建築 建物 日常 フィルム 街並み",
+"mono-hard":"車 街 建築 建物 スナップ 白黒 街並み 乗り物",
 "mono-soft":"人物 ポートレート 女性 静物 雨 窓辺 白黒",
-"vivid-pop":"テーマパーク 遊園地 観覧車 青空 家族 子ども イベント",
-"pastel-airy":"人物 ポートレート 女性 カフェ 子ども 物撮り 淡い",
+"vivid-pop":"テーマパーク 遊園地 観覧車 青空 家族 子ども イベント 人物",
+"pastel-airy":"人物 ポートレート 女性 カフェ 子ども 物撮り 淡い 赤ちゃん",
 "portrait-skin":"人物 女性 肌 家族 記念写真 カフェ",
-"car-metallic":"車 自動車 スポーツカー 愛車 カーイベント",
-"night-neon":"夜 街 ネオン イルミネーション 交差点",
-"sunset-warm":"夕日 夕景 海 空 旅 風景",
+"car-metallic":"車 自動車 スポーツカー 愛車 カーイベント 乗り物",
+"night-neon":"夜 街 ネオン イルミネーション 交差点 街並み 夜の街",
+"sunset-warm":"夕日 夕景 海 空 旅 風景 水辺",
 "nature-green":"森 山 新緑 緑 庭園 木 風景",
-"retro-70s":"カフェ 街 スナップ 旅 日常 フィルム レトロ",
-"cafe-warm":"カフェ 料理 食べ物 コーヒー 物撮り テーブル",
-"urban-cool":"街 建築 建物 駅 ビル 曇り ストリート",
+"retro-70s":"カフェ 街 スナップ 旅 日常 フィルム レトロ 街並み",
+"cafe-warm":"カフェ 料理 食べ物 コーヒー 物撮り テーブル 飲み物",
+"urban-cool":"街 建築 建物 駅 ビル 曇り ストリート 街並み",
 "themepark-castle":"テーマパーク 遊園地 城 お城 青空 パレード 建物",
 "themepark-night":"テーマパーク 遊園地 夜 イルミネーション 観覧車 ショー",
-"daily-snap":"街 スナップ 散歩 日常 記録",
-"night-bluehour":"夜 街 夕景 ブルーアワー 俯瞰 空",
+"daily-snap":"街 スナップ 散歩 日常 記録 街並み",
+"night-bluehour":"夜 街 夕景 ブルーアワー 俯瞰 空 街並み 夜の街",
 "portrait-landscape":"人物 女性 山 風景 旅 記念写真",
-"autumn-crimson":"紅葉 もみじ 秋 寺 神社 庭園 木 葉 風景",
-"landscape-clear":"山 湖 空 景色 風景 青空",
-"noir-cinema":"夜 街 雨 路地 バー 暗い 映画",
+"autumn-crimson":"紅葉 もみじ 秋 寺 神社 庭園 木 葉 風景 季節",
+"landscape-clear":"山 湖 空 景色 風景 青空 水辺",
+"noir-cinema":"夜 街 雨 路地 バー 暗い 映画 街並み 夜の街",
 "warm-drama":"人物 ポートレート 女性 室内 家族 夕方 部屋",
-"thriller-blue":"夜 街 駅 雨 都会 映画",
-"vintage-cinema":"街 旅 建築 建物 電車 列車 スナップ レトロ",
+"thriller-blue":"夜 街 駅 雨 都会 映画 街並み 夜の街",
+"vintage-cinema":"街 旅 建築 建物 電車 列車 スナップ レトロ 街並み 乗り物",
 "hollywood-glow":"人物 ポートレート 女性 ステージ ドレス パーティー ライブ",
 "film-portra":"人物 ポートレート 家族 ウェディング 結婚 子ども フィルム",
 "film-ektar":"風景 花 青空 山 空 フィルム",
-"film-cinestill":"夜 ネオン 人物 ポートレート 街 フィルム",
-"film-instant":"日常 友達 旅 ペット 猫 犬 人 フィルム",
-"film-expired":"街 スナップ 日常 フィルム レトロ",
-"mono-sepia":"建築 建物 静物 店内 記録 白黒 セピア",
+"film-cinestill":"夜 ネオン 人物 ポートレート 街 フィルム 街並み 夜の街",
+"film-instant":"日常 友達 旅 ペット 猫 犬 人 フィルム 人物 動物",
+"film-expired":"街 スナップ 日常 フィルム レトロ 街並み",
+"mono-sepia":"建築 建物 静物 店内 記録 白黒 セピア 街並み",
 "mono-infrared":"風景 森 木 庭園 晴天 空 白黒 赤外",
 "mono-lowkey":"人物 ポートレート 夜 ステージ 静物 暗い 白黒 ライブ",
-"mono-highkey":"人物 ポートレート 女性 赤ちゃん 子ども 商品 室内 白黒",
-"pop-anime":"青空 空 街 テーマパーク 遊園地 観覧車 夏",
-"pop-candy":"スイーツ 食べ物 雑貨 子ども テーマパーク 遊園地",
-"pop-festival":"ライブ ステージ フェス イベント 音楽 人",
+"mono-highkey":"人物 ポートレート 女性 赤ちゃん 子ども 商品 室内 白黒 物撮り",
+"pop-anime":"青空 空 街 テーマパーク 遊園地 観覧車 夏 街並み",
+"pop-candy":"スイーツ 食べ物 雑貨 子ども テーマパーク 遊園地 人物",
+"pop-festival":"ライブ ステージ フェス イベント 音楽 人 人物",
 "portrait-beauty":"人物 女性 顔 メイク コスメ 肌",
 "portrait-mens":"人物 男性 スーツ 職人",
 "portrait-kids":"子ども 子供 人物 家族 公園 笑顔",
 "portrait-wedding":"ウェディング 結婚 人物 カップル 前撮り 記念写真 ドレス",
 "portrait-street":"人物 女性 街 スナップ 旅",
 "themepark-fireworks":"テーマパーク 遊園地 花火 夜 城 お城",
-"themepark-christmas":"テーマパーク 遊園地 クリスマス イルミネーション 夜 冬 ツリー",
+"themepark-christmas":"テーマパーク 遊園地 クリスマス イルミネーション 夜 冬 ツリー 季節",
 "themepark-rainy":"テーマパーク 遊園地 雨 反射 曇り 城",
-"car-nightdrive":"車 自動車 スポーツカー 愛車 夜 夜景",
-"car-sunset":"車 自動車 スポーツカー 愛車 夕日 夕景 海 ドライブ",
-"car-rain":"車 自動車 愛車 雨 夜 反射 路面",
-"car-detail":"車 自動車 スポーツカー パーツ ヘッドライト マクロ 質感",
-"street-golden":"街 夕方 夕日 スナップ 影 横断歩道 ストリート",
+"car-nightdrive":"車 自動車 スポーツカー 愛車 夜 夜景 乗り物",
+"car-sunset":"車 自動車 スポーツカー 愛車 夕日 夕景 海 ドライブ 乗り物",
+"car-rain":"車 自動車 愛車 雨 夜 反射 路面 乗り物",
+"car-detail":"車 自動車 スポーツカー パーツ ヘッドライト マクロ 質感 乗り物",
+"street-golden":"街 夕方 夕日 スナップ 影 横断歩道 ストリート 街並み",
 "night-stars":"星空 天の川 星 山 夜 星座 星景",
-"night-longexp":"夜 夜景 光跡 橋 水面 長時間露光 車 街",
+"night-longexp":"夜 夜景 光跡 橋 水面 長時間露光 車 街 街並み 夜の街 乗り物",
 "night-fireworks":"花火 夜 夏 水面 祭り",
-"night-illumi-soft":"イルミネーション 夜 冬 クリスマス 散歩 街",
+"night-illumi-soft":"イルミネーション 夜 冬 クリスマス 散歩 街 夜の街",
 "landscape-mountain":"山 湖 登山 展望台 稜線 風景",
-"landscape-ocean":"海 海岸 島 空 ビーチ 砂浜 風景",
+"landscape-ocean":"海 海岸 島 空 ビーチ 砂浜 風景 水辺",
 "landscape-desert":"砂漠 砂丘 大地 渓谷 夕景 荒野 風景",
-"landscape-waterfall":"滝 渓流 森 苔 川 水 風景",
-"landscape-morning":"朝霧 霧 雲海 湖 早朝 朝 山 風景",
+"landscape-waterfall":"滝 渓流 森 苔 川 水 風景 水辺",
+"landscape-morning":"朝霧 霧 雲海 湖 早朝 朝 山 風景 水辺",
 "daily-window":"窓辺 室内 部屋 植物 読書 人物 女性 窓",
-"daily-station":"駅 電車 列車 ホーム 街 通勤 鉄道",
+"daily-station":"駅 電車 列車 ホーム 街 通勤 鉄道 街並み 乗り物 建物",
 "food-sweets":"スイーツ ケーキ 食べ物 カフェ 料理 物撮り パンケーキ",
 "food-grill":"料理 食べ物 肉 ステーキ 居酒屋 夕食 グリル",
-"daily-market":"商店街 市場 街 看板 屋台 散歩",
-"spring-sakura":"桜 春 花 公園 木 青空",
-"spring-freshgreen":"新緑 緑 若葉 森 庭園 茶畑 春 葉",
-"summer-tropical":"夏 海 空 プール ひまわり 青空",
-"autumn-goldleaf":"紅葉 黄葉 イチョウ 秋 並木道 木 葉",
+"daily-market":"商店街 市場 街 看板 屋台 散歩 街並み",
+"spring-sakura":"桜 春 花 公園 木 青空 風景",
+"spring-freshgreen":"新緑 緑 若葉 森 庭園 茶畑 春 葉 風景",
+"summer-tropical":"夏 海 空 プール ひまわり 青空 風景 花 水辺",
+"autumn-goldleaf":"紅葉 黄葉 イチョウ 秋 並木道 木 葉 風景",
 "winter-frost":"雪 雪景色 冬 山 凍結 風景",
 "pet-dog":"犬 ペット 動物 散歩 ドッグラン",
 "pet-cat":"猫 ペット 動物 室内 窓辺",
 "wild-bird":"野鳥 鳥 動物 動物園 望遠 自然 カモメ",
-"arch-modern":"建築 建物 ビル 美術館 駅 都会",
-"arch-classic":"建築 建物 寺 神社 洋館 城 石造り",
+"arch-modern":"建築 建物 ビル 美術館 駅 都会 街並み",
+"arch-classic":"建築 建物 寺 神社 洋館 城 石造り 街並み",
 "interior-cozy":"室内 部屋 カフェ ホテル リビング インテリア 植物",
-"sports-action":"スポーツ 運動会 サッカー 子ども 動き 車 流し撮り",
+"sports-action":"スポーツ 運動会 サッカー 子ども 動き 車 流し撮り 人物 乗り物",
 "sports-stadium":"スポーツ スタジアム 野球 ナイター 夜 観戦 球場",
-"cinema-wes-pastel":"建物 建築 テーマパーク ホテル カフェ 対称 淡い",
-"cinema-cyberpunk":"夜 ネオン 街 雨 繁華街 都会",
+"cinema-wes-pastel":"建物 建築 テーマパーク ホテル カフェ 対称 淡い 街並み",
+"cinema-cyberpunk":"夜 ネオン 街 雨 繁華街 都会 街並み 夜の街",
 "cinema-kdrama":"人物 ポートレート カフェ カップル 日常 淡い",
-"cinema-roadmovie":"車 ドライブ 車窓 道 旅 風景 人",
+"cinema-roadmovie":"車 ドライブ 車窓 道 旅 風景 人 乗り物",
 "film-fuji400h":"人物 ポートレート 女性 緑 ウェディング 家族 フィルム",
 "film-crossprocess":"ファッション 街 スナップ 人 フィルム",
-"film-bleachbypass":"車 バイク 工業地帯 工場 街 曇り フィルム",
-"mono-trix":"街 スナップ ライブ 人物 夜 白黒 粒子",
+"film-bleachbypass":"車 バイク 工業地帯 工場 街 曇り フィルム 街並み 乗り物",
+"mono-trix":"街 スナップ ライブ 人物 夜 白黒 粒子 街並み",
 "mono-fog":"霧 山 湖 雪 雨 風景 白黒 森",
-"mono-architect":"建築 建物 階段 光 影 白黒",
-"pop-y2k":"夜 スナップ パーティー 友達 人 フラッシュ 街",
-"pop-harajuku":"ファッション 街 看板 人 ストリート 推し活",
-"pop-vaporwave":"夕景 夕日 海 プール 空 レトロ",
+"mono-architect":"建築 建物 階段 光 影 白黒 街並み",
+"pop-y2k":"夜 スナップ パーティー 友達 人 フラッシュ 街 人物",
+"pop-harajuku":"ファッション 街 看板 人 ストリート 推し活 街並み",
+"pop-vaporwave":"夕景 夕日 海 プール 空 レトロ 水辺",
 "portrait-waso":"人物 女性 和装 着物 七五三 成人式 祭り 花 桜 紅葉",
 "portrait-business":"人物 男性 スーツ プロフィール ビジネス 就活 宣材",
 "portrait-cosplay":"人物 コスプレ 衣装 イベント 推し活 女性",
 "portrait-couple":"人物 カップル 友達 記念日 旅 街",
-"themepark-halloween":"テーマパーク 遊園地 ハロウィン 夜 イベント カボチャ 月",
+"themepark-halloween":"テーマパーク 遊園地 ハロウィン 夜 イベント カボチャ 月 季節",
 "themepark-splash":"テーマパーク 遊園地 夏 水しぶき 青空 水",
-"car-classic":"車 自動車 クラシックカー 旧車 愛車 ガレージ イベント",
-"bike-touring":"バイク ツーリング ライダー 峠 山 海 キャンプ",
-"car-motorsport":"車 自動車 レーシングカー サーキット ドリフト レース 流し撮り モータースポーツ",
-"car-race-panning":"車 自動車 レーシングカー レース サーキット 流し撮り モータースポーツ",
-"car-street-panning":"車 自動車 スポーツカー 愛車 流し撮り 夜 街 走行",
-"street-rain-reflection":"街 雨 夜 反射 路面 駅 ストリート リフレクション",
-"night-factory":"工場 夜 夜景 工業地帯 配管 港 プラント",
-"night-harbor":"港 夜 夜景 船 観覧車 水面 海 夕景",
-"night-yozakura":"桜 夜桜 夜 ライトアップ 城 春 花",
-"landscape-terrace":"棚田 田園 里山 山 夕景 風景 田んぼ",
+"car-classic":"車 自動車 クラシックカー 旧車 愛車 ガレージ イベント 乗り物",
+"bike-touring":"バイク ツーリング ライダー 峠 山 海 キャンプ 乗り物 旅",
+"car-motorsport":"車 自動車 レーシングカー サーキット ドリフト レース 流し撮り モータースポーツ 乗り物",
+"car-race-panning":"車 自動車 レーシングカー レース サーキット 流し撮り モータースポーツ 乗り物",
+"car-street-panning":"車 自動車 スポーツカー 愛車 流し撮り 夜 街 走行 乗り物",
+"street-rain-reflection":"街 雨 夜 反射 路面 駅 ストリート リフレクション 街並み 夜の街",
+"night-factory":"工場 夜 夜景 工業地帯 配管 港 プラント 建物",
+"night-harbor":"港 夜 夜景 船 観覧車 水面 海 夕景 乗り物 水辺",
+"night-yozakura":"桜 夜桜 夜 ライトアップ 城 春 花 風景 季節",
+"landscape-terrace":"棚田 田園 里山 山 夕景 風景 田んぼ 水辺",
 "landscape-flowerfield":"花畑 花 チューリップ 丘 公園 風景",
-"landscape-camp":"キャンプ テント 星空 星 焚き火 夜 アウトドア 山",
+"landscape-camp":"キャンプ テント 星空 星 焚き火 夜 アウトドア 山 旅",
 "daily-rainyday":"雨 室内 部屋 窓辺 カフェ 読書 窓",
 "food-steam":"料理 食べ物 ラーメン 鍋 鉄板焼き 湯気 熱々",
 "product-still":"物撮り 商品 小物 香水 ハンドメイド 出品",
-"rainy-hydrangea":"アジサイ 紫陽花 花 梅雨 雨 寺",
-"summer-sunflower":"ヒマワリ ひまわり 花 夏 青空 花畑",
-"autumn-cosmos":"コスモス 花 秋 花畑 夕方 人物 ポートレート",
+"rainy-hydrangea":"アジサイ 紫陽花 花 梅雨 雨 寺 風景",
+"summer-sunflower":"ヒマワリ ひまわり 花 夏 青空 花畑 風景",
+"autumn-cosmos":"コスモス 花 秋 花畑 夕方 人物 ポートレート 風景",
 "animal-horse":"馬 動物 牧場 乗馬 草原",
-"aquarium-deep":"水族館 魚 クラゲ 大水槽 水槽 サメ 生きもの",
-"arch-shrine":"神社 寺 建築 建物 木造 参道 寺社",
-"sports-soccer":"スポーツ サッカー 球技 子ども 試合 ピッチ",
-"sports-surf":"スポーツ サーフィン 海 波 水しぶき 夏",
+"aquarium-deep":"水族館 魚 クラゲ 大水槽 水槽 サメ 生きもの 動物",
+"arch-shrine":"神社 寺 建築 建物 木造 参道 寺社 街並み",
+"sports-soccer":"スポーツ サッカー 球技 子ども 試合 ピッチ 人物",
+"sports-surf":"スポーツ サーフィン 海 波 水しぶき 夏 水辺",
 "night-startrail":"星空 星 星の軌跡 夜 長時間露光 比較明合成",
 "night-milkyway-portrait":"星空 天の川 星 人物 ポートレート 夜 シルエット",
 "night-star-clear":"星空 星座 星 夜 冬 キャンプ テント 山",
 "night-meteor":"星空 流星群 流れ星 星 天の川 夜",
-"dark-lift":"暗い 夜 室内 曇り 車 夜景 アンダー レスキュー",
-"dark-mood":"暗い 夜 人物 街 車 雨 ローキー",
+"dark-lift":"暗い 夜 室内 曇り 車 夜景 アンダー レスキュー 乗り物",
+"dark-mood":"暗い 夜 人物 街 車 雨 ローキー 夜の街 乗り物",
 "pale-mist":"淡い 霧 風景 街 人物 森 ミスト ふんわり",
-"pale-sakura":"桜 花 春 人物 淡い ポートレート",
-"pale-mint":"森 新緑 公園 人物 淡い 緑 ポートレート",
-"pale-cream":"カフェ スイーツ 食べ物 物撮り 室内 淡い ケーキ",
-"pale-sky":"海 空 旅 人物 淡い 風景 ビーチ",
+"pale-sakura":"桜 花 春 人物 淡い ポートレート 季節",
+"pale-mint":"森 新緑 公園 人物 淡い 緑 ポートレート 風景",
+"pale-cream":"カフェ スイーツ 食べ物 物撮り 室内 淡い ケーキ 飲み物",
+"pale-sky":"海 空 旅 人物 淡い 風景 ビーチ 水辺",
 "vivid-max":"花 ヒマワリ 祭り テーマパーク 夏 青空",
-"film-pola":"旅 スナップ 日常 街 人 フィルム ポラロイド",
+"film-pola":"旅 スナップ 日常 街 人 フィルム ポラロイド 街並み",
 "snow-white":"雪 雪景色 冬 山 風景 人物",
-"portrait-sheer":"人物 女性 スタジオ ウェディング 子ども 白背景 ハイキー",
-"night-twilight":"夕景 夕日 夜 街 海 空 旅 ブルーアワー",
+"portrait-sheer":"人物 女性 スタジオ ウェディング 子ども 白背景 ハイキー 赤ちゃん",
+"night-twilight":"夕景 夕日 夜 街 海 空 旅 ブルーアワー 街並み 夜の街 水辺",
 "light-studio":"人物 ポートレート スタジオ ストロボ ライティング 宣材 プロフィール",
 "light-dramatic":"人物 ポートレート 男性 ストロボ ライティング 舞台 影",
 "light-gel":"人物 ポートレート 女性 ストロボ ライティング カラージェル ライブ 夜",
 "light-product":"物撮り 商品 小物 ストロボ ライティング",
 "light-nightflash":"人物 ポートレート 夜 街 ストロボ ライティング ネオン テーマパーク",
-"aquarium-indoor-tank":"水族館 魚 大水槽 水槽 ジンベエザメ サメ 屋内",
-"aquarium-indoor-jelly":"水族館 クラゲ 水槽 屋内 発光",
-"aquarium-indoor-tropical":"水族館 熱帯魚 魚 クマノミ サンゴ 水槽 屋内",
-"aquarium-outdoor-dolphin":"水族館 イルカ ショー プール 屋外 ジャンプ 水しぶき",
-"aquarium-outdoor-penguin":"水族館 ペンギン アシカ プール 屋外 鳥",
-"aquarium-outdoor-splash":"水族館 シャチ 水しぶき ジャンプ プール 屋外",
-"dark-backlight":"逆光 夕日 夕景 人物 車 シルエット 暗い 街",
+"aquarium-indoor-tank":"水族館 魚 大水槽 水槽 ジンベエザメ サメ 屋内 動物",
+"aquarium-indoor-jelly":"水族館 クラゲ 水槽 屋内 発光 動物",
+"aquarium-indoor-tropical":"水族館 熱帯魚 魚 クマノミ サンゴ 水槽 屋内 動物",
+"aquarium-outdoor-dolphin":"水族館 イルカ ショー プール 屋外 ジャンプ 水しぶき 動物",
+"aquarium-outdoor-penguin":"水族館 ペンギン アシカ プール 屋外 鳥 動物",
+"aquarium-outdoor-splash":"水族館 シャチ 水しぶき ジャンプ プール 屋外 動物",
+"dark-backlight":"逆光 夕日 夕景 人物 車 シルエット 暗い 街 乗り物",
 "dark-highiso":"暗い 高感度 ライブ ステージ 室内 夜 ノイズ 人",
 "animal-zoo":"動物園 動物 ゾウ 望遠 柵",
 "pet-run":"犬 猫 ペット 動物 かけっこ ドッグラン 連写",
-"arch-bridge":"橋 夜 夜景 川 水面 反射 長時間露光 建築",
+"arch-bridge":"橋 夜 夜景 川 水面 反射 長時間露光 建築 街並み 夜の街 建物 水辺",
 "interior-bright":"室内 部屋 ホテル リビング インテリア 窓 民泊",
 "sports-indoor":"スポーツ 体育館 バスケ バスケットボール バレー 屋内 高感度",
 "sports-skate":"スポーツ スケートボード スケート BMX ストリート 街 アクション",
 "winter-bokeh":"イルミネーション 玉ボケ 夜 冬 クリスマス 単焦点",
-"summer-rainbow":"虹 雨上がり 雨 夏 空 夕立 滝 噴水",
-"car-drift":"車 自動車 ドリフト 白煙 サーキット レース モータースポーツ",
-"street-motion":"街 人 交差点 駅 人混み スローシャッター 長時間露光 ストリート",
+"summer-rainbow":"虹 雨上がり 雨 夏 空 夕立 滝 噴水 風景",
+"car-drift":"車 自動車 ドリフト 白煙 サーキット レース モータースポーツ 乗り物",
+"street-motion":"街 人 交差点 駅 人混み スローシャッター 長時間露光 ストリート 街並み",
 "portrait-flare":"人物 女性 逆光 フレア 夕日 夕方 髪",
-"portrait-snow":"人物 女性 雪 冬 雪景色 曇り",
-"landscape-longexp":"海 長時間露光 ND フィルター 岩場 朝 夕景 波 風景",
+"portrait-snow":"人物 女性 雪 冬 雪景色 曇り 季節",
+"landscape-longexp":"海 長時間露光 ND フィルター 岩場 朝 夕景 波 風景 水辺",
 "landscape-cloudsea":"雲海 日の出 朝日 山 朝焼け 朝 風景 太陽",
 "food-sushi":"寿司 和食 料理 食べ物 刺身 海鮮 店内 魚",
 "night-moon":"月 満月 夜 夜景 街 望遠 空",
-"film-disposable":"スナップ 旅 日常 街 人 フィルム 写ルンです 粒子",
+"film-disposable":"スナップ 旅 日常 街 人 フィルム 写ルンです 粒子 街並み",
 "themepark-ride":"テーマパーク 遊園地 ライド パレード 青空 観覧車",
-"pale-snow":"雪 冬 山 風景 淡い 曇り 雪景色",
+"pale-snow":"雪 冬 山 風景 淡い 曇り 雪景色 季節",
 "filter-black-mist":"フィルター ブラックミスト ミスト 装着 人物 ポートレート 女性 夜 ネオン 玉ボケ",
-"filter-white-mist":"フィルター ホワイトミスト ミスト 装着 人物 ポートレート 女性 逆光 桜 雪 淡い カフェ",
-"filter-cpl-landscape":"フィルター CPL 偏光 装着 風景 湖 海 山 紅葉 青空 空 森",
-"filter-cpl-car":"フィルター CPL 偏光 装着 車 自動車 スポーツカー 愛車 ガラス 反射",
-"filter-nd-sea":"フィルター ND 装着 長時間露光 海 岩場 波 夕景 朝 風景",
-"filter-nd-waterfall":"フィルター ND 装着 長時間露光 滝 渓流 森 苔 川 水",
-"filter-gnd-sunset":"フィルター ND ハーフND GND 装着 夕景 夕日 海 雲海 夜明け 空 風景",
-"filter-cross-night":"フィルター クロス トゥインクル 装着 夜 夜景 イルミネーション 光条 車 水面 街",
+"filter-white-mist":"フィルター ホワイトミスト ミスト 装着 人物 ポートレート 女性 逆光 桜 雪 淡い カフェ 花",
+"filter-cpl-landscape":"フィルター CPL 偏光 装着 風景 湖 海 山 紅葉 青空 空 森 水辺",
+"filter-cpl-car":"フィルター CPL 偏光 装着 車 自動車 スポーツカー 愛車 ガラス 反射 乗り物",
+"filter-nd-sea":"フィルター ND 装着 長時間露光 海 岩場 波 夕景 朝 風景 水辺",
+"filter-nd-waterfall":"フィルター ND 装着 長時間露光 滝 渓流 森 苔 川 水 風景 水辺",
+"filter-gnd-sunset":"フィルター ND ハーフND GND 装着 夕景 夕日 海 雲海 夜明け 空 風景 水辺",
+"filter-cross-night":"フィルター クロス トゥインクル 装着 夜 夜景 イルミネーション 光条 車 水面 街 夜の街 乗り物",
 "filter-lightpollution-stars":"フィルター 光害カット 装着 星空 天の川 星 星座 夜 山 星景"
 };
 var CAT_KW = {
@@ -6531,7 +6534,17 @@ t=t.toLowerCase();
 t=t.replace(/[ぁ-ん]/g, function(c){ return String.fromCharCode(c.charCodeAt(0)+0x60);});
 t=t.replace(/電車/g,"デンシャ").replace(/列車/g,"レッシャ").replace(/観覧車/g,"カンランシャ")
 .replace(/自転車/g,"ジテンシャ").replace(/花火/g,"ハナビ").replace(/雲海/g,"ウンカイ")
-.replace(/海鮮/g,"カイセン").replace(/海外/g,"カイガイ").replace(/北海道/g,"ホッカイドウ");
+.replace(/海鮮/g,"カイセン").replace(/海外/g,"カイガイ").replace(/北海道/g,"ホッカイドウ")
+/* 同じ理由の追加分：「川」で天の川、「スポーツ」でスポーツカー、「ライブ」で
+ドライブ、「空」で空気、「景色」で背景色、「自然」で自然な彩度・自然に、「水」で
+香水・水色、「家」で家族、「まち」でドラマチック、「とり」でストリート、
+「はな」で説明文の「ではなく」まで出ていた。 */
+.replace(/天ノ川/g,"アマノガワ").replace(/スポーツカー/g,"スポオツカー")
+.replace(/ドライブ/g,"ドラィブ").replace(/空気/g,"クウキ").replace(/背景色/g,"ハイケイショク")
+.replace(/自然ナ/g,"シゼェンナ").replace(/自然ニ/g,"シゼェンニ").replace(/香水/g,"コウスイ")
+.replace(/水色/g,"ミズイロ").replace(/家族/g,"カゾク").replace(/ドラマチック/g,"ドラマティック")
+.replace(/ストリート/g,"スツリート").replace(/シットリ/g,"シットゥリ")
+.replace(/デハナク/g,"デナク").replace(/ライブ感/g,"ラィブ感");
 t=t.replace(/[・、。，．\/|()（）「」『』\[\]:：;；!！?？'"’“”&+＋=~〜\-—–_]/g," ");
 return t;
 }
@@ -6550,8 +6563,59 @@ var SEARCH_READINGS = [
 ["和装","ワソウ"],["着物","キモノ"],["光害","コウガイ"],["工場","コウジョウ"],["棚田","タナダ"],
 ["砂漠","サバク"],["渓流","ケイリュウ"],["白黒","シロクロ"],["逆光","ギャッコウ"],["新緑","シンリョク"],
 ["満月","マンゲツ"],["星座","セイザ"],["流星","リュウセイ"],["祭リ","マツリ"],["街","マチ"],
-["淡イ","アワイ"],["暗イ","クライ"],["暗メ","クラメ"],["波","ナミ"],["影","カゲ"],["光","ヒカリ"],["顔","カオ"],["肌","ハダ"],["葉","ハッパ"]
+["淡イ","アワイ"],["暗イ","クライ"],["暗メ","クラメ"],["波","ナミ"],["影","カゲ"],["光","ヒカリ"],["顔","カオ"],["肌","ハダ"],["葉","ハッパ"],
+["街並ミ","マチナミ"],["建物","タテモノ"],["食ベ物","タベモノ"],["乗リ物","ノリモノ"],["自然","シゼン"],
+["季節","キセツ"],["水辺","ミズベ"],["船","フネ"],["庭園","テイエン"],["公園","コウエン"]
 ];
+/* 同義語・関連語グループ。
+字面一致だけだと「街並み」で古い街並みと書いてある1件しか出ず、街スナップ・
+建築・都市夜景がまとまらなかった。左の語で検索したら、元の検索語での一致に加えて
+右の一般語でも探す（元の検索語での一致はそのまま残す）。
+右の一般語は、PRESET_KW に被写体として本当に関係するプリセットだけに付けてある。
+たとえば「街並み」は街・建築・都市の夜景が主被写体のものだけで、説明文に
+たまたま「街」とある人物・車ものまで広げない。路地・商店街・猫のような
+具体的な語はここに入れず、その被写体のものだけが出るようにしてある。 */
+var SEARCH_GROUPS = [
+["街並み 町並み まちなみ 街角 まちかど 都市 都会 市街地 街中 まちなか 町 ストリート 街歩き まちあるき アーバン シティ","街並み"],
+["風景 景色 絶景 景観 眺め 眺望 風景写真 自然 大自然 ネイチャー しぜん","風景"],
+["人物 人間 ひと","人物"],["ポトレ","ポートレート"],
+["女の子 女子","女性"],["男子","男性"],
+["キッズ","子ども"],["ベビー","赤ちゃん"],["恋人 夫婦","カップル"],
+["親子 ファミリー","家族"],["友人 フレンド","友達"],["ブライダル 婚礼 結婚式","ウェディング"],
+["動物 生き物 生きもの いきもの 野生 アニマル","動物"],
+["食べ物 たべもの 料理 フード グルメ 食事 ご飯 ごはん ランチ ディナー","食べ物"],
+["お菓子 デザート","スイーツ"],["飲み物 ドリンク","飲み物"],
+["乗り物 のりもの 乗物 車両","乗り物"],
+["鉄道 新幹線","電車"],["オートバイ","バイク"],["舟 ヨット","船"],
+["建物 たてもの 建造物 建築物 建築","建物"],
+["お寺 寺院 仏閣 寺社 神社仏閣","神社 寺"],["お城 城郭","城"],
+["家 住宅 自宅 マイホーム 部屋 お部屋 屋内 インテリア","室内"],
+["花 お花 草花 フラワー 花々","花"],["花見 お花見","桜"],
+["海 海辺 海岸 ビーチ 浜辺 砂浜 海水浴 マリン","海"],
+["山 山岳 山並み 登山 高原","山"],["林 森林 樹木","森"],
+["水","水辺 雨"],["水辺 みずべ","水辺"],
+["夜 よる 深夜 ナイト","夜"],["夜空","星空 花火 月"],
+["星空 星景 天体 星座","星空"],["月夜","月"],
+["季節 四季 春夏秋冬 シーズン きせつ","季節"],
+["スポーツ 運動 競技","スポーツ"],
+["夕焼け 夕景 夕日 日没 日暮れ 夕暮れ 黄昏 たそがれ マジックアワー 夕空","夕景 夕日"],
+["朝焼け 夜明け 日の出 朝日 朝方","朝"],
+["雪 雪景色 銀世界 雪山","雪"],["雨の日 梅雨","雨"],
+["旅行 観光 たび","旅"],["テーマパーク 遊園地 USJ ディズニー","テーマパーク"],
+["喫茶店","カフェ"],["商品 小物 プロダクト 静物","物撮り"],
+["音楽 フェス コンサート ステージ","ライブ"],
+["イルミ ライトアップ","イルミネーション"],["花火大会","花火"],
+["アウトドア","キャンプ"],["お祭り","祭り"],["駅前","駅"]
+];
+var SEARCH_GROUP_MAP = {};
+SEARCH_GROUPS.forEach(function(g){
+var terms=g[1].split(/\s+/).map(function(t){ return searchNorm(t).trim();})
+.filter(function(t){ return t.length>0;});
+g[0].split(/\s+/).forEach(function(w){
+var k=searchNorm(w).trim();
+if(k) SEARCH_GROUP_MAP[k]=(SEARCH_GROUP_MAP[k]||[]).concat(terms);
+});
+});
 function presetHay(p){
 if(p._hay) return p._hay;
 var hay=searchNorm(p.name+" "+p.en+" "+(CAT_KW[p.cat]||"")+" "+p.best.join(" ")+" "+(PRESET_KW[p.id]||"")+" "+p.desc);
@@ -6571,13 +6635,18 @@ return new RegExp("(^|[^a-z0-9])"+tok+"([^a-z0-9]|$)").test(hay);
 }
 return hay.indexOf(tok)>=0;
 }
+function searchTokenHit(hay, tok){
+if(tokenHit(hay, tok)) return true;
+var terms=SEARCH_GROUP_MAP[tok];
+return !!terms && terms.some(function(t){ return tokenHit(hay, t);});
+}
 function matches(p){
 if(curCat!=="すべて" && p.cat!==curCat) return false;
 var toks=searchTokens(curQ);
 if(!toks.length) return true;
 var hay=presetHay(p);
 /* スペース区切りは AND（例：「車 夜」） */
-return toks.every(function(t){ return tokenHit(hay, t); });
+return toks.every(function(t){ return searchTokenHit(hay, t); });
 }
 /* カードはプリセットごとに1回だけ作って使い回す。検索・カテゴリの絞り込みや
    タブの行き来で作り直さないので、読み込み済みのプレビューが再読み込みにならない。
