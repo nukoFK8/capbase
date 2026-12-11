@@ -1082,6 +1082,117 @@ header.top{padding:20px 0 4px}
 .stat b{font-size:14.5px}
 .main-nav{margin-top:12px}
 }
+
+/* ---------- 写真主役のホーム ---------- */
+header.top{padding:18px 0 6px}
+.home-hero{position:relative}
+body:not([data-view="home"]) .hero-photos,body:not([data-view="home"]) .hero-copy{display:none!important}
+body:not([data-view="home"]) .top h1.brand{font-size:44px; margin:0}
+body[data-view="home"] .home-hero{background:#111318; color:#fff; border-radius:24px; overflow:hidden; box-shadow:0 18px 44px rgba(10,12,18,.22)}
+.hero-photos{position:relative; display:grid; grid-template-columns:repeat(12,1fr); grid-template-rows:1fr 1fr; gap:3px; height:clamp(460px,60svh,600px); background:#111318}
+.hero-photos::after{content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,rgba(5,7,10,.62) 0,rgba(5,7,10,.18) 24%,transparent 42%),linear-gradient(90deg,rgba(5,7,10,.26),transparent 48%)}
+.hero-photo{position:relative; overflow:hidden; min-width:0; min-height:0; background:#22252b}
+.hero-photo img{width:100%; height:100%; object-fit:cover; display:block}
+.hero-photo-main{grid-column:1/8; grid-row:1/3}
+.hero-photo-main img{object-position:48% 58%}
+.hero-photo-stars{grid-column:8/13; grid-row:1}
+.hero-photo-stars img{object-position:50% 42%}
+.hero-photo-portrait{grid-column:8/10; grid-row:2}
+.hero-photo-portrait img{object-position:56% 38%}
+.hero-photo-landscape{grid-column:10/13; grid-row:2}
+.hero-photo-landscape img{object-position:48% 50%}
+body[data-view="home"] .top h1.brand{position:absolute; z-index:2; top:16px; left:22px; margin:0; color:#fff; font-size:clamp(50px,7vw,72px); line-height:1; text-shadow:0 2px 18px rgba(0,0,0,.55)}
+body[data-view="home"] .top h1 .lr{color:#62adff}
+.hero-copy{display:flex; align-items:center; gap:22px; padding:17px 20px 19px}
+.hero-copy p{flex:1 1 auto; margin:0; font-size:18px; line-height:1.5; font-weight:800; letter-spacing:.02em}
+.hero-actions{display:flex; gap:10px; flex:none}
+.hero-action{min-height:52px; border-radius:12px; padding:11px 18px; border:1px solid rgba(255,255,255,.38); background:transparent; color:#fff; font-size:14.5px; font-weight:800; line-height:1.35}
+.hero-action.primary{background:#2476e8; border-color:#2476e8}
+.hero-action:focus-visible,.photo-tile:focus-visible,.home-more:focus-visible{outline:3px solid #7db7ff; outline-offset:2px}
+.main-nav{margin-top:12px}
+.home-sec{margin-top:28px}
+.home-section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin:0 0 12px}
+.home-section-head h2,.home-section-head h3{margin:0; font-size:clamp(20px,3.4vw,26px); line-height:1.35}
+.home-more{flex:none; min-height:44px; border:0; background:transparent; color:var(--accent-ink); padding:8px 2px 8px 12px; font-size:13.5px; font-weight:800; text-decoration:none; display:inline-flex; align-items:center}
+.home-block{margin-top:34px}
+.category-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.photo-tile{position:relative; display:block; width:100%; aspect-ratio:4/3; min-width:0; padding:0; border:0; border-radius:16px; overflow:hidden; background:#22252b; color:#fff; text-align:left}
+.photo-tile img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.photo-tile::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 48%,rgba(5,7,10,.78) 100%); pointer-events:none}
+.photo-tile>span{position:absolute; z-index:1; left:15px; right:15px; bottom:13px; font-size:16.5px; line-height:1.4; font-weight:800; text-shadow:0 1px 10px rgba(0,0,0,.65)}
+.home-grid{padding:0}
+.home-tool-tiles{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.home-tool-tiles .photo-tile{aspect-ratio:16/8.5}
+.home-mask{margin-top:34px; padding-top:0; border-top:0}
+.home-mask-grid{padding:0}
+.card{border-radius:16px}
+.card .body{padding:11px 13px 13px; gap:3px}
+.card h3{font-size:15.5px; line-height:1.45}
+.card .card-meta{display:block; font-size:12.5px; line-height:1.55; color:var(--ink2); text-wrap:pretty}
+.home-mask-card .body{padding:11px 13px 13px}
+.home-mask-card h3{font-size:14.5px}
+.sched-launcher{position:relative; display:block; min-height:210px; margin-top:34px; padding:0; overflow:hidden; border:0; border-radius:18px; background:#111318; color:#fff; box-shadow:0 12px 32px rgba(10,12,18,.18)}
+.sched-launcher>img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 45%; display:block}
+.sched-launcher::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg,rgba(5,7,12,.82) 0,rgba(5,7,12,.48) 48%,rgba(5,7,12,.08) 78%),linear-gradient(180deg,transparent 45%,rgba(5,7,12,.55)); pointer-events:none}
+.sched-launcher-text{position:absolute; z-index:1; left:20px; right:20px; bottom:18px; display:flex; flex-direction:column; gap:3px}
+.sched-launcher-text strong{font-size:22px; line-height:1.35; text-shadow:0 1px 12px rgba(0,0,0,.7)}
+.sched-launcher-text .next-line{font-size:13px; line-height:1.55; font-weight:700; color:#d8e8ff; text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.light-sec,.shoot-sec{margin-top:38px; padding-top:28px}
+.light-sec-head h2,.shoot-sec-head h2{margin:0 0 14px; font-size:clamp(21px,3.6vw,27px)}
+.light-cards,.shoot-grid{padding:0}
+.home-details{margin-top:16px; background:var(--panel); border:1px solid var(--line2); border-radius:14px; overflow:hidden}
+.home-details>summary{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:54px; padding:12px 17px; cursor:pointer; list-style:none; font-size:14.5px; font-weight:800}
+.home-details>summary::-webkit-details-marker{display:none}
+.home-details>summary::after{content:"＋"; flex:none; color:var(--accent-ink); font-size:18px; line-height:1}
+.home-details[open]>summary::after{content:"−"}
+.home-details>summary:focus-visible{outline:3px solid var(--accent); outline-offset:-3px}
+.home-details-body{padding:2px 17px 18px; border-top:1px solid var(--line2)}
+.home-details-body>.home-details-lead{margin:14px 0 0; color:var(--ink2); font-size:14px; line-height:1.75}
+.home-details-body .shoot-basics{margin-top:14px}
+.home-details-body .light-examples{margin-top:14px}
+.home-details-body .home-details-note{margin:14px 2px 0; font-size:13px; line-height:1.7; color:var(--ink2)}
+.shoot-sec .home-details{margin:0 0 16px}
+body:not([data-view="home"]) #homeAbout{display:none!important}
+.home-about{margin:38px 0 8px}
+.home-about .lead{margin:14px 0 0; color:var(--ink2); font-size:14px; line-height:1.8}
+.home-about .stats{margin-top:14px}
+@media (max-width:640px){
+header.top{padding:10px 0 4px}
+body:not([data-view="home"]) .top h1.brand{font-size:40px}
+body[data-view="home"] .home-hero{border-radius:20px}
+.hero-photos{height:clamp(430px,60svh,540px); grid-template-columns:repeat(6,1fr); grid-template-rows:1.38fr .92fr}
+.hero-photo-main{grid-column:1/7; grid-row:1}
+.hero-photo-stars{grid-column:1/3; grid-row:2}
+.hero-photo-portrait{grid-column:3/5; grid-row:2}
+.hero-photo-landscape{grid-column:5/7; grid-row:2}
+body[data-view="home"] .top h1.brand{top:12px; left:16px; font-size:48px}
+.hero-copy{display:block; padding:14px 14px 16px}
+.hero-copy p{font-size:16.5px}
+.hero-actions{margin-top:12px}
+.hero-action{flex:1 1 0; min-height:52px; padding:10px 8px; font-size:14.5px}
+.main-nav{margin-top:10px}
+.tab-btn{flex:0 0 auto; min-width:76px; min-height:54px; padding:7px 10px; font-size:13.5px}
+.tab-btn small{display:none}
+.nav-slide-hint{display:none}
+.home-sec{margin-top:24px}
+.home-block,.home-mask{margin-top:30px}
+.category-grid{grid-template-columns:1fr 1fr; gap:10px}
+.photo-tile{border-radius:14px}
+.photo-tile>span{left:12px; right:12px; bottom:10px; font-size:15px}
+.home-tool-tiles{grid-template-columns:1fr; gap:10px}
+.home-tool-tiles .photo-tile{aspect-ratio:16/8}
+.card h3{font-size:16px}
+.sched-launcher{min-height:190px; margin-top:30px}
+.sched-launcher-text{left:16px; right:16px; bottom:15px}
+.sched-launcher-text strong{font-size:20px}
+.home-details>summary{padding:12px 14px}
+.home-details-body{padding:2px 14px 16px}
+}
+@media (orientation:landscape) and (max-height:500px){
+.hero-photos{height:58svh}
+.hero-copy{padding:12px 16px 14px}
+body[data-view="home"] .top h1.brand{font-size:44px}
+}
 </style>
 </head>
 <body data-view="home">
@@ -1183,9 +1294,22 @@ timer=setTimeout(cleanup, 3200);
 </script>
 <div class="wrap">
 <header class="top">
+<div class="home-hero">
+<div class="hero-photos">
+<span class="hero-photo hero-photo-main"><img src="assets/img-f35c2149e82966aa.jpg" width="1500" height="1000" alt="タイヤスモークを上げてドリフトする車" loading="eager" fetchpriority="high" decoding="async"></span>
+<span class="hero-photo hero-photo-stars"><img src="assets/img-04ebb9221d6b033c.webp" data-full="assets/img-afdff77da5184322.jpg" width="800" height="600" alt="雪山に昇る天の川" loading="eager" decoding="async"></span>
+<span class="hero-photo hero-photo-portrait"><img src="assets/img-98797177288a8c12.webp" data-full="assets/img-8cef5aa20ff1d478.jpg" width="800" height="600" alt="カフェで頬杖をついて笑う女性" loading="eager" decoding="async"></span>
+<span class="hero-photo hero-photo-landscape"><img src="assets/img-845b57282f0b03dd.webp" data-full="assets/img-e624e4185d2552e4.jpg" width="800" height="600" alt="山並みを埋める雲海と昇る太陽" loading="eager" decoding="async"></span>
+</div>
 <h1 class="brand"><span class="lr">CAP</span>BASE</h1>
-<p class="lead">撮る機材から仕上げまでを1か所にまとめた、写真の総合ガイドです。中心は <b>Lightroomプリセット集（全179件）</b>：基本8パネルの数値を載せ、手入力でも、XMPをダウンロードして読み込む形でも使えます。あわせて<b>「カメラ」タブ</b>に、各社カメラの特徴とマウント、そのカメラに合うレンズ・周辺機材のガイドを用意しました。ストロボなどのライティング機材も、メーカーごとの対応の見分け方と使い方までカメラ選びとセットで載せています。<b>ミラーレスだけでなく一眼レフ</b>の代表機と中古レンズ資産も載せ、<b>タイプ／メーカー／センサー／用途で機材を絞り込める</b>ようにしています。撮影設定や星空スケジュールと合わせて、撮る前から仕上げまで使ってください。<b>「撮り方」タブ</b>では、流し撮りから星空・料理・野鳥まで14シーンについて、立ち位置と構図、AFモードとピントを置く場所をファインダー図で確認できます。同じタブの後半には、CPL・ND・ミスト系など<b>フィルター15種の使い方</b>もまとめています。プリセットには、フィルターを実際に装着して撮った写真専用の<b>「フィルター」カテゴリ9件</b>もあります。さらに<b>「ツール」タブ</b>では、自分の写真1枚に全179プリセットの雰囲気を当てて見比べる<b>試着</b>と、星空・ND・被写界深度・流し撮りの<b>撮影計算機</b>が使えます。<b>「ポートフォリオ」タブ</b>では、代表作と名前・機材から、InstagramやXにそのまま投稿できる表紙つきの画像一式を作れます（写真はサーバーへ送信せず、ブラウザ内だけで処理します）。</p>
-<div class="stats" id="stats"></div>
+<div class="hero-copy">
+<p>撮る・仕上げる・見せる。写真の道具箱。</p>
+<div class="hero-actions">
+<button class="hero-action primary" type="button" data-goto-view="search">プリセットを探す</button>
+<button class="hero-action" type="button" data-tools-go="tryonSec">自分の写真で試す</button>
+</div>
+</div>
+</div>
 <nav class="main-nav" aria-label="ページの区分">
 <div class="main-nav-grid" role="tablist" aria-label="表示する区分を選ぶ">
 <button class="tab-btn" type="button" role="tab" id="tab-home" data-view-btn="home" aria-selected="true" aria-controls="homePreview"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>ホーム<small>プレビュー</small></button>
@@ -1202,25 +1326,39 @@ timer=setTimeout(cleanup, 3200);
 <div class="nav-slide-hint" aria-hidden="true"><span>タブは左右にスライドできます</span><span class="nav-arrows">← →</span></div>
 </nav>
 <section class="home-sec" id="homePreview" aria-labelledby="homeTitle">
-<div class="home-sec-head"><h2 id="homeTitle">ホーム — おすすめプレビュー</h2><p>代表的なプリセットの適用後プレビューです。気になるカードをタップすると、検索の画面で詳細（全パネルの数値とXMP）が開きます。すべてのプリセットは上の「検索」から探せます。</p></div>
-<div class="home-tools">
-<button class="home-tool" type="button" data-tools-go="tryonSec"><span class="tj-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="15" cy="6" r="2.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="12" r="2.4" fill="currentColor" stroke="none"/><circle cx="17" cy="18" r="2.4" fill="currentColor" stroke="none"/></svg></span><span><strong>自分の写真でプリセット試着</strong><small>写真1枚で179件の雰囲気を比較</small></span><span class="tj-go">開く →</span></button>
-<button class="home-tool" type="button" data-tools-go="calcSec"><span class="tj-icon dark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="5.5" y="3" width="13" height="18" rx="2"/><path d="M8.8 7h6.4"/><path d="M9 11.2h.01M12 11.2h.01M15 11.2h.01M9 14.6h.01M12 14.6h.01M15 14.6h.01M9 18h.01M12 18h.01M15 18h.01" stroke-width="2.6"/></svg></span><span><strong>撮影計算機</strong><small>星空・ND・被写界深度・流し撮り</small></span><span class="tj-go">開く →</span></button>
+<div class="home-section-head"><h2 id="homeTitle">写真から選ぶ</h2></div>
+<div class="category-grid">
+<button class="photo-tile" type="button" data-home-cat="車・ストリート" aria-label="車・ストリートのプリセットを見る"><img src="assets/img-49460352e4172f93.webp" data-full="assets/img-5f972ca324e1da87.jpg" width="800" height="600" alt="サーキットを走るレーシングカー" loading="lazy" decoding="async"><span>車・ストリート</span></button>
+<button class="photo-tile" type="button" data-home-cat="ポートレート" aria-label="ポートレートのプリセットを見る"><img src="assets/img-c00cbb950c386872.webp" data-full="assets/img-5f67ab5cf24eafa4.jpg" width="800" height="600" alt="逆光のフレアを受けるポートレート" loading="lazy" decoding="async"><span>ポートレート</span></button>
+<button class="photo-tile" type="button" data-home-cat="風景" aria-label="風景のプリセットを見る"><img src="assets/img-6e44e49f30fbe613.webp" data-full="assets/img-1807bb37b5a276d5.jpg" width="700" height="525" alt="川沿いに咲く桜並木" loading="lazy" decoding="async"><span>風景</span></button>
+<button class="photo-tile" type="button" data-home-cat="夜景" aria-label="夜景のプリセットを見る"><img src="assets/img-17797984c86b6d20.webp" data-full="assets/img-615df4e26bda56bc.jpg" width="800" height="600" alt="夜の観覧車とイルミネーション" loading="lazy" decoding="async"><span>夜景</span></button>
+<button class="photo-tile" type="button" data-home-cat="フィルム" aria-label="フィルムのプリセットを見る"><img src="assets/img-14d54a2a510bf3be.webp" data-full="assets/img-646d70348913faad.jpg" width="800" height="600" alt="夕日の暖かい光を受ける女性" loading="lazy" decoding="async"><span>フィルム</span></button>
+<button class="photo-tile" type="button" data-home-cat="水族館" aria-label="水族館のプリセットを見る"><img src="assets/img-1033d34a6295431a.webp" data-full="assets/img-e1732c6732477c11.jpg" width="800" height="600" alt="暗い水槽で光るクラゲの群れ" loading="lazy" decoding="async"><span>水族館</span></button>
 </div>
+<div class="home-block">
+<div class="home-section-head"><h3>おすすめプリセット</h3><button class="home-more" type="button" data-goto-view="search">すべて見る →</button></div>
 <div class="home-grid" id="homeGrid"></div>
+</div>
+<div class="home-block">
+<div class="home-section-head"><h3>写真の道具</h3></div>
+<div class="home-tool-tiles">
+<button class="photo-tile" type="button" data-tools-go="tryonSec" aria-label="自分の写真でプリセット試着を開く"><img src="assets/img-4e75cabf83f0a7b2.webp" data-full="assets/img-7f9c5f3e39e631db.jpg" width="800" height="600" alt="夕方の高速道路を走る黒いスポーツカー" loading="lazy" decoding="async"><span>自分の写真で試着</span></button>
+<button class="photo-tile" type="button" data-tools-go="calcSec" aria-label="撮影計算機を開く"><img src="assets/img-e06e7550e53a85aa.webp" data-full="assets/img-a6dcb12168ec502a.jpg" width="800" height="600" alt="長時間露光で絹のようになった岩場の波" loading="lazy" decoding="async"><span>撮影計算機</span></button>
+</div>
+</div>
 <div class="home-mask">
-<div class="home-mask-head"><div><h3>マスクレシピ — 部分だけを仕上げる</h3><p>空だけ、顔だけ、主役だけ。全体のプリセットを決めた後に重ねる部分補正で、作り方の手順とスライダー数値つきです。カードの赤い部分が、マスクが効く範囲のイメージです。</p></div><a class="btn primary" href="#maskSec">16レシピすべて見る →</a></div>
+<div class="home-section-head"><h3>マスクレシピ</h3><a class="home-more" href="#maskSec">16件すべて見る →</a></div>
 <div class="home-mask-grid" id="homeMaskGrid"></div>
 </div>
 </section>
-<button class="sched-launcher" id="schedLauncher" type="button" aria-expanded="false" aria-controls="starSched">
-<span class="sched-launcher-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M3 9.5h18M8 2.8v3.4M16 2.8v3.4"/><circle cx="8.2" cy="13.2" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="13.2" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.8" cy="13.2" r="1.15" fill="currentColor" stroke="none"/><circle cx="8.2" cy="16.8" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="16.8" r="1.15" fill="currentColor" stroke="none"/></svg></span>
-<span class="sched-launcher-text"><strong>星空撮影スケジュール</strong><small>新月・天の川・流星群の狙い目を、カレンダーで確認できます。</small><span class="next-line" id="schedLauncherNext">タップで開く — 2026年12月〜2027年12月</span></span>
-<span class="sched-launcher-open">開く →</span>
+<button class="sched-launcher" id="schedLauncher" type="button" aria-expanded="false" aria-controls="starSched" aria-label="星空撮影スケジュールを開く">
+<img src="assets/img-58b3d72cee733ed7.webp" data-full="assets/img-4b50c38789324851.jpg" width="800" height="600" alt="同心円を描く星の軌跡" loading="lazy" decoding="async">
+<span class="sched-launcher-text"><strong>星空スケジュール</strong><span class="next-line" id="schedLauncherNext">2026年12月〜2027年12月</span></span>
 </button>
 <section class="news" id="newsSec" aria-labelledby="newsTitle">
 <div class="news-head"><h2 id="newsTitle">お知らせ</h2><span class="news-badge">更新情報</span></div>
 <ul class="news-list">
+<li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>ホームを写真主役にしました。</b>長い説明を下げ、写真からプリセットや道具を選べるようにしました。機能と詳しい解説はそのままです。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>LightroomへのXMP読み込みを、最短の導線にしました。</b>WebからLightroomモバイルのプリセット一覧へ直接登録する入口はないため、プリセット詳細の最初に<b>「Lightroom用XMPを保存」</b>を置き、ZIPの解凍なしで単体XMPを保存できるようにしました。保存を試みると、その場に<b>実際のファイル名と、写真を開く → プリセット →「あなた」の最上位 →「…」→「プリセットを読み込む」</b>までの次の手順が出ます。ZIPはパソコン向けの副次的な選択として残し、数値コピーやプリセット内容は変えていません。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>マスクレシピ16件を、上のタブに独立させました。</b>これまでホームの一番下にあった「マスク応用ガイド」を、<b>「検索」のすぐ隣の「マスク」タブ</b>に移し、空だけ・顔だけ・主役だけといった部分補正のレシピ16件が、開いた瞬間にすべてカードで見えるようにしました。タップすれば従来どおり作り方の手順とスライダー数値が開きます。ホームのおすすめプリセットの下にも、代表4レシピと一覧への入口を置きました。レシピの中身とプリセット検索（全179件）に変更はありません。<a href="#maskSec">マスクレシピを見る</a>。</p></li>
 <li class="news-item"><time datetime="2026-12-11">2026.12.11</time><p><b>フィルターを装着して撮った写真専用のプリセット9件を追加し、新カテゴリ「フィルター」を作りました（全179件）。</b>これまでの「淡い・ミストホワイト」や「風景・海の長時間露光」は、フィルターなしの写真を後処理でそれっぽくする側でした。今回の9件は逆で、<b>効果は撮影時点で既に入っている前提</b>で、フィルターで落ちた要素だけを戻します。<b>ブラックミスト仕上げ</b>は光のにじみを残して黒とコントラストを戻し、<b>ホワイトミスト仕上げ</b>は白被りを黒レベルとカーブで締めます。<b>CPL風景</b>は濃くなりすぎた空の青を少し抑えてムラを目立ちにくくし、<b>CPL車</b>は反射を消した塗装にメタリックの芯を戻します。<b>ND長時間（海）</b>は色転びを補正しやすい中庸な色温度から静止部に質感を、<b>ND長時間（滝・渓流）</b>は白糸を飛ばさず緑を深く、<b>ハーフND夕景</b>は守れた空を後処理でさらに潰さず夕色を活かします。ほかに光条を黒の上に立たせる<b>クロス夜景</b>と、空の背景をニュートラルに寄せる<b>光害カット星空</b>です。どれも既存と同じ8パネルの数値つきで、数値コピー・XMP／ZIP保存・<a href="#tryonSec">試着</a>まで使えます。検索のカテゴリ「フィルター」か、<a href="#filterSec">撮り方タブのフィルターガイド</a>のリンクから開けます。プレビュー写真は従来どおりPexelsのフリー素材です。あわせて、<b>プリセット検索を直しました</b>。被写体名がプリセット名に入っていないものが出てこないことがあったため、全プリセットに被写体・シーンのキーワードを補い、ひらがな／カタカナ・漢字と読み（「くるま」「ほしぞら」「さくら」など）・全角半角・スペース区切りの複数語（例：「車 夜」）でも絞り込めるようにしました。</p></li>
@@ -1483,10 +1621,17 @@ timer=setTimeout(cleanup, 3200);
 </section>
 
 <section class="light-sec" id="lightSec">
-<div class="light-sec-head">
-<h2>明暗を活かした撮影 — 光と影の使い方</h2>
-<p>写真の印象は、被写体そのものより「どこに光が当たり、どこが影になっているか」で大きく変わります。明暗を活かすとは、明るい部分と暗い部分の<b>配分を自分で決める</b>ことです。基本は3つだけです。<b>①光の向きを選ぶ</b>（自分か被写体が動く）、<b>②露出を「残したい明るさ」に合わせる</b>（カメラの平均に任せない）、<b>③影を消そうとせず、形として構図に入れる</b>。下の4つの型が、その実践編です。各型のカードを開くと、カメラ設定の目安と現場の手順が撮影設定ガイドで開きます。</p>
+<div class="light-sec-head"><h2>明暗を活かした撮影</h2></div>
+<div class="light-cards">
+<button class="card" type="button" data-goto-shoot="light-direction" aria-label="明暗・光の向きで立体感を作る の撮影設定を開く"><span class="thumb" style="background:#3a241b"><img src="assets/img-27a50eeece55b668.webp" data-full="assets/img-3c1ed9053bc20523.jpg" width="800" height="600" alt="窓からの横光を受ける人物" loading="lazy" decoding="async"><span class="cat">明暗</span><span class="after-badge">手持ちOK</span></span><span class="body"><h3>明暗・光の向きで立体感を作る（サイド光／斜光）</h3><span class="card-meta">スポット／評価測光 ・ 露出補正 −0.3〜−1.0</span></span></button>
+<button class="card" type="button" data-goto-shoot="light-silhouette" aria-label="明暗・逆光シルエットとローキー の撮影設定を開く"><span class="thumb" style="background:#433024"><img src="assets/img-c6f134554eed2835.webp" data-full="assets/img-af54a030d0a2148c.jpg" width="800" height="600" alt="夕方の逆光に立つ被写体のシルエット" loading="lazy" decoding="async"><span class="cat">明暗</span><span class="after-badge">手持ちOK</span></span><span class="body"><h3>明暗・逆光シルエットとローキー（影を主役に）</h3><span class="card-meta">露出補正 −1.0〜−2.0 ・ ハイライト重点測光</span></span></button>
+<button class="card" type="button" data-goto-shoot="light-highkey" aria-label="明暗・ハイキーと窓光 の撮影設定を開く"><span class="thumb" style="background:#b2a292"><img src="assets/img-d6c4c1dbfe449f1c.webp" data-full="assets/img-4daad3e55211fd10.jpg" width="800" height="600" alt="窓光で明るい室内" loading="lazy" decoding="async"><span class="cat">明暗</span><span class="after-badge">手持ちOK</span></span><span class="body"><h3>明暗・ハイキーと窓光（明るく、柔らかく）</h3><span class="card-meta">露出補正 +0.7〜+1.3 ・ 窓際の柔らかい光</span></span></button>
+<button class="card" type="button" data-goto-shoot="light-spot" aria-label="明暗・スポット光と木漏れ日 の撮影設定を開く"><span class="thumb" style="background:#41492b"><img src="assets/img-be327fe3870c8697.webp" data-full="assets/img-b9578b631525b956.jpg" width="800" height="600" alt="森に差す木漏れ日" loading="lazy" decoding="async"><span class="cat">明暗</span><span class="after-badge">手持ちOK</span></span><span class="body"><h3>明暗・スポット光と木漏れ日（光が当たる場所だけを撮る）</h3><span class="card-meta">スポット測光 ・ 露出補正 −0.7〜−1.7</span></span></button>
 </div>
+<details class="home-details">
+<summary>基本と作例・露出の早見表</summary>
+<div class="home-details-body">
+<p class="home-details-lead">写真の印象は、被写体そのものより「どこに光が当たり、どこが影になっているか」で大きく変わります。明暗を活かすとは、明るい部分と暗い部分の<b>配分を自分で決める</b>ことです。基本は3つだけです。<b>①光の向きを選ぶ</b>（自分か被写体が動く）、<b>②露出を「残したい明るさ」に合わせる</b>（カメラの平均に任せない）、<b>③影を消そうとせず、形として構図に入れる</b>。下の4つの型が、その実践編です。各型のカードを開くと、カメラ設定の目安と現場の手順が撮影設定ガイドで開きます。</p>
 <div class="shoot-basics">
 <div class="shoot-basic"><h3>① 光の向き：順光は平坦、横からの光は立体的</h3><p>光が正面から当たる<b>順光</b>は色が素直に出る代わりに影がなく、のっぺりしがちです。光が横・斜めから当たる<b>サイド光／斜光</b>は、被写体の片側に影ができて立体感と質感が出ます。光に向かう<b>逆光</b>は輪郭が光り、露出を落とせばシルエットになります。撮る前に「光は今どこから来ているか」を確認するのが第一歩です。</p></div>
 <div class="shoot-basic"><h3>② 露出は平均ではなく、主役に合わせる</h3><p>カメラの自動露出は画面全体を「中間の明るさ」に寄せようとします。だから明るい背景では被写体が暗く、暗い背景では被写体が明るく写ります。<b>スポット測光</b>で残したい部分だけを測るか、<b>露出補正</b>で意図的にずらすのが明暗コントロールの本体です。下の早見表が目安です。</p></div>
@@ -1508,13 +1653,9 @@ timer=setTimeout(cleanup, 3200);
 <tr><td>スポット光を際立たせる</td><td>光が当たっている場所にスポット測光し、露出補正 −0.7〜−1.7 で周りを落とします。</td></tr>
 </table>
 </div>
-<div class="light-cards">
-<button class="card" type="button" data-goto-shoot="light-direction" aria-label="明暗・光の向きで立体感を作る の撮影設定を開く"><span class="thumb" style="background:#3a241b"><img src="assets/img-27a50eeece55b668.webp" data-full="assets/img-3c1ed9053bc20523.jpg" width="800" height="600" alt="窓からの横光を受ける人物" loading="lazy" decoding="async"><span class="cat">明暗</span><span class="after-badge">手持ちOK</span></span><span class="body"><h3>明暗・光の向きで立体感を作る（サイド光／斜光）</h3><p>同じ被写体でも、光が横から当たるだけで立体感と質感が出ます。順光・斜光・逆光・サイド光の違いと、立ち位置の変え方をまとめた明暗の基本です。</p><span class="shoot-key"><span>スポット／評価測光</span><span>露出補正 −0.3〜−1.0</span><span>サイド光</span><span class="tripod">手持ちOK</span></span><span class="open">撮影設定と手順をすべて見る →</span></span></button>
-<button class="card" type="button" data-goto-shoot="light-silhouette" aria-label="明暗・逆光シルエットとローキー の撮影設定を開く"><span class="thumb" style="background:#433024"><img src="assets/img-c6f134554eed2835.webp" data-full="assets/img-af54a030d0a2148c.jpg" width="800" height="600" alt="夕方の逆光に立つ被写体のシルエット" loading="lazy" decoding="async"><span class="cat">明暗</span><span class="after-badge">手持ちOK</span></span><span class="body"><h3>明暗・逆光シルエットとローキー（影を主役に）</h3><p>明るい背景に露出を合わせて被写体を影に落とすシルエットと、画面の大半を暗部に沈めるローキーの撮り方。夕景・窓辺・ステージで使えます。</p><span class="shoot-key"><span>露出補正 −1.0〜−2.0</span><span>ハイライト重点測光</span><span>影を主役に</span><span class="tripod">手持ちOK</span></span><span class="open">撮影設定と手順をすべて見る →</span></span></button>
-<button class="card" type="button" data-goto-shoot="light-highkey" aria-label="明暗・ハイキーと窓光 の撮影設定を開く"><span class="thumb" style="background:#b2a292"><img src="assets/img-d6c4c1dbfe449f1c.webp" data-full="assets/img-4daad3e55211fd10.jpg" width="800" height="600" alt="窓光で明るい室内" loading="lazy" decoding="async"><span class="cat">明暗</span><span class="after-badge">手持ちOK</span></span><span class="body"><h3>明暗・ハイキーと窓光（明るく、柔らかく）</h3><p>影を薄く、画面全体を明るいトーンでまとめるハイキーと、大きな窓を光源にする柔らかい窓光。人物・子ども・料理・室内で清潔感と柔らかさを出します。</p><span class="shoot-key"><span>露出補正 +0.7〜+1.3</span><span>窓際の柔らかい光</span><span>白飛びは少しだけ</span><span class="tripod">手持ちOK</span></span><span class="open">撮影設定と手順をすべて見る →</span></span></button>
-<button class="card" type="button" data-goto-shoot="light-spot" aria-label="明暗・スポット光と木漏れ日 の撮影設定を開く"><span class="thumb" style="background:#41492b"><img src="assets/img-be327fe3870c8697.webp" data-full="assets/img-b9578b631525b956.jpg" width="800" height="600" alt="森に差す木漏れ日" loading="lazy" decoding="async"><span class="cat">明暗</span><span class="after-badge">手持ちOK</span></span><span class="body"><h3>明暗・スポット光と木漏れ日（光が当たる場所だけを撮る）</h3><p>森の木漏れ日、舞台のスポット、ビルの谷間の一筋の光など、「光が当たっている場所だけ」を主役にする撮り方。周りを落とすほど光が際立ちます。</p><span class="shoot-key"><span>スポット測光</span><span>露出補正 −0.7〜−1.7</span><span>光の場所で測る</span><span class="tripod">手持ちOK</span></span><span class="open">撮影設定と手順をすべて見る →</span></span></button>
+<p class="home-details-note">撮った後の仕上げは、写真全体なら <b>モノクロ・ローキー／ハイキー、ノワール</b> などのプリセット、部分的な明暗の調整は <a href="#maskSec">マスク応用ガイド</a> の「空だけドラマチックに」「スポットライト＆周辺を締める」が対応します。</p>
 </div>
-<p style="margin:6px 2px 0;font-size:13px;color:var(--ink2)">撮った後の仕上げは、写真全体なら <b>モノクロ・ローキー／ハイキー、ノワール</b> などのプリセット、部分的な明暗の調整は <a href="#maskSec">マスク応用ガイド</a> の「空だけドラマチックに」「スポットライト＆周辺を締める」が対応します。</p>
+</details>
 </section>
 
 <section class="gear-sec" id="gearSec">
@@ -1787,10 +1928,11 @@ timer=setTimeout(cleanup, 3200);
 </section>
 
 <section class="shoot-sec" id="shootSec">
-<div class="shoot-sec-head">
-<h2>撮影設定ガイド — その写真を撮るための参考</h2>
-<p>プリセットは「撮れた写真をどう仕上げるか」、こちらは「その写真をそもそもどう撮るか」です。気になるシーンを開くと、モード・シャッター速度・絞り・ISO・ホワイトバランス・フォーカス・レンズの目安と、現場での手順、失敗しやすいポイントがまとまっています。数値はフルサイズ換算・RAW撮影前提の出発点です。明るさが合わないときは、まずシャッター速度かISOを1段ずつ動かしてください。星空は最初の3件、明暗（光と影）の使い方は末尾の4件と上の「<a href="#lightSec">明暗を活かした撮影</a>」にまとめました。</p>
-</div>
+<div class="shoot-sec-head"><h2>撮影設定ガイド</h2></div>
+<details class="home-details">
+<summary>共通の基本と星空の500ルール</summary>
+<div class="home-details-body">
+<p class="home-details-lead">プリセットは「撮れた写真をどう仕上げるか」、こちらは「その写真をそもそもどう撮るか」です。気になるシーンを開くと、モード・シャッター速度・絞り・ISO・ホワイトバランス・フォーカス・レンズの目安と、現場での手順、失敗しやすいポイントがまとまっています。数値はフルサイズ換算・RAW撮影前提の出発点です。明るさが合わないときは、まずシャッター速度かISOを1段ずつ動かしてください。星空は最初の3件、明暗（光と影）の使い方は末尾の4件と上の「<a href="#lightSec">明暗を活かした撮影</a>」にまとめました。</p>
 <div class="shoot-basics">
 <div class="shoot-basic"><h3>まず共通の前提</h3><p>記録は <b>RAW</b>、ホワイトバランスは後から直せるので現場では目安でOK。夜の撮影ほど手ブレ補正は三脚使用時にオフ、AFが迷う暗さではマニュアルフォーカスに切り替えるのが基本です。</p></div>
 <div class="shoot-basic"><h3>三脚が要る／要らない</h3><p>カードの「三脚必須」「三脚推奨」「手持ちOK」が目印です。シャッターが1/60秒より遅くなるシーンは、基本的に三脚か、壁・柵に固定して撮ります。</p></div>
@@ -1798,11 +1940,21 @@ timer=setTimeout(cleanup, 3200);
 <div class="shoot-basic"><h3>撮った後はプリセットへ</h3><p>各ガイドの最後に「仕上げにおすすめのプリセット」を付けました。撮影ガイドで撮って、そのプリセットで仕上げる、までが1セットです。</p></div>
 </div>
 <div class="star-note"><b>星空撮影の早見 — 500ルール：</b> <span class="formula">星が点で写る限界の秒数 ≒ 500 ÷ 焦点距離（mm・フルサイズ換算）</span><br>例：24mm → 約20秒／35mm → 約14秒／50mm → 約10秒。これより長く開けると星が線になります（それを活かすのが「星の軌跡」です）。APS-Cは焦点距離を1.5倍して計算してください。月明かりがある夜はISOを1段下げ、街明かりに近い場所では空がオレンジにかぶるので、ホワイトバランスは 3800〜4200K が出発点です。</div>
+</div>
+</details>
 <div class="shoot-grid" id="shootGrid"></div>
 <div class="shoot-detail" id="shootDetail" hidden aria-live="polite">
 <div class="detail-card" id="shootCard"></div>
 </div>
 </section>
+
+<details class="home-details home-about" id="homeAbout">
+<summary>CAPBASEについて</summary>
+<div class="home-details-body">
+<p class="lead">撮る機材から仕上げまでを1か所にまとめた、写真の総合ガイドです。中心は <b>Lightroomプリセット集（全179件）</b>：基本8パネルの数値を載せ、手入力でも、XMPをダウンロードして読み込む形でも使えます。あわせて<b>「カメラ」タブ</b>に、各社カメラの特徴とマウント、そのカメラに合うレンズ・周辺機材のガイドを用意しました。ストロボなどのライティング機材も、メーカーごとの対応の見分け方と使い方までカメラ選びとセットで載せています。<b>ミラーレスだけでなく一眼レフ</b>の代表機と中古レンズ資産も載せ、<b>タイプ／メーカー／センサー／用途で機材を絞り込める</b>ようにしています。撮影設定や星空スケジュールと合わせて、撮る前から仕上げまで使ってください。<b>「撮り方」タブ</b>では、流し撮りから星空・料理・野鳥まで14シーンについて、立ち位置と構図、AFモードとピントを置く場所をファインダー図で確認できます。同じタブの後半には、CPL・ND・ミスト系など<b>フィルター15種の使い方</b>もまとめています。プリセットには、フィルターを実際に装着して撮った写真専用の<b>「フィルター」カテゴリ9件</b>もあります。さらに<b>「ツール」タブ</b>では、自分の写真1枚に全179プリセットの雰囲気を当てて見比べる<b>試着</b>と、星空・ND・被写界深度・流し撮りの<b>撮影計算機</b>が使えます。<b>「ポートフォリオ」タブ</b>では、代表作と名前・機材から、InstagramやXにそのまま投稿できる表紙つきの画像一式を作れます（写真はサーバーへ送信せず、ブラウザ内だけで処理します）。</p>
+<div class="stats" id="stats"></div>
+</div>
+</details>
 
 <section class="mask-sec" id="maskSec" aria-labelledby="maskTitle">
 <div class="mask-sec-head">
@@ -2296,7 +2448,7 @@ timer=setTimeout(cleanup, 3200);
 
 <footer>
 <p>写真：プレビュー写真はすべて、フリー素材サイト <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> の写真（Pexels のライセンスに基づき使用）です。各プリセットの被写体に合わせて選んでいます。プリセットの数値はこのページで作成したオリジナル設定で、Adobe 公式プリセットではありません。</p>
-<p>XMP は Lightroom Classic／Lightroom（デスクトップ）の「プリセットを読み込み」から取り込めます。iPhone版 Lightroom は、ファイルアプリに保存した単体 .xmp をアプリ内の「プリセットを読み込む」から取り込めます（パソコン不要）。ダウンロードしたファイルは通常「ダウンロード」フォルダに入ります。保存先の確認は<a href="#howtoXmpSave">「XMPの保存先」</a>、iPhone版の手順は<a href="#howtoIphone">「iPhone版 Lightroom の読み込み方」</a>、アプリごとの手順は<a href="#howtoXmp">「使い方」の XMP 読み込み手順</a>にまとめています。</p>
+<p>XMPの保存・読み込みは、上の「使い方」タブにまとめています。</p>
 </footer>
 </div>
 <button class="top-fab" id="backToTop" type="button" aria-label="ページのトップへ戻る"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg><span>トップへ戻る</span></button>
@@ -6746,10 +6898,8 @@ if(presetCards[p.id]) return presetCards[p.id];
 var card=document.createElement("button");
 card.className="card"; card.setAttribute("aria-label", p.name+" の詳細を開く");
 card.innerHTML =
-'<span class="thumb" style="background:'+(p.tone||"#333")+'"><img src="'+(p.thumb||p.img)+'" data-full="'+p.img+'" width="800" height="600" alt="'+p.alt+'" loading="lazy" decoding="async" style="filter:'+p.filter+'"><span class="ovl" style="background:'+p.overlay+'"></span><span class="cat">'+p.cat+'</span>'+((typeof IMG_SUBJ!=="undefined" && IMG_SUBJ[p.img])? '<span class="subj">見本：'+IMG_SUBJ[p.img]+'</span>': "")+'<span class="after-badge">AFTER・適用後</span></span>'+
-'<span class="body"><h3>'+p.name+'<span class="en">'+p.en+'</span></h3><p>'+p.desc+'</p>'+
-'<span class="meta">'+p.best.map(function(b){return '<span class="tag">'+b+'</span>';}).join("")+'</span>'+
-'<span class="open">数値をすべて見る →</span></span>';
+'<span class="thumb" style="background:'+(p.tone||"#333")+'"><img src="'+(p.thumb||p.img)+'" data-full="'+p.img+'" width="800" height="600" alt="'+p.alt+'" loading="lazy" decoding="async" style="filter:'+p.filter+'"><span class="ovl" style="background:'+p.overlay+'"></span><span class="cat">'+p.cat+'</span></span>'+
+'<span class="body"><h3>'+p.name+'</h3></span>';
 card.addEventListener("click", function(){ openPreset(p.id, true);});
 presetCards[p.id]=card;
 return card;
@@ -7054,9 +7204,7 @@ var card=document.createElement("button");
 card.className="card"; card.setAttribute("aria-label", m.title+" のレシピを開く");
 card.innerHTML =
 '<span class="mask-demo" style="background:'+(m.tone||"#333")+'"><img src="'+(m.thumb||m.img)+'" data-full="'+m.img+'" width="800" height="600" alt="'+m.alt+'" loading="lazy" decoding="async"><span class="md-ovl" style="background:'+m.demo+'"></span><span class="md-type">'+m.type+'</span></span>'+
-'<span class="body"><h3>'+m.title+'</h3><p>'+m.purpose+'</p>'+
-'<span class="meta">'+m.forTags.map(function(b){return '<span class="tag">'+b+'</span>';}).join("")+'</span>'+
-'<span class="open">手順と数値をすべて見る →</span></span>';
+'<span class="body"><h3>'+m.title+'</h3><span class="card-meta">'+m.forTags.join("・")+'</span></span>';
 card.addEventListener("click", function(){ openMask(m.id, true);});
 maskGrid.appendChild(card);
 });
@@ -7124,9 +7272,7 @@ var card=document.createElement("button");
 card.className="card"; card.setAttribute("aria-label", s.title+" の撮影設定を開く");
 card.innerHTML =
 '<span class="thumb" style="background:'+(s.tone||"#333")+'"><img src="'+(s.thumb||s.img)+'" data-full="'+s.img+'" width="800" height="600" alt="'+s.alt+'" loading="lazy" decoding="async"><span class="cat">'+s.scene+'</span><span class="after-badge">'+s.tripod+'</span></span>'+
-'<span class="body"><h3>'+s.title+'</h3><p>'+s.summary+'</p>'+
-'<span class="shoot-key">'+s.key.map(function(k){return '<span>'+k+'</span>';}).join("")+'<span class="tripod">'+s.tripod+'</span></span>'+
-'<span class="open">撮影設定と手順をすべて見る →</span></span>';
+'<span class="body"><h3>'+s.title+'</h3><span class="card-meta">'+s.key.join(" ・ ")+'</span></span>';
 card.addEventListener("click", function(){ openShoot(s.id, true);});
 shootGrid.appendChild(card);
 });
@@ -7426,6 +7572,20 @@ b.addEventListener("click", function(){ setView(b.getAttribute("data-view-btn"),
 document.querySelectorAll("[data-goto-view]").forEach(function(b){
 b.addEventListener("click", function(){ setView(b.getAttribute("data-goto-view"), true); });
 });
+/* ホーム：写真タイルから既存のカテゴリ絞り込みへ */
+document.querySelectorAll("[data-home-cat]").forEach(function(tile){
+tile.addEventListener("click", function(){
+var cat=tile.getAttribute("data-home-cat");
+setView("search", false);
+var q=document.getElementById("q");
+if(q && q.value){ q.value=""; q.dispatchEvent(new Event("input", {bubbles:true})); }
+document.querySelectorAll("#chips .chip").forEach(function(ch){ if(ch.textContent===cat) ch.click(); });
+setTimeout(function(){
+var controls=document.getElementById("searchControls");
+if(controls) controls.scrollIntoView({behavior:"smooth", block:"start"});
+}, 60);
+});
+});
 /* ホーム：おすすめプレビュー */
 var homeGrid=document.getElementById("homeGrid");
 if(homeGrid && typeof PRESETS!=="undefined"){
@@ -7434,11 +7594,11 @@ var shown=0;
 featured.forEach(function(id){
 var p=null; PRESETS.forEach(function(x){ if(x.id===id) p=x; });
 if(!p || shown>=8) return; shown++;
-/* 最初に目に入る数枚だけ先に読み、残りは画面に近づいてから */
-var homeLoad = shown<=2? 'loading="eager" fetchpriority="high"' : (shown<=4? 'loading="eager"' : 'loading="lazy"');
+/* ヒーローより下の写真は、画面に近づいてから読む */
+var homeLoad = 'loading="lazy"';
 var card=document.createElement("button");
 card.className="card"; card.type="button"; card.setAttribute("aria-label", p.name+" の詳細を検索画面で開く");
-card.innerHTML='<span class="thumb" style="background:'+(p.tone||"#333")+'"><img src="'+(p.thumb||p.img)+'" data-full="'+p.img+'" width="800" height="600" alt="'+p.alt+'" '+homeLoad+' decoding="async" style="filter:'+p.filter+'"><span class="ovl" style="background:'+p.overlay+'"></span><span class="cat">'+p.cat+'</span>'+((typeof IMG_SUBJ!=="undefined" && IMG_SUBJ[p.img])? '<span class="subj">見本：'+IMG_SUBJ[p.img]+'</span>': "")+'<span class="after-badge">AFTER・適用後</span></span><span class="body"><h3>'+p.name+'<span class="en">'+p.en+'</span></h3><p>'+p.desc+'</p><span class="meta">'+p.best.map(function(b){return '<span class="tag">'+b+'</span>';}).join("")+'</span><span class="open">詳細と数値を見る →</span></span>';
+card.innerHTML='<span class="thumb" style="background:'+(p.tone||"#333")+'"><img src="'+(p.thumb||p.img)+'" data-full="'+p.img+'" width="800" height="600" alt="'+p.alt+'" '+homeLoad+' decoding="async" style="filter:'+p.filter+'"><span class="ovl" style="background:'+p.overlay+'"></span><span class="cat">'+p.cat+'</span></span><span class="body"><h3>'+p.name+'</h3></span>';
 card.addEventListener("click", function(){ setView("search", false); if(window.openPreset) window.openPreset(p.id, true); });
 homeGrid.appendChild(card);
 });
@@ -7451,7 +7611,7 @@ var m=null; MASKS.forEach(function(x){ if(x.id===id) m=x; });
 if(!m) return;
 var card=document.createElement("button");
 card.className="card home-mask-card"; card.type="button"; card.setAttribute("aria-label", m.title+" のレシピをマスクタブで開く");
-card.innerHTML='<span class="mask-demo" style="background:'+(m.tone||"#333")+'"><img src="'+(m.thumb||m.img)+'" data-full="'+m.img+'" width="800" height="600" alt="'+m.alt+'" loading="lazy" decoding="async"><span class="md-ovl" style="background:'+m.demo+'"></span><span class="md-type">'+m.type+'</span></span><span class="body"><h3>'+m.title+'</h3><span class="hm-tags">'+m.forTags.join("・")+'</span><span class="open">手順と数値を見る →</span></span>';
+card.innerHTML='<span class="mask-demo" style="background:'+(m.tone||"#333")+'"><img src="'+(m.thumb||m.img)+'" data-full="'+m.img+'" width="800" height="600" alt="'+m.alt+'" loading="lazy" decoding="async"><span class="md-ovl" style="background:'+m.demo+'"></span><span class="md-type">'+m.type+'</span></span><span class="body"><h3>'+m.title+'</h3></span>';
 card.addEventListener("click", function(){ if(window.openMask) window.openMask(m.id, true); });
 homeMaskGrid.appendChild(card);
 });
