@@ -1641,7 +1641,7 @@ timer=setTimeout(cleanup, 3200);
 </ol>
 <div class="pwa-guide" id="pwaGuide">
 <h3>アプリとして使う — ホーム画面に追加</h3>
-<p>CAPBASEは、ホーム画面に追加するとアプリのように開けます。<b>iPhone／iPad</b>は Safari でこのページを開き、共有ボタンから<b>「ホーム画面に追加」</b>を選んでください。<b>Android／Chrome</b>では、メニューからインストールできます（対応している環境では、下にボタンも出ます）。なおプリセットのZIPだけは、ホーム画面のWebアプリではプレビューへ移らないようブラウザ側で開く形にしています（ダウンロード確認が出たら「ダウンロード」を選んでください）。通常のブラウザではその場でダウンロードします。</p>
+<p>CAPBASEは、ホーム画面に追加するとアプリのように開けます。<b>iPhone／iPad</b>は Safari でこのページを開き、共有ボタンから<b>「ホーム画面に追加」</b>を選んでください。<b>Android／Chrome</b>では、メニューからインストールできます（対応している環境では、下にボタンも出ます）。なおプリセットのZIPだけは、ホーム画面のWebアプリではダウンロード確認が出るよう、Webアプリの外で開く指定のリンクにしています（確認が出たら「ダウンロード」を選んでください）。通常のブラウザではその場でダウンロードします。</p>
 <button class="pwa-install-btn" type="button" id="pwaInstallBtn" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>CAPBASEをインストール</button>
 <p class="pwa-status" id="pwaStatus" hidden></p>
 </div>
@@ -6652,10 +6652,15 @@ return '<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Muse Lightroom Preset Colle
    通常のブラウザではtargetなしで、押すとその場で通常ダウンロードになる。
    ただし同日の実機確認で、ホーム画面のWebアプリ（standalone）内では実ZIPでも
    ダウンロード管理に渡らず、ZIPプレビューと「"Outlook"で開く／その他…」へ
-   遷移した（Safariでは通常のダウンロード確認が出た）。そのためstandaloneの
-   ときだけ、同じ実ZIP・同じdownload名のリンクに target="_blank" rel="noopener"
-   を付け、Webアプリの外のブラウザ側へ渡す。共有シート・blob・保存用画面は
-   戻さない。実機Webアプリで確認が出るかは、利用者の確認待ち。
+   遷移した（Safariでは通常のダウンロード確認が出た）。standaloneのときだけ
+   target="_blank" rel="noopener" を付けても、同じmanifest scope内のZIPは
+   実機でまだWebアプリ内のプレビューになった。iOSはscope内のURLを
+   target="_blank" でもWebアプリ内に留め、scope外リンクだけをアプリ内Safari
+   表示へ渡すため、GitHub Pages版（nukofk8.github.io）のstandaloneのときだけ、
+   同じリポジトリの同じZIPをscope外の raw.githubusercontent.com から指す。
+   download名は同じで、それ以外のstandaloneは従来の相対ZIP＋target="_blank"。
+   共有シート・blob・保存用画面は戻さない。実機Webアプリでダウンロード確認が
+   出るかは、利用者の確認待ち。
    中身は従来同一の .xmp 1つだけ
    （無圧縮ストア形式、例：teal-orange.zip は4,188バイト）。
    参照は公開／書き出しが検出できるよう、ファイル名からの動的生成ではなく
@@ -6854,6 +6859,17 @@ try{
 if(window.navigator && window.navigator.standalone) return true;
 return !!(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
 }catch(e){ return false; }
+}
+/* ZIPリンクの行き先。通常ブラウザは相対パスの実ZIPをその場でダウンロード。
+   standaloneは target="_blank" rel="noopener" を付け、GitHub Pages版のときだけ
+   manifest scope外にある同一リポジトリ・同一ファイル名の実ZIPを指す
+   （scope内のままでは、iOSの実機でプレビューに留まったため）。 */
+function presetZipLink(files, standaloneApp, hostname){
+var href=files.zipUrl;
+if(standaloneApp && hostname==="nukofk8.github.io"){
+href="https://raw.githubusercontent.com/nukoFK8/capbase/main/assets/presets/"+files.zipName;
+}
+return {href:href, download:files.zipName, attrs:standaloneApp? ' target="_blank" rel="noopener"' : ""};
 }
 
 /* ---------- 描画：カード ---------- */
@@ -7297,15 +7313,16 @@ curPreset=p;
 var gearOnOpen=document.getElementById("gearSec");
 if(gearOnOpen){ gearOnOpen.hidden = (p.cat!=="ライティング" && curCat!=="ライティング"); }
 var presetFiles=makePresetFiles(p);
-/* standaloneのときだけZIPリンクをブラウザ側へ渡す。通常ブラウザは従来どおり
-   targetなし。hrefとdownload名はどちらも同じ実ZIPのまま。 */
+/* standaloneのときだけZIPリンクをWebアプリの外で開く指定にし、GitHub Pages版
+   ではscope外の同一ZIPを指す。通常ブラウザは従来どおり相対パス・targetなし。
+   download名はどの場合も同じ。 */
 var standaloneApp=isStandaloneWebApp();
-var zipLinkAttrs=standaloneApp? ' target="_blank" rel="noopener"' : "";
+var zipLink=presetZipLink(presetFiles, standaloneApp, window.location.hostname);
 var zipFastHint=standaloneApp?
-'ホーム画面のWebアプリでは、ZIPのプレビューへ移らないよう <span class="xmp-fname">'+presetFiles.zipName+'</span> をブラウザ側で開く形にしています（中に '+presetFiles.xmpName+' が1つ入り）。ダウンロード確認が出たら「ダウンロード」を選んでください。iPhone／iPadはダウンロード後、「ファイル」アプリでZIPをタップして解凍してください。' :
+'ホーム画面のWebアプリでは、ダウンロード確認が出るよう <span class="xmp-fname">'+presetFiles.zipName+'</span> へのリンクをWebアプリの外で開く指定にしています（中に '+presetFiles.xmpName+' が1つ入り）。確認が出たら「ダウンロード」を選んでください。iPhone／iPadはダウンロード後、「ファイル」アプリでZIPをタップして解凍してください。' :
 '押すとその場で <span class="xmp-fname">'+presetFiles.zipName+'</span> をダウンロードします（中に '+presetFiles.xmpName+' が1つ入り）。Safariが確認を出したら「ダウンロード」を選んでください。iPhone／iPadはダウンロード後、「ファイル」アプリでZIPをタップして解凍してください。';
 var zipHelpLead=standaloneApp?
-'ホーム画面のWebアプリでは、ZIPのプレビューへ移らないよう、このリンクだけブラウザ側で開く形にしています。ダウンロード確認が出たら「ダウンロード」を選んでください。' :
+'ホーム画面のWebアプリでは、ダウンロード確認が出るよう、このリンクだけWebアプリの外で開く指定にしています。確認が出たら「ダウンロード」を選んでください。' :
 '1回押すと、保存用画面・新しいタブ・共有シートを挟まず、その場でZIP1つだけを通常ダウンロードします。Safariが確認を出したら「ダウンロード」を選んでください。';
 var panelsHTML = PANELS.map(function(panel, i){
 return '<div class="panel"><div class="panel-head"><h3>'+panel.title+'<span class="en">'+panel.en+'</span></h3>'+
@@ -7320,7 +7337,7 @@ detailCard.innerHTML =
 '<h2>'+p.name+'<span class="en">'+p.en+'</span></h2><p>'+p.desc+'</p>'+
 '<div class="meta">'+p.best.map(function(b){return '<span class="tag">'+b+'</span>';}).join("")+'<span class="tag">処理：'+p.treatment+'</span></div>'+
 '<div class="xmp-fast">'+
-'<a class="btn primary xmp-main" id="btnZipDownload" href="'+presetFiles.zipUrl+'" download="'+presetFiles.zipName+'"'+zipLinkAttrs+' type="application/zip" aria-describedby="zipFastHint">ZIPをダウンロード</a>'+
+'<a class="btn primary xmp-main" id="btnZipDownload" href="'+zipLink.href+'" download="'+zipLink.download+'"'+zipLink.attrs+' type="application/zip" aria-describedby="zipFastHint">ZIPをダウンロード</a>'+
 '<p class="xmp-fast-hint" id="zipFastHint">'+zipFastHint+'</p>'+
 '</div>'+
 '<div class="actions secondary-actions">'+
