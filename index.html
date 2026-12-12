@@ -1572,6 +1572,7 @@ timer=setTimeout(cleanup, 3200);
 <section class="news" id="newsSec" aria-labelledby="newsTitle">
 <div class="news-head"><h2 id="newsTitle">お知らせ</h2><span class="news-badge">更新情報</span></div>
 <ul class="news-list">
+<li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>プリセット詳細から、ダウンロード画面へ直接行けるようにしました。</b>以前の画面では「保存／共有」を押すと共有シートが先に出て、キャンセル後に出る中間の「新しいタブで開いて保存」をもう一度押す必要がありました。いまは詳細の<b>「Lightroom用XMPをダウンロード」</b>か<b>「ZIPをダウンロード（パソコン向け）」</b>を1回押すと、共有シートもキャンセル文も中間ボタンも挟まず、そのファイル専用のダウンロード画面が新しいタブで直接開きます。開いた画面にあるのは、正確なファイル名の<b>ダウンロードボタン1つ</b>と、保存後のLightroom手順だけです。XMPなら単体の .xmp 1つ、ZIPなら .zip 1つだけで、主導線に共有シートや「ファイルに保存」はありません。中身・プリセット値・ファイル名はこれまでと同じで、数値コピーとXMP内容コピーは詳細側の予備として残しています。ダウンロード後はブラウザのダウンロード一覧で、ファイル名（例：<code>car-metallic.xmp</code>・約4KB）が1つだけ入っているか確認してからLightroomで読み込んでください。2個に分かれて保存された古い項目や12バイト前後のファイルは使えないので削除してください。これより下のお知らせにある受け取り方の案内は旧方式です。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>プリセットの受け取り方を、Webブラウザの通常ダウンロードに戻しました。</b>プリセット詳細の主リンクは<b>「Lightroom用XMPをダウンロード」</b>、パソコン向けも<b>「ZIPをダウンロード（パソコン向け）」</b>になり、共有シートで「ファイルに保存」を選ぶ流れは使わなくなりました。XMP／ZIPの中身・プリセット値・ファイル名はこれまでと同じで、ページ内で作ったファイルをファイル名付きの通常ダウンロードとしてブラウザへ渡します。ダウンロード先はブラウザの設定に従い、通常は「ダウンロード」です。このページでは完了を確認できないため、ブラウザのダウンロード一覧で確認してからLightroomで読み込んでください。数値コピーとXMP内容コピーは予備として残しています。これより下のお知らせにある共有シート／保存用ページの案内は旧方式です。アプリ内ブラウザで反応しない場合は、Safari／Chromeで開き直してください。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>全体検索を追加しました。</b>「検索」タブで「夜 車」「ND」「ストロボ」などと入れると、作例・プリセット・撮り方・機材・ツールまで種類ごとにまとめて出ます。カテゴリで絞るプリセット専用検索も、同じタブの切り替えにそのまま残しています。<a href="#globalSearchSec">全体検索を使う</a>。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>ストロボやライティング機材を使う作例を18件追加し、作例アイデアは94件になりました。</b>天井バウンス、ソフトボックス1灯45度、レムブラント寄り、白背景ハイキー、ローキー、リムライト、カラージェル2灯、逆光のHSS、夜のスローシンクロ、夜の車の1灯、LEDで車のライトペインティング、物撮り2件、料理の定常光とレフ板、夕日のレフ板、アンブレラ、スヌート、背景ライトです。既存のカラージェルと硬い横光の2件にも配置を付け、<b>「機材」チップで配置図つき20件だけ</b>に絞れるようにしました。詳細には<b>カメラ・被写体・ライトの真上図、使う機材、位置・角度・高さ・距離、発光量の出発点、環境光とのバランス</b>を入れています。写真の実際の機材を断定するものではなく、近い見た目を狙う配置例です。ライティングプリセット、ストロボ1灯入門やカラージェルと2灯目、機材ガイドへも進めます。<a href="#ideasSec">作例アイデアを見る</a>。</p></li>
@@ -1631,7 +1632,7 @@ timer=setTimeout(cleanup, 3200);
 <ol>
 <li><b>プリセットを選ぶ</b> — カードを開くと、プレビュー写真で Before / After をスライダーで比べられます（プレビューはブラウザ上の近似表現です）。</li>
 <li><b>数値を合わせる</b> — 「基本補正」から「キャリブレーション」まで、パネルごとに Lightroom と同じ項目名・同じ並びで数値を載せています。0 の項目も含め、色と階調を再現するのに必要なスライダーはすべて載せています（マスクなど写真ごとに作る項目は除きます）。</li>
-<li><b>XMPでまとめて入れる</b> — その前に、<b>このページを Muse アプリや LINE などのアプリの中で開いている場合は、Safari（Androidは Chrome）で開き直してください</b>。アプリの中ではダウンロードが止められることがあります（詳しくは「<a href="#howtoBrowser">ダウンロードできないときは</a>」）。手入力の代わりに、各プリセット詳細の<b>「Lightroom用XMPをダウンロード」</b>（.xmp 単体）か<b>「ZIPをダウンロード（パソコン向け）」</b>（.xmp 入りのZIP）で受け取って Lightroom に読み込めば（パソコン版は ZIPのまま読み込めます。iPhone版は下の iPhone 向け手順どおり .xmp を使います）、同じ設定がそのままプリセットとして入ります。どちらも共有シートではなく、<b>Webブラウザの通常ダウンロード</b>です。ファイルはこのページの中で作られ、ファイル名はプリセットの英語ID＋.xmp／.zip、行き先はブラウザで設定したダウンロード先（通常は<b>「ダウンロード」フォルダ</b>）です（詳しくは下の「<a href="#howtoXmpSave">XMPのダウンロード先</a>」）。このページでは完了を確認できないので、ブラウザのダウンロード一覧でファイル名とサイズを確認してください（ZIP約4.1KB／.xmp約4KB）。12バイト前後しかないファイルは壊れているので削除してダウンロードし直してください。数値コピーとXMP内容コピーも予備として残しています。読み込み方はアプリで少し違うので、下の「XMPの読み込み手順」にまとめました。<b>iPhone版はパソコンなしで読み込める</b>ので、手順は「<a href="#howtoIphone">iPhone版 Lightroom の読み込み方</a>」を見てください。</li>
+<li><b>XMPでまとめて入れる</b> — その前に、<b>このページを Muse アプリや LINE などのアプリの中で開いている場合は、Safari（Androidは Chrome）で開き直してください</b>。アプリの中ではダウンロードが止められることがあります（詳しくは「<a href="#howtoBrowser">ダウンロードできないときは</a>」）。手入力の代わりに、各プリセット詳細の<b>「Lightroom用XMPをダウンロード」</b>（.xmp 単体）か<b>「ZIPをダウンロード（パソコン向け）」</b>（.xmp 入りのZIP）で受け取って Lightroom に読み込めば（パソコン版は ZIPのまま読み込めます。iPhone版は下の iPhone 向け手順どおり .xmp を使います）、同じ設定がそのままプリセットとして入ります。どちらも共有シートを先に出さず、押すとそのファイル専用の<b>ダウンロード画面が新しいタブで直接開きます</b>。そこのダウンロードボタン1つでファイル1つだけを受け取る形で、ファイル名はプリセットの英語ID＋.xmp／.zip、行き先はブラウザで設定したダウンロード先（通常は<b>「ダウンロード」フォルダ</b>）です（詳しくは下の「<a href="#howtoXmpSave">XMPのダウンロード先</a>」）。このページでは完了を確認できないので、ブラウザのダウンロード一覧でファイル名とサイズを確認してください（ZIP約4.1KB／.xmp約4KB）。12バイト前後しかないファイルは壊れているので削除してダウンロードし直してください。数値コピーとXMP内容コピーも予備として残しています。読み込み方はアプリで少し違うので、下の「XMPの読み込み手順」にまとめました。<b>iPhone版はパソコンなしで読み込める</b>ので、手順は「<a href="#howtoIphone">iPhone版 Lightroom の読み込み方</a>」を見てください。</li>
 <li><b>仕上げに微調整</b> — 最後に露光量と色温度だけを自分の写真に合わせて動かすと、どんな写真でも破綻しにくくなります。</li>
 <li><b>部分補正はマスクで</b> — 空だけ、顔だけ、紅葉だけといった部分補正はプリセットには含まれません。上の「<a href="#maskSec">マスク</a>」タブに、作り方の手順とスライダー数値つきのレシピ16件を用意しました。各プリセットの詳細からも、相性のいいマスクへ飛べます。</li>
 <li><b>撮る前は撮影設定ガイドで</b> — 「この写真、そもそもどう撮るの？」はプリセット一覧の下の「撮影設定ガイド」へ。星空・花火・流し撮り（レース／車）・明暗の使い方・ライティングなど20シーンについて、カメラ設定の目安と現場の手順をまとめました。光と影の考え方は専用の「<a href="#lightSec">明暗を活かした撮影</a>」にもまとめています。各プリセットの詳細からも、対応する撮影ガイドへ飛べます。</li>
@@ -1654,7 +1655,7 @@ timer=setTimeout(cleanup, 3200);
 <span class="mock-btn">ZIPをダウンロード（パソコン向け）<span class="mock-sub">パソコン版でZIPを使いたいときだけ</span></span>
 <span class="mock-share">ブラウザのダウンロード一覧でファイル名を確認</span>
 </div>
-<p>使いたいプリセットの<b>詳細を開いてダウンロードリンクを押す</b>だけです。共有シートは開かず、ページ内で作ったファイルがブラウザの通常ダウンロードとして渡されます。<b>Museアプリの中などではダウンロードが止まる</b>ので、iPhone／iPadは <b>Safari</b>、Androidは <b>Chrome</b> で開いてから押してください。</p>
+<p>使いたいプリセットの<b>詳細を開いてダウンロードリンクを押す</b>と、共有シートや中間案内なしに、そのファイル専用のダウンロード画面が新しいタブで直接開きます。そこのボタン1つで、ファイル1つだけを通常ダウンロードできます。<b>Museアプリの中などではダウンロードが止まる</b>ので、iPhone／iPadは <b>Safari</b>、Androidは <b>Chrome</b> で開いてから押してください。</p>
 </div>
 <div class="vg-arrow" aria-hidden="true">→</div>
 <div class="vg-card">
@@ -1709,12 +1710,12 @@ timer=setTimeout(cleanup, 3200);
 </div>
 <div class="xmp-block" id="howtoXmp">
 <h3>XMPの読み込み手順（アプリ別）</h3>
-<p>まず使いたいプリセットの詳細を開き、iPhone／iPadでは最初の<b>「Lightroom用XMPをダウンロード」</b>（単体.xmp）を押して、Webブラウザの通常ダウンロードで受け取ります。共有シートは使わないので、ブラウザのダウンロード一覧でファイル名を確認し、設定されたダウンロード先（通常は「ダウンロード」）から読み込んでください。あとは使っている Lightroom に合わせて、下のいずれかの手順で読み込むだけです。ZIP のまま読み込めるのはパソコン版（Classic／デスクトップ版）だけです。iPhone版は ZIP のままでは読み込めないので、「Lightroom用XMPをダウンロード」で受け取った .xmp を使うか、ZIP を「ファイル」アプリで解凍して中の .xmp を選んでください。複数のプリセットを入れたい場合は、ファイルを複数選択してまとめて読み込めます。</p>
+<p>まず使いたいプリセットの詳細を開き、iPhone／iPadでは最初の<b>「Lightroom用XMPをダウンロード」</b>（単体.xmp）を押すと専用のダウンロード画面が直接開くので、そこのボタンで通常ダウンロードします。共有シートは使わないので、ブラウザのダウンロード一覧でファイル名を確認し、設定されたダウンロード先（通常は「ダウンロード」）から読み込んでください。あとは使っている Lightroom に合わせて、下のいずれかの手順で読み込むだけです。ZIP のまま読み込めるのはパソコン版（Classic／デスクトップ版）だけです。iPhone版は ZIP のままでは読み込めないので、「Lightroom用XMPをダウンロード」で受け取った .xmp を使うか、ZIP を「ファイル」アプリで解凍して中の .xmp を選んでください。複数のプリセットを入れたい場合は、ファイルを複数選択してまとめて読み込めます。</p>
 <p class="xmp-note" id="howtoBrowser" style="margin:0 0 12px"><b>ダウンロードできないときは — Safari／Chromeで開き直す：</b>このページを <b>Muse アプリの中</b>や、LINE・Instagram などの<b>アプリ内ブラウザ</b>で開いていると、ダウンロードが止められて、リンクを押しても反応しない・ダウンロード一覧に出ないことがあります（ページやファイルの不具合ではありません）。<b>iPhone／iPad は Safari、Android は Chrome</b> でこのページを開き直してからダウンロードしてください。開き直し方：画面の<b>「…」や共有メニュー</b>から<b>「Safariで開く」／「ブラウザで開く」</b>を選ぶか、このページの<b>URLをコピー</b>して Safari／Chrome に貼り付けて開きます。パソコンの方は、通常のブラウザ（Chrome／Edge／Safari など）でそのままダウンロードできます。</p>
 <div class="xmp-save" id="howtoXmpSave">
 <h4>ダウンロードしたXMPはどこ？ — ダウンロード先の確認</h4>
-<p>プリセットは共有シートではなく、<b>Webブラウザの通常ダウンロード</b>で渡します。行き先はこのページではなくブラウザの設定で決まり、通常は<b>「ダウンロード」フォルダ</b>です。詳細の<b>「Lightroom用XMPをダウンロード」</b>では、たとえば <code>car-metallic.xmp</code> という単体XMPになります。パソコン向けZIPを選んだ場合だけ <code>car-metallic.zip</code> になり、中に同じ英語IDの .xmp が入っています。リンクを押した直後には、詳細画面に実際のファイル名とLightroomで次に押す場所が表示されますが、このページではダウンロード完了を確認できません。まずブラウザのダウンロード一覧でファイル名を確認してください。端末ごとの探し方はこちらです。</p>
-<p class="xmp-note" style="margin:0 0 12px"><b>ダウンロードしたZIPが開けない・サイズがおかしいとき：</b>以前の「サーバー上のファイルへリンクする」方式では、ZIPファイル自体は正常でも、端末に届く段階で<b>中身の違う小さなデータ（12バイト前後）がZIPの名前で残ってしまう</b>ことがありました。そのファイルは解凍も読み込みもできないので、<b>「ファイル」アプリで削除</b>してください。現在の<b>「Lightroom用XMPをダウンロード」「ZIPをダウンロード（パソコン向け）」</b>は、このページの中で作ったファイルそのものを、ファイル名付きの通常ダウンロードとしてブラウザへ渡します。ダウンロード一覧に出ない場合は、アプリ内ブラウザではなくSafari／Chromeで開き直してください。サイズも確認してください（ZIPなら<b>約4.1KB</b>、.xmp なら<b>約4KB</b>）。12バイト前後しかない場合は壊れた古いファイルなので、削除してダウンロードし直してください。</p>
+<p>プリセットは共有シートではなく、<b>Webブラウザの通常ダウンロード</b>で渡します。行き先はこのページではなくブラウザの設定で決まり、通常は<b>「ダウンロード」フォルダ</b>です。詳細の<b>「Lightroom用XMPをダウンロード」</b>では、たとえば <code>car-metallic.xmp</code> という単体XMPになります。パソコン向けZIPを選んだ場合だけ <code>car-metallic.zip</code> になり、中に同じ英語IDの .xmp が入っています。詳細のリンクを押すと、実際のファイル名と保存後のLightroom手順を載せた専用のダウンロード画面が新しいタブで直接開きます。このページではダウンロード完了を確認できません。まずブラウザのダウンロード一覧でファイル名を確認してください。端末ごとの探し方はこちらです。</p>
+<p class="xmp-note" style="margin:0 0 12px"><b>ダウンロードしたZIPが開けない・サイズがおかしいとき：</b>以前の方式では、ZIPファイル自体は正常でも、端末に届く段階で<b>中身の違う小さなデータ（12バイト前後）がZIPの名前で残ってしまう</b>ことがありました。そのファイルは解凍も読み込みもできないので、<b>「ファイル」アプリで削除</b>してください。現在の<b>「Lightroom用XMPをダウンロード」「ZIPをダウンロード（パソコン向け）」</b>を押すと、ページの中で用意したそのファイル専用のダウンロード画面が直接開き、そこのボタン1つでファイル1つだけを渡します（サーバー上のプリセットファイルは取りに行きません）。ダウンロード一覧に出ない場合は、アプリ内ブラウザではなくSafari／Chromeで開き直してください。サイズも確認してください（ZIPなら<b>約4.1KB</b>、.xmp なら<b>約4KB</b>）。12バイト前後しかない場合は壊れた古いファイルなので、削除してダウンロードし直してください。</p>
 <div class="xmp-save-grid">
 <div class="xmp-save-item"><h5>Windows（パソコン）</h5><p>通常はエクスプローラーの<b>「ダウンロード」</b>に入ります。主リンクなら <b>○○.xmp</b>、パソコン向けZIPなら <b>○○.zip</b> です（ZIPの中身は .xmp で、Lightroom は ZIP のまま読み込めます）。ブラウザで別のダウンロード先を設定している場合はそちらです。見つからないときは Chrome／Edge の<b>ダウンロード履歴（Ctrl＋J）</b>から「フォルダに表示」で場所を確認できます。</p></div>
 <div class="xmp-save-item"><h5>Mac（パソコン）</h5><p>通常は Finder のサイドバーにある<b>「ダウンロード」</b>フォルダに入ります。ブラウザで別のダウンロード先を設定している場合はそちらです。見つからないときはブラウザのダウンロード一覧（Chrome は <b>⌘＋Shift＋J</b>、Safari はツールバーのダウンロードボタン）で確認してください。</p></div>
@@ -1753,8 +1754,8 @@ timer=setTimeout(cleanup, 3200);
 <p style="margin:0 0 10px;font-size:13px;line-height:1.65;color:var(--ink2)"><b>はじめに：</b>このページを <b>Muse アプリの中</b>や LINE などのアプリ内ブラウザで開いていると、ダウンロードが止められて反応しないことがあります。<b>Safari で開き直して</b>から始めてください（画面の「…」や共有メニューから「Safariで開く」を選ぶか、このページの URL をコピーして Safari に貼り付けて開きます）。</p>
 <ol class="ig-steps">
 <li><span class="ig-num">1</span><div><b>使いたいプリセットの詳細を開く</b><span>上の「検索」タブからプリセットを探し、カードをタップして詳細を開きます。</span></div></li>
-<li><span class="ig-num">2</span><div><b>「Lightroom用XMPをダウンロード」をタップする</b><span>詳細の上のほうにあるリンクです。共有シートは開かず、このページの中で作った .xmp がSafariの通常ダウンロードとして渡されます。</span></div></li>
-<li><span class="ig-num">3</span><div><b>Safariのダウンロード一覧で確認する</b><span>このページでは完了を確認できないので、Safariのダウンロード一覧にファイル名（例：<b>car-metallic.xmp</b>）が出ているか確認してください。通常は「ファイル」アプリの<b>ブラウズ → ダウンロード</b>に入りますが、Safariの設定により場所は変わります。サイズは約4KBです。</span><span class="ig-path">Lightroom用XMPをダウンロード → Safariのダウンロード一覧 → ○○.xmp</span></div></li>
+<li><span class="ig-num">2</span><div><b>「Lightroom用XMPをダウンロード」をタップする</b><span>詳細の上のほうにあるリンクです。共有シートも中間案内も出ず、.xmp専用のダウンロード画面が新しいタブで直接開きます。そこの「○○.xmpをダウンロード」を押してください。Safariが確認を出したら「ダウンロード」を選びます。</span></div></li>
+<li><span class="ig-num">3</span><div><b>Safariのダウンロード一覧で確認する</b><span>このページでは完了を確認できないので、Safariのダウンロード一覧にファイル名（例：<b>car-metallic.xmp</b>）が出ているか確認してください。通常は「ファイル」アプリの<b>ブラウズ → ダウンロード</b>に入りますが、Safariの設定により場所は変わります。サイズは約4KBです。</span><span class="ig-path">Lightroom用XMPをダウンロード → ダウンロード画面 → Safariのダウンロード一覧 → ○○.xmp</span></div></li>
 </ol>
 <p style="margin:10px 0 0;font-size:13px;line-height:1.65;color:var(--ink2)">ダウンロード一覧に出ないときは、アプリ内ブラウザで開いていないか確認し、<b>Safariで開き直して</b>からもう一度押してください。ダウンロードできない環境向けに、詳細には<b>「XMPの内容をコピー（予備）」</b>と数値コピーも残しています。ZIPをダウンロードした場合は、モバイル版 Lightroom は ZIP をそのままでは選べないので、「ファイル」アプリで ZIP をタップして解凍し、中の <b>○○.xmp</b> を次のSTEPで選んでください。<b>以前にダウンロードした ZIP が「ファイルが適していない」と出て解凍できない場合、その ZIP のサイズが12バイト前後しかないことがあります。</b>それはZIPではない壊れた古いファイルなので削除し、上の「Lightroom用XMPをダウンロード」から .xmp を直接受け取ってください（解凍いらずです）。</p>
 </div>
@@ -6677,27 +6678,82 @@ return out;
 function zipStoreBlob(fileName, text){
 return new Blob([zipStoreBytes(fileName, text)], {type:"application/zip"});
 }
-/* プリセットの通常ダウンロード。
-   詳細を開いた時点で、従来と同じXMP文字列とZIPをページ内で作り、詳細内の
-   download属性付きリンクへ直接つなぐ。navigator.share／共有シート、保存用ページ、
-   ファイル本体への画面遷移、サーバー上のプリセットファイルは使わない。
-   XMPのバイト列はXMLそのままだが、ブラウザ内表示ではなくダウンロードとして
-   扱わせるため application/octet-stream で渡し、download属性で .xmp 名を指定する。
-   ZIPは application/zip。直前に開いていた詳細のURLは、ダウンロード中の可能性を
-   考えてすぐには破棄せず、1分後に片付ける。 */
-var presetDownloadUrls=[];
+/* プリセットのダウンロード画面（詳細から直接・1ファイル専用）。
+   2026-12-12の実機スクリーンショットで、旧画面は「保存／共有」を押すと
+   共有シートが先に出て、キャンセル後の中間案内から「新しいタブで開いて保存」を
+   もう一度押す導線だった。希望は、その中間を省略して2枚目のダウンロード画面へ
+   直接行くこと。そこで詳細を開いた時点でXMP用とZIP用の保存用ページを
+   ページ内で用意し、詳細の通常リンク（target=_blank）へ直接つなぐ。
+   タップ時の非同期処理、window.open、プログラムによる押し直し、共有シートは
+   使わないので、Safariにポップアップ扱いされる経路も中間画面もない。
+   blobリンクに rel=noopener を付けるとタブが開かない事例があったため付けない。
+   保存用ページはそのファイルのバイト列だけを持ち、開いた時点でファイル名つき
+   FileのURLを単一のダウンロードリンクへ設定する。ボタンは1つだけで、
+   共有シートや「ファイルに保存」は置かない。中身・値・ファイル名は従来同一で、
+   サーバー上のプリセットファイルへの直接リンクは使わない（過去に端末で
+   12バイトの別データになった経路のため）。詳細は再描画のたびに作り直すので
+   古いハンドラは残らず、直前の詳細のURLもすぐには破棄せず1分後に片付ける。 */
+var presetPageUrls=[];
+function savePageEsc(v){ return String(v==null?"":v).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function bytesToBase64(bytes){
+var bin="";
+for(var i=0;i<bytes.length;i+=32768){ bin+=String.fromCharCode.apply(null, bytes.subarray(i,i+32768)); }
+return btoa(bin);
+}
+function presetSavePageUrl(fileName, bytes, type, presetName, stepsHtml){
+var name=savePageEsc(fileName);
+var html='<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n'+
+'<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'+
+'<title>「'+name+'」を保存 | CAPBASE</title>\n<style>\n'+
+':root{color-scheme:light dark;--bg:#f5f6f8;--panel:#fff;--ink:#171a1f;--ink2:#4b5563;--line:#d8dde5;--blue:#0b6fc4}\n'+
+'@media (prefers-color-scheme:dark){:root{--bg:#0d0f12;--panel:#191c21;--ink:#f3f5f7;--ink2:#b8c0ca;--line:#30363f;--blue:#0877d6}}\n'+
+'*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7}\n'+
+'main{max-width:640px;margin:0 auto;padding:34px 20px calc(34px + env(safe-area-inset-bottom,0px))}\n'+
+'.brand{margin:0 0 18px;color:var(--ink2);font-size:13px;font-weight:700;letter-spacing:.12em}\n'+
+'h1{margin:0 0 18px;font-size:28px;line-height:1.35;overflow-wrap:anywhere}p{margin:0 0 16px;font-size:16px}\n'+
+'.meta{color:var(--ink2);font-size:14px}.meta code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;color:var(--ink)}\n'+
+'.download{display:flex;align-items:center;justify-content:center;min-height:64px;margin:24px 0 18px;padding:14px 18px;border-radius:14px;background:var(--blue);color:#fff;font-size:18px;font-weight:800;line-height:1.4;text-align:center;text-decoration:none;overflow-wrap:anywhere}\n'+
+'.download:focus-visible{outline:3px solid var(--ink);outline-offset:3px}\n'+
+'section{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}section p:last-child{margin-bottom:0}\n'+
+'.path{font-weight:700}.back{margin-top:18px;color:var(--ink2);font-size:14px}\n'+
+'</style>\n</head>\n<body>\n<main>\n<p class="brand">CAPBASE</p>\n'+
+'<h1>「'+name+'」を保存</h1>\n'+
+'<p>このページは、プリセット集が作ったファイル（<b>'+name+'</b>）を、<b>そのままのファイル名で保存するためのページ</b>です。下のボタンを押してください。</p>\n'+
+'<p class="meta"><code>'+name+'</code> ・ '+bytes.length.toLocaleString("ja-JP")+'バイト ・ '+savePageEsc(presetName)+'</p>\n'+
+'<a class="download" id="download" download="'+name+'" type="'+type+'">「'+name+'」をダウンロード</a>\n'+
+'<section>'+stepsHtml+
+'<p><b>ファイル名が「Unknown」になってしまった場合：</b>中身は正しいファイルです。「ファイル」アプリで「Unknown」を長押し→「名前を変更」で <b>'+name+'</b> に変えれば、そのまま使えます。このページで扱っているファイルは '+name+' なので、名前は必ずこの通りにしてください（中身と違う拡張子にすると開けません）。</p></section>\n'+
+'<p class="back">ダウンロードが終わったら、このタブは閉じて大丈夫です。</p>\n</main>\n'+
+'<script>\n(function(){\n'+
+'var bin=atob('+JSON.stringify(bytesToBase64(bytes))+');\n'+
+'var bytes=new Uint8Array(bin.length);\n'+
+'for(var i=0;i<bin.length;i++){ bytes[i]=bin.charCodeAt(i); }\n'+
+'var file=new File([bytes], '+JSON.stringify(fileName)+', {type:'+JSON.stringify(type)+'});\n'+
+'document.getElementById("download").href=URL.createObjectURL(file);\n'+
+'})();\n<\/script>\n</body>\n</html>';
+return URL.createObjectURL(new Blob([html], {type:"text/html;charset=utf-8"}));
+}
 function makePresetFiles(p){
 var xmpName=p.id+".xmp", zipName=p.id+".zip";
 var xmpText=xmpFor(p);
-var xmpBlob=new Blob([new TextEncoder().encode(xmpText)], {type:"application/octet-stream"});
-var zipBlob=zipStoreBlob(xmpName, xmpText);
-var urls=[URL.createObjectURL(xmpBlob), URL.createObjectURL(zipBlob)];
-var oldUrls=presetDownloadUrls;
-presetDownloadUrls=urls;
+var xmpBytes=new TextEncoder().encode(xmpText);
+var zipBytes=zipStoreBytes(xmpName, xmpText);
+var xmpSteps='<p><b>保存できたら：</b>まずブラウザのダウンロード一覧で <b>'+xmpName+'</b> が1つだけ入っているか確認してください。通常は「ファイル」アプリ → ブラウズ → ダウンロードに入ります。</p>'+
+'<p class="path">Lightroomで写真を開く → プリセット →「あなた」の最上位 →「…」→「プリセットを読み込む</p>'+
+'<p>そこで <b>'+xmpName+'</b> を選んでください。グループの中では読み込み項目が出ないので、上部の「‹」で「あなた」の最上位へ戻ってから「…」を開いてください。</p>';
+var zipSteps='<p><b>保存できたら：</b>まずブラウザのダウンロード一覧で <b>'+zipName+'</b> が1つだけ入っているか確認してください。通常はダウンロード先（iPhone／iPadは「ファイル」アプリ → ブラウズ → ダウンロード）に入ります。</p>'+
+'<p>パソコン版Lightroomは <b>'+zipName+'</b> をZIPのまま読み込めます。iPhone／iPadで使う場合は、ZIPをタップして解凍し、中の <b>'+xmpName+'</b> をLightroomの「プリセットを読み込む」で選んでください。</p>'+
+'<p class="path">Lightroomで写真を開く → プリセット →「あなた」の最上位 →「…」→「プリセットを読み込む</p>';
+var urls=[
+presetSavePageUrl(xmpName, xmpBytes, "application/octet-stream", p.name, xmpSteps),
+presetSavePageUrl(zipName, zipBytes, "application/zip", p.name, zipSteps)
+];
+var oldUrls=presetPageUrls;
+presetPageUrls=urls;
 if(oldUrls.length){
 setTimeout(function(){ oldUrls.forEach(function(u){ try{ URL.revokeObjectURL(u); }catch(e){} }); }, 60000);
 }
-return {xmpName:xmpName, zipName:zipName, xmpText:xmpText, xmpUrl:urls[0], zipUrl:urls[1], xmpSize:xmpBlob.size, zipSize:zipBlob.size};
+return {xmpName:xmpName, zipName:zipName, xmpText:xmpText, xmpPageUrl:urls[0], zipPageUrl:urls[1], xmpSize:xmpBytes.length, zipSize:zipBytes.length};
 }
 
 /* ---------- 描画：カード ---------- */
@@ -7154,17 +7210,16 @@ detailCard.innerHTML =
 '<h2>'+p.name+'<span class="en">'+p.en+'</span></h2><p>'+p.desc+'</p>'+
 '<div class="meta">'+p.best.map(function(b){return '<span class="tag">'+b+'</span>';}).join("")+'<span class="tag">処理：'+p.treatment+'</span></div>'+
 '<div class="xmp-fast">'+
-'<a class="btn primary xmp-main" id="btnXmpDownload" href="'+presetFiles.xmpUrl+'" download="'+presetFiles.xmpName+'" type="application/octet-stream" aria-describedby="xmpFastHint">Lightroom用XMPをダウンロード</a>'+
-'<p class="xmp-fast-hint" id="xmpFastHint">Webブラウザの通常ダウンロードです。<span class="xmp-fname">'+presetFiles.xmpName+'</span>（単体XMP・解凍不要）</p>'+
+'<a class="btn primary xmp-main" id="btnXmpDownload" href="'+presetFiles.xmpPageUrl+'" target="_blank" aria-describedby="xmpFastHint">Lightroom用XMPをダウンロード</a>'+
+'<p class="xmp-fast-hint" id="xmpFastHint">押すと <span class="xmp-fname">'+presetFiles.xmpName+'</span> 専用のダウンロード画面が新しいタブで直接開きます（単体XMP・解凍不要）</p>'+
 '</div>'+
-'<div class="save-result" id="downloadNote" hidden role="status" aria-live="polite"></div>'+
 '<div class="actions secondary-actions">'+
 '<button class="btn" id="btnCopyAll">このプリセットの数値をコピー</button>'+
-'<a class="btn" id="btnZipDownload" href="'+presetFiles.zipUrl+'" download="'+presetFiles.zipName+'" type="application/zip">ZIPをダウンロード（パソコン向け）</a>'+
+'<a class="btn" id="btnZipDownload" href="'+presetFiles.zipPageUrl+'" target="_blank">ZIPをダウンロード（パソコン向け）</a>'+
 '<button class="btn" id="btnCopyXmp" type="button">XMPの内容をコピー（予備）</button>'+
 '<button class="btn" id="btnClose">閉じる</button>'+
 '</div>'+
-'<details class="xmp-help"><summary>ダウンロードできないとき・パソコン版・「Unknown」の対処</summary><p class="xmp-note"><b>XMPのダウンロードと読み込み方：</b>iPhone／iPadは上の<b>「Lightroom用XMPをダウンロード」</b>が最短で、<b>「ZIPをダウンロード（パソコン向け）」</b>はパソコン版でZIPを使いたいときの選択です。どちらも共有シートではなく、<b>Webブラウザの通常ダウンロード</b>です。ファイルはこのページの中で作り、ファイル名を指定してブラウザへ渡します（サーバー上のプリセットファイルを取りに行く方式は、届く途中で12バイトの別データに化けることがあったため使いません）。行き先はブラウザの設定に従い、通常は<b>「ダウンロード」フォルダ</b>（iPhone／iPad は「ファイル」アプリ → ブラウズ → ダウンロード）です。このページでは完了を確認できないので、ブラウザのダウンロード一覧でファイル名を確認してください。一覧に出ない・反応しない場合は、アプリ内ブラウザではなくSafari（AndroidはChrome）で開き直してください。数値コピーと「XMPの内容をコピー（予備）」も使えます。<b>ZIP</b>は <span class="xmp-fname">'+presetFiles.zipName+'</span>（中に '+presetFiles.xmpName+' が1つ入り、約4.1KB）、<b>XMP</b>は <span class="xmp-fname">'+presetFiles.xmpName+'</span>（約4KB）です。現在のリンクはファイル名を指定していますが、以前の方法やブラウザ側の都合で<b>「Unknown」</b>になっている場合は、「ファイル」アプリで長押し→「名前を変更」で、<b>ZIPは '+presetFiles.zipName+'</b>、<b>XMPは '+presetFiles.xmpName+'</b> に変えてください。<b>中身と違う拡張子（.zip と .xmp の逆）にすると開けません</b>。リネームの途中で「拡張子を変更しますか？」と聞かれたら「.zipを使用」／「.xmpを使用」を選んでください。<b>パソコン版 Lightroom は ZIP のまま読み込める</b>ので解凍は不要で、<b>Lightroom Classic</b> なら現像モジュールのプリセットパネル「＋」→「読み込み」、<b>Lightroom（デスクトップ）</b>ならプリセットパネルの「…」→「プリセットを読み込み」で、ダウンロード先の ZIP を選ぶだけです。<b>iPhone版 Lightroom</b>はパソコンなしで読み込めます：Lightroomで写真を開いて<b>「プリセット」→「あなた」→「…」→「プリセットを読み込む」</b>で、ダウンロード先の <b>.xmp</b> を選ぶだけです（「プリセットを読み込む」は<b>「あなた」の最上位でのみ</b>表示されます。グループの中に入っていると出てこないので、上部の「‹」で戻ってから開いてください）（モバイル版は ZIP のままでは読み込めません。ZIPの場合は、先に「ファイル」アプリで ZIP をタップして解凍し、中の .xmp を選んでください）（詳しくは <a href="#howtoIphone">iPhone版の読み込み方</a>）。<b>その他のモバイル版</b>はデスクトップで読み込むと自動で同期されます。<b>注意：以前の ZIP が12バイト前後しかない場合、それはZIPではない壊れたファイルです。</b>削除して、この詳細のダウンロードリンクから受け取り直してください。ダウンロード先が見つからないときは <a href="#howtoXmpSave">XMPのダウンロード先の確認方法</a>、アプリごとの詳しい手順は <a href="#howtoXmp">XMPの読み込み手順</a> を見てください。</p></details>'+
+'<details class="xmp-help"><summary>ダウンロードできないとき・パソコン版・「Unknown」の対処</summary><p class="xmp-note"><b>XMPのダウンロードと読み込み方：</b>iPhone／iPadは上の<b>「Lightroom用XMPをダウンロード」</b>が最短で、<b>「ZIPをダウンロード（パソコン向け）」</b>はパソコン版でZIPを使いたいときの選択です。どちらも共有シートを先に出さず、押すとそのファイル専用の<b>ダウンロード画面が新しいタブで直接開きます</b>。キャンセル文や中間ボタンはなく、開いた画面のダウンロードボタン1つでファイル1つだけを受け取れます（サーバー上のプリセットファイルは取りに行きません）。Safariが確認を出したら「ダウンロード」を選んでください。行き先はブラウザの設定に従い、通常は<b>「ダウンロード」フォルダ</b>（iPhone／iPad は「ファイル」アプリ → ブラウズ → ダウンロード）です。このページでは完了を確認できないので、ブラウザのダウンロード一覧でファイル名を確認してください。一覧に出ない・反応しない場合は、アプリ内ブラウザではなくSafari（AndroidはChrome）で開き直してください。数値コピーと「XMPの内容をコピー（予備）」も使えます。<b>ZIP</b>は <span class="xmp-fname">'+presetFiles.zipName+'</span>（中に '+presetFiles.xmpName+' が1つ入り、約4.1KB）、<b>XMP</b>は <span class="xmp-fname">'+presetFiles.xmpName+'</span>（約4KB）です。現在のリンクはファイル名を指定していますが、以前の方法やブラウザ側の都合で<b>「Unknown」</b>になっている場合は、「ファイル」アプリで長押し→「名前を変更」で、<b>ZIPは '+presetFiles.zipName+'</b>、<b>XMPは '+presetFiles.xmpName+'</b> に変えてください。<b>中身と違う拡張子（.zip と .xmp の逆）にすると開けません</b>。リネームの途中で「拡張子を変更しますか？」と聞かれたら「.zipを使用」／「.xmpを使用」を選んでください。<b>パソコン版 Lightroom は ZIP のまま読み込める</b>ので解凍は不要で、<b>Lightroom Classic</b> なら現像モジュールのプリセットパネル「＋」→「読み込み」、<b>Lightroom（デスクトップ）</b>ならプリセットパネルの「…」→「プリセットを読み込み」で、ダウンロード先の ZIP を選ぶだけです。<b>iPhone版 Lightroom</b>はパソコンなしで読み込めます：Lightroomで写真を開いて<b>「プリセット」→「あなた」→「…」→「プリセットを読み込む」</b>で、ダウンロード先の <b>.xmp</b> を選ぶだけです（「プリセットを読み込む」は<b>「あなた」の最上位でのみ</b>表示されます。グループの中に入っていると出てこないので、上部の「‹」で戻ってから開いてください）（モバイル版は ZIP のままでは読み込めません。ZIPの場合は、先に「ファイル」アプリで ZIP をタップして解凍し、中の .xmp を選んでください）（詳しくは <a href="#howtoIphone">iPhone版の読み込み方</a>）。<b>その他のモバイル版</b>はデスクトップで読み込むと自動で同期されます。<b>注意：以前の ZIP が12バイト前後しかない場合、それはZIPではない壊れたファイルです。</b>削除して、この詳細のダウンロードリンクから受け取り直してください。ダウンロード先が見つからないときは <a href="#howtoXmpSave">XMPのダウンロード先の確認方法</a>、アプリごとの詳しい手順は <a href="#howtoXmp">XMPの読み込み手順</a> を見てください。</p></details>'+
 '</div>'+
 '<div class="compare" id="cmp" style="background:'+(p.tone||"#333")+'">'+
 '<img src="'+p.img+'" alt="'+p.alt+'（補正前）" '+cmpLoad+' decoding="async">'+
@@ -7204,61 +7259,14 @@ copyText(""+panel.title+"\n"+panelText(p, panel), panel.title+" をコピーし�
 document.getElementById("btnCopyAll").addEventListener("click", function(){
 copyText(fullText(p), "このプリセットの数値をコピーしました");
 });
-function downloadFileRow(name){
-return '<div class="save-file-row"><code>'+name+'</code><button class="copy-filename" type="button" data-copy-filename="'+name+'">ファイル名をコピー</button></div>';
-}
-function mobileLightroomPath(xmpName){
-return '<div class="lr-path"><span>Lightroomで写真を開く</span><i aria-hidden="true">→</i><span>プリセット</span><i aria-hidden="true">→</i><span>「あなた」の最上位</span><i aria-hidden="true">→</i><span>…</span><i aria-hidden="true">→</i><span class="hl">プリセットを読み込む</span></div>'+
-'<p><b>最近使った項目</b>、なければブラウザのダウンロード先（通常は「ダウンロード」）で <code>'+xmpName+'</code> を選んでください。</p>'+
-'<p class="next-caution">グループの中では読み込み項目が出ません。上部の「‹」で「あなた」の最上位へ戻ってから「…」を開いてください。</p>';
-}
-function xmpNextSteps(xmpName){
-return '<section class="lr-next" aria-label="Lightroomで読み込む次の手順"><h3>ダウンロードできたら、次はLightroomで読み込み</h3>'+
-downloadFileRow(xmpName)+mobileLightroomPath(xmpName)+
-'<p class="next-more"><a href="#howtoIphone">図解つきの詳しい手順を見る</a></p></section>';
-}
-function zipNextSteps(zipName, xmpName){
-return '<section class="lr-next" aria-label="パソコン版Lightroomで読み込む次の手順"><h3>ダウンロードできたら、次はパソコン版Lightroomで読み込み</h3>'+
-downloadFileRow(zipName)+
-'<p><b>Classic：</b>現像 → プリセットパネルの「＋」→「読み込み」</p>'+
-'<p><b>デスクトップ版：</b>プリセット →「…」→「プリセットを読み込み」</p>'+
-'<p>どちらもブラウザのダウンロード先から <code>'+zipName+'</code> をZIPのまま選んでください。</p>'+
-'<p class="next-caution">iPhone／iPadは上の単体XMPが最短です。このZIPを使う場合は先に解凍し、中の <code>'+xmpName+'</code> を選んでください。</p>'+
-'<p class="next-more"><a href="#howtoXmp">アプリ別の詳しい手順を見る</a></p></section>';
-}
-function downloadReport(html){
-var d=document.getElementById("downloadNote"); if(!d) return;
-d.innerHTML=html; d.hidden=false;
-d.querySelectorAll("[data-copy-filename]").forEach(function(btn){
-btn.addEventListener("click", function(){ copyText(btn.getAttribute("data-copy-filename"), "ファイル名をコピーしました"); });
-});
-}
-function showDownloadGuide(name, size, next, extra){
-downloadReport('<div class="save-status"><b>ブラウザのダウンロード一覧を確認してください。</b><p><b>'+name+'</b>（'+size.toLocaleString("ja-JP")+'バイト）の通常ダウンロードをブラウザに依頼しました。このページでは完了を確認できないので、一覧にファイル名が出ているか確認してください。行き先はブラウザの設定に従い、通常は「ダウンロード」です。一覧に出ない・反応しない場合は、アプリ内ブラウザではなくSafari（AndroidはChrome）で開き直してください。'+(extra||"")+'</p></div>'+next);
-}
 var xmpCopyBtn=document.getElementById("btnCopyXmp");
 if(xmpCopyBtn){
 xmpCopyBtn.addEventListener("click", function(){
 copyText(presetFiles.xmpText, "XMPの内容をコピーしました");
 });
 }
-/* クリック時の案内表示だけを行い、preventDefaultはしない。
-   リンク自体の href（ページ内で生成したファイル）と download属性が、
-   ブラウザの通常ダウンロードをそのまま起動する。 */
-var xmpDownload=document.getElementById("btnXmpDownload");
-if(xmpDownload){
-xmpDownload.addEventListener("click", function(){
-showDownloadGuide(presetFiles.xmpName, presetFiles.xmpSize, xmpNextSteps(presetFiles.xmpName),
-"ダウンロードできない環境では、下の「XMPの内容をコピー（予備）」で内容をコピーし、ファイル名を <b>"+presetFiles.xmpName+"</b> にしても使えます。");
-});
-}
-var zipDownload=document.getElementById("btnZipDownload");
-if(zipDownload){
-zipDownload.addEventListener("click", function(){
-showDownloadGuide(presetFiles.zipName, presetFiles.zipSize, zipNextSteps(presetFiles.zipName, presetFiles.xmpName),
-"中には <b>"+presetFiles.xmpName+"</b> が1つ入っています。");
-});
-}
+/* XMP／ZIPリンクにはclickハンドラを付けない。詳細表示時点で用意した
+   専用ダウンロード画面へ、通常リンクのネイティブ動作だけで直接進む。 */
 detailCard.querySelectorAll("[data-mask]").forEach(function(btn){
 btn.addEventListener("click", function(){ openMask(btn.getAttribute("data-mask"), true);});
 });
