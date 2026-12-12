@@ -1641,7 +1641,7 @@ timer=setTimeout(cleanup, 3200);
 </ol>
 <div class="pwa-guide" id="pwaGuide">
 <h3>アプリとして使う — ホーム画面に追加</h3>
-<p>CAPBASEは、ホーム画面に追加するとアプリのように開けます。<b>iPhone／iPad</b>は Safari でこのページを開き、共有ボタンから<b>「ホーム画面に追加」</b>を選んでください。<b>Android／Chrome</b>では、メニューからインストールできます（対応している環境では、下にボタンも出ます）。</p>
+<p>CAPBASEは、ホーム画面に追加するとアプリのように開けます。<b>iPhone／iPad</b>は Safari でこのページを開き、共有ボタンから<b>「ホーム画面に追加」</b>を選んでください。<b>Android／Chrome</b>では、メニューからインストールできます（対応している環境では、下にボタンも出ます）。なおプリセットのZIPだけは、ホーム画面のWebアプリではプレビューへ移らないようブラウザ側で開く形にしています（ダウンロード確認が出たら「ダウンロード」を選んでください）。通常のブラウザではその場でダウンロードします。</p>
 <button class="pwa-install-btn" type="button" id="pwaInstallBtn" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>CAPBASEをインストール</button>
 <p class="pwa-status" id="pwaStatus" hidden></p>
 </div>
@@ -6648,9 +6648,15 @@ return '<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Muse Lightroom Preset Colle
    効かないため、その工夫は繰り返さない。
    全179件のZIPを実ファイルとして assets/presets/ に置き、詳細の
    「ZIPをダウンロード」自体を、同一オリジン上の実ZIPへの通常リンク
-   （download属性に正確な .zip 名、targetなし、clickハンドラなし）にする。
-   押すとその場でブラウザの通常ダウンロードになり、保存用画面・新しいタブ・
-   共有シート・プレビュー遷移を挟まない。中身は従来同一の .xmp 1つだけ
+   （download属性に正確な .zip 名、clickハンドラなし）にする。
+   通常のブラウザではtargetなしで、押すとその場で通常ダウンロードになる。
+   ただし同日の実機確認で、ホーム画面のWebアプリ（standalone）内では実ZIPでも
+   ダウンロード管理に渡らず、ZIPプレビューと「"Outlook"で開く／その他…」へ
+   遷移した（Safariでは通常のダウンロード確認が出た）。そのためstandaloneの
+   ときだけ、同じ実ZIP・同じdownload名のリンクに target="_blank" rel="noopener"
+   を付け、Webアプリの外のブラウザ側へ渡す。共有シート・blob・保存用画面は
+   戻さない。実機Webアプリで確認が出るかは、利用者の確認待ち。
+   中身は従来同一の .xmp 1つだけ
    （無圧縮ストア形式、例：teal-orange.zip は4,188バイト）。
    参照は公開／書き出しが検出できるよう、ファイル名からの動的生成ではなく
    全件を明示的な静的リテラルで並べる。
@@ -6839,6 +6845,15 @@ var PRESET_ZIP_FILES={
 };
 function makePresetFiles(p){
 return {xmpName:p.id+".xmp", zipName:p.id+".zip", zipUrl:PRESET_ZIP_FILES[p.id]};
+}
+/* ホーム画面のWebアプリ（standalone）かどうか。iOSの navigator.standalone と
+   display-mode の両方を見る。詳細を開くたびに判定するので、カード・試着・
+   検索などどの経路で開いても同じZIPリンクになる。 */
+function isStandaloneWebApp(){
+try{
+if(window.navigator && window.navigator.standalone) return true;
+return !!(window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+}catch(e){ return false; }
 }
 
 /* ---------- 描画：カード ---------- */
@@ -7282,6 +7297,16 @@ curPreset=p;
 var gearOnOpen=document.getElementById("gearSec");
 if(gearOnOpen){ gearOnOpen.hidden = (p.cat!=="ライティング" && curCat!=="ライティング"); }
 var presetFiles=makePresetFiles(p);
+/* standaloneのときだけZIPリンクをブラウザ側へ渡す。通常ブラウザは従来どおり
+   targetなし。hrefとdownload名はどちらも同じ実ZIPのまま。 */
+var standaloneApp=isStandaloneWebApp();
+var zipLinkAttrs=standaloneApp? ' target="_blank" rel="noopener"' : "";
+var zipFastHint=standaloneApp?
+'ホーム画面のWebアプリでは、ZIPのプレビューへ移らないよう <span class="xmp-fname">'+presetFiles.zipName+'</span> をブラウザ側で開く形にしています（中に '+presetFiles.xmpName+' が1つ入り）。ダウンロード確認が出たら「ダウンロード」を選んでください。iPhone／iPadはダウンロード後、「ファイル」アプリでZIPをタップして解凍してください。' :
+'押すとその場で <span class="xmp-fname">'+presetFiles.zipName+'</span> をダウンロードします（中に '+presetFiles.xmpName+' が1つ入り）。Safariが確認を出したら「ダウンロード」を選んでください。iPhone／iPadはダウンロード後、「ファイル」アプリでZIPをタップして解凍してください。';
+var zipHelpLead=standaloneApp?
+'ホーム画面のWebアプリでは、ZIPのプレビューへ移らないよう、このリンクだけブラウザ側で開く形にしています。ダウンロード確認が出たら「ダウンロード」を選んでください。' :
+'1回押すと、保存用画面・新しいタブ・共有シートを挟まず、その場でZIP1つだけを通常ダウンロードします。Safariが確認を出したら「ダウンロード」を選んでください。';
 var panelsHTML = PANELS.map(function(panel, i){
 return '<div class="panel"><div class="panel-head"><h3>'+panel.title+'<span class="en">'+panel.en+'</span></h3>'+
 '<button class="copy-mini" data-panel="'+i+'">このパネルをコピー</button></div>'+panel.fn(p)+'</div>';
@@ -7295,8 +7320,8 @@ detailCard.innerHTML =
 '<h2>'+p.name+'<span class="en">'+p.en+'</span></h2><p>'+p.desc+'</p>'+
 '<div class="meta">'+p.best.map(function(b){return '<span class="tag">'+b+'</span>';}).join("")+'<span class="tag">処理：'+p.treatment+'</span></div>'+
 '<div class="xmp-fast">'+
-'<a class="btn primary xmp-main" id="btnZipDownload" href="'+presetFiles.zipUrl+'" download="'+presetFiles.zipName+'" type="application/zip" aria-describedby="zipFastHint">ZIPをダウンロード</a>'+
-'<p class="xmp-fast-hint" id="zipFastHint">押すとその場で <span class="xmp-fname">'+presetFiles.zipName+'</span> をダウンロードします（中に '+presetFiles.xmpName+' が1つ入り）。Safariが確認を出したら「ダウンロード」を選んでください。iPhone／iPadはダウンロード後、「ファイル」アプリでZIPをタップして解凍してください。</p>'+
+'<a class="btn primary xmp-main" id="btnZipDownload" href="'+presetFiles.zipUrl+'" download="'+presetFiles.zipName+'"'+zipLinkAttrs+' type="application/zip" aria-describedby="zipFastHint">ZIPをダウンロード</a>'+
+'<p class="xmp-fast-hint" id="zipFastHint">'+zipFastHint+'</p>'+
 '</div>'+
 '<div class="actions secondary-actions">'+
 '<button class="btn" id="btnCopyAll">このプリセットの数値をコピー</button>'+
@@ -7304,7 +7329,7 @@ detailCard.innerHTML =
 
 '<button class="btn" id="btnClose">閉じる</button>'+
 '</div>'+
-'<details class="xmp-help"><summary>ダウンロードできないとき・読み込み方・「Unknown」の対処</summary><p class="xmp-note"><b>ファイル保存はZIPのみです。</b>上の<b>「ZIPをダウンロード」</b>は、サイト上に置いた実際のZIPファイル <span class="xmp-fname">'+presetFiles.zipName+'</span> への通常リンクです。1回押すと、保存用画面・新しいタブ・共有シートを挟まず、その場でZIP1つだけを通常ダウンロードします。Safariが確認を出したら「ダウンロード」を選んでください。行き先はブラウザの設定に従い、通常は<b>「ダウンロード」フォルダ</b>（iPhone／iPadは「ファイル」アプリ → ブラウズ → ダウンロード）です。このページでは完了を確認できないので、ブラウザのダウンロード一覧でZIP名とサイズ（約4.1KB）を確認してください。一覧に出ない・反応しない場合は、アプリ内ブラウザではなくSafari（AndroidはChrome）で開き直してください。手入力用の数値コピーも使えます。ZIPの中にはLightroom読み込み用の <span class="xmp-fname">'+presetFiles.xmpName+'</span> が1つだけ入っています。<b>パソコン版LightroomはZIPのまま</b>読み込めます（Classicは現像モジュールのプリセットパネル「＋」→「読み込み」、デスクトップ版はプリセットパネルの「…」→「プリセットを読み込み」）。<b>iPhone／iPad版はZIPのままでは読み込めない</b>ので、Safariでダウンロード後、「ファイル」アプリでZIPをタップして解凍し、Lightroomで写真を開いて<b>「プリセット」→「あなた」の最上位 →「…」→「プリセットを読み込む」</b>から中の .xmp を選んでください（グループの中では読み込み項目が出ないので、上部の「‹」で戻ってください。詳しくは <a href="#howtoIphone">iPhone版の読み込み方</a>）。ファイル名が<b>「Unknown」</b>になっている場合は、「ファイル」アプリで長押し→「名前を変更」で <b>'+presetFiles.zipName+'</b> に変えてください。<b>以前のZIPが12バイト前後しかない場合、それはZIPではない壊れたファイルです。</b>削除して、この詳細から受け取り直してください。ダウンロード先は <a href="#howtoXmpSave">ZIPのダウンロード先</a>、アプリごとの手順は <a href="#howtoXmp">ZIPの読み込み手順</a> を見てください。</p></details>'+
+'<details class="xmp-help"><summary>ダウンロードできないとき・読み込み方・「Unknown」の対処</summary><p class="xmp-note"><b>ファイル保存はZIPのみです。</b>上の<b>「ZIPをダウンロード」</b>は、サイト上に置いた実際のZIPファイル <span class="xmp-fname">'+presetFiles.zipName+'</span> への通常リンクです。'+zipHelpLead+'行き先はブラウザの設定に従い、通常は<b>「ダウンロード」フォルダ</b>（iPhone／iPadは「ファイル」アプリ → ブラウズ → ダウンロード）です。このページでは完了を確認できないので、ブラウザのダウンロード一覧でZIP名とサイズ（約4.1KB）を確認してください。一覧に出ない・反応しない場合は、アプリ内ブラウザではなくSafari（AndroidはChrome）で開き直してください。手入力用の数値コピーも使えます。ZIPの中にはLightroom読み込み用の <span class="xmp-fname">'+presetFiles.xmpName+'</span> が1つだけ入っています。<b>パソコン版LightroomはZIPのまま</b>読み込めます（Classicは現像モジュールのプリセットパネル「＋」→「読み込み」、デスクトップ版はプリセットパネルの「…」→「プリセットを読み込み」）。<b>iPhone／iPad版はZIPのままでは読み込めない</b>ので、Safariでダウンロード後、「ファイル」アプリでZIPをタップして解凍し、Lightroomで写真を開いて<b>「プリセット」→「あなた」の最上位 →「…」→「プリセットを読み込む」</b>から中の .xmp を選んでください（グループの中では読み込み項目が出ないので、上部の「‹」で戻ってください。詳しくは <a href="#howtoIphone">iPhone版の読み込み方</a>）。ファイル名が<b>「Unknown」</b>になっている場合は、「ファイル」アプリで長押し→「名前を変更」で <b>'+presetFiles.zipName+'</b> に変えてください。<b>以前のZIPが12バイト前後しかない場合、それはZIPではない壊れたファイルです。</b>削除して、この詳細から受け取り直してください。ダウンロード先は <a href="#howtoXmpSave">ZIPのダウンロード先</a>、アプリごとの手順は <a href="#howtoXmp">ZIPの読み込み手順</a> を見てください。</p></details>'+
 '</div>'+
 '<div class="compare" id="cmp" style="background:'+(p.tone||"#333")+'">'+
 '<img src="'+p.img+'" alt="'+p.alt+'（補正前）" '+cmpLoad+' decoding="async">'+
@@ -7351,7 +7376,8 @@ copyText(fullText(p), "このプリセットの数値をコピーしました");
 
 
 /* ZIPリンクにはclickハンドラを付けない。実ZIPファイルへの通常リンク
-   （download属性つき・targetなし）のネイティブ動作だけでダウンロードする。 */
+   （download属性つき。通常ブラウザはtargetなし、standaloneだけ
+   target="_blank"）のネイティブ動作だけでダウンロードする。 */
 detailCard.querySelectorAll("[data-mask]").forEach(function(btn){
 btn.addEventListener("click", function(){ openMask(btn.getAttribute("data-mask"), true);});
 });
