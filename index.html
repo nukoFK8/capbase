@@ -1193,7 +1193,101 @@ body[data-view="home"] .top h1.brand{top:12px; left:16px; font-size:48px}
 .hero-copy{padding:12px 16px 14px}
 body[data-view="home"] .top h1.brand{font-size:44px}
 }
+
+/* ---------- 作例アイデア ---------- */
+body:not([data-view="ideas"]) #ideasSec{display:none!important}
+body[data-view="ideas"] #homePreview,body[data-view="ideas"] .sched-launcher,body[data-view="ideas"] .news,body[data-view="ideas"] .howto,body[data-view="ideas"] #searchControls,body[data-view="ideas"] #grid,body[data-view="ideas"] #empty,body[data-view="ideas"] #detail,body[data-view="ideas"] #starSched,body[data-view="ideas"] #lightSec,body[data-view="ideas"] #gearSec,body[data-view="ideas"] #shootSec,body[data-view="ideas"] #maskSec,body[data-view="ideas"] #cameraSec{display:none!important}
+.ideas-sec{margin-top:26px; scroll-margin-top:96px}
+.ideas-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap}
+.ideas-head h2{margin:0; font-size:clamp(22px,4vw,29px); line-height:1.35}
+.ideas-head p{margin:5px 0 0; color:var(--ink2); font-size:14px; line-height:1.65}
+.ideas-random{flex:none; display:inline-flex; align-items:center; gap:8px; min-height:52px; border:0; border-radius:13px; padding:11px 18px; background:#2476e8; color:#fff; font-size:15px; font-weight:800; line-height:1.35}
+.ideas-random:focus-visible,.ideas-chip:focus-visible,.idea-card:focus-visible,.ideas-back:focus-visible,.idea-toggle:focus-visible,.idea-link:focus-visible,.ideas-reset:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.ideas-filters{margin-top:14px; background:var(--panel); border:1px solid var(--line2); border-radius:16px; padding:12px 14px 10px; display:grid; gap:9px}
+.ideas-filter-row{display:flex; align-items:flex-start; gap:12px}
+.ideas-filter-lab{flex:0 0 46px; padding-top:11px; font-size:12.5px; font-weight:800; color:var(--ink2); line-height:1.4}
+.ideas-chiprow{display:flex; flex-wrap:wrap; gap:7px; min-width:0}
+.ideas-chip{border:1.5px solid var(--line); background:var(--chip); color:var(--ink); border-radius:999px; padding:7px 13px; min-height:44px; font-size:13.5px; font-weight:700; line-height:1.3}
+.ideas-chip[aria-pressed="true"]{background:var(--chip-on); color:var(--chip-on-ink); border-color:var(--chip-on)}
+.ideas-countrow{display:flex; align-items:center; justify-content:space-between; gap:12px; margin:16px 2px 10px}
+.ideas-count{font-size:13.5px; font-weight:800; color:var(--ink2)}
+.ideas-count b{color:var(--ink); font-size:16px}
+.ideas-reset{min-height:44px; border:0; background:transparent; color:var(--accent-ink); padding:8px 4px 8px 12px; font-size:13.5px; font-weight:800}
+.ideas-reset[hidden]{display:none}
+.ideas-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+.idea-card{display:block; width:100%; min-width:0; padding:0; border:1px solid var(--line2); border-radius:16px; overflow:hidden; background:var(--panel); color:var(--ink); text-align:left}
+.idea-card-img{position:relative; display:block; aspect-ratio:4/3; overflow:hidden}
+.idea-card-img img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.idea-card-body{display:block; padding:10px 12px 12px}
+.idea-card-body h3{margin:0; font-size:14.5px; line-height:1.45; font-weight:800; text-wrap:pretty}
+.idea-card-tags{display:block; margin-top:4px; font-size:11.5px; line-height:1.5; color:var(--ink2); font-weight:600}
+.ideas-empty{background:var(--panel); border:1px solid var(--line2); border-radius:16px; padding:30px 20px; text-align:center}
+.ideas-empty p{margin:0 0 6px; font-size:16px; font-weight:800}
+.ideas-empty span{display:block; color:var(--ink2); font-size:13.5px; line-height:1.65}
+.ideas-empty .ideas-random{margin-top:16px}
+.ideas-back{display:inline-flex; align-items:center; gap:6px; min-height:48px; border:1.5px solid var(--line); background:var(--chip); color:var(--ink); border-radius:12px; padding:10px 16px; font-size:14px; font-weight:800}
+.idea-detail h3{margin:16px 0 0; font-size:clamp(22px,4.4vw,30px); line-height:1.4; text-wrap:pretty}
+.idea-aim{margin:7px 0 0; color:var(--ink2); font-size:15.5px; line-height:1.7; text-wrap:pretty}
+.idea-tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:11px}
+.idea-tags span{background:var(--accent-soft); color:var(--ink); border-radius:999px; padding:4px 11px; font-size:12px; font-weight:700; line-height:1.5}
+.idea-figure{margin:16px 0 0}
+.idea-frame{position:relative; aspect-ratio:4/3; border-radius:18px; overflow:hidden; background:#22252b}
+.idea-frame img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.idea-frame svg{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.idea-frame svg[hidden]{display:none}
+.idea-figrow{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:10px; flex-wrap:wrap}
+.idea-legend{font-size:12.5px; color:var(--ink2); line-height:1.6; font-weight:600}
+.idea-legend i{display:inline-block; width:14px; height:14px; border-radius:4px; vertical-align:-2px; margin-right:5px}
+.idea-key-focus{border:2.5px solid #35e07a}
+.idea-key-line{background:#ffd76a; height:4px!important; border-radius:2px; vertical-align:2px!important}
+.idea-toggle{flex:none; min-height:48px; border:1.5px solid var(--line); background:var(--chip); color:var(--ink); border-radius:12px; padding:10px 16px; font-size:13.5px; font-weight:800}
+.idea-toggle[aria-pressed="true"]{background:var(--chip-on); color:var(--chip-on-ink); border-color:var(--chip-on)}
+.idea-info{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:18px}
+.idea-box{background:var(--panel); border:1px solid var(--line2); border-radius:16px; padding:15px 17px 16px}
+.idea-box h4{margin:0 0 8px; font-size:14px; line-height:1.45}
+.idea-box p{margin:0; font-size:14px; line-height:1.75; color:var(--ink2); text-wrap:pretty}
+.idea-box ul{margin:0; padding:0; list-style:none; display:grid; gap:7px}
+.idea-box li{position:relative; padding-left:18px; font-size:14px; line-height:1.7; color:var(--ink2); text-wrap:pretty}
+.idea-box li::before{content:""; position:absolute; left:1px; top:.62em; width:7px; height:7px; border-radius:50%; background:var(--accent)}
+.idea-settings{font-size:16px!important; font-weight:800; color:var(--ink)!important; line-height:1.65!important}
+.idea-settings-note{margin-top:6px!important; font-size:12.5px!important}
+.idea-links{margin-top:22px}
+.idea-links h4{margin:0 0 10px; font-size:16px}
+.idea-preset-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px}
+.idea-link{display:flex; align-items:center; gap:12px; width:100%; min-height:72px; padding:8px 14px 8px 8px; border:1px solid var(--line2); border-radius:14px; background:var(--panel); color:var(--ink); text-align:left}
+.idea-link img{flex:none; width:76px; height:56px; border-radius:9px; object-fit:cover; display:block}
+.idea-link b{display:block; font-size:14px; line-height:1.5}
+.idea-link small{display:block; font-size:11.5px; color:var(--ink2); font-weight:700; line-height:1.5}
+.idea-guide-row{display:flex; flex-wrap:wrap; gap:9px; margin-top:10px}
+.idea-guide{width:auto; min-height:52px; padding:10px 16px}
+.idea-detail-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px}
+.home-idea-tiles{display:grid; grid-template-columns:1.55fr 1fr; gap:12px}
+.home-idea-tiles .photo-tile{aspect-ratio:auto; min-height:190px}
+.home-idea-tiles .photo-tile>span small{display:block; margin-top:2px; font-size:12.5px; font-weight:700; color:#d8e8ff}
+@media (max-width:900px){.ideas-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){
+.ideas-sec{margin-top:20px}
+.ideas-head{display:block}
+.ideas-random{width:100%; justify-content:center; margin-top:14px; min-height:54px}
+.ideas-filters{padding:12px 12px 10px; gap:9px}
+.ideas-filter-row{gap:8px}
+.ideas-filter-lab{flex-basis:38px; padding-top:12px; font-size:12px}
+.ideas-chip{padding:8px 12px; font-size:13px}
+.ideas-grid{grid-template-columns:1fr 1fr; gap:10px}
+.idea-card{border-radius:14px}
+.idea-card-body{padding:9px 10px 11px}
+.idea-card-body h3{font-size:13.5px}
+.idea-frame{border-radius:15px}
+.idea-info{grid-template-columns:1fr; gap:10px}
+.idea-preset-row{grid-template-columns:1fr}
+.idea-guide{flex:1 1 100%}
+.idea-detail-actions .ideas-random,.idea-detail-actions .ideas-back{flex:1 1 100%; justify-content:center; margin-top:0}
+.home-idea-tiles{grid-template-columns:1fr; gap:10px}
+.home-idea-tiles .photo-tile{min-height:168px}
+.home-idea-tiles .photo-tile:last-child{min-height:118px}
+}
 </style>
+
 </head>
 <body data-view="home">
 <div id="capOpening" aria-hidden="true">
@@ -1313,6 +1407,7 @@ timer=setTimeout(cleanup, 3200);
 <nav class="main-nav" aria-label="ページの区分">
 <div class="main-nav-grid" role="tablist" aria-label="表示する区分を選ぶ">
 <button class="tab-btn" type="button" role="tab" id="tab-home" data-view-btn="home" aria-selected="true" aria-controls="homePreview"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>ホーム<small>プレビュー</small></button>
+<button class="tab-btn" type="button" role="tab" id="tab-ideas" data-view-btn="ideas" aria-selected="false" aria-controls="ideasSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 5V4a1 1 0 0 1 1-1h11a2 2 0 0 1 2 2v11a1 1 0 0 1-1 1h-1"/><circle cx="7.5" cy="9.5" r="1.6"/><path d="m3.5 16.5 4.5-4 3 2.5 2.5-2 3 3.5"/></svg>作例<small>撮る前のイメージ</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-search" data-view-btn="search" aria-selected="false" aria-controls="searchControls"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>検索<small>プリセットを探す</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-mask" data-view-btn="mask" aria-selected="false" aria-controls="maskSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3.2 3.4"/><circle cx="12" cy="12" r="3.4" fill="currentColor" stroke="none"/></svg>マスク<small>部分補正16レシピ</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-tools" data-view-btn="tools" aria-selected="false" aria-controls="toolsSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="15" cy="6" r="2.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="12" r="2.4" fill="currentColor" stroke="none"/><circle cx="17" cy="18" r="2.4" fill="currentColor" stroke="none"/></svg>ツール<small>試着・撮影計算機</small></button>
@@ -1336,6 +1431,13 @@ timer=setTimeout(cleanup, 3200);
 <button class="photo-tile" type="button" data-home-cat="水族館" aria-label="水族館のプリセットを見る"><img src="assets/img-1033d34a6295431a.webp" data-full="assets/img-e1732c6732477c11.jpg" width="800" height="600" alt="暗い水槽で光るクラゲの群れ" loading="lazy" decoding="async"><span>水族館</span></button>
 </div>
 <div class="home-block">
+<div class="home-section-head"><h3>作例アイデア</h3><button class="home-more" type="button" data-goto-view="ideas">46件すべて見る →</button></div>
+<div class="home-idea-tiles">
+<button class="photo-tile" type="button" data-goto-view="ideas" aria-label="作例アイデアの一覧を開く"><img src="assets/img-f8c2024ff696b505.webp" data-full="assets/img-fed3a6157e73afc5.jpg" width="800" height="600" alt="夕日に映えるスポーツカー" loading="lazy" decoding="async"><span>撮る前に、写真から選ぶ<small>車・人物・街・星空… 構図と立ち位置つき</small></span></button>
+<button class="photo-tile" type="button" data-ideas-random aria-label="今日の1枚をランダムに引く"><img src="assets/img-aac4f5cbf85ca962.webp" data-full="assets/img-531baa2455c7e152.jpg" width="800" height="600" alt="雨に濡れた夜の街路と傘の人" loading="lazy" decoding="async"><span>今日の1枚を引く<small>考えが浮かばない日に</small></span></button>
+</div>
+</div>
+<div class="home-block">
 <div class="home-section-head"><h3>おすすめプリセット</h3><button class="home-more" type="button" data-goto-view="search">すべて見る →</button></div>
 <div class="home-grid" id="homeGrid"></div>
 </div>
@@ -1351,6 +1453,23 @@ timer=setTimeout(cleanup, 3200);
 <div class="home-mask-grid" id="homeMaskGrid"></div>
 </div>
 </section>
+<section class="ideas-sec" id="ideasSec" aria-labelledby="ideasTitle">
+<div id="ideasList">
+<div class="ideas-head">
+<div><h2 id="ideasTitle">作例アイデア</h2><p>撮る前に、写真から選ぶ。気になった1枚に、構図と立ち位置が付いています。</p></div>
+<button class="ideas-random" type="button" id="ideasRandom"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h4l10 12h2"/><path d="m17 15 3 3-3 3"/><path d="M4 18h4l2.5-3"/><path d="M13.5 9 18 6h2"/><path d="m17 3 3 3-3 3"/></svg>今日の1枚を引く</button>
+</div>
+<div class="ideas-filters" id="ideasFilters" aria-label="作例の絞り込み"></div>
+<div class="ideas-countrow"><span class="ideas-count" id="ideasCount" role="status"></span><button class="ideas-reset" type="button" id="ideasReset" hidden>絞り込みを外す</button></div>
+<div class="ideas-grid" id="ideasGrid"></div>
+<div class="ideas-empty" id="ideasEmpty" hidden>
+<p>その組み合わせの作例は、まだありません。</p>
+<span>条件を1つ外すか、全部に戻して写真から探してみてください。</span>
+<button class="ideas-random" type="button" id="ideasEmptyReset">全部の作例に戻す</button>
+</div>
+</div>
+<div class="idea-detail" id="ideaDetail" hidden aria-live="polite"></div>
+</section>
 <button class="sched-launcher" id="schedLauncher" type="button" aria-expanded="false" aria-controls="starSched" aria-label="星空撮影スケジュールを開く">
 <img src="assets/img-58b3d72cee733ed7.webp" data-full="assets/img-4b50c38789324851.jpg" width="800" height="600" alt="同心円を描く星の軌跡" loading="lazy" decoding="async">
 <span class="sched-launcher-text"><strong>星空スケジュール</strong><span class="next-line" id="schedLauncherNext">2026年12月〜2027年12月</span></span>
@@ -1358,6 +1477,7 @@ timer=setTimeout(cleanup, 3200);
 <section class="news" id="newsSec" aria-labelledby="newsTitle">
 <div class="news-head"><h2 id="newsTitle">お知らせ</h2><span class="news-badge">更新情報</span></div>
 <ul class="news-list">
+<li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>「作例」タブを追加しました — 撮る前に、写真からアイデアを探せます。</b>「何をどう撮ろう」が浮かばないときのために、<b>車を厚めに、人物・街・自然・夜と星空・食べ物・動物と水族館まで46件</b>の作例を写真で並べました。<b>被写体・条件（逆光／雨／屋内など）・気分（迫力／淡い／静か／動きなど）</b>を組み合わせて絞り込め、考えが浮かばない日は<b>「今日の1枚を引く」</b>でランダムに1件出ます。作例を開くと大きな写真に<b>三分割と主役の位置、線の流れ</b>を重ねて表示でき（切り替え可）、構図のポイント・立ち位置と高さ・<b>設定の目安</b>（作例写真の実データではなく出発点です）・失敗しやすい点が短くまとまっています。そこから<b>仕上げに近いプリセット</b>や、対応する<b>撮り方・撮影設定ガイド</b>へもそのまま進めます。写真は従来どおりPexelsのフリー素材で、ホームにも入口を置きました。<a href="#ideasSec">作例アイデアを見る</a>。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>ホームを写真主役にしました。</b>長い説明を下げ、写真からプリセットや道具を選べるようにしました。機能と詳しい解説はそのままです。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>LightroomへのXMP読み込みを、最短の導線にしました。</b>WebからLightroomモバイルのプリセット一覧へ直接登録する入口はないため、プリセット詳細の最初に<b>「Lightroom用XMPを保存」</b>を置き、ZIPの解凍なしで単体XMPを保存できるようにしました。保存を試みると、その場に<b>実際のファイル名と、写真を開く → プリセット →「あなた」の最上位 →「…」→「プリセットを読み込む」</b>までの次の手順が出ます。ZIPはパソコン向けの副次的な選択として残し、数値コピーやプリセット内容は変えていません。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>マスクレシピ16件を、上のタブに独立させました。</b>これまでホームの一番下にあった「マスク応用ガイド」を、<b>「検索」のすぐ隣の「マスク」タブ</b>に移し、空だけ・顔だけ・主役だけといった部分補正のレシピ16件が、開いた瞬間にすべてカードで見えるようにしました。タップすれば従来どおり作り方の手順とスライダー数値が開きます。ホームのおすすめプリセットの下にも、代表4レシピと一覧への入口を置きました。レシピの中身とプリセット検索（全179件）に変更はありません。<a href="#maskSec">マスクレシピを見る</a>。</p></li>
@@ -9443,6 +9563,2226 @@ if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
 }, 140);
 });
 });
+})();
+</script>
+<script>
+"use strict";
+/* 作例アイデアのデータ。写真は既存のPexelsフリー素材と既存サムネイルの再利用のみ */
+var IDEAS = [
+{
+"id": "car-sunset-space",
+"title": "夕日と車を離して置く",
+"img": "assets/img-fed3a6157e73afc5.jpg",
+"thumb": "assets/img-f8c2024ff696b505.webp",
+"tone": "#8d6d36",
+"alt": "夕日に映えるスポーツカー",
+"subjects": [
+"車・乗り物"
+],
+"conds": [
+"朝・夕方",
+"逆光"
+],
+"moods": [
+"静か",
+"迫力"
+],
+"aim": "車を真ん中に置かず、夕日と向かい合わせにする。",
+"points": [
+"車は左の三分割、夕日は右上へ離す",
+"地平線を下寄りにして空を大きく",
+"路面を少し入れて車の置き場所を作る"
+],
+"pos": "車の斜め後ろ、しゃがんでヘッドライトの高さ。夕日が車体に重ならない位置まで横に動く。",
+"settings": "50〜85mm・F4〜5.6・1/250秒・ISO100〜400",
+"fail": "太陽が車体に重なると輪郭が溶ける。空が白飛びしたら露出補正を−0.7ほど。",
+"focus": [
+28,
+50
+],
+"focusLabel": "車",
+"presets": [
+"car-sunset",
+"car-metallic"
+],
+"tech": [
+"car-static",
+"愛車・静止"
+],
+"shoot": "car-day"
+},
+{
+"id": "car-tail-night",
+"title": "テールランプを主役に低く",
+"img": "assets/img-2540858e197066d3.jpg",
+"thumb": "assets/img-09ac56615b105082.webp",
+"tone": "#393437",
+"alt": "夜の路上の黒いスポーツカー",
+"subjects": [
+"車・乗り物",
+"夜・星空"
+],
+"conds": [
+"夜"
+],
+"moods": [
+"迫力"
+],
+"aim": "夜の車は全体より、光るテールランプと面の反射で見せる。",
+"points": [
+"ランプが三分割の交点に来るよう寄る",
+"暗い背景を選んで車体を浮かせる",
+"路面の反射を下に少し残す"
+],
+"pos": "車の斜め後ろ2〜4m、膝をつくくらい低く。街灯がボディの肩に線を引く場所を探す。",
+"settings": "35〜50mm・F2.8〜4・1/60〜1/125秒・ISO800〜3200",
+"fail": "ランプだけ飛んで車体が真っ黒になりやすい。少し明るめに撮って黒は後で締める。",
+"focus": [
+42,
+48
+],
+"focusLabel": "テールランプとリア",
+"presets": [
+"car-nightdrive",
+"dark-mood"
+],
+"tech": [
+"car-static",
+"愛車・静止"
+],
+"shoot": "night-city"
+},
+{
+"id": "car-headlight",
+"title": "ヘッドライトだけで切り取る",
+"img": "assets/img-c53b1022315ace57.jpg",
+"thumb": "assets/img-7b492f79aa848ab0.webp",
+"tone": "#912231",
+"alt": "赤いスポーツカーのヘッドライトの寄り",
+"subjects": [
+"車・乗り物"
+],
+"conds": [
+"屋内",
+"青空・日中"
+],
+"moods": [
+"迫力",
+"静か"
+],
+"aim": "車全体を撮らず、ライトとフェンダーの曲線だけにする。",
+"points": [
+"ライトを右の三分割に置き、曲線を斜めに流す",
+"背景が入らないまで寄る",
+"反射が一番きれいな角度で止める"
+],
+"pos": "フロントの斜め前1m前後、ライトと同じ高さ。数cmずつ動いて反射の形を見る。",
+"settings": "85〜135mm・F2.8〜4・1/250秒・ISO100〜800",
+"fail": "自分の姿が映り込む。黒い服で、映り込みが曲線に沿う位置までずれる。",
+"focus": [
+63,
+42
+],
+"focusLabel": "ヘッドライト",
+"presets": [
+"car-detail"
+],
+"tech": [
+"car-static",
+"愛車・静止"
+],
+"shoot": "car-day"
+},
+{
+"id": "car-wall-side",
+"title": "建物の壁を背景に真横から",
+"img": "assets/img-f193dabd23c70115.jpg",
+"thumb": "assets/img-70fa3ab4fdeaba94.webp",
+"tone": "#89755e",
+"alt": "建物の壁の前に停まるクラシックカー",
+"subjects": [
+"車・乗り物",
+"街"
+],
+"conds": [
+"青空・日中"
+],
+"moods": [
+"静か"
+],
+"aim": "車のシルエットが一番伝わる真横を、壁の前で平面みたいに撮る。",
+"points": [
+"車体と壁を平行にして歪みを出さない",
+"窓や扉のリズムを車の上に残す",
+"前後に少し余白を置く"
+],
+"pos": "車の真横、ドアの高さ。離れて望遠気味にすると壁が近づいて絵になる。",
+"settings": "70〜100mm・F5.6〜8・1/250秒・ISO100〜400",
+"fail": "電柱や標識が車体から生えやすい。撮る前に四隅と屋根の上を確認。",
+"focus": [
+58,
+55
+],
+"focusLabel": "車体全体",
+"presets": [
+"car-classic",
+"retro-70s"
+],
+"tech": [
+"car-static",
+"愛車・静止"
+],
+"shoot": "car-day"
+},
+{
+"id": "car-drift-smoke",
+"title": "白煙の流れを残す",
+"img": "assets/img-f35c2149e82966aa.jpg",
+"thumb": "assets/img-5552109cee29148f.webp",
+"tone": "#465e5c",
+"alt": "白煙を上げてドリフトする競技車両",
+"subjects": [
+"車・乗り物"
+],
+"conds": [
+"青空・日中"
+],
+"moods": [
+"動き",
+"迫力"
+],
+"aim": "車だけでなく、後ろに伸びる白煙まで入れて速さを見せる。",
+"points": [
+"車は進行方向と反対側に置き、煙の場所を空ける",
+"タイヤ痕の曲線を手前に入れる",
+"車体が止まる下限までシャッターを落とす"
+],
+"pos": "コーナー出口が見える観客席や撮影エリアから。車が横切る場所で体ごと回す。",
+"settings": "100〜200mm・F8〜11・1/60〜1/125秒・ISO100〜400",
+"fail": "煙でピントを外しやすい。AF-Cで車体前半を追い、連写から選ぶ。",
+"focus": [
+30,
+58
+],
+"focusLabel": "車体",
+"presets": [
+"car-drift",
+"car-motorsport"
+],
+"line": [
+38,
+62,
+92,
+52,
+"白煙の流れ"
+],
+"tech": [
+"panning",
+"流し撮り"
+],
+"shoot": "race-panning"
+},
+{
+"id": "car-race-pan",
+"title": "コーナーで背景を流す",
+"img": "assets/img-5f972ca324e1da87.jpg",
+"thumb": "assets/img-49460352e4172f93.webp",
+"tone": "#907b5f",
+"alt": "サーキットを走るレーシングカー",
+"subjects": [
+"車・乗り物"
+],
+"conds": [
+"青空・日中"
+],
+"moods": [
+"動き",
+"迫力"
+],
+"aim": "車は止めて、芝生と路面だけを横に流す流し撮りの基本形。",
+"points": [
+"車を画面の中央やや後ろに置く",
+"背景に色の帯がある場所を選ぶ",
+"シャッターを少しずつ遅くして限界を探る"
+],
+"pos": "車が真横を通る場所。腰から回して、シャッターの後も振り抜く。",
+"settings": "100〜200mm・F8〜13・1/60〜1/160秒・ISO100〜400",
+"fail": "止めようとして振りが止まるのが一番の失敗。まず1/160秒で成功を作る。",
+"focus": [
+48,
+55
+],
+"focusLabel": "車体",
+"presets": [
+"car-race-panning",
+"car-motorsport"
+],
+"line": [
+6,
+72,
+94,
+72,
+"流れる路面"
+],
+"tech": [
+"panning",
+"流し撮り"
+],
+"shoot": "race-panning"
+},
+{
+"id": "car-road-lines",
+"title": "道路の線で速さを見せる",
+"img": "assets/img-7f9c5f3e39e631db.jpg",
+"thumb": "assets/img-4e75cabf83f0a7b2.webp",
+"tone": "#919295",
+"alt": "夕方の道路を走る黒いスポーツカー",
+"subjects": [
+"車・乗り物"
+],
+"conds": [
+"朝・夕方"
+],
+"moods": [
+"動き",
+"迫力"
+],
+"aim": "車線やガードレールの線を斜めに入れると、静止画でも走って見える。",
+"points": [
+"車は右寄り、線は左下から車へ向ける",
+"空を広く残して夕方の色を入れる",
+"背景が流れる速さまでシャッターを落とす"
+],
+"pos": "撮影が許可された場所や歩道橋など、安全な位置からのみ。走行中の車内からは撮らない。",
+"settings": "70〜135mm・F8〜11・1/60〜1/125秒・ISO100〜400",
+"fail": "線が車体を横切ると散らかる。線の先が車に届く立ち位置まで動く。",
+"focus": [
+60,
+58
+],
+"focusLabel": "車体",
+"presets": [
+"car-metallic",
+"car-street-panning"
+],
+"line": [
+4,
+96,
+52,
+64,
+"道路の線"
+],
+"tech": [
+"panning",
+"流し撮り"
+],
+"shoot": "street-panning"
+},
+{
+"id": "car-high-angle",
+"title": "上から斜めに、面を見せる",
+"img": "assets/img-6a59799a5f618a30.jpg",
+"thumb": "assets/img-131b7bd2c6a882e4.webp",
+"tone": "#505051",
+"alt": "上から見たメタリックグレーのスポーツカー",
+"subjects": [
+"車・乗り物"
+],
+"conds": [
+"屋内"
+],
+"moods": [
+"静か",
+"迫力"
+],
+"aim": "低い車は上から見ると、ボンネットとルーフの面の広さが主役になる。",
+"points": [
+"車体を対角線に置く",
+"床や壁は無地に近い場所を選ぶ",
+"反射が面を分ける角度で止める"
+],
+"pos": "階段や段差の上から斜め前へ。CPLがあればガラスの反射を回して整える。",
+"settings": "35〜50mm・F5.6〜8・1/125秒・ISO100〜800",
+"fail": "広角で寄りすぎると鼻先だけ大きくなる。離れて50mm前後が無難。",
+"focus": [
+62,
+50
+],
+"focusLabel": "ボンネットとルーフ",
+"presets": [
+"filter-cpl-car",
+"car-metallic"
+],
+"tech": [
+"car-static",
+"愛車・静止"
+],
+"shoot": "car-day"
+},
+{
+"id": "bike-mountain-road",
+"title": "山道のカーブに乗り物を小さく",
+"img": "assets/img-acc0542607250ba9.jpg",
+"thumb": "assets/img-2392f2a6c665311c.webp",
+"tone": "#5f6869",
+"alt": "山道を走るライダーと山並み",
+"subjects": [
+"車・乗り物",
+"自然"
+],
+"conds": [
+"青空・日中"
+],
+"moods": [
+"迫力",
+"静か"
+],
+"aim": "乗り物を大きく撮らず、道と山の大きさの中に置く旅の1枚。",
+"points": [
+"道のS字を画面の主役にする",
+"乗り物は下の三分割に小さく",
+"山の層が重なる場所で待つ"
+],
+"pos": "カーブを見下ろせる展望所や路肩の安全な場所から、望遠で道を圧縮する。",
+"settings": "70〜135mm・F8・1/500秒・ISO100〜400",
+"fail": "乗り物が小さすぎて見つからない。画面の1割前後を目安に。",
+"focus": [
+40,
+74
+],
+"focusLabel": "ライダー",
+"presets": [
+"bike-touring"
+],
+"line": [
+8,
+96,
+46,
+58,
+"山道の線"
+],
+"tech": [
+"landscape",
+"風景"
+]
+},
+{
+"id": "train-platform",
+"title": "ホームの屋根を額縁にする",
+"img": "assets/img-809f39432e2b3edf.jpg",
+"thumb": "assets/img-941a84e14773cdaa.webp",
+"tone": "#575653",
+"alt": "夕方の駅ホームに入る電車",
+"subjects": [
+"車・乗り物",
+"街"
+],
+"conds": [
+"朝・夕方"
+],
+"moods": [
+"静か"
+],
+"aim": "屋根とホームの線で電車を囲むと、駅の奥行きがそのまま構図になる。",
+"points": [
+"電車の側面を斜めに伸ばす",
+"屋根の暗さを上の額縁に",
+"夕方の空が抜ける方向を向く"
+],
+"pos": "ホーム端の安全な位置で、黄色い線の内側から。電車が止まっている間に。",
+"settings": "35〜50mm・F5.6〜8・1/250秒・ISO100〜800",
+"fail": "水平が傾くと線が多い分すぐ分かる。屋根の柱で垂直を合わせる。",
+"focus": [
+52,
+55
+],
+"focusLabel": "電車",
+"presets": [
+"daily-station",
+"cinema-fade"
+],
+"line": [
+16,
+100,
+48,
+52,
+"ホームの線"
+],
+"tech": [
+"snap",
+"スナップ"
+],
+"shoot": "snap-street"
+},
+{
+"id": "portrait-flare-idea",
+"title": "逆光フレアで顔半分",
+"img": "assets/img-5f67ab5cf24eafa4.jpg",
+"thumb": "assets/img-c00cbb950c386872.webp",
+"tone": "#cead99",
+"alt": "夕日のフレアに包まれた女性",
+"subjects": [
+"人物"
+],
+"conds": [
+"朝・夕方",
+"逆光"
+],
+"moods": [
+"淡い"
+],
+"aim": "夕日を顔のすぐ横に置いて、光そのものを写す。",
+"points": [
+"顔は左の三分割、光はそのすぐ横",
+"髪の輪郭が光る角度を探す",
+"背景は明るく飛ばしてよい"
+],
+"pos": "夕日を背にした相手の正面やや斜め、目の高さ。太陽が髪に隠れる位置でフレア量を調節。",
+"settings": "85mm・F1.8〜2.8・1/500秒・ISO100〜400",
+"fail": "顔が暗くなりすぎたら露出補正＋1前後。ピントは手前の瞳へ。",
+"focus": [
+22,
+38
+],
+"focusLabel": "顔",
+"presets": [
+"portrait-flare",
+"kodak-gold"
+],
+"tech": [
+"portrait",
+"ポートレート"
+],
+"shoot": "light-silhouette"
+},
+{
+"id": "portrait-snow-idea",
+"title": "雪の背景を白くする",
+"img": "assets/img-bdf6b8e5ad88c74c.jpg",
+"thumb": "assets/img-31a2020112d5053a.webp",
+"tone": "#bdc8d8",
+"alt": "雪景色の中で白い帽子をかぶった女性",
+"subjects": [
+"人物",
+"自然"
+],
+"conds": [
+"青空・日中"
+],
+"moods": [
+"淡い",
+"静か"
+],
+"aim": "背景の雪を白く飛ばすと、服と髪の色だけが残る。",
+"points": [
+"人物は中央でもよい、左右は白い余白",
+"背景に木の暗さが入らない場所へ",
+"目線の高さに三分割の上の線"
+],
+"pos": "雪原や雪の斜面を背に、相手と目の高さ。曇りの日が一番やわらかい。",
+"settings": "85〜135mm・F2.8〜4・1/500秒・ISO100〜400",
+"fail": "雪が灰色になるので露出補正＋0.7〜1.3。肌が飛ぶ手前で止める。",
+"focus": [
+50,
+40
+],
+"focusLabel": "顔",
+"presets": [
+"portrait-snow",
+"pale-snow"
+],
+"tech": [
+"portrait",
+"ポートレート"
+],
+"shoot": "light-highkey"
+},
+{
+"id": "portrait-window-idea",
+"title": "窓光の横顔",
+"img": "assets/img-574351724e9570df.jpg",
+"thumb": "assets/img-9050b46d871ec8a8.webp",
+"tone": "#c0b3ac",
+"alt": "窓辺で本を読む女性",
+"subjects": [
+"人物"
+],
+"conds": [
+"屋内",
+"青空・日中"
+],
+"moods": [
+"静か",
+"淡い"
+],
+"aim": "窓の横に座ってもらうだけで、光の方向が決まる室内の定番。",
+"points": [
+"顔は右の三分割、視線の先に余白",
+"本や手元まで入れると場面になる",
+"窓枠の線を縦の基準に"
+],
+"pos": "窓と平行に座り、カメラは窓と反対側から。レースカーテン越しが柔らかい。",
+"settings": "50〜85mm・F2〜2.8・1/125〜1/250秒・ISO400〜1600",
+"fail": "室内の照明が混ざると色が濁る。部屋の明かりは消すのが近道。",
+"focus": [
+62,
+34
+],
+"focusLabel": "横顔",
+"presets": [
+"daily-window",
+"mono-soft"
+],
+"tech": [
+"portrait",
+"ポートレート"
+],
+"shoot": "light-highkey"
+},
+{
+"id": "portrait-small-landscape",
+"title": "人を小さく、風景を大きく",
+"img": "assets/img-9299c5713de11d27.jpg",
+"thumb": "assets/img-6da14b66a24d3d55.webp",
+"tone": "#899897",
+"alt": "山並みを望む場所に立つ白い服の女性",
+"subjects": [
+"人物",
+"自然"
+],
+"conds": [
+"青空・日中"
+],
+"moods": [
+"静か",
+"迫力"
+],
+"aim": "人物写真でも、主役を小さくすると場所の記憶が残る。",
+"points": [
+"人物は右の三分割に全身で小さく",
+"山の層や海の広さを画面の大半に",
+"足元の地面を少し入れて立たせる"
+],
+"pos": "展望所で相手から10m以上離れ、望遠で風景を引き寄せる。",
+"settings": "70〜135mm・F5.6〜8・1/500秒・ISO100〜400",
+"fail": "人が背景に溶ける。白や赤など、背景と反対の色の服が効く。",
+"focus": [
+84,
+48
+],
+"focusLabel": "人物",
+"presets": [
+"portrait-landscape",
+"landscape-clear"
+],
+"tech": [
+"portrait",
+"ポートレート"
+],
+"shoot": "portrait-landscape"
+},
+{
+"id": "portrait-gel-idea",
+"title": "2色の光で顔を分ける",
+"img": "assets/img-79e21e292158ac47.jpg",
+"thumb": "assets/img-d1040884c9777bdb.webp",
+"tone": "#2b1e58",
+"alt": "青とマゼンタの光に照らされた女性",
+"subjects": [
+"人物"
+],
+"conds": [
+"屋内",
+"夜"
+],
+"moods": [
+"カラフル",
+"迫力"
+],
+"aim": "青とマゼンタのように、左右で色の違う光を当てると一気に作品になる。",
+"points": [
+"顔の真ん中で色が分かれる位置を探す",
+"背景は暗く落として色だけ残す",
+"手や髪で画面に動きを足す"
+],
+"pos": "暗い部屋で、カラージェルやRGBライトを左右斜め前に。カメラは目の高さ。",
+"settings": "50〜85mm・F2.8〜4・1/125秒・ISO400〜1600",
+"fail": "色が混ざると灰色になる。ライト同士が相手を照らさないよう角度を分ける。",
+"focus": [
+48,
+62
+],
+"focusLabel": "顔",
+"presets": [
+"light-gel",
+"cinema-cyberpunk"
+],
+"tech": [
+"portrait",
+"ポートレート"
+],
+"shoot": "light-gel"
+},
+{
+"id": "portrait-night-bokeh",
+"title": "夜の玉ボケを背負う",
+"img": "assets/img-5f8ba5f1a04bcad4.jpg",
+"thumb": "assets/img-9556e3dead0a6e4b.webp",
+"tone": "#665a53",
+"alt": "街の玉ボケを背にした夜のポートレート",
+"subjects": [
+"人物",
+"夜・星空"
+],
+"conds": [
+"夜"
+],
+"moods": [
+"カラフル",
+"静か"
+],
+"aim": "イルミネーションから離れて立つと、背景が大きな玉ボケになる。",
+"points": [
+"顔は三分割の交点、玉ボケは反対側に",
+"光源と相手の距離をできるだけ離す",
+"顔には街灯や店の光を借りる"
+],
+"pos": "光る並木や店先の前、相手は光から5m以上手前。開放近くで。",
+"settings": "85mm・F1.8〜2.8・1/125〜1/250秒・ISO800〜3200",
+"fail": "顔だけ暗いときは明るい看板の前に移動。フラッシュ直射は玉ボケが消える。",
+"focus": [
+62,
+42
+],
+"focusLabel": "顔",
+"presets": [
+"filter-black-mist",
+"winter-bokeh"
+],
+"tech": [
+"portrait",
+"ポートレート"
+],
+"shoot": "themepark-night"
+},
+{
+"id": "portrait-kimono-flower",
+"title": "花の枝と和装",
+"img": "assets/img-09cea40b1d62b30f.jpg",
+"thumb": "assets/img-cd7393d05e7ba0fb.webp",
+"tone": "#5e5953",
+"alt": "白い花の木の前に立つ着物姿の女性",
+"subjects": [
+"人物",
+"自然"
+],
+"conds": [
+"青空・日中"
+],
+"moods": [
+"静か",
+"淡い"
+],
+"aim": "花を背景いっぱいにすると、着物の柄と花が一枚の模様になる。",
+"points": [
+"人物は右寄り、花の枝を左に残す",
+"帯まで入る引きで柄を見せる",
+"枝が顔を横切らない位置へ"
+],
+"pos": "花の木のすぐ前、少し離れて望遠で花を圧縮する。曇りか日陰が色がきれい。",
+"settings": "85〜135mm・F2.8〜4・1/500秒・ISO100〜400",
+"fail": "枝が頭から生えやすい。撮る前に頭のまわりだけ確認する。",
+"focus": [
+78,
+45
+],
+"focusLabel": "人物",
+"presets": [
+"portrait-waso",
+"spring-sakura"
+],
+"tech": [
+"portrait",
+"ポートレート"
+],
+"shoot": "portrait-landscape"
+},
+{
+"id": "portrait-kids-eye",
+"title": "子どもの目線まで下がる",
+"img": "assets/img-d5e54e2128db731f.jpg",
+"thumb": "assets/img-2f1cec3623be7da5.webp",
+"tone": "#9a9998",
+"alt": "頬を寄せて笑う子ども",
+"subjects": [
+"人物"
+],
+"conds": [
+"青空・日中"
+],
+"moods": [
+"カラフル",
+"動き"
+],
+"aim": "上から撮らず同じ高さに下がると、表情がぐっと近くなる。",
+"points": [
+"顔を三分割の交点に大きく",
+"手前の腕や遊具をぼかして奥行きに",
+"背景は明るく単純な場所へ"
+],
+"pos": "地面に座るか寝転んで、子どもの目の高さ。声をかけて目線が来た瞬間に連写。",
+"settings": "50〜85mm・F2.8〜4・1/500秒以上・ISO100〜800",
+"fail": "動きが速いのでシャッター優先。ピントは瞳認識AFに任せてよい。",
+"focus": [
+40,
+64
+],
+"focusLabel": "顔",
+"presets": [
+"portrait-kids",
+"film-portra"
+],
+"tech": [
+"portrait",
+"ポートレート"
+]
+},
+{
+"id": "street-rain-umbrella",
+"title": "雨の路面と傘の人",
+"img": "assets/img-531baa2455c7e152.jpg",
+"thumb": "assets/img-aac4f5cbf85ca962.webp",
+"tone": "#45434a",
+"alt": "雨に濡れた夜の街路",
+"subjects": [
+"街",
+"夜・星空"
+],
+"conds": [
+"雨",
+"夜"
+],
+"moods": [
+"カラフル",
+"静か"
+],
+"aim": "雨の日は路面が鏡になる。傘の人が反射の上に来るまで待つ。",
+"points": [
+"画面の下半分を反射に使う",
+"人は小さく、反射の真上に",
+"信号や看板の色を左右に分ける"
+],
+"pos": "交差点の少し高い場所や歩道橋から。人が渡るタイミングを待つ。",
+"settings": "35〜50mm・F4〜5.6・1/125〜1/250秒・ISO800〜3200",
+"fail": "レンズの水滴で全体が眠くなる。フードとこまめな拭き取りを。",
+"focus": [
+56,
+70
+],
+"focusLabel": "傘の人",
+"presets": [
+"street-rain-reflection",
+"car-rain"
+],
+"line": [
+50,
+100,
+54,
+72,
+"路面の反射"
+],
+"tech": [
+"night",
+"夜景・光跡"
+],
+"shoot": "night-city"
+},
+{
+"id": "street-neon-alley",
+"title": "ネオンの路地を反射で倍にする",
+"img": "assets/img-a47bf7159d50b2a9.jpg",
+"thumb": "assets/img-0d56dfbd5fbad85e.webp",
+"tone": "#45363e",
+"alt": "ネオン看板と濡れた路面の路地",
+"subjects": [
+"街",
+"夜・星空"
+],
+"conds": [
+"夜",
+"雨"
+],
+"moods": [
+"カラフル"
+],
+"aim": "狭い路地と濡れた路面で、看板の色が上下に繰り返される。",
+"points": [
+"路地の奥を中央やや上に",
+"反射を下半分に大きく",
+"通り過ぎる人を1人入れると場面になる"
+],
+"pos": "路地の入口で少ししゃがみ、路面に近づくほど反射が伸びる。",
+"settings": "24〜35mm・F4〜5.6・1/60〜1/125秒・ISO1600〜6400",
+"fail": "看板が白飛びしやすい。露出補正−0.7で色を残す。",
+"focus": [
+58,
+48
+],
+"focusLabel": "路地の奥",
+"presets": [
+"night-neon",
+"teal-orange"
+],
+"tech": [
+"night",
+"夜景・光跡"
+],
+"shoot": "night-city"
+},
+{
+"id": "street-long-shadow",
+"title": "長い影とシルエット",
+"img": "assets/img-af54a030d0a2148c.jpg",
+"thumb": "assets/img-c6f134554eed2835.webp",
+"tone": "#433024",
+"alt": "夕日の横断歩道と長い影",
+"subjects": [
+"街",
+"人物"
+],
+"conds": [
+"朝・夕方",
+"逆光"
+],
+"moods": [
+"迫力",
+"静か"
+],
+"aim": "夕方の横断歩道は、影の長さそのものが構図になる。",
+"points": [
+"人を逆光で黒く落とす",
+"影が手前へ伸びる方向を向く",
+"白線の斜めを画面に入れる"
+],
+"pos": "太陽が低くなった交差点で、影がこちらへ伸びる側に立つ。",
+"settings": "35〜50mm・F8・1/500秒・ISO100〜400",
+"fail": "顔を出そうとすると中途半端。露出補正−1で影に振り切る。",
+"focus": [
+48,
+62
+],
+"focusLabel": "人のシルエット",
+"presets": [
+"street-golden",
+"dark-backlight"
+],
+"line": [
+30,
+100,
+46,
+70,
+"長い影"
+],
+"tech": [
+"snap",
+"スナップ"
+],
+"shoot": "light-silhouette"
+},
+{
+"id": "street-crowd-flow",
+"title": "人の流れだけ流す",
+"img": "assets/img-91c98884310aeec2.jpg",
+"thumb": "assets/img-d34c6a1267fc172c.webp",
+"tone": "#514f51",
+"alt": "スローシャッターで流れる交差点の人の流れ",
+"subjects": [
+"街"
+],
+"conds": [
+"朝・夕方",
+"青空・日中"
+],
+"moods": [
+"動き"
+],
+"aim": "三脚で街を止め、人だけをスローシャッターで流れにする。",
+"points": [
+"横断歩道の白線を斜めに入れる",
+"看板の建物は上半分で止める",
+"人の密度が一番高い信号の瞬間を狙う"
+],
+"pos": "交差点を見渡せる場所に三脚か手すり固定。人の流れと平行に構える。",
+"settings": "24〜35mm・F11〜16・1/4〜1秒・ISO100（昼はND）",
+"fail": "遅すぎると人が消える。1/4秒から試して好みの残り具合を探る。",
+"focus": [
+50,
+66
+],
+"focusLabel": "人の流れ",
+"presets": [
+"street-motion",
+"mono-hard"
+],
+"line": [
+8,
+100,
+44,
+68,
+"横断歩道の線"
+],
+"tech": [
+"snap",
+"スナップ"
+],
+"shoot": "snap-street"
+},
+{
+"id": "street-market-color",
+"title": "屋台の色を奥へ並べる",
+"img": "assets/img-88e5977eba8b9914.jpg",
+"thumb": "assets/img-f7114b0947c4cca6.webp",
+"tone": "#63473c",
+"alt": "果物が並ぶ市場の屋台",
+"subjects": [
+"街",
+"食べ物"
+],
+"conds": [
+"青空・日中"
+],
+"moods": [
+"カラフル"
+],
+"aim": "市場の色は、通路の斜めに沿って並べると奥行きが出る。",
+"points": [
+"果物や商品を手前から奥へ斜めに",
+"働く人を1人入れると生活が見える",
+"色の塊が左右に分かれる場所へ"
+],
+"pos": "通路の端から少し高い位置で。店の人に声をかけてからが気持ちよい。",
+"settings": "35〜50mm・F5.6〜8・1/250秒・ISO100〜800",
+"fail": "色が多すぎて散らかる。主役の色を1つ決めて、それが大きい場所へ。",
+"focus": [
+55,
+60
+],
+"focusLabel": "屋台の色",
+"presets": [
+"daily-market",
+"vivid-pop"
+],
+"line": [
+18,
+100,
+50,
+62,
+"通路の線"
+],
+"tech": [
+"snap",
+"スナップ"
+],
+"shoot": "snap-street"
+},
+{
+"id": "stars-milkyway-ridge",
+"title": "稜線に天の川を立てる",
+"img": "assets/img-afdff77da5184322.jpg",
+"thumb": "assets/img-04ebb9221d6b033c.webp",
+"tone": "#363c3e",
+"alt": "雪山に昇る天の川",
+"subjects": [
+"夜・星空",
+"自然"
+],
+"conds": [
+"夜"
+],
+"moods": [
+"静か",
+"迫力"
+],
+"aim": "山の稜線を下に置くと、天の川の立ち上がりが見える。",
+"points": [
+"前景は下1/3まで",
+"天の川は斜めに画面を横切らせる",
+"一番濃い部分を三分割の交点へ"
+],
+"pos": "街明かりの少ない展望所に三脚。新月前後、目が慣れるまで待つ。",
+"settings": "14〜24mm・F1.4〜2.8・15〜20秒・ISO3200",
+"fail": "ピントは無限遠マークでなく、拡大表示で星が一番小さい位置へ。",
+"focus": [
+70,
+28
+],
+"focusLabel": "天の川の濃い部分",
+"presets": [
+"night-stars",
+"night-star-clear"
+],
+"line": [
+38,
+6,
+82,
+52,
+"天の川の流れ"
+],
+"tech": [
+"stars",
+"星空"
+],
+"shoot": "stars-milkyway"
+},
+{
+"id": "stars-trails-idea",
+"title": "北極星を中心に同心円",
+"img": "assets/img-4b50c38789324851.jpg",
+"thumb": "assets/img-58b3d72cee733ed7.webp",
+"tone": "#152432",
+"alt": "同心円を描く星の軌跡",
+"subjects": [
+"夜・星空"
+],
+"conds": [
+"夜"
+],
+"moods": [
+"静か",
+"動き"
+],
+"aim": "北を向いて連写すると、星が円を描く時間の写真になる。",
+"points": [
+"北極星は中央から少しずらすと動きが出る",
+"木や建物のシルエットを下に",
+"最低30分ぶん撮ると線が伸びる"
+],
+"pos": "北の空が開けた場所に三脚を固定し、途中で触らない。",
+"settings": "14〜24mm・F2.8〜4・30秒×連写・ISO800〜1600",
+"fail": "結露と電池切れが二大失敗。レンズヒーターと予備電池を。",
+"focus": [
+50,
+64
+],
+"focusLabel": "円の中心",
+"presets": [
+"night-startrail"
+],
+"tech": [
+"stars",
+"星空"
+],
+"shoot": "stars-trails"
+},
+{
+"id": "stars-tent",
+"title": "テントの灯りと星空",
+"img": "assets/img-77624e5af291e1ab.jpg",
+"thumb": "assets/img-7dce640763f4a5a9.webp",
+"tone": "#453935",
+"alt": "星空の下で中から光るテント",
+"subjects": [
+"夜・星空",
+"自然"
+],
+"conds": [
+"夜"
+],
+"moods": [
+"静か"
+],
+"aim": "中から光るテントがあると、星空に人の気配が入る。",
+"points": [
+"テントは下の中央、空を大きく",
+"灯りは弱めにして星と釣り合わせる",
+"木のシルエットで左右を締める"
+],
+"pos": "テントから5〜10m離れて低めの三脚。中にランタンを1つ。",
+"settings": "14〜24mm・F2.8・15〜20秒・ISO1600〜3200",
+"fail": "テントだけ明るすぎる。ランタンを最弱か、布で減光する。",
+"focus": [
+50,
+70
+],
+"focusLabel": "テント",
+"presets": [
+"landscape-camp",
+"night-star-clear"
+],
+"tech": [
+"stars",
+"星空"
+],
+"shoot": "stars-milkyway"
+},
+{
+"id": "stars-person-small",
+"title": "天の川の下に人を小さく",
+"img": "assets/img-46f35f2ce74a910d.jpg",
+"thumb": "assets/img-9c0deb65d87fdc35.webp",
+"tone": "#392940",
+"alt": "天の川の下の岩に立つ人物",
+"subjects": [
+"夜・星空",
+"人物"
+],
+"conds": [
+"夜"
+],
+"moods": [
+"静か",
+"迫力"
+],
+"aim": "人をシルエットで小さく置くと、空の大きさが伝わる。",
+"points": [
+"人物は右下の三分割に小さく",
+"天の川の流れを人物の上へ",
+"岩や丘の上に立ってもらうと輪郭が出る"
+],
+"pos": "相手から離れて三脚。露光の間だけ止まってもらう。",
+"settings": "20〜24mm・F2.8・13〜20秒・ISO3200〜6400",
+"fail": "人が動くと輪郭がにじむ。合図してから露光し、数枚撮って選ぶ。",
+"focus": [
+78,
+66
+],
+"focusLabel": "人物のシルエット",
+"presets": [
+"night-milkyway-portrait",
+"night-stars"
+],
+"line": [
+52,
+4,
+76,
+58,
+"天の川の流れ"
+],
+"tech": [
+"stars",
+"星空"
+],
+"shoot": "stars-portrait"
+},
+{
+"id": "night-moon-city",
+"title": "望遠で月を街に近づける",
+"img": "assets/img-776582c45add217b.jpg",
+"thumb": "assets/img-e81b2687683768b4.webp",
+"tone": "#1a1f1e",
+"alt": "街の上に昇る大きな満月",
+"subjects": [
+"夜・星空",
+"街"
+],
+"conds": [
+"夜"
+],
+"moods": [
+"迫力"
+],
+"aim": "離れて望遠で撮ると、月が建物のすぐ後ろにあるように見える。",
+"points": [
+"月は三分割の交点、建物は下に",
+"月の出直後の低い位置を狙う",
+"建物の灯りで大きさの比較を作る"
+],
+"pos": "月が建物や山の上に来る方角を先に調べて、遠くから狙う。",
+"settings": "200〜400mm・F5.6〜8・1/125〜1/250秒・ISO400〜1600",
+"fail": "月は思ったより明るい。街に合わせると月が真っ白になるので中間を狙う。",
+"focus": [
+30,
+38
+],
+"focusLabel": "月",
+"presets": [
+"night-moon"
+],
+"tech": [
+"night",
+"夜景・光跡"
+]
+},
+{
+"id": "night-fireworks-fill",
+"title": "花火で画面を埋める",
+"img": "assets/img-8a62b083e2030420.jpg",
+"thumb": "assets/img-b6aac2b24805ce67.webp",
+"tone": "#5d484c",
+"alt": "夜空に開く花火",
+"subjects": [
+"夜・星空"
+],
+"conds": [
+"夜"
+],
+"moods": [
+"カラフル",
+"迫力"
+],
+"aim": "引きの花火もよいけれど、寄って画面いっぱいも迫力がある。",
+"points": [
+"開いた花火が四隅に届く画角に",
+"中心を少しずらして重なりを見せる",
+"煙が少ない序盤に多めに撮る"
+],
+"pos": "打ち上げ位置が見える場所に三脚。最初の数発で画角を決める。",
+"settings": "50〜100mm・F8〜11・バルブ4〜8秒・ISO100",
+"fail": "ピントは花火でなく、事前に遠くの明かりで合わせてMF固定。",
+"focus": [
+50,
+38
+],
+"focusLabel": "花火の中心",
+"presets": [
+"night-fireworks",
+"themepark-fireworks"
+],
+"tech": [
+"fireworks",
+"花火"
+],
+"shoot": "fireworks"
+},
+{
+"id": "night-bridge-reflection",
+"title": "橋と反射を上下半々に",
+"img": "assets/img-a7ed61c0aae862fa.jpg",
+"thumb": "assets/img-a018e71a1dc35561.webp",
+"tone": "#282b30",
+"alt": "水面に灯りが映る夜の斜張橋",
+"subjects": [
+"夜・星空",
+"街"
+],
+"conds": [
+"夜"
+],
+"moods": [
+"静か"
+],
+"aim": "水面の反射まで入れると、橋の灯りが2倍になる。",
+"points": [
+"水面を下半分まで大きく",
+"主塔は中央から少しずらす",
+"風が止んだ瞬間に反射が伸びる"
+],
+"pos": "対岸の低い場所に三脚。船が通った後は水面が落ち着くまで待つ。",
+"settings": "24〜50mm・F8〜11・10〜20秒・ISO100",
+"fail": "灯りが飛びやすい。少し暗めに撮って、黒い空を残す。",
+"focus": [
+52,
+46
+],
+"focusLabel": "橋の主塔",
+"presets": [
+"arch-bridge",
+"night-longexp"
+],
+"line": [
+8,
+58,
+96,
+44,
+"橋の線"
+],
+"tech": [
+"night",
+"夜景・光跡"
+],
+"shoot": "night-city"
+},
+{
+"id": "nature-cloudsea",
+"title": "雲海に手前の草を入れる",
+"img": "assets/img-e624e4185d2552e4.jpg",
+"thumb": "assets/img-845b57282f0b03dd.webp",
+"tone": "#97866d",
+"alt": "山並みを埋める雲海と昇る太陽",
+"subjects": [
+"自然"
+],
+"conds": [
+"朝・夕方",
+"逆光"
+],
+"moods": [
+"静か",
+"迫力"
+],
+"aim": "雲海だけより、手前の草や岩があると高さが伝わる。",
+"points": [
+"太陽は三分割の交点",
+"手前の草を下の隅に",
+"山の層が重なる方向を向く"
+],
+"pos": "日の出前に山頂や展望所へ。少し低く構えて手前を入れる。",
+"settings": "24〜50mm・F8〜11・1/125〜1/500秒・ISO100〜400",
+"fail": "空と雲の明暗差が大きい。空が飛ぶ手前まで暗めに。",
+"focus": [
+28,
+28
+],
+"focusLabel": "太陽",
+"presets": [
+"landscape-cloudsea",
+"sunset-warm"
+],
+"tech": [
+"landscape",
+"風景"
+],
+"shoot": "sunset-landscape"
+},
+{
+"id": "nature-sea-longexp",
+"title": "岩場の波を絹にする",
+"img": "assets/img-a6dcb12168ec502a.jpg",
+"thumb": "assets/img-e06e7550e53a85aa.webp",
+"tone": "#71624a",
+"alt": "長時間露光で絹のようになった岩場の波",
+"subjects": [
+"自然"
+],
+"conds": [
+"朝・夕方"
+],
+"moods": [
+"静か",
+"動き"
+],
+"aim": "長時間露光で波だけを柔らかくし、岩の硬さと比べる。",
+"points": [
+"岩を手前から奥へ斜めに",
+"水平線は上の三分割",
+"波が引く瞬間にシャッターを切る"
+],
+"pos": "岩場の低い位置に三脚。足場と波の届く範囲を先に確認。",
+"settings": "16〜24mm・F8〜11・2〜8秒・ISO100（明るければND）",
+"fail": "長すぎると波の形が消える。2秒、4秒、8秒と撮り比べる。",
+"focus": [
+50,
+62
+],
+"focusLabel": "岩と波",
+"presets": [
+"landscape-longexp",
+"filter-nd-sea"
+],
+"line": [
+20,
+100,
+56,
+48,
+"岩の並び"
+],
+"tech": [
+"landscape",
+"風景"
+],
+"shoot": "sunset-landscape"
+},
+{
+"id": "nature-sakura-river",
+"title": "川の線に沿う桜並木",
+"img": "assets/img-1807bb37b5a276d5.jpg",
+"thumb": "assets/img-6e44e49f30fbe613.webp",
+"tone": "#897d6f",
+"alt": "青空と満開の桜",
+"subjects": [
+"自然"
+],
+"conds": [
+"青空・日中"
+],
+"moods": [
+"淡い",
+"静か"
+],
+"aim": "川や道の線があると、桜の量が奥行きとして伝わる。",
+"points": [
+"川を下の中央から奥へ",
+"桜は左右から被さるように",
+"水面の反射を少し残す"
+],
+"pos": "橋の上や川沿いの少し高い場所から、並木の真ん中を向く。",
+"settings": "35〜70mm・F8・1/500秒・ISO100〜400",
+"fail": "空が白い日は花が溶ける。空を減らして川と花だけにする。",
+"focus": [
+50,
+52
+],
+"focusLabel": "川の奥",
+"presets": [
+"spring-sakura",
+"pale-sakura"
+],
+"line": [
+38,
+100,
+50,
+50,
+"川の線"
+],
+"tech": [
+"landscape",
+"風景"
+]
+},
+{
+"id": "nature-autumn-path",
+"title": "落ち葉の道をS字に",
+"img": "assets/img-c70f2c54c7d69597.jpg",
+"thumb": "assets/img-b1070d1fec53d607.webp",
+"tone": "#7b483b",
+"alt": "真っ赤な紅葉の林道",
+"subjects": [
+"自然"
+],
+"conds": [
+"青空・日中"
+],
+"moods": [
+"カラフル",
+"静か"
+],
+"aim": "道の曲がりがあると、紅葉の中を歩く感じが出る。",
+"points": [
+"道は下の隅からS字に奥へ",
+"赤い木を片側に寄せて色の塊に",
+"落ち葉の手前を大きく"
+],
+"pos": "道が曲がる場所で少し低く。人や自転車が来たら小さく入れてもよい。",
+"settings": "24〜50mm・F8・1/250〜1/500秒・ISO100〜400",
+"fail": "晴天の昼は色が硬い。曇りか朝夕の方が紅葉は深い。",
+"focus": [
+62,
+56
+],
+"focusLabel": "道の曲がり",
+"presets": [
+"autumn-crimson"
+],
+"line": [
+30,
+100,
+66,
+52,
+"道のS字"
+],
+"tech": [
+"landscape",
+"風景"
+]
+},
+{
+"id": "nature-hydrangea-rain",
+"title": "雨粒のアジサイに寄る",
+"img": "assets/img-cc495fb4bc12260d.jpg",
+"thumb": "assets/img-1e98166d5f32dee0.webp",
+"tone": "#6a2377",
+"alt": "雨粒をまとうアジサイ",
+"subjects": [
+"自然"
+],
+"conds": [
+"雨",
+"青空・日中"
+],
+"moods": [
+"淡い",
+"カラフル"
+],
+"aim": "雨上がりの花は、雨粒まで写すと季節が分かる。",
+"points": [
+"一番きれいな花房を中央やや左に",
+"背景は暗い葉で落とす",
+"雨粒に光が入る角度を探す"
+],
+"pos": "花と同じ高さまでしゃがみ、望遠で背景をぼかす。",
+"settings": "85〜135mm・F2.8〜4・1/250秒・ISO100〜800",
+"fail": "風で揺れてピントが合わない。シャッターを上げて連写から選ぶ。",
+"focus": [
+48,
+50
+],
+"focusLabel": "花房",
+"presets": [
+"rainy-hydrangea",
+"pale-mist"
+],
+"tech": [
+"landscape",
+"風景"
+]
+},
+{
+"id": "nature-sunflower-sky",
+"title": "空を大きく、ヒマワリは下に",
+"img": "assets/img-53082f168779bdc7.jpg",
+"thumb": "assets/img-68dc170e3d5bcfb1.webp",
+"tone": "#5a9580",
+"alt": "青空のヒマワリ畑",
+"subjects": [
+"自然"
+],
+"conds": [
+"青空・日中"
+],
+"moods": [
+"カラフル"
+],
+"aim": "夏の空が主役の日は、花畑を下1/3に置く方が気持ちよい。",
+"points": [
+"地平線は下の三分割",
+"雲の形がよい方向を向く",
+"手前の花を1本大きく入れてもよい"
+],
+"pos": "花畑の端で少し低く、広角で空を広く。午前中は花が元気。",
+"settings": "16〜24mm・F8〜11・1/500秒・ISO100〜400",
+"fail": "昼の直射は色が飽和する。露出補正−0.3で黄色を残す。",
+"focus": [
+50,
+76
+],
+"focusLabel": "花畑",
+"presets": [
+"summer-sunflower",
+"vivid-max"
+],
+"line": [
+2,
+66,
+98,
+66,
+"地平線"
+],
+"tech": [
+"landscape",
+"風景"
+]
+},
+{
+"id": "nature-rainbow-foot",
+"title": "虹の足元に家を置く",
+"img": "assets/img-1a6e1df359622aaf.jpg",
+"thumb": "assets/img-c790a40604aeb817.webp",
+"tone": "#8d897d",
+"alt": "雨上がりの空に架かる虹",
+"subjects": [
+"自然"
+],
+"conds": [
+"雨",
+"朝・夕方"
+],
+"moods": [
+"静か",
+"カラフル"
+],
+"aim": "虹だけより、足元の家や木があると大きさが分かる。",
+"points": [
+"虹の足元を三分割の交点に",
+"地面は下の少しだけ",
+"暗い雲が背景の日が一番濃い"
+],
+"pos": "雨上がり、太陽と反対側の空を見る。虹は数分で消えるのでまず1枚。",
+"settings": "24〜50mm・F8・1/500秒・ISO100〜400",
+"fail": "明るく撮ると虹が薄くなる。露出補正−0.7前後で色を残す。",
+"focus": [
+36,
+80
+],
+"focusLabel": "虹の足元",
+"presets": [
+"summer-rainbow"
+],
+"line": [
+36,
+80,
+88,
+4,
+"虹のアーチ"
+],
+"tech": [
+"landscape",
+"風景"
+],
+"shoot": "sunset-landscape"
+},
+{
+"id": "food-latte-window",
+"title": "窓際のラテアートを斜め上から",
+"img": "assets/img-cc0a7a126af5e8f8.jpg",
+"thumb": "assets/img-a88734da898e363d.webp",
+"tone": "#4b3726",
+"alt": "窓際のテーブルに置かれたラテアートのカップ",
+"subjects": [
+"食べ物"
+],
+"conds": [
+"屋内",
+"青空・日中"
+],
+"moods": [
+"静か",
+"淡い"
+],
+"aim": "カップだけでなく、テーブルの木と窓の光まで入れるとカフェの空気になる。",
+"points": [
+"カップは中央やや左、スプーンの線を斜めに",
+"小さな植物や本を隅に1つ",
+"真上より45°が立体感が出る"
+],
+"pos": "窓際の席で、光が横から来る向きに座る。影が手前に伸びる位置へカップを置く。",
+"settings": "35〜50mm・F2.8〜4・1/125〜1/250秒・ISO400〜1600",
+"fail": "店の照明で色が転ぶ。窓の光が主になる席を選ぶのが先。",
+"focus": [
+45,
+45
+],
+"focusLabel": "カップ",
+"presets": [
+"cafe-warm",
+"retro-70s"
+],
+"tech": [
+"food",
+"料理・カフェ"
+],
+"shoot": "food-cafe"
+},
+{
+"id": "food-sweets-pour",
+"title": "かける瞬間を入れる",
+"img": "assets/img-e8871eedfc0dde14.jpg",
+"thumb": "assets/img-5869d6d9742c609a.webp",
+"tone": "#a0989d",
+"alt": "ベリーをのせたパンケーキ",
+"subjects": [
+"食べ物"
+],
+"conds": [
+"屋内",
+"青空・日中"
+],
+"moods": [
+"淡い",
+"動き"
+],
+"aim": "シロップやソースが落ちる瞬間があると、静かな料理写真に動きが出る。",
+"points": [
+"料理は中央、落ちる線を縦に",
+"背景は無地に近く単純に",
+"一番食べたい部分にピント"
+],
+"pos": "相手にかけてもらうか、連写で自分でかける。カメラは料理と同じ高さに近く。",
+"settings": "50〜85mm・F2.8〜4・1/500秒・ISO400〜1600",
+"fail": "線が細くて写らない。暗めの背景の前だとシロップが見える。",
+"focus": [
+48,
+56
+],
+"focusLabel": "パンケーキ",
+"presets": [
+"food-sweets",
+"pale-cream"
+],
+"line": [
+50,
+2,
+50,
+34,
+"シロップの線"
+],
+"tech": [
+"food",
+"料理・カフェ"
+],
+"shoot": "food-cafe"
+},
+{
+"id": "food-sushi-row",
+"title": "並びを斜めに、奥をぼかす",
+"img": "assets/img-274652500ec1aa7a.jpg",
+"thumb": "assets/img-8ed6a5a990950e4f.webp",
+"tone": "#b79e8c",
+"alt": "皿に並んだ寿司",
+"subjects": [
+"食べ物"
+],
+"conds": [
+"屋内"
+],
+"moods": [
+"静か",
+"カラフル"
+],
+"aim": "寿司や小皿の並びは、斜めから見るとリズムになる。",
+"points": [
+"手前の1貫を大きく、奥へ小さく",
+"皿の縁の線を斜めに",
+"緑のあしらいを色の点に"
+],
+"pos": "皿の斜め前から低めに。カウンターの光が手前に当たる席で。",
+"settings": "50〜85mm・F2.8〜4・1/125〜1/250秒・ISO800〜3200",
+"fail": "開放すぎると手前もぼける。F4前後で主役だけ確実に。",
+"focus": [
+55,
+46
+],
+"focusLabel": "手前の寿司",
+"presets": [
+"food-sushi"
+],
+"line": [
+14,
+78,
+88,
+40,
+"皿の並び"
+],
+"tech": [
+"food",
+"料理・カフェ"
+],
+"shoot": "food-cafe"
+},
+{
+"id": "animal-cat-window",
+"title": "窓辺の猫と外の明るさ",
+"img": "assets/img-25056c0211ab2bad.jpg",
+"thumb": "assets/img-5dda2bc4c93e9ff4.webp",
+"tone": "#8e8d82",
+"alt": "窓辺でこちらを見る猫",
+"subjects": [
+"動物・水族館"
+],
+"conds": [
+"屋内",
+"青空・日中"
+],
+"moods": [
+"静か"
+],
+"aim": "窓の明るさを背景にすると、猫の輪郭と目の色が残る。",
+"points": [
+"猫は左の三分割、窓の余白を右に",
+"窓枠の線を縦横の基準に",
+"目線が来るまで静かに待つ"
+],
+"pos": "猫と同じ高さまで下がり、窓と平行に構える。声は最後の1回だけ。",
+"settings": "50〜85mm・F2.8〜4・1/250秒・ISO400〜1600",
+"fail": "窓に露出が引かれて猫が暗くなる。露出補正＋0.7前後。",
+"focus": [
+34,
+52
+],
+"focusLabel": "猫の顔",
+"presets": [
+"pet-cat",
+"mono-soft"
+],
+"tech": [
+"pet",
+"ペット・動物"
+]
+},
+{
+"id": "animal-dog-run",
+"title": "こちらへ駆けてくる犬",
+"img": "assets/img-d89bca22bfc7f494.jpg",
+"thumb": "assets/img-b7dfa14060b8787c.webp",
+"tone": "#82835a",
+"alt": "芝生をこちらへ駆けてくる犬",
+"subjects": [
+"動物・水族館"
+],
+"conds": [
+"青空・日中"
+],
+"moods": [
+"動き",
+"カラフル"
+],
+"aim": "横からより、正面から来る犬は表情と耳の動きが楽しい。",
+"points": [
+"犬は中央やや下、足元の余白を残す",
+"背景は芝生だけの単純な場所へ",
+"四足が浮いた瞬間を連写で拾う"
+],
+"pos": "地面に座って犬の目の高さ。呼ぶ人とカメラの位置をそろえる。",
+"settings": "70〜135mm・F4〜5.6・1/1000秒以上・ISO100〜800",
+"fail": "近づくほどピントが追いつかない。動物認識AF＋AF-Cで早めに連写。",
+"focus": [
+42,
+60
+],
+"focusLabel": "犬",
+"presets": [
+"pet-run",
+"pet-dog"
+],
+"tech": [
+"pet",
+"ペット・動物"
+]
+},
+{
+"id": "animal-bird-sky",
+"title": "空だけを背景に翼を広げる",
+"img": "assets/img-9ceded35e5aecc0b.jpg",
+"thumb": "assets/img-6f2965e18e1ba61f.webp",
+"tone": "#64b8d9",
+"alt": "青空で翼を広げるカモメ",
+"subjects": [
+"動物・水族館",
+"自然"
+],
+"conds": [
+"青空・日中"
+],
+"moods": [
+"静か",
+"動き"
+],
+"aim": "背景が空だけの日は、翼の形そのものが絵になる。",
+"points": [
+"鳥は中央から少しずらし、進む先に余白",
+"翼が一番広がった瞬間を狙う",
+"雲が少しあると高さが出る"
+],
+"pos": "海辺や川辺で鳥の通り道を見て、来る前から構える。",
+"settings": "200〜400mm・F5.6〜8・1/1600秒以上・ISO100〜800",
+"fail": "空が明るく鳥が暗くなる。露出補正＋0.7〜1.3。",
+"focus": [
+48,
+50
+],
+"focusLabel": "鳥",
+"presets": [
+"wild-bird"
+],
+"tech": [
+"bird",
+"野鳥"
+]
+},
+{
+"id": "aqua-jelly-dark",
+"title": "暗い水槽にクラゲを浮かせる",
+"img": "assets/img-e1732c6732477c11.jpg",
+"thumb": "assets/img-1033d34a6295431a.webp",
+"tone": "#213628",
+"alt": "暗い水槽で光るクラゲの群れ",
+"subjects": [
+"動物・水族館"
+],
+"conds": [
+"屋内",
+"夜"
+],
+"moods": [
+"静か",
+"淡い"
+],
+"aim": "背景の黒を残すと、クラゲの光だけが浮かぶ。",
+"points": [
+"一番大きい傘を三分割の交点に",
+"群れの密度に濃淡がある場所へ",
+"水槽の縁や人を入れない"
+],
+"pos": "ガラスに近づき、反射が消える角度で。混む時間は少し待つ。",
+"settings": "50〜85mm・F2〜2.8・1/125〜1/250秒・ISO1600〜6400",
+"fail": "ガラスの反射と手ブレ。レンズをガラスに近づけ、連写から選ぶ。",
+"focus": [
+36,
+46
+],
+"focusLabel": "クラゲの傘",
+"presets": [
+"aquarium-indoor-jelly",
+"aquarium-deep"
+]
+},
+{
+"id": "aqua-tank-light",
+"title": "大水槽の光の筋",
+"img": "assets/img-61dbd4b2d1e51bca.jpg",
+"thumb": "assets/img-0ed93708d5be2dd0.webp",
+"tone": "#067ba8",
+"alt": "光の筋が差す大水槽を泳ぐ魚の群れ",
+"subjects": [
+"動物・水族館"
+],
+"conds": [
+"屋内"
+],
+"moods": [
+"静か",
+"迫力"
+],
+"aim": "魚より、水に差す光の筋を主役にすると水族館らしくなる。",
+"points": [
+"光の筋を斜めに画面へ",
+"魚の群れが筋を横切る瞬間を待つ",
+"下に人のシルエットを入れても大きさが出る"
+],
+"pos": "水槽から少し離れて全体を見て、光が一番強い場所へ移動する。",
+"settings": "24〜35mm・F4〜5.6・1/125〜1/250秒・ISO1600〜6400",
+"fail": "青被りは後で直せる。まず光の筋が飛ばない明るさで。",
+"focus": [
+50,
+50
+],
+"focusLabel": "光の筋と魚群",
+"presets": [
+"aquarium-indoor-tank"
+],
+"line": [
+30,
+2,
+58,
+96,
+"光の筋"
+]
+},
+{
+"id": "aqua-dolphin-jump",
+"title": "そろって跳ぶ瞬間",
+"img": "assets/img-45c5da0813f09bfb.jpg",
+"thumb": "assets/img-951c050305a587e1.webp",
+"tone": "#569495",
+"alt": "屋外プールでそろってジャンプするイルカ",
+"subjects": [
+"動物・水族館"
+],
+"conds": [
+"青空・日中"
+],
+"moods": [
+"動き",
+"カラフル"
+],
+"aim": "ショーは、跳ぶ前の合図を見ていると頂点で撮れる。",
+"points": [
+"水面は下の三分割、空と背景を上に",
+"イルカが並ぶ方向に画面を広く",
+"頂点の少し前から連写"
+],
+"pos": "プール全体が見える少し高い席。トレーナーの合図で構える。",
+"settings": "100〜200mm・F5.6〜8・1/1600秒以上・ISO100〜800",
+"fail": "水しぶきでピントが迷う。ゾーンAFを跳ぶ場所に置いて待つ。",
+"focus": [
+52,
+64
+],
+"focusLabel": "イルカ",
+"presets": [
+"aquarium-outdoor-dolphin",
+"aquarium-outdoor-splash"
+],
+"line": [
+2,
+58,
+98,
+58,
+"水面"
+],
+"tech": [
+"sports",
+"スポーツ"
+]
+}
+];
+</script>
+<script>
+"use strict";
+/* ============ 作例アイデア（撮る前に写真から選ぶ） ============
+   写真は既存のPexelsフリー素材と既存サムネイルの再利用のみで、
+   img / thumb は各データに文字列リテラルで明示してある。
+   設定は作例写真の実データ（EXIF）ではなく、似せて撮るときの出発点の目安。 */
+(function(){
+var sec=document.getElementById("ideasSec");
+if(!sec || typeof IDEAS==="undefined") return;
+var GROUPS=[
+{key:"subjects", label:"被写体", values:["車・乗り物","人物","街","自然","夜・星空","食べ物","動物・水族館"]},
+{key:"conds", label:"条件", values:["朝・夕方","青空・日中","夜","逆光","雨","屋内"]},
+{key:"moods", label:"気分", values:["迫力","動き","静か","淡い","カラフル"]}
+];
+var state={subjects:null, conds:null, moods:null};
+var listEl=document.getElementById("ideasList");
+var detailEl=document.getElementById("ideaDetail");
+var grid=document.getElementById("ideasGrid");
+var emptyEl=document.getElementById("ideasEmpty");
+var countEl=document.getElementById("ideasCount");
+var resetBtn=document.getElementById("ideasReset");
+var filtersEl=document.getElementById("ideasFilters");
+var savedScroll=0, lastIdeaId=null;
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
+function filtered(){
+return IDEAS.filter(function(x){
+return GROUPS.every(function(g){ return !state[g.key] || x[g.key].indexOf(state[g.key])>=0; });
+});
+}
+function anyFilter(){ return !!(state.subjects||state.conds||state.moods); }
+GROUPS.forEach(function(g){
+var row=document.createElement("div"); row.className="ideas-filter-row";
+var lab=document.createElement("span"); lab.className="ideas-filter-lab"; lab.textContent=g.label; row.appendChild(lab);
+var chips=document.createElement("div"); chips.className="ideas-chiprow"; chips.setAttribute("role","group"); chips.setAttribute("aria-label",g.label+"で絞り込む");
+[null].concat(g.values).forEach(function(v){
+var b=document.createElement("button"); b.type="button"; b.className="ideas-chip";
+b.textContent=v||"すべて"; b.setAttribute("data-idea-group",g.key);
+if(v) b.setAttribute("data-idea-value",v);
+b.setAttribute("aria-pressed", v? "false":"true");
+b.addEventListener("click", function(){ state[g.key]=v; renderList(); });
+chips.appendChild(b);
+});
+row.appendChild(chips); filtersEl.appendChild(row);
+});
+function syncChips(){
+filtersEl.querySelectorAll(".ideas-chip").forEach(function(b){
+var g=b.getAttribute("data-idea-group"), v=b.getAttribute("data-idea-value");
+b.setAttribute("aria-pressed", (state[g]||null)===(v||null)? "true":"false");
+});
+}
+function renderList(){
+syncChips();
+var items=filtered();
+countEl.innerHTML="<b>"+items.length+"</b> 件の作例"+(anyFilter()? "（全"+IDEAS.length+"件中）":"");
+resetBtn.hidden=!anyFilter();
+emptyEl.hidden=items.length>0;
+grid.hidden=items.length===0;
+grid.innerHTML="";
+items.forEach(function(x){
+var card=document.createElement("button");
+card.className="idea-card"; card.type="button";
+card.setAttribute("data-idea-id",x.id);
+card.setAttribute("aria-label", x.title+" の構図と撮り方を見る");
+card.innerHTML='<span class="idea-card-img" style="background:'+x.tone+'"><img src="'+x.thumb+'" data-full="'+x.img+'" width="800" height="600" alt="'+esc(x.alt)+'" loading="lazy" decoding="async"></span>'
++'<span class="idea-card-body"><h3>'+esc(x.title)+'</h3><span class="idea-card-tags">'+esc(x.subjects[0])+' ・ '+esc(x.moods.join("・"))+'</span></span>';
+card.addEventListener("click", function(){ openIdea(x.id, true); });
+grid.appendChild(card);
+});
+}
+function resetFilters(){ state={subjects:null, conds:null, moods:null}; renderList(); }
+resetBtn.addEventListener("click", resetFilters);
+document.getElementById("ideasEmptyReset").addEventListener("click", resetFilters);
+/* 構図の線：三分割＋主役の枠＋（あれば）線の流れ。写真は4:3表示で座標をそろえてある */
+function overlaySvg(x){
+var p=['<svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">'];
+[133.3,266.7].forEach(function(v){ p.push('<line x1="'+v+'" y1="0" x2="'+v+'" y2="300" stroke="rgba(10,10,12,.45)" stroke-width="2.6"/><line x1="'+v+'" y1="0" x2="'+v+'" y2="300" stroke="rgba(255,255,255,.75)" stroke-width="1.2"/>'); });
+[100,200].forEach(function(v){ p.push('<line x1="0" y1="'+v+'" x2="400" y2="'+v+'" stroke="rgba(10,10,12,.45)" stroke-width="2.6"/><line x1="0" y1="'+v+'" x2="400" y2="'+v+'" stroke="rgba(255,255,255,.75)" stroke-width="1.2"/>'); });
+if(x.line){
+var a=x.line;
+p.push('<line x1="'+(a[0]*4)+'" y1="'+(a[1]*3)+'" x2="'+(a[2]*4)+'" y2="'+(a[3]*3)+'" stroke="rgba(10,10,12,.6)" stroke-width="6" stroke-linecap="round"/>');
+p.push('<line x1="'+(a[0]*4)+'" y1="'+(a[1]*3)+'" x2="'+(a[2]*4)+'" y2="'+(a[3]*3)+'" stroke="#ffd76a" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 7"/>');
+}
+var cx=x.focus[0]*4, cy=x.focus[1]*3, w=76, h=64, L=18;
+var x0=Math.max(4,Math.min(400-w-4,cx-w/2)), y0=Math.max(4,Math.min(300-h-4,cy-h/2)), x1=x0+w, y1=y0+h;
+function brackets(stroke,width){
+return '<path d="M'+x0+' '+(y0+L)+'V'+y0+'H'+(x0+L)+'M'+(x1-L)+' '+y0+'H'+x1+'V'+(y0+L)+'M'+x1+' '+(y1-L)+'V'+y1+'H'+(x1-L)+'M'+(x0+L)+' '+y1+'H'+x0+'V'+(y1-L)+'" fill="none" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>';
+}
+p.push(brackets("rgba(10,10,12,.65)",6));
+p.push(brackets("#35e07a",3.2));
+p.push('<circle cx="'+cx+'" cy="'+cy+'" r="4.4" fill="rgba(10,10,12,.65)"/><circle cx="'+cx+'" cy="'+cy+'" r="2.6" fill="#35e07a"/>');
+p.push('</svg>');
+return p.join("");
+}
+function presetById(id){ var r=null; if(typeof PRESETS!=="undefined") PRESETS.forEach(function(p){ if(p.id===id) r=p; }); return r; }
+function shootById2(id){ var r=null; if(typeof SHOOT!=="undefined") SHOOT.forEach(function(s){ if(s.id===id) r=s; }); return r; }
+function openIdea(id, fromList){
+var x=null; IDEAS.forEach(function(i){ if(i.id===id) x=i; });
+if(!x) return;
+if(fromList) savedScroll=window.scrollY||0;
+lastIdeaId=x.id;
+var tags=x.subjects.concat(x.conds).concat(x.moods);
+var seen={}; tags=tags.filter(function(t){ if(seen[t]) return false; seen[t]=1; return true; });
+var legend='<i class="idea-key-focus"></i>主役：'+esc(x.focusLabel);
+if(x.line) legend+='　<i class="idea-key-line"></i>'+esc(x.line[4]);
+legend+='　白い線は三分割';
+var presetHtml=x.presets.map(function(pid){
+var p=presetById(pid); if(!p) return "";
+return '<button class="idea-link" type="button" data-idea-preset="'+p.id+'"><img src="'+p.thumb+'" data-full="'+p.img+'" width="800" height="600" alt="" loading="lazy" decoding="async"><span><small>プリセット</small><b>'+esc(p.name)+'</b></span></button>';
+}).join("");
+var guideHtml="";
+if(x.tech) guideHtml+='<button class="idea-link idea-guide" type="button" data-idea-tech="'+x.tech[0]+'"><span><small>撮り方タブ</small><b>'+esc(x.tech[1])+'の立ち位置とピント →</b></span></button>';
+var sh=x.shoot? shootById2(x.shoot): null;
+if(sh) guideHtml+='<button class="idea-link idea-guide" type="button" data-idea-shoot="'+sh.id+'"><span><small>撮影設定ガイド</small><b>'+esc(sh.title)+' →</b></span></button>';
+detailEl.innerHTML=
+'<button class="ideas-back" type="button" data-idea-back>← 作例の一覧へ</button>'
++'<h3>'+esc(x.title)+'</h3><p class="idea-aim">'+esc(x.aim)+'</p>'
++'<div class="idea-tags">'+tags.map(function(t){ return '<span>'+esc(t)+'</span>'; }).join("")+'</div>'
++'<figure class="idea-figure"><div class="idea-frame" style="background:'+x.tone+'"><img src="'+x.img+'" width="1200" height="900" alt="'+esc(x.alt)+'" decoding="async">'+overlaySvg(x)+'</div>'
++'<div class="idea-figrow"><span class="idea-legend">'+legend+'</span>'
++'<button class="idea-toggle" type="button" data-idea-toggle aria-pressed="true">構図の線を表示中</button></div></figure>'
++'<div class="idea-info">'
++'<div class="idea-box"><h4>構図のポイント</h4><ul>'+x.points.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join("")+'</ul></div>'
++'<div class="idea-box"><h4>立ち位置・高さ</h4><p>'+esc(x.pos)+'</p></div>'
++'<div class="idea-box"><h4>設定の目安</h4><p class="idea-settings">'+esc(x.settings)+'</p><p class="idea-settings-note">作例写真の実データではなく、似せて撮るときの出発点です。明るさに合わせて調整してください。</p></div>'
++'<div class="idea-box"><h4>失敗しやすい点</h4><p>'+esc(x.fail)+'</p></div>'
++'</div>'
++(presetHtml? '<div class="idea-links"><h4>仕上げに近いプリセット</h4><div class="idea-preset-row">'+presetHtml+'</div></div>':"")
++(guideHtml? '<div class="idea-links"><h4>もっと詳しく</h4><div class="idea-guide-row">'+guideHtml+'</div></div>':"")
++'<div class="idea-detail-actions"><button class="ideas-back" type="button" data-idea-back>← 作例の一覧へ</button>'
++'<button class="ideas-random" type="button" data-idea-random>別の1枚を引く</button></div>';
+listEl.hidden=true; detailEl.hidden=false;
+var svg=detailEl.querySelector(".idea-frame svg");
+var toggle=detailEl.querySelector("[data-idea-toggle]");
+toggle.addEventListener("click", function(){
+var on=toggle.getAttribute("aria-pressed")!=="true";
+toggle.setAttribute("aria-pressed", on? "true":"false");
+toggle.textContent=on? "構図の線を表示中":"構図の線を隠しています";
+if(svg) svg.hidden=!on;
+});
+detailEl.querySelectorAll("[data-idea-back]").forEach(function(b){ b.addEventListener("click", closeIdea); });
+detailEl.querySelectorAll("[data-idea-random]").forEach(function(b){ b.addEventListener("click", function(){ drawRandom(false); }); });
+detailEl.querySelectorAll("[data-idea-preset]").forEach(function(b){
+b.addEventListener("click", function(){ if(window.openPreset) window.openPreset(b.getAttribute("data-idea-preset"), true); });
+});
+detailEl.querySelectorAll("[data-idea-tech]").forEach(function(b){
+b.addEventListener("click", function(){
+if(window.__setView) window.__setView("technique", false);
+var tile=document.querySelector('[data-tech-id="'+b.getAttribute("data-idea-tech")+'"]');
+if(tile) tile.click();
+else { var el=document.getElementById("techScenes"); if(el) setTimeout(function(){ el.scrollIntoView({behavior:"smooth",block:"start"}); },60); }
+});
+});
+detailEl.querySelectorAll("[data-idea-shoot]").forEach(function(b){
+b.addEventListener("click", function(){ if(window.openShoot) window.openShoot(b.getAttribute("data-idea-shoot"), true); });
+});
+setTimeout(function(){ sec.scrollIntoView({behavior:"smooth", block:"start"}); }, 40);
+}
+function closeIdea(){
+detailEl.hidden=true; detailEl.innerHTML=""; listEl.hidden=false;
+setTimeout(function(){ window.scrollTo({top:savedScroll, behavior:"auto"}); }, 30);
+}
+function drawRandom(fromList){
+var items=filtered();
+if(!items.length) items=IDEAS;
+var pool=items.length>1? items.filter(function(x){ return x.id!==lastIdeaId; }) : items;
+var x=pool[Math.floor(Math.random()*pool.length)];
+openIdea(x.id, fromList);
+}
+document.getElementById("ideasRandom").addEventListener("click", function(){ drawRandom(true); });
+document.querySelectorAll("[data-ideas-random]").forEach(function(b){
+b.addEventListener("click", function(){
+if(window.__setView) window.__setView("ideas", false);
+savedScroll=0; drawRandom(false);
+});
+});
+/* タブで作例へ来たら、いつも一覧から */
+document.querySelectorAll('[data-view-btn="ideas"], [data-goto-view="ideas"]').forEach(function(b){
+b.addEventListener("click", function(){ detailEl.hidden=true; detailEl.innerHTML=""; listEl.hidden=false; });
+});
+document.addEventListener("click", function(ev){
+var a=ev.target.closest? ev.target.closest('a[href="#ideasSec"]'): null;
+if(a){ ev.preventDefault(); if(window.__setView) window.__setView("ideas", false);
+detailEl.hidden=true; listEl.hidden=false;
+setTimeout(function(){ sec.scrollIntoView({behavior:"smooth",block:"start"}); },60); }
+}, true);
+renderList();
+if(location.hash==="#ideasSec" && window.__setView) window.__setView("ideas", false);
 })();
 </script>
 </body>
