@@ -1304,10 +1304,87 @@ body[data-view="ideas"] #homePreview,body[data-view="ideas"] .sched-launcher,bod
 .home-idea-tiles .photo-tile{min-height:168px}
 .home-idea-tiles .photo-tile:last-child{min-height:118px}
 }
+
+/* ---------- 全体検索（検索タブ内。プリセット専用検索とは切り替え） ---------- */
+body:not([data-view="search"]) #globalSearchSec{display:none!important}
+body[data-view="search"][data-search-mode="global"] #searchControls,body[data-view="search"][data-search-mode="global"] #grid,body[data-view="search"][data-search-mode="global"] #empty,body[data-view="search"][data-search-mode="global"] #detail,body[data-view="search"][data-search-mode="global"] #gearSec{display:none!important}
+body[data-search-mode="preset"] #globalSearchPanel,body[data-search-mode="preset"] #globalSearchResults,body[data-search-mode="preset"] #globalSearchEmpty{display:none!important}
+.hero-action{display:inline-flex; align-items:center; justify-content:center; gap:7px}
+.hero-action svg{flex:none}
+.global-search{margin-top:16px; scroll-margin-top:96px}
+.search-mode{display:grid; grid-template-columns:1fr 1fr; gap:6px; background:var(--panel2); border:1px solid var(--line); border-radius:16px; padding:6px; box-shadow:0 6px 22px rgba(20,20,30,.08)}
+.search-mode-btn{border:0; background:transparent; color:var(--ink2); border-radius:12px; min-height:60px; padding:9px 14px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; line-height:1.35}
+.search-mode-btn span{font-size:15.5px; font-weight:800}
+.search-mode-btn small{font-size:11.5px; font-weight:600; color:var(--ink3); line-height:1.4}
+.search-mode-btn[aria-pressed="true"]{background:var(--chip-on); color:var(--chip-on-ink)}
+.search-mode-btn[aria-pressed="true"] small{color:var(--chip-on-ink); opacity:.74}
+.search-mode-btn:focus-visible,.global-example:focus-visible,.global-group-chip:focus-visible,.global-result-card:focus-visible,.global-more:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.global-search-panel{margin-top:12px; background:var(--panel2); border:1px solid var(--line); border-radius:18px; padding:16px; box-shadow:0 6px 22px rgba(20,20,30,.08)}
+.global-search-head{display:flex; align-items:baseline; justify-content:space-between; gap:14px; margin:0 2px 11px}
+.global-search-head h2{margin:0; font-size:19px; line-height:1.4}
+.global-search-head span{flex:none; font-size:12.5px; font-weight:700; color:var(--ink2)}
+.global-search-box{min-height:58px}
+.global-search-box input{font-size:16px; min-height:56px}
+.global-examples{display:flex; flex-wrap:wrap; gap:7px; margin-top:11px}
+.global-example{border:1.5px solid var(--line); background:var(--chip); color:var(--ink); border-radius:999px; min-height:44px; padding:8px 13px; font-size:13px; font-weight:700; line-height:1.3}
+.global-search-status{margin:13px 2px 0; padding-top:11px; border-top:1px solid var(--line2); color:var(--ink2); font-size:13.5px; line-height:1.65; font-weight:600}
+.global-search-status b{color:var(--ink); font-size:16px}
+.global-group-chips{display:flex; flex-wrap:wrap; gap:7px; margin-top:10px}
+.global-group-chips[hidden]{display:none}
+.global-group-chip{border:0; background:var(--accent-soft); color:var(--ink); border-radius:999px; min-height:44px; padding:8px 12px; font-size:12.5px; font-weight:800; line-height:1.3}
+.global-group-chip b{color:var(--accent-ink); margin-left:4px}
+.global-result-group{margin-top:28px; scroll-margin-top:96px}
+.global-result-head{display:flex; align-items:baseline; justify-content:space-between; gap:14px; margin:0 2px 11px}
+.global-result-head h3{margin:0; font-size:19px; line-height:1.4}
+.global-result-head span{flex:none; color:var(--ink2); font-size:13px; font-weight:700}
+.global-result-head span b{color:var(--ink); font-size:15px}
+.global-result-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; align-items:stretch}
+.global-result-card{display:flex; flex-direction:column; width:100%; min-width:0; padding:0; border:1px solid var(--line2); border-radius:16px; overflow:hidden; background:var(--panel); color:var(--ink); text-align:left}
+.global-result-img{position:relative; display:block; flex:none; aspect-ratio:4/3; overflow:hidden}
+.global-result-img img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.global-result-img .ovl{position:absolute; inset:0; pointer-events:none}
+.global-result-type{position:absolute; z-index:2; left:9px; top:9px; background:rgba(12,12,14,.76); color:#fff; border-radius:999px; padding:4px 9px; font-size:11px; font-weight:800; line-height:1.45; letter-spacing:.03em}
+.global-result-body{display:flex; flex-direction:column; gap:4px; flex:1; padding:11px 12px 13px; min-width:0}
+.global-result-body h4{margin:0; font-size:14.5px; line-height:1.5; font-weight:800; text-wrap:pretty; overflow-wrap:anywhere}
+.global-result-meta{display:block; color:var(--ink2); font-size:11.5px; line-height:1.55; font-weight:600; text-wrap:pretty}
+.global-result-card.is-text{min-height:132px}
+.global-result-card.is-text .global-result-body{padding:14px}
+.global-result-kicker{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:5px}
+.global-result-kicker span{background:var(--accent-soft); color:var(--accent-ink); border-radius:999px; padding:3px 9px; font-size:11px; font-weight:800; line-height:1.5}
+.global-result-kicker svg{flex:none; color:var(--ink3)}
+.global-more{display:flex; align-items:center; justify-content:center; width:100%; min-height:52px; margin-top:12px; border:1.5px solid var(--line); border-radius:13px; background:var(--chip); color:var(--ink); padding:11px 16px; font-size:14px; font-weight:800; line-height:1.4}
+.global-more[hidden]{display:none}
+.global-search-empty{margin-top:18px; background:var(--panel); border:1px solid var(--line2); border-radius:18px; padding:32px 20px; text-align:center}
+.global-search-empty[hidden]{display:none}
+.global-search-empty p{margin:0 0 6px; font-size:16.5px; font-weight:800}
+.global-search-empty span{display:block; color:var(--ink2); font-size:13.5px; line-height:1.7}
+.global-search-empty .btn{margin-top:16px; min-height:50px; padding:11px 20px}
+.global-search-hit{outline:3px solid var(--accent)!important; outline-offset:3px}
+@media (max-width:900px){.global-result-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){
+.global-search{margin-top:12px}
+.search-mode{border-radius:14px; padding:5px}
+.search-mode-btn{min-height:58px; padding:8px 6px; border-radius:11px}
+.search-mode-btn span{font-size:14.5px}
+.search-mode-btn small{font-size:11px}
+.global-search-panel{border-radius:16px; padding:13px 12px 14px}
+.global-search-head h2{font-size:18px}
+.global-search-box{min-height:56px}
+.global-search-box input{font-size:16px; min-height:54px}
+.global-example{min-height:44px; padding:8px 12px}
+.global-result-group{margin-top:24px}
+.global-result-grid{grid-template-columns:1fr 1fr; gap:10px}
+.global-result-card{border-radius:14px}
+.global-result-card.is-text{grid-column:1/-1; min-height:96px}
+.global-result-body{padding:9px 10px 11px}
+.global-result-body h4{font-size:13.5px}
+.global-result-card.is-text .global-result-body{padding:13px 14px}
+.global-result-card.is-text h4{font-size:14.5px}
+}
 </style>
 
 </head>
-<body data-view="home">
+<body data-view="home" data-search-mode="global">
 <div id="capOpening" aria-hidden="true">
 <div class="cap-opening-frame"><i></i><i></i><i></i><i></i></div>
 <div class="cap-opening-stage">
@@ -1417,7 +1494,7 @@ timer=setTimeout(cleanup, 3200);
 <div class="hero-copy">
 <p>撮る・仕上げる・見せる。写真の道具箱。</p>
 <div class="hero-actions">
-<button class="hero-action primary" type="button" data-goto-view="search">プリセットを探す</button>
+<button class="hero-action primary" type="button" data-global-search-go><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>全体検索</button>
 <button class="hero-action" type="button" data-tools-go="tryonSec">自分の写真で試す</button>
 </div>
 </div>
@@ -1426,7 +1503,7 @@ timer=setTimeout(cleanup, 3200);
 <div class="main-nav-grid" role="tablist" aria-label="表示する区分を選ぶ">
 <button class="tab-btn" type="button" role="tab" id="tab-home" data-view-btn="home" aria-selected="true" aria-controls="homePreview"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg>ホーム<small>プレビュー</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-ideas" data-view-btn="ideas" aria-selected="false" aria-controls="ideasSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M7 5V4a1 1 0 0 1 1-1h11a2 2 0 0 1 2 2v11a1 1 0 0 1-1 1h-1"/><circle cx="7.5" cy="9.5" r="1.6"/><path d="m3.5 16.5 4.5-4 3 2.5 2.5-2 3 3.5"/></svg>作例<small>撮る前のイメージ</small></button>
-<button class="tab-btn" type="button" role="tab" id="tab-search" data-view-btn="search" aria-selected="false" aria-controls="searchControls"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>検索<small>プリセットを探す</small></button>
+<button class="tab-btn" type="button" role="tab" id="tab-search" data-view-btn="search" aria-selected="false" aria-controls="globalSearchSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>検索<small>全体・プリセット</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-mask" data-view-btn="mask" aria-selected="false" aria-controls="maskSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke-dasharray="3.2 3.4"/><circle cx="12" cy="12" r="3.4" fill="currentColor" stroke="none"/></svg>マスク<small>部分補正16レシピ</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-tools" data-view-btn="tools" aria-selected="false" aria-controls="toolsSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/><circle cx="15" cy="6" r="2.4" fill="currentColor" stroke="none"/><circle cx="8.5" cy="12" r="2.4" fill="currentColor" stroke="none"/><circle cx="17" cy="18" r="2.4" fill="currentColor" stroke="none"/></svg>ツール<small>試着・撮影計算機</small></button>
 <button class="tab-btn" type="button" role="tab" id="tab-technique" data-view-btn="technique" aria-selected="false" aria-controls="techniqueSec"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/><circle cx="12" cy="12" r="3.2"/></svg>撮り方<small>シーン別・フィルター</small></button>
@@ -1495,6 +1572,7 @@ timer=setTimeout(cleanup, 3200);
 <section class="news" id="newsSec" aria-labelledby="newsTitle">
 <div class="news-head"><h2 id="newsTitle">お知らせ</h2><span class="news-badge">更新情報</span></div>
 <ul class="news-list">
+<li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>全体検索を追加しました。</b>「検索」タブで「夜 車」「ND」「ストロボ」などと入れると、作例・プリセット・撮り方・機材・ツールまで種類ごとにまとめて出ます。カテゴリで絞るプリセット専用検索も、同じタブの切り替えにそのまま残しています。<a href="#globalSearchSec">全体検索を使う</a>。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>ストロボやライティング機材を使う作例を18件追加し、作例アイデアは94件になりました。</b>天井バウンス、ソフトボックス1灯45度、レムブラント寄り、白背景ハイキー、ローキー、リムライト、カラージェル2灯、逆光のHSS、夜のスローシンクロ、夜の車の1灯、LEDで車のライトペインティング、物撮り2件、料理の定常光とレフ板、夕日のレフ板、アンブレラ、スヌート、背景ライトです。既存のカラージェルと硬い横光の2件にも配置を付け、<b>「機材」チップで配置図つき20件だけ</b>に絞れるようにしました。詳細には<b>カメラ・被写体・ライトの真上図、使う機材、位置・角度・高さ・距離、発光量の出発点、環境光とのバランス</b>を入れています。写真の実際の機材を断定するものではなく、近い見た目を狙う配置例です。ライティングプリセット、ストロボ1灯入門やカラージェルと2灯目、機材ガイドへも進めます。<a href="#ideasSec">作例アイデアを見る</a>。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>作例アイデアを46件から76件へ増やしました。</b>薄かった被写体を優先し、<b>車15件・人物15件・街14件・自然18件・夜と星空16件・食べ物9件・動物と水族館11件</b>になりました（複数区分の作例を含む）。車は雨のヘッドライト、並んだ車、車内、ホイール、駐車場を追加し、ほかもスケート、建築、工場夜景、流星、霧、滝、ラーメン、朝食、馬、ペンギン、サメなど、構図の狙いが違う30件です。追加分にも構図の線、立ち位置、設定の目安、失敗しやすい点、関連プリセットやガイドへのリンクを付けました。一覧は軽量サムネイルと遅延読み込みのままです。<a href="#ideasSec">作例アイデアを見る</a>。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>「作例」タブを追加しました — 撮る前に、写真からアイデアを探せます。</b>「何をどう撮ろう」が浮かばないときのために、<b>車を厚めに、人物・街・自然・夜と星空・食べ物・動物と水族館まで46件</b>の作例を写真で並べました。<b>被写体・条件（逆光／雨／屋内など）・気分（迫力／淡い／静か／動きなど）</b>を組み合わせて絞り込め、考えが浮かばない日は<b>「今日の1枚を引く」</b>でランダムに1件出ます。作例を開くと大きな写真に<b>三分割と主役の位置、線の流れ</b>を重ねて表示でき（切り替え可）、構図のポイント・立ち位置と高さ・<b>設定の目安</b>（作例写真の実データではなく出発点です）・失敗しやすい点が短くまとまっています。そこから<b>仕上げに近いプリセット</b>や、対応する<b>撮り方・撮影設定ガイド</b>へもそのまま進めます。写真は従来どおりPexelsのフリー素材で、ホームにも入口を置きました。<a href="#ideasSec">作例アイデアを見る</a>。</p></li>
@@ -1713,6 +1791,39 @@ timer=setTimeout(cleanup, 3200);
 <p class="note">数値の基準：プロファイルは各プリセット内に記載。色温度は RAW 前提のケルビン値です（JPEG では見た目が近づくよう色温度スライダーを相対調整してください）。AI ノイズ除去など写真ごとに変わる項目は含めていません。</p>
 </div>
 </header>
+
+<section class="global-search" id="globalSearchSec" aria-labelledby="globalSearchTitle">
+<div class="search-mode" role="group" aria-label="検索の範囲を選ぶ">
+<button class="search-mode-btn" type="button" data-search-mode-btn="global" aria-pressed="true"><span>全体検索</span><small>作例・ガイド・ツールまで</small></button>
+<button class="search-mode-btn" type="button" data-search-mode-btn="preset" aria-pressed="false"><span>プリセット検索</span><small>179件・カテゴリで絞る</small></button>
+</div>
+<div class="global-search-panel" id="globalSearchPanel">
+<div class="global-search-head"><h2 id="globalSearchTitle">言葉で探す</h2><span id="globalIndexCount"></span></div>
+<div class="search global-search-box">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+<input id="globalQ" type="search" placeholder="例：夜 車、ND、ストロボ" aria-label="CAPBASE全体を検索" autocomplete="off" enterkeyhint="search" />
+<button class="clear-btn" id="clearGlobalSearch" type="button" aria-label="全体検索をクリア" hidden>×</button>
+</div>
+<div class="global-examples" aria-label="検索例">
+<button class="global-example" type="button" data-global-example="夜 車">夜 車</button>
+<button class="global-example" type="button" data-global-example="街並み">街並み</button>
+<button class="global-example" type="button" data-global-example="ND">ND</button>
+<button class="global-example" type="button" data-global-example="ストロボ">ストロボ</button>
+<button class="global-example" type="button" data-global-example="ミスト">ミスト</button>
+<button class="global-example" type="button" data-global-example="星空">星空</button>
+<button class="global-example" type="button" data-global-example="流し撮り">流し撮り</button>
+<button class="global-example" type="button" data-global-example="Lightroom 読み込み">Lightroom 読み込み</button>
+</div>
+<p class="global-search-status" id="globalSearchStatus" role="status" aria-live="polite"></p>
+<div class="global-group-chips" id="globalGroupChips" aria-label="結果の種類へ移動" hidden></div>
+</div>
+<div class="global-search-results" id="globalSearchResults"></div>
+<div class="global-search-empty" id="globalSearchEmpty" hidden>
+<p>見つかりませんでした。</p>
+<span>言葉を短くするか、被写体・機材・撮り方の名前で試してみてください。</span>
+<button class="btn" id="globalSearchReset" type="button">検索を消す</button>
+</div>
+</section>
 
 <div class="controls is-collapsed" id="searchControls">
 <h2 class="search-heading"><button class="search-toggle" id="searchToggle" type="button" aria-expanded="false" aria-controls="searchBody"><span class="search-toggle-title">プリセットを探す</span><span class="search-toggle-meta" id="searchToggleMeta" aria-hidden="true"></span><span class="search-toggle-action"><span id="searchToggleLabel">開く</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></span></button></h2>
@@ -8209,6 +8320,13 @@ b.addEventListener("click", function(){ renderScene(s, true); });
 picker.appendChild(b);
 });
 renderScene(SCENES[0], false);
+/* 全体検索用：シーンのデータと、該当シーンを直接開く入口だけを渡す */
+window.__capTechniqueScenes=SCENES;
+window.__openTechnique=function(id){
+var s=null; SCENES.forEach(function(x){ if(x.id===id) s=x; });
+if(s) renderScene(s, true);
+return !!s;
+};
 })();
 </script>
 <script>
@@ -14527,8 +14645,926 @@ if(a){ ev.preventDefault(); if(window.__setView) window.__setView("ideas", false
 detailEl.hidden=true; listEl.hidden=false;
 setTimeout(function(){ sec.scrollIntoView({behavior:"smooth",block:"start"}); },60); }
 }, true);
+/* 全体検索用：該当作例の詳細を直接開く（戻る先は作例一覧の先頭） */
+window.__openIdea=function(id){ savedScroll=0; openIdea(id, false); };
 renderList();
 if(location.hash==="#ideasSec" && window.__setView) window.__setView("ideas", false);
+})();
+</script>
+<script>
+"use strict";
+/* ============ 全体検索 ============
+   作例・プリセット・撮り方・フィルター・撮影設定・マスク・ツール・
+   カメラ／機材・スケジュール・使い方・ポートフォリオを、実際に開ける
+   単位で索引化する。プリセットは既存の presetHay をそのまま使うため、
+   カテゴリで絞るプリセット専用検索の精度や件数は変えない。
+   写真は各データ／静的HTMLに明示された軽量サムネイルを再利用し、
+   ファイル名から画像パスを組み立てない。検索はブラウザ内だけで完結する。 */
+(function(){
+var sec=document.getElementById("globalSearchSec");
+var input=document.getElementById("globalQ");
+var clearBtn=document.getElementById("clearGlobalSearch");
+var statusEl=document.getElementById("globalSearchStatus");
+var chipsEl=document.getElementById("globalGroupChips");
+var resultsEl=document.getElementById("globalSearchResults");
+var emptyEl=document.getElementById("globalSearchEmpty");
+var countEl=document.getElementById("globalIndexCount");
+if(!sec || !input || typeof PRESETS==="undefined" || typeof IDEAS==="undefined") return;
+
+var TYPES=[
+{id:"idea", label:"作例"},
+{id:"preset", label:"プリセット"},
+{id:"technique", label:"撮り方"},
+{id:"filter", label:"フィルター"},
+{id:"shoot", label:"撮影設定"},
+{id:"mask", label:"マスク"},
+{id:"tool", label:"ツール"},
+{id:"camera", label:"カメラ・機材"},
+{id:"schedule", label:"スケジュール"},
+{id:"howto", label:"使い方"},
+{id:"portfolio", label:"ポートフォリオ"}
+];
+var typeMap={};
+TYPES.forEach(function(t){ typeMap[t.id]=t; });
+var index=[];
+var INITIAL=6, STEP=12;
+var currentGroups={}, shownCounts={};
+
+function esc(s){
+return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+});
+}
+function cleanText(s){
+return String(s==null?"":s).replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim();
+}
+function textOf(el){ return el ? cleanText(el.textContent) : ""; }
+function joinParts(parts){
+var out=[];
+(parts||[]).forEach(function(p){
+if(p==null || p===false) return;
+if(Array.isArray(p)) out.push(joinParts(p));
+else out.push(cleanText(p));
+});
+return out.join(" ");
+}
+function headingText(el, selector){
+var h=el && el.querySelector(selector||"h2,h3,h4,h5");
+if(!h) return "";
+var clone=h.cloneNode(true);
+clone.querySelectorAll(".gear-price,.tool-step-num,.tech-af-dot").forEach(function(x){ x.remove(); });
+return textOf(clone);
+}
+
+/* 既存プリセット検索の読み・同義語に、全体検索で使う語だけを足す */
+var GLOBAL_READINGS=[
+["読ミ込ミ","ヨミコミ インポート"],["取リ込ミ","トリコミ"],["使イ方","ツカイカタ"],
+["撮リ方","トリカタ"],["物撮リ","ブツドリ"],["計算機","ケイサンキ"],["機材","キザイ"],
+["作例","サクレイ"],["構図","コウズ"],["被写界深度","ヒシャカイシンド"],
+["過焦点","カショウテン"],["流星群","リュウセイグン"],["新月","シンゲツ"],
+["三脚","サンキャク"],["瞳","ヒトミ"],["髪","カミ"],["反射","ハンシャ"],
+["露出","ロシュツ"],["測光","ソッコウ"],["白飛ビ","シロトビ"],["黒ツブレ","クロツブレ"],
+["光跡","コウセキ"],["愛車","アイシャ"],["車内","シャナイ"],["駐車場","チュウシャジョウ"],
+["商品","ショウヒン"],["背景","ハイケイ"],["輪郭","リンカク"],["屋内","オクナイ"],
+["夕方","ユウガタ"],["写真","シャシン"],["撮影","サツエイ"],["設定","セッテイ"],
+["保存","ホゾン"],["投稿","トウコウ"],["表紙","ヒョウシ"],["焦点距離","ショウテンキョリ"],
+["絞リ","シボリ"],["速度","ソクド"],["距離","キョリ"]
+];
+var GLOBAL_GROUPS=[
+["フラッシュ スピードライト","ストロボ"],
+["照明","ライティング ストロボ LED レフ板"],
+["ディフュージョン 拡散 にじみ","ミスト"],
+["減光","ND"],
+["偏光 PL","CPL"],
+["インポート 取り込み とりこみ","読み込み"],
+["ライトルーム","Lightroom"],
+["計算 けいさん","計算機"],
+["パンニング 速度感","流し撮り"],
+["長秒","長時間露光"],
+["インスタ インスタグラム","Instagram"],
+["カルーセル 投稿画像","ポートフォリオ Instagram"],
+["アプリ化 インストール","ホーム画面 アプリ"],
+["オートフォーカス","AF ピント"],
+["マニュアルフォーカス","MF ピント"],
+["フォーカス","ピント AF MF"],
+["レンズフィルター","フィルター"],
+["暗い週 新月帯","新月"],
+["自動車 車両","車"],
+["水槽","水族館"],
+["自動調光","TTL"],
+["ハイスピードシンクロ","HSS"],
+["夜景","夜景 夜の街 イルミネーション"],
+["星空","星空 天の川 星座"],
+["ライティング","ライティング ストロボ LED レフ板"]
+];
+var GLOBAL_GROUP_MAP={};
+GLOBAL_GROUPS.forEach(function(g){
+var terms=g[1].split(/\s+/).map(function(t){ return searchNorm(t).trim(); })
+.filter(function(t){ return t.length>0; });
+g[0].split(/\s+/).forEach(function(w){
+var k=searchNorm(w).trim();
+if(k) GLOBAL_GROUP_MAP[k]=(GLOBAL_GROUP_MAP[k]||[]).concat(terms);
+});
+});
+function makeHay(text){
+var hay=searchNorm(text||"");
+var extra="";
+SEARCH_READINGS.concat(GLOBAL_READINGS).forEach(function(r){
+if(hay.indexOf(r[0])>=0) extra+=" "+r[1];
+});
+return " "+hay+extra+" ";
+}
+function addItem(item){
+if(!item || !item.title || !typeMap[item.type] || typeof item.action!=="function") return;
+item.order=index.length;
+item.meta=item.meta||"";
+var label=typeMap[item.type].label;
+item.titleHay=makeHay(item.title+" "+(item.titleExtra||""));
+item.strongHay=makeHay(joinParts([label,item.title,item.titleExtra,item.meta,item.keywords,item.strong]));
+item.hay=item.fixedHay
+? " "+item.fixedHay+" "+searchNorm(label)+" "
+: makeHay(joinParts([label,item.title,item.titleExtra,item.meta,item.keywords,item.strong,item.body]));
+index.push(item);
+}
+
+/* ---------- 表示の切り替えと、結果からの移動 ---------- */
+function setMode(mode){
+if(mode!=="preset") mode="global";
+document.body.setAttribute("data-search-mode", mode);
+document.querySelectorAll("[data-search-mode-btn]").forEach(function(b){
+b.setAttribute("aria-pressed", b.getAttribute("data-search-mode-btn")===mode ? "true" : "false");
+});
+}
+function goView(view){
+if(window.__setView) window.__setView(view, false);
+else document.body.setAttribute("data-view", view);
+}
+function scrollTarget(el, delay){
+if(!el) return;
+setTimeout(function(){
+var y=el.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0)-92;
+window.scrollTo({top:Math.max(0,y), behavior:"smooth"});
+el.classList.add("global-search-hit");
+setTimeout(function(){ el.classList.remove("global-search-hit"); }, 1800);
+}, delay==null ? 70 : delay);
+}
+function openAncestors(el){
+if(el.tagName==="DETAILS") el.open=true;
+var p=el.parentElement;
+while(p){
+if(p.tagName==="DETAILS") p.open=true;
+p=p.parentElement;
+}
+}
+function goElement(view, el, options){
+options=options||{};
+if(!el) return;
+if(options.gear){
+setMode("preset");
+goView("search");
+var chip=null;
+document.querySelectorAll("#chips .chip").forEach(function(ch){
+if(ch.textContent==="ライティング") chip=ch;
+});
+if(chip && chip.getAttribute("aria-pressed")!=="true") chip.click();
+var gear=document.getElementById("gearSec");
+if(gear) gear.hidden=false;
+}else{
+goView(view);
+}
+if(el.classList && el.classList.contains("cam-card") && el.hidden){
+var reset=document.getElementById("camFilterReset");
+if(reset) reset.click();
+}
+openAncestors(el);
+scrollTarget(el, options.gear ? 220 : 80);
+}
+if(typeof window.openPreset==="function" && !window.openPreset.__capGlobalWrapped){
+var origOpenPreset=window.openPreset;
+var wrappedOpenPreset=function(id, scroll){
+setMode("preset");
+return origOpenPreset(id, scroll);
+};
+wrappedOpenPreset.__capGlobalWrapped=true;
+window.openPreset=wrappedOpenPreset;
+}
+if(typeof window.__showGear==="function" && !window.__showGear.__capGlobalWrapped){
+var origShowGear=window.__showGear;
+var wrappedShowGear=function(){
+setMode("preset");
+return origShowGear();
+};
+wrappedShowGear.__capGlobalWrapped=true;
+window.__showGear=wrappedShowGear;
+}
+function addStaticCard(type, el, view, options){
+if(!el) return;
+options=options||{};
+addItem({
+type:type,
+id:options.id||el.id||"",
+title:options.title||headingText(el, options.heading||"h3,h4,h5"),
+meta:options.meta||"",
+keywords:options.keywords||"",
+strong:options.strong||"",
+body:options.body!=null ? options.body : textOf(el),
+thumb:options.thumb||"", full:options.full||"", tone:options.tone||"", alt:options.alt||"",
+action:function(){ goElement(view, el, options); }
+});
+}
+
+/* ---------- 作例94件 ---------- */
+function ideaKeywords(x){
+var out=["作例 アイデア 構図 立ち位置"];
+x.subjects.forEach(function(s){
+if(s==="車・乗り物"){
+out.push("乗り物");
+if(x.id.indexOf("car-")===0 || x.id.indexOf("light-car-")===0) out.push("車 自動車");
+else if(x.id.indexOf("train-")===0) out.push("電車 列車 鉄道 駅");
+else if(x.id.indexOf("bike-")===0) out.push("バイク オートバイ");
+}else if(s==="人物") out.push("人物 ポートレート");
+else if(s==="街") out.push("街 街並み 都市");
+else if(s==="自然") out.push("自然 風景");
+else if(s==="夜・星空"){
+out.push("夜");
+if(x.id.indexOf("stars-")===0) out.push("星空 星景");
+else out.push("夜景 夜の街");
+}else if(s==="食べ物") out.push("食べ物 料理");
+else if(s==="物・商品") out.push("物撮り 商品 プロダクト");
+else if(s==="動物・水族館"){
+out.push("動物");
+if(x.id.indexOf("aqua-")===0) out.push("水族館 水槽");
+if(x.id==="animal-cat-window") out.push("猫 ペット");
+if(x.id.indexOf("animal-dog-")===0) out.push("犬 ペット");
+if(x.id==="animal-bird-sky") out.push("野鳥 鳥");
+if(x.id==="animal-horses-dust") out.push("馬");
+}
+});
+if(x.lighting) out.push("ライティング 機材 配置図");
+return out.join(" ");
+}
+IDEAS.forEach(function(x){
+addItem({
+type:"idea", id:x.id, title:x.title,
+meta:x.conds.join("・")+" ・ "+x.moods.join("・"),
+keywords:ideaKeywords(x),
+strong:[x.conds,x.moods,x.aim,x.lighting?"配置図つき":""],
+body:[x.aim,x.points,x.pos,x.settings,x.fail,x.focusLabel,x.line?x.line[4]:"",
+x.tech?x.tech[1]:"",
+x.lighting?[x.lighting.gear,x.lighting.place,x.lighting.power,x.lighting.balance,x.lighting.note]:"",
+x.alt],
+thumb:x.thumb, full:x.img, tone:x.tone, alt:x.alt,
+action:function(){
+goView("ideas");
+if(window.__openIdea) window.__openIdea(x.id);
+}
+});
+});
+
+/* ---------- プリセット179件（既存の検索対象をそのまま使う） ---------- */
+PRESETS.forEach(function(p){
+addItem({
+type:"preset", id:p.id, title:p.name, titleExtra:p.en, meta:p.cat,
+strong:[p.en,CAT_KW[p.cat]||"",p.best,PRESET_KW[p.id]||""],
+body:p.desc, fixedHay:presetHay(p),
+thumb:p.thumb||p.img, full:p.img, tone:p.tone, alt:p.alt,
+imageFilter:p.filter, overlay:p.overlay,
+action:function(){
+setMode("preset");
+if(window.openPreset) window.openPreset(p.id, true);
+}
+});
+});
+
+/* ---------- 撮り方14シーン＋ピント／明暗の基本 ---------- */
+var TECH_KW={
+"panning":"車 乗り物 流し撮り サーキット 公道 夜 街",
+"car-static":"車 愛車 静止 乗り物",
+"portrait":"人物 ポートレート 瞳",
+"stars":"星空 天の川 夜 MF 三脚",
+"night":"夜景 夜 街 街並み 光跡 車 長時間露光",
+"landscape":"風景 自然 山 湖 空",
+"themepark":"テーマパーク 夜 イルミネーション 人物",
+"fireworks":"花火 夜 三脚 バルブ",
+"snap":"街 街並み スナップ 日常 人物",
+"food":"食べ物 料理 カフェ",
+"bird":"野鳥 鳥 動物 望遠",
+"sports":"スポーツ 人物 動き 連写",
+"pet":"ペット 動物 猫 犬 瞳",
+"product":"物撮り 商品 プロダクト ライティング"
+};
+(window.__capTechniqueScenes||[]).forEach(function(s){
+addItem({
+type:"technique", id:s.id, title:s.title, meta:s.cat+" ・ 立ち位置とピント",
+keywords:"撮り方 立ち位置 構図 ピント AF "+(TECH_KW[s.id]||""),
+strong:[s.cat,s.name,s.lead],
+body:[s.lead,s.focusLabel,s.zoneLabel,s.arrowLabel,s.af,s.where,s.compose,s.steps,s.fix,
+(s.guides||[]).map(function(g){ return g[1]; }),s.alt],
+thumb:s.thumb||s.img, full:s.img, tone:s.tone, alt:s.alt,
+action:function(){
+goView("technique");
+if(window.__openTechnique) window.__openTechnique(s.id);
+}
+});
+});
+document.querySelectorAll("#techniqueSec .tech-basic").forEach(function(el){
+addStaticCard("technique", el, "technique", {
+heading:"h4", meta:"ピントの基本",
+keywords:"撮り方 ピント AF MF 測距点 認識AF 瞳"
+});
+});
+document.querySelectorAll("#lightSec .shoot-basic").forEach(function(el){
+addStaticCard("technique", el, "home", {
+meta:"明暗を活かした撮影",
+keywords:"撮り方 明暗 光 影 露出 測光 逆光 シルエット"
+});
+});
+(function(){
+var el=document.querySelector("#lightSec .light-note");
+if(el) addStaticCard("technique", el, "home", {
+title:textOf(el.querySelector(".ln-title")),
+meta:"明暗を活かした撮影",
+keywords:"撮り方 明暗 露出補正 測光 シルエット ローキー ハイキー 逆光"
+});
+})();
+
+/* ---------- フィルター15種＋共通編 ---------- */
+var FILTER_KW={
+"filter-protect":"保護 UV プロテクター 前玉",
+"filter-cpl":"CPL 偏光 反射 車 風景 水面 ガラス",
+"filter-nd":"ND 固定ND 長時間露光 流し撮り 滝 海",
+"filter-vnd":"可変ND ND 動画 流し撮り",
+"filter-gnd":"ハーフND GND ND 夕景 風景 空 海 雲海",
+"filter-black-mist":"ミスト ブラックミスト ディフュージョン 夜 車 ネオン 人物",
+"filter-white-mist":"ミスト ホワイトミスト ディフュージョン 逆光 桜 雪 淡い",
+"filter-fog":"ミスト ソフト フォグ ディフュージョン 霧 森 花",
+"filter-cinema-mist":"ミスト シネマ ディフュージョン 動画 夜の街 車内",
+"filter-glimmer":"ミスト グリマー ディフュージョン ジュエリー イルミネーション 車",
+"filter-star-soft":"ミスト 星空 ソフト 星座 天の川 夜",
+"filter-skin-soft":"ミスト スキン ソフト 人物 ポートレート 肌",
+"filter-cross":"クロス トゥインクル 光条 夜景 イルミネーション 車",
+"filter-light-pollution":"光害カット 星空 天の川 夜 天体",
+"filter-ir":"赤外 IR 風景 建築 モノクロ 長時間露光"
+};
+document.querySelectorAll("#filterSec .filter-card").forEach(function(el){
+var img=el.querySelector("summary img");
+var tags=Array.prototype.map.call(el.querySelectorAll(".filter-tags i"), function(x){ return textOf(x); });
+addItem({
+type:"filter", id:el.id, title:headingText(el, "summary h5"),
+meta:tags.join("・")||"フィルターの使い方",
+keywords:"フィルター レンズフィルター "+(FILTER_KW[el.id]||""),
+strong:[textOf(el.querySelector(".filter-one")),tags],
+body:textOf(el),
+thumb:img?img.getAttribute("src"):"", full:img?img.getAttribute("data-full"):"",
+tone:img?img.style.backgroundColor:"", alt:img?img.getAttribute("alt"):"",
+action:function(){ goElement("technique", el); }
+});
+});
+(function(){
+var common=document.getElementById("filterCommon");
+if(!common) return;
+var heads=common.querySelectorAll("h5");
+var wraps=common.querySelectorAll(".filter-table-wrap");
+var leads=common.querySelectorAll(".filter-lead");
+if(heads[0] && wraps[0]) addStaticCard("filter", heads[0], "technique", {
+id:"filter-combinations", title:"フィルターの組み合わせの定番", meta:"共通編",
+keywords:"フィルター 組み合わせ 重ね付け CPL ND ミスト ストロボ 星空",
+body:textOf(wraps[0])+" "+textOf(leads[1])
+});
+if(heads[1]) addStaticCard("filter", heads[1], "technique", {
+id:"filter-size", title:"フィルターの口径と形式の選び方", meta:"共通編",
+keywords:"フィルター 口径 ステップアップ ねじ込み 角型 マグネット リア型",
+body:textOf(common.querySelector(".shoot-basics"))
+});
+if(heads[2] && wraps[1]) addStaticCard("filter", heads[2], "technique", {
+id:"filter-first", title:"最初に買うフィルター（用途別）", meta:"共通編",
+keywords:"フィルター 最初の一枚 CPL ND ミスト 星空 車 風景 動画",
+body:textOf(wraps[1])
+});
+})();
+
+/* ---------- 撮影設定ガイド20件＋共通の基本 ---------- */
+var SHOOT_KW={
+"stars-milkyway":"星空 天の川 夜 三脚 500ルール",
+"stars-trails":"星空 星の軌跡 スタートレイル 夜 長時間露光 三脚",
+"stars-portrait":"星空 天の川 人物 ポートレート 夜 三脚",
+"night-city":"夜景 夜 街 街並み 車 光跡 長時間露光 ND 三脚",
+"fireworks":"花火 夜 バルブ 三脚",
+"car-day":"車 愛車 静止 乗り物",
+"car-panning":"車 流し撮り モータースポーツ 乗り物",
+"race-panning":"車 レース 流し撮り サーキット 乗り物",
+"street-panning":"車 流し撮り 公道 街 街並み 夜 乗り物",
+"portrait-landscape":"人物 ポートレート 風景 旅",
+"sunset-landscape":"風景 夕景 夕日 海 山 自然",
+"themepark-night":"テーマパーク 夜 イルミネーション 手持ち",
+"snap-street":"街 街並み スナップ 日常 ストリート",
+"food-cafe":"食べ物 料理 カフェ 物撮り",
+"light-strobe":"ライティング ストロボ 1灯 ソフトボックス オフカメラ",
+"light-gel":"ライティング ストロボ カラージェル 2灯",
+"light-direction":"明暗 光 影 人物 サイド光 斜光",
+"light-silhouette":"明暗 逆光 シルエット ローキー 影",
+"light-highkey":"明暗 ハイキー 窓光 人物 室内",
+"light-spot":"明暗 スポット光 木漏れ日 森 影"
+};
+SHOOT.forEach(function(s){
+addItem({
+type:"shoot", id:s.id, title:s.title, meta:s.scene+" ・ "+s.tripod,
+keywords:"撮影設定 カメラ設定 "+(SHOOT_KW[s.id]||""),
+strong:[s.scene,s.summary,s.key],
+body:[s.summary,s.key,s.tripod,s.settings,s.steps,s.tips,s.alt],
+thumb:s.thumb||s.img, full:s.img, tone:s.tone, alt:s.alt,
+action:function(){ if(window.openShoot) window.openShoot(s.id, true); }
+});
+});
+document.querySelectorAll("#shootSec .shoot-basic").forEach(function(el){
+addStaticCard("shoot", el, "home", {
+meta:"撮影設定の共通の基本",
+keywords:"撮影設定 RAW 三脚 スマホ ホワイトバランス"
+});
+});
+(function(){
+var el=document.querySelector("#shootSec .star-note");
+if(el) addStaticCard("shoot", el, "home", {
+id:"shoot-500-rule", title:"星空撮影の早見 — 500ルール", meta:"撮影設定の共通の基本",
+keywords:"星空 天の川 500ルール シャッター 焦点距離 夜"
+});
+})();
+
+/* ---------- マスク16レシピ＋基本 ---------- */
+var MASK_KW={
+"sky-drama":"空 風景 夕景 青空",
+"subject-pop":"主役 背景 車 人物",
+"face-lift":"顔 人物 ポートレート 逆光 肌",
+"linear-horizon":"空 前景 夕景 風景 海 明暗差",
+"radial-spot":"スポットライト カフェ 人物 物撮り 周辺",
+"color-autumn":"紅葉 秋 花 風景 色",
+"luminance-night":"夜景 夜 街 街並み イルミネーション ネオン 光",
+"brush-detail":"ブラシ 車 建築 建物 料理 看板",
+"sakura-color":"桜 花 春 風景 色",
+"pet-eyes":"ペット 動物 猫 犬 野鳥 瞳",
+"snow-luma":"雪 冬 山 風景 白",
+"interior-window":"室内 窓 カフェ インテリア",
+"reflection-wet":"雨 夜景 夜 街 街並み 反射 路面 水面",
+"hair-shine":"髪 人物 ポートレート ツヤ",
+"product-clean":"物撮り 商品 背景 白",
+"concert-stage":"ライブ ステージ スポット光 煙 夜"
+};
+MASKS.forEach(function(m){
+addItem({
+type:"mask", id:m.id, title:m.title, meta:m.type,
+keywords:"マスク 部分補正 Lightroom "+(MASK_KW[m.id]||""),
+strong:[m.type,m.forTags,m.purpose],
+body:[m.purpose,m.steps,m.sliders.map(function(s){ return s[0]; }),m.notes,m.tips,m.alt],
+thumb:m.thumb||m.img, full:m.img, tone:m.tone, alt:m.alt, overlay:m.demo,
+action:function(){ if(window.openMask) window.openMask(m.id, true); }
+});
+});
+document.querySelectorAll("#maskSec .mask-basic").forEach(function(el){
+addStaticCard("mask", el, "mask", {
+meta:"マスクの基本",
+keywords:"マスク 部分補正 Lightroom ブラシ グラデーション ぼかし"
+});
+});
+
+/* ---------- ツール：試着＋計算機4種 ---------- */
+function addTool(id, title, meta, keywords, body, image){
+var el=document.getElementById(id);
+if(!el) return;
+addItem({
+type:"tool", id:id, title:title, meta:meta, keywords:keywords,
+body:body!=null ? body : textOf(el),
+thumb:image.thumb, full:image.full, tone:image.tone, alt:image.alt,
+action:function(){ goElement("tools", el); }
+});
+}
+(function(){
+var el=document.getElementById("tryonSec");
+var body=el ? joinParts([
+textOf(el.querySelector(".tool-lead")),
+textOf(el.querySelector(".tool-privacy")),
+textOf(el.querySelector(".tool-raw-note")),
+Array.prototype.map.call(el.querySelectorAll(".tool-step-lead"), function(x){ return textOf(x); })
+]) : "";
+addTool("tryonSec", "自分の写真でプリセット試着", "RAW・JPEG・Before / After",
+"ツール 試着 自分の写真 プリセット RAW JPEG HEIC NEF CR3 ARW RAF XMP Lightroom Before After",
+body,
+{thumb:"assets/img-4e75cabf83f0a7b2.webp", full:"assets/img-7f9c5f3e39e631db.jpg", tone:"#919295", alt:"高速道路を走る黒いスポーツカー"});
+})();
+addTool("calcStar", "星空計算機 — シャッター上限", "撮影計算機・500ルール",
+"ツール 撮影計算機 星空 天の川 500ルール 200ルール シャッター 焦点距離 夜", null,
+{thumb:"assets/img-04ebb9221d6b033c.webp", full:"assets/img-afdff77da5184322.jpg", tone:"#363c3e", alt:"雪山に昇る天の川"});
+addTool("calcNd", "NDフィルター計算機 — 長時間露光", "撮影計算機・ND",
+"ツール 撮影計算機 ND フィルター 長時間露光 シャッター 段数 バルブ", null,
+{thumb:"assets/img-e06e7550e53a85aa.webp", full:"assets/img-a6dcb12168ec502a.jpg", tone:"#71624a", alt:"長時間露光で絹のようになった岩場の波"});
+addTool("calcDof", "被写界深度と過焦点距離", "撮影計算機・ピントの範囲",
+"ツール 撮影計算機 被写界深度 過焦点距離 ピント 絞り 焦点距離 風景 星空", null,
+{thumb:"assets/img-98797177288a8c12.webp", full:"assets/img-8cef5aa20ff1d478.jpg", tone:"#5d5552", alt:"カフェで頬杖をついて笑う女性"});
+addTool("calcPan", "流し撮り計算機 — シャッター目安", "撮影計算機・速度と距離",
+"ツール 撮影計算機 流し撮り 車 シャッター 速度 距離 焦点距離 サーキット", null,
+{thumb:"assets/img-49460352e4172f93.webp", full:"assets/img-5f972ca324e1da87.jpg", tone:"#907b5f", alt:"サーキットを走るレーシングカー"});
+
+/* ---------- カメラ・機材（各社、レンズ、周辺機材、ストロボ、ライティング） ---------- */
+function shortSectionLabel(label, fallback){
+if(label.indexOf("ライティング機材のおすすめ")>=0) return "ライティング機材の基本";
+if(label.indexOf("各社カメラ・機材ガイド")>=0) return "カメラ選びの基本";
+if(label.indexOf("ストロボ・ライティング機材")>=0) return "ストロボ・ライティング機材";
+return label||fallback;
+}
+function precedingLabel(el, root, fallback){
+var label=fallback;
+root.querySelectorAll("h2,.gear-h").forEach(function(h){
+if(h!==el && (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)) label=textOf(h);
+});
+return shortSectionLabel(label, fallback);
+}
+(function(){
+var gear=document.getElementById("gearSec");
+if(gear){
+gear.querySelectorAll(".shoot-basic").forEach(function(el){
+addStaticCard("camera", el, "search", {
+meta:precedingLabel(el, gear, "ライティング機材"),
+keywords:"カメラ 機材 ライティング", gear:true
+});
+});
+gear.querySelectorAll(".light-note tr").forEach(function(row){
+var cells=row.querySelectorAll("td");
+if(!cells.length) return;
+addStaticCard("camera", row, "search", {
+title:textOf(cells[0])+"（ライティング機材）",
+meta:"予算別の組み合わせ目安",
+keywords:"カメラ 機材 ライティング 予算 ストロボ ソフトボックス",
+body:textOf(row), gear:true
+});
+});
+}
+var camera=document.getElementById("cameraSec");
+if(!camera) return;
+camera.querySelectorAll(".vs-card").forEach(function(el){
+addStaticCard("camera", el, "camera", {
+meta:"ミラーレスと一眼レフ",
+keywords:"カメラ 機材 ミラーレス 一眼レフ ファインダー レンズ"
+});
+});
+camera.querySelectorAll(".shoot-basic").forEach(function(el){
+addStaticCard("camera", el, "camera", {
+meta:precedingLabel(el, camera, "カメラ・機材ガイド"),
+keywords:"カメラ 機材 レンズ"
+});
+});
+var filter=document.getElementById("camFilter");
+if(filter) addStaticCard("camera", filter, "camera", {
+id:"camFilter", title:"機材を絞り込む — 欲しいタイプから探す", meta:"カメラ・機材ガイド",
+keywords:"カメラ 機材 メーカー センサー 用途 ミラーレス 一眼レフ フルサイズ APS-C"
+});
+camera.querySelectorAll(".cam-card").forEach(function(el){
+addStaticCard("camera", el, "camera", {
+id:"camera-"+(el.getAttribute("data-maker")||"")+"-"+(el.getAttribute("data-type")||""),
+meta:textOf(el.querySelector(".cam-mount"))||"各社のカメラ",
+keywords:"カメラ 機材 レンズ マウント 代表機"
+});
+});
+var notes=camera.querySelectorAll(".light-note");
+if(notes[0]) notes[0].querySelectorAll("tr").forEach(function(row){
+var cells=row.querySelectorAll("td");
+if(!cells.length) return;
+addStaticCard("camera", row, "camera", {
+title:textOf(cells[0])+"のおすすめレンズ",
+meta:"用途別レンズ早見",
+keywords:"カメラ 機材 レンズ 焦点距離",
+body:textOf(row)
+});
+});
+if(notes[1]) notes[1].querySelectorAll("tr").forEach(function(row){
+var cells=row.querySelectorAll("td");
+if(!cells.length) return;
+addStaticCard("camera", row, "camera", {
+title:textOf(cells[0])+"（ストロボ設定）",
+meta:"ストロボの場面別設定",
+keywords:"カメラ 機材 ストロボ ライティング TTL HSS",
+body:textOf(row)
+});
+});
+})();
+
+/* ---------- 星空スケジュール（概要・月ごと・読み方） ---------- */
+(function(){
+var sched=document.getElementById("starSched");
+if(!sched) return;
+addItem({
+type:"schedule", id:"starSched", title:"星空撮影スケジュール",
+meta:"新月・天の川・流星群",
+keywords:"スケジュール 星空 新月 天の川 流星群 夜 カレンダー",
+body:joinParts([textOf(sched.querySelector(".sched-sec-head")), textOf(document.getElementById("nextUp"))]),
+thumb:"assets/img-58b3d72cee733ed7.webp", full:"assets/img-4b50c38789324851.jpg", tone:"#152432", alt:"同心円を描く星の軌跡",
+action:function(){ goElement("schedule", sched); }
+});
+var cards=document.querySelectorAll("#schedGrid .month-card");
+STAR_PLAN.forEach(function(m, i){
+var el=cards[i]||sched;
+addItem({
+type:"schedule", id:"schedule-"+m.ym, title:m.ym+"の星空",
+meta:"新月 "+m.newMoon+" ・ "+m.win.replace("おすすめの夜：",""),
+keywords:"スケジュール 星空 新月 天の川 夜 カレンダー "+(m.evt?"流星群":""),
+strong:[m.ym,m.win,m.mwLabel,m.evt?m.evt.name:""],
+body:[m.ym,m.newMoon,m.win,m.mwLabel,m.time,m.evt?[m.evt.name,m.evt.note]:"",m.tip],
+action:function(){ goElement("schedule", el); }
+});
+});
+sched.querySelectorAll(".shoot-basic").forEach(function(el){
+addStaticCard("schedule", el, "schedule", {
+meta:"星空スケジュールの読み方",
+keywords:"スケジュール 星空 新月 天の川 流星群 夜"
+});
+});
+})();
+
+/* ---------- 使い方／Lightroom読み込み ---------- */
+(function(){
+var howto=document.getElementById("howtoSec");
+if(!howto) return;
+var firstSteps=Array.prototype.slice.call(howto.querySelectorAll(":scope > ol > li"), 0, 4);
+addStaticCard("howto", howto, "howto", {
+id:"howto-basic", title:"使い方の基本 — プリセットとXMP", meta:"使い方",
+keywords:"使い方 Lightroom プリセット XMP ZIP 保存 読み込み 数値",
+body:firstSteps.map(function(el){ return textOf(el); }).join(" ")
+});
+addStaticCard("howto", document.getElementById("pwaGuide"), "howto", {
+meta:"ホーム画面・アプリ",
+keywords:"使い方 PWA ホーム画面 アプリ インストール iPhone iPad Android Safari Chrome"
+});
+addStaticCard("howto", document.getElementById("howtoVisual"), "howto", {
+meta:"Lightroom読み込み",
+keywords:"使い方 Lightroom XMP ZIP 読み込み プリセット ファイル iPhone パソコン"
+});
+addStaticCard("howto", document.getElementById("howtoBrowser"), "howto", {
+title:"保存できないときは — Safari／Chromeで開き直す", meta:"XMP保存のトラブル",
+keywords:"使い方 Safari Chrome 保存 ダウンロード XMP アプリ内ブラウザ iPhone Android"
+});
+addStaticCard("howto", document.getElementById("howtoXmpSave"), "howto", {
+heading:"h4", meta:"XMPの保存先",
+keywords:"使い方 Lightroom XMP ZIP ダウンロード 保存先 ファイル 読み込み iPhone Android Windows Mac"
+});
+howto.querySelectorAll(".xmp-card").forEach(function(el){
+addStaticCard("howto", el, "howto", {
+heading:"h4", meta:"XMPの読み込み手順",
+keywords:"使い方 Lightroom XMP ZIP 読み込み プリセット パソコン モバイル"
+});
+});
+addStaticCard("howto", document.getElementById("howtoIphone"), "howto", {
+heading:"h4", meta:"iPhone版Lightroom",
+keywords:"使い方 iPhone Lightroom XMP 読み込み プリセット ファイル 保存"
+});
+})();
+
+/* ---------- ポートフォリオ ---------- */
+(function(){
+var pf=document.getElementById("portfolioSec");
+if(!pf) return;
+addItem({
+type:"portfolio", id:"portfolioSec", title:"ポートフォリオ作成 — Instagram / X 投稿用",
+meta:"表紙・写真ページ・プロフィール",
+keywords:"ポートフォリオ Instagram X 投稿 カルーセル ヘッダー 表紙 プロフィール 機材",
+body:joinParts([textOf(pf.querySelector(".pf-sec-head")), textOf(pf.querySelector(".tool-privacy"))]),
+action:function(){ goElement("portfolio", pf); }
+});
+pf.querySelectorAll(".tool-step").forEach(function(el, i){
+addStaticCard("portfolio", el, "portfolio", {
+id:"portfolio-step-"+(i+1), heading:"h4", meta:"ポートフォリオ作成",
+keywords:"ポートフォリオ 投稿 写真 表紙 プロフィール サイズ テーマ 書き出し"
+});
+});
+})();
+
+/* ---------- 検索と結果表示 ---------- */
+function globalTokens(q){
+var n=searchNorm(q||"");
+/* 「NDフィルター」「Lightroom読み込み」のような英字＋日本語も分けてAND検索する */
+n=n.replace(/([a-z0-9])(?=[^\sa-z0-9])/g, "$1 ")
+.replace(/([^\sa-z0-9])(?=[a-z0-9])/g, "$1 ");
+return n.split(/\s+/).filter(function(t){ return t.length>0; });
+}
+function tokenTerms(tok){
+var out=[], seen={};
+(SEARCH_GROUP_MAP[tok]||[]).concat(GLOBAL_GROUP_MAP[tok]||[]).forEach(function(t){
+if(t && !seen[t]){ seen[t]=1; out.push(t); }
+});
+return out;
+}
+function hitKind(hay, tok){
+if(tokenHit(hay, tok)) return 2;
+var terms=tokenTerms(tok);
+for(var i=0;i<terms.length;i++){
+if(terms[i]!==tok && tokenHit(hay, terms[i])) return 1;
+}
+return 0;
+}
+function scoreItem(item, tokens, phrase){
+var score=0;
+for(var i=0;i<tokens.length;i++){
+var tok=tokens[i];
+var hayKind=hitKind(item.hay, tok);
+if(!hayKind) return -1;
+var titleKind=hitKind(item.titleHay, tok);
+var strongKind=hitKind(item.strongHay, tok);
+if(titleKind===2) score+=70;
+else if(titleKind===1) score+=52;
+else if(strongKind===2) score+=38;
+else if(strongKind===1) score+=30;
+else score+=hayKind===2 ? 12 : 8;
+}
+if(phrase && tokens.length>1){
+if(item.titleHay.indexOf(phrase)>=0) score+=55;
+else if(item.strongHay.indexOf(phrase)>=0) score+=28;
+}
+return score;
+}
+function searchCounts(q){
+var tokens=globalTokens(q), phrase=tokens.join(" "), out={};
+TYPES.forEach(function(t){ out[t.id]=0; });
+if(!tokens.length) return out;
+index.forEach(function(item){
+if(scoreItem(item, tokens, phrase)>=0) out[item.type]++;
+});
+return out;
+}
+function resultCard(item){
+var label=typeMap[item.type].label;
+var card=document.createElement("button");
+card.type="button";
+card.className="global-result-card"+(item.thumb ? " has-photo" : " is-text");
+card.setAttribute("data-global-type", item.type);
+if(item.id) card.setAttribute("data-global-id", item.id);
+card.setAttribute("aria-label", label+"「"+item.title+"」を開く");
+var body='<span class="global-result-body">'
++(item.thumb ? "" : '<span class="global-result-kicker"><span>'+esc(label)+'</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M14 6l6 6-6 6"/></svg></span>')
++'<h4>'+esc(item.title)+'</h4>'
++(item.meta ? '<span class="global-result-meta">'+esc(item.meta)+'</span>' : "")
++'</span>';
+if(item.thumb){
+card.innerHTML='<span class="global-result-img" style="background:'+esc(item.tone||"#333")+'">'
++'<img src="'+esc(item.thumb)+'"'+(item.full?' data-full="'+esc(item.full)+'"':"")
++' width="800" height="600" alt="'+esc(item.alt||"")+'" loading="lazy" decoding="async"'
++(item.imageFilter?' style="filter:'+esc(item.imageFilter)+'"':"")+'>'
++(item.overlay?'<span class="ovl" style="background:'+esc(item.overlay)+'"></span>':"")
++'<span class="global-result-type">'+esc(label)+'</span></span>'+body;
+}else{
+card.innerHTML=body;
+}
+card.addEventListener("click", item.action);
+return card;
+}
+function renderGroup(type){
+var section=document.getElementById("globalGroup-"+type);
+if(!section) return;
+var items=currentGroups[type]||[];
+var shown=Math.min(shownCounts[type]||INITIAL, items.length);
+var grid=section.querySelector(".global-result-grid");
+var more=section.querySelector(".global-more");
+grid.innerHTML="";
+items.slice(0, shown).forEach(function(entry){ grid.appendChild(resultCard(entry.item)); });
+if(more){
+var rest=items.length-shown;
+more.hidden=rest<=0;
+more.textContent=typeMap[type].label+"をさらに"+Math.min(STEP, rest)+"件見る（残り"+rest+"件）";
+}
+}
+function setDefaultStatus(){
+statusEl.textContent="作例・プリセット・撮り方・機材・ツールまで、言葉でまとめて探せます。スペースで複数語も使えます。";
+}
+function runSearch(){
+var q=input.value.trim();
+clearBtn.hidden=!input.value;
+var tokens=globalTokens(q);
+currentGroups={};
+shownCounts={};
+resultsEl.innerHTML="";
+chipsEl.innerHTML="";
+chipsEl.hidden=true;
+emptyEl.hidden=true;
+if(!tokens.length){
+setDefaultStatus();
+return;
+}
+var phrase=tokens.join(" ");
+var total=0;
+index.forEach(function(item){
+var score=scoreItem(item, tokens, phrase);
+if(score<0) return;
+if(!currentGroups[item.type]) currentGroups[item.type]=[];
+currentGroups[item.type].push({item:item, score:score});
+total++;
+});
+TYPES.forEach(function(t){
+if(currentGroups[t.id]) currentGroups[t.id].sort(function(a,b){
+return b.score-a.score || a.item.order-b.item.order;
+});
+});
+statusEl.innerHTML="<b>"+total+"</b> 件　「"+esc(q)+"」";
+if(!total){
+emptyEl.hidden=false;
+return;
+}
+chipsEl.hidden=false;
+TYPES.forEach(function(t){
+var items=currentGroups[t.id];
+if(!items || !items.length) return;
+shownCounts[t.id]=INITIAL;
+var chip=document.createElement("button");
+chip.type="button";
+chip.className="global-group-chip";
+chip.innerHTML=esc(t.label)+"<b>"+items.length+"</b>";
+chip.addEventListener("click", function(){
+scrollTarget(document.getElementById("globalGroup-"+t.id), 0);
+});
+chipsEl.appendChild(chip);
+var section=document.createElement("section");
+section.className="global-result-group";
+section.id="globalGroup-"+t.id;
+section.setAttribute("aria-label", t.label+"の検索結果");
+section.innerHTML='<div class="global-result-head"><h3>'+esc(t.label)+'</h3><span><b>'+items.length+'</b> 件</span></div>'
++'<div class="global-result-grid"></div><button class="global-more" type="button"></button>';
+section.querySelector(".global-more").addEventListener("click", function(){
+shownCounts[t.id]=(shownCounts[t.id]||INITIAL)+STEP;
+renderGroup(t.id);
+});
+resultsEl.appendChild(section);
+renderGroup(t.id);
+});
+}
+function clearSearch(focus){
+input.value="";
+runSearch();
+if(focus) input.focus();
+}
+
+document.querySelectorAll("[data-search-mode-btn]").forEach(function(b){
+b.addEventListener("click", function(){ setMode(b.getAttribute("data-search-mode-btn")); });
+});
+var searchTimer=null;
+input.addEventListener("input", function(){
+clearBtn.hidden=!input.value;
+clearTimeout(searchTimer);
+searchTimer=setTimeout(runSearch, 70);
+});
+input.addEventListener("keydown", function(e){
+if(e.key==="Escape" && input.value) clearSearch(false);
+if(e.key==="Enter"){
+e.preventDefault();
+clearTimeout(searchTimer);
+runSearch();
+input.blur();
+}
+});
+clearBtn.addEventListener("click", function(){ clearSearch(true); });
+document.getElementById("globalSearchReset").addEventListener("click", function(){ clearSearch(true); });
+document.querySelectorAll("[data-global-example]").forEach(function(b){
+b.addEventListener("click", function(){
+input.value=b.getAttribute("data-global-example")||"";
+runSearch();
+});
+});
+document.querySelectorAll("[data-global-search-go]").forEach(function(b){
+b.addEventListener("click", function(){
+setMode("global");
+goView("search");
+scrollTarget(sec, 60);
+setTimeout(function(){
+try{ input.focus({preventScroll:true}); }catch(e){ input.focus(); }
+}, 380);
+});
+});
+/* 検索タブは全体検索から。カテゴリタイルなどプリセット目当ての入口は
+   既存のプリセット検索へ直接入る。 */
+document.addEventListener("click", function(ev){
+var t=ev.target;
+if(!t.closest) return;
+var globalLink=t.closest('a[href="#globalSearchSec"]');
+if(globalLink){
+ev.preventDefault();
+ev.stopPropagation();
+setMode("global");
+goView("search");
+scrollTarget(sec, 60);
+return;
+}
+if(t.closest("#tab-search")){
+setMode("global");
+return;
+}
+if(t.closest('[data-home-cat],[data-open-cat],[data-goto-view="search"]')) setMode("preset");
+}, true);
+
+if(countEl) countEl.textContent=index.length+"件から検索";
+if(location.hash==="#globalSearchSec"){
+setMode("global");
+goView("search");
+}else if(["#searchControls","#grid","#detail","#gearSec"].indexOf(location.hash)>=0){
+setMode("preset");
+}else{
+setMode("global");
+}
+runSearch();
+window.__capGlobalSearch={index:index, counts:searchCounts, setMode:setMode, run:runSearch};
 })();
 </script>
 </body>
