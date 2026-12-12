@@ -1572,6 +1572,7 @@ timer=setTimeout(cleanup, 3200);
 <section class="news" id="newsSec" aria-labelledby="newsTitle">
 <div class="news-head"><h2 id="newsTitle">お知らせ</h2><span class="news-badge">更新情報</span></div>
 <ul class="news-list">
+<li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>プリセットのZIPを、詳細のボタンを押したその場でダウンロードする形にしました。</b>これまでは詳細から保存用画面へ移り、そこのボタンを押すとiPhoneではSafariのダウンロードにならず、ZIPのプレビューと「別のアプリで開く」が表示されることがありました。いまは詳細の<b>「ZIPをダウンロード」</b>自体が、サイト上に置いた実際のZIPファイル（例：<code>teal-orange.zip</code>）への通常リンクです。保存用画面・新しいタブ・共有シートを挟まず、押すとその場でブラウザの通常ダウンロードになります（Safariが確認を出したら「ダウンロード」を選んでください）。ファイル保存は引き続きZIPのみで、中には従来と同一内容・値・名前の .xmp が1つだけ入っています。パソコン版はZIPのまま読み込めます。iPhone／iPad版LightroomモバイルはZIPのままでは読み込めないので、Safariでダウンロード後、「ファイル」アプリでZIPをタップして解凍し、中の .xmp を「プリセットを読み込む」で選んでください。正常なZIPは約4.1KBです。12バイト前後しかない古いファイルは壊れているので削除してください。数値コピーは予備として残しています。これより下のお知らせにある保存用画面等の案内は旧方式です。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>プリセットのファイル保存をZIPのみにしました。</b>単体XMPのダウンロードボタンは取り除き、詳細には<b>「ZIPをダウンロード」</b>だけを置いています。1回押すと共有シートや中間案内を挟まず、そのZIP専用のダウンロード画面が新しいタブで直接開き、正確な .zip 名のボタン1つでSafariなどの通常ダウンロードができます。ZIPの中には従来と同一内容・値・名前の .xmp が1つだけ入っています。パソコン版はZIPのまま読み込めます。iPhone／iPad版LightroomモバイルはZIPのままでは読み込めないので、Safariでダウンロード後、「ファイル」アプリでZIPをタップして解凍し、中の .xmp を「プリセットを読み込む」で選んでください。数値コピーは予備として残しています。これより下のお知らせにある単体XMP等の案内は旧方式です。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>プリセット詳細から、ダウンロード画面へ直接行けるようにしました。</b>以前の画面では「保存／共有」を押すと共有シートが先に出て、キャンセル後に出る中間の「新しいタブで開いて保存」をもう一度押す必要がありました。いまは詳細の<b>「Lightroom用XMPをダウンロード」</b>か<b>「ZIPをダウンロード（パソコン向け）」</b>を1回押すと、共有シートもキャンセル文も中間ボタンも挟まず、そのファイル専用のダウンロード画面が新しいタブで直接開きます。開いた画面にあるのは、正確なファイル名の<b>ダウンロードボタン1つ</b>と、保存後のLightroom手順だけです。XMPなら単体の .xmp 1つ、ZIPなら .zip 1つだけで、主導線に共有シートや「ファイルに保存」はありません。中身・プリセット値・ファイル名はこれまでと同じで、数値コピーとXMP内容コピーは詳細側の予備として残しています。ダウンロード後はブラウザのダウンロード一覧で、ファイル名（例：<code>car-metallic.xmp</code>・約4KB）が1つだけ入っているか確認してからLightroomで読み込んでください。2個に分かれて保存された古い項目や12バイト前後のファイルは使えないので削除してください。これより下のお知らせにある受け取り方の案内は旧方式です。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>プリセットの受け取り方を、Webブラウザの通常ダウンロードに戻しました。</b>プリセット詳細の主リンクは<b>「Lightroom用XMPをダウンロード」</b>、パソコン向けも<b>「ZIPをダウンロード（パソコン向け）」</b>になり、共有シートで「ファイルに保存」を選ぶ流れは使わなくなりました。XMP／ZIPの中身・プリセット値・ファイル名はこれまでと同じで、ページ内で作ったファイルをファイル名付きの通常ダウンロードとしてブラウザへ渡します。ダウンロード先はブラウザの設定に従い、通常は「ダウンロード」です。このページでは完了を確認できないため、ブラウザのダウンロード一覧で確認してからLightroomで読み込んでください。数値コピーとXMP内容コピーは予備として残しています。これより下のお知らせにある共有シート／保存用ページの案内は旧方式です。アプリ内ブラウザで反応しない場合は、Safari／Chromeで開き直してください。</p></li>
@@ -1633,7 +1634,7 @@ timer=setTimeout(cleanup, 3200);
 <ol>
 <li><b>プリセットを選ぶ</b> — カードを開くと、プレビュー写真で Before / After をスライダーで比べられます（プレビューはブラウザ上の近似表現です）。</li>
 <li><b>数値を合わせる</b> — 「基本補正」から「キャリブレーション」まで、パネルごとに Lightroom と同じ項目名・同じ並びで数値を載せています。0 の項目も含め、色と階調を再現するのに必要なスライダーはすべて載せています（マスクなど写真ごとに作る項目は除きます）。</li>
-<li><b>ZIPでまとめて入れる</b> — その前に、<b>このページを Muse アプリや LINE などのアプリの中で開いている場合は、Safari（Androidは Chrome）で開き直してください</b>。アプリの中ではダウンロードが止められることがあります（詳しくは「<a href="#howtoBrowser">ダウンロードできないときは</a>」）。プリセットのファイル保存は<b>ZIPのみ</b>です。各プリセット詳細の<b>「ZIPをダウンロード」</b>を1回押すと、共有シートや中間案内を挟まず、そのZIP専用の<b>ダウンロード画面が新しいタブで直接開きます</b>。そこのダウンロードボタン1つで、プリセットの英語ID＋.zip（例：<code>teal-orange.zip</code>）を通常ダウンロードします。中にはLightroom読み込み用の .xmp が1つだけ入っています。行き先はブラウザで設定したダウンロード先（通常は<b>「ダウンロード」フォルダ</b>）です（詳しくは下の「<a href="#howtoXmpSave">ZIPのダウンロード先</a>」）。このページでは完了を確認できないので、ブラウザのダウンロード一覧でファイル名とサイズ（約4.1KB）を確認してください。12バイト前後しかないファイルは壊れているので削除してダウンロードし直してください。数値コピーは予備として残しています。<b>パソコン版はZIPのまま</b>読み込めます。<b>iPhone／iPad版はZIPのままでは読み込めない</b>ので、Safariでダウンロード後、「ファイル」アプリでZIPをタップして解凍し、中の .xmp を選んでください。手順は「<a href="#howtoIphone">iPhone版 Lightroom の読み込み方</a>」を見てください。</li>
+<li><b>ZIPでまとめて入れる</b> — その前に、<b>このページを Muse アプリや LINE などのアプリの中で開いている場合は、Safari（Androidは Chrome）で開き直してください</b>。アプリの中ではダウンロードが止められることがあります（詳しくは「<a href="#howtoBrowser">ダウンロードできないときは</a>」）。プリセットのファイル保存は<b>ZIPのみ</b>です。各プリセット詳細の<b>「ZIPをダウンロード」</b>は、サイト上に置いた実際のZIPファイルへの通常リンクです。1回押すと、保存用画面や新しいタブ、共有シートを挟まず、その場でプリセットの英語ID＋.zip（例：<code>teal-orange.zip</code>）を通常ダウンロードします（Safariが確認を出したら「ダウンロード」を選んでください）。中にはLightroom読み込み用の .xmp が1つだけ入っています。行き先はブラウザで設定したダウンロード先（通常は<b>「ダウンロード」フォルダ</b>）です（詳しくは下の「<a href="#howtoXmpSave">ZIPのダウンロード先</a>」）。このページでは完了を確認できないので、ブラウザのダウンロード一覧でファイル名とサイズ（約4.1KB）を確認してください。12バイト前後しかないファイルは壊れているので削除してダウンロードし直してください。数値コピーは予備として残しています。<b>パソコン版はZIPのまま</b>読み込めます。<b>iPhone／iPad版はZIPのままでは読み込めない</b>ので、Safariでダウンロード後、「ファイル」アプリでZIPをタップして解凍し、中の .xmp を選んでください。手順は「<a href="#howtoIphone">iPhone版 Lightroom の読み込み方</a>」を見てください。</li>
 <li><b>仕上げに微調整</b> — 最後に露光量と色温度だけを自分の写真に合わせて動かすと、どんな写真でも破綻しにくくなります。</li>
 <li><b>部分補正はマスクで</b> — 空だけ、顔だけ、紅葉だけといった部分補正はプリセットには含まれません。上の「<a href="#maskSec">マスク</a>」タブに、作り方の手順とスライダー数値つきのレシピ16件を用意しました。各プリセットの詳細からも、相性のいいマスクへ飛べます。</li>
 <li><b>撮る前は撮影設定ガイドで</b> — 「この写真、そもそもどう撮るの？」はプリセット一覧の下の「撮影設定ガイド」へ。星空・花火・流し撮り（レース／車）・明暗の使い方・ライティングなど20シーンについて、カメラ設定の目安と現場の手順をまとめました。光と影の考え方は専用の「<a href="#lightSec">明暗を活かした撮影</a>」にもまとめています。各プリセットの詳細からも、対応する撮影ガイドへ飛べます。</li>
@@ -1650,13 +1651,13 @@ timer=setTimeout(cleanup, 3200);
 <div class="vg-flow">
 <div class="vg-card">
 <div class="vg-card-head"><span class="vg-step">STEP 1</span><b>このページでダウンロードする</b></div>
-<div class="mock" role="img" aria-label="図1：プリセット詳細で「ZIPをダウンロード」を押し、ZIP専用のダウンロード画面へ直接進むイメージ">
+<div class="mock" role="img" aria-label="図1：プリセット詳細で「ZIPをダウンロード」を押し、その場でZIPをダウンロードするイメージ">
 <span class="mock-title"><img src="assets/img-4e75cabf83f0a7b2.webp" data-full="assets/img-7f9c5f3e39e631db.jpg" alt="" loading="lazy" decoding="async">プリセット詳細（例：カー・メタリック）</span>
 <span class="mock-btn primary">ZIPをダウンロード<span class="mock-sub">ファイル保存はZIPのみ</span></span>
 <span class="mock-btn">このプリセットの数値をコピー<span class="mock-sub">手入力用の予備</span></span>
 <span class="mock-share">ブラウザのダウンロード一覧でファイル名を確認</span>
 </div>
-<p>使いたいプリセットの<b>詳細を開いて「ZIPをダウンロード」を1回押す</b>と、共有シートや中間案内なしに、そのZIP専用のダウンロード画面が新しいタブで直接開きます。そこの正確な .zip 名のボタン1つで、ZIP1つだけを通常ダウンロードできます。<b>Museアプリの中などではダウンロードが止まる</b>ので、iPhone／iPadは <b>Safari</b>、Androidは <b>Chrome</b> で開いてから押してください。</p>
+<p>使いたいプリセットの<b>詳細を開いて「ZIPをダウンロード」を1回押す</b>と、保存用画面や新しいタブ、共有シートを挟まず、その場で正確な .zip 名のZIP1つだけを通常ダウンロードできます。Safariが確認を出したら「ダウンロード」を選んでください。<b>Museアプリの中などではダウンロードが止まる</b>ので、iPhone／iPadは <b>Safari</b>、Androidは <b>Chrome</b> で開いてから押してください。</p>
 </div>
 <div class="vg-arrow" aria-hidden="true">→</div>
 <div class="vg-card">
@@ -1711,12 +1712,12 @@ timer=setTimeout(cleanup, 3200);
 </div>
 <div class="xmp-block" id="howtoXmp">
 <h3>ZIPの読み込み手順（アプリ別）</h3>
-<p>まず使いたいプリセットの詳細を開き、<b>「ZIPをダウンロード」</b>を1回押すと、そのZIP専用のダウンロード画面が新しいタブで直接開きます。そこのボタン1つで通常ダウンロードし、ブラウザのダウンロード一覧で .zip 名を確認してください。共有シートは使いません。ZIPのまま読み込めるのはパソコン版（Classic／デスクトップ版）だけです。iPhone／iPad版はZIPのままでは読み込めないので、Safariでダウンロード後、「ファイル」アプリでZIPをタップして解凍し、中の .xmp をLightroomの「プリセットを読み込む」で選んでください。</p>
+<p>まず使いたいプリセットの詳細を開き、<b>「ZIPをダウンロード」</b>を1回押すと、その場でサイト上の実際のZIPファイルを通常ダウンロードします。保存用画面も新しいタブも共有シートも挟みません。Safariが確認を出したら「ダウンロード」を選び、ブラウザのダウンロード一覧で .zip 名を確認してください。ZIPのまま読み込めるのはパソコン版（Classic／デスクトップ版）だけです。iPhone／iPad版はZIPのままでは読み込めないので、Safariでダウンロード後、「ファイル」アプリでZIPをタップして解凍し、中の .xmp をLightroomの「プリセットを読み込む」で選んでください。</p>
 <p class="xmp-note" id="howtoBrowser" style="margin:0 0 12px"><b>ダウンロードできないときは — Safari／Chromeで開き直す：</b>このページを <b>Muse アプリの中</b>や、LINE・Instagram などの<b>アプリ内ブラウザ</b>で開いていると、ダウンロードが止められて、リンクを押しても反応しない・ダウンロード一覧に出ないことがあります（ページやファイルの不具合ではありません）。<b>iPhone／iPad は Safari、Android は Chrome</b> でこのページを開き直してからダウンロードしてください。開き直し方：画面の<b>「…」や共有メニュー</b>から<b>「Safariで開く」／「ブラウザで開く」</b>を選ぶか、このページの<b>URLをコピー</b>して Safari／Chrome に貼り付けて開きます。パソコンの方は、通常のブラウザ（Chrome／Edge／Safari など）でそのままダウンロードできます。</p>
 <div class="xmp-save" id="howtoXmpSave">
 <h4>ダウンロードしたZIPはどこ？ — ダウンロード先の確認</h4>
-<p>プリセットは共有シートではなく、<b>Webブラウザの通常ダウンロード</b>でZIP1つだけを渡します。行き先はこのページではなくブラウザの設定で決まり、通常は<b>「ダウンロード」フォルダ</b>です。たとえば <code>car-metallic.zip</code> になり、中に同じ英語IDの <code>car-metallic.xmp</code> が1つだけ入っています。詳細のリンクを押すと、実際のZIP名と保存後のLightroom手順を載せた専用ダウンロード画面が新しいタブで直接開きます。このページではダウンロード完了を確認できません。まずブラウザのダウンロード一覧でファイル名を確認してください。端末ごとの探し方はこちらです。</p>
-<p class="xmp-note" style="margin:0 0 12px"><b>ダウンロードしたZIPが開けない・サイズがおかしいとき：</b>以前の方式では、端末に届く段階で<b>中身の違う小さなデータ（12バイト前後）がZIPの名前で残ってしまう</b>ことがありました。そのファイルは解凍も読み込みもできないので、<b>「ファイル」アプリで削除</b>してください。現在の<b>「ZIPをダウンロード」</b>を押すと、ページの中で用意したそのZIP専用のダウンロード画面が直接開き、そこのボタン1つでZIP1つだけを渡します。ダウンロード一覧に出ない場合は、アプリ内ブラウザではなくSafari／Chromeで開き直してください。正常なZIPは<b>約4.1KB</b>です。</p>
+<p>プリセットは共有シートではなく、<b>Webブラウザの通常ダウンロード</b>でZIP1つだけを渡します。行き先はこのページではなくブラウザの設定で決まり、通常は<b>「ダウンロード」フォルダ</b>です。たとえば <code>car-metallic.zip</code> になり、中に同じ英語IDの <code>car-metallic.xmp</code> が1つだけ入っています。詳細のリンク自体が、サイト上に置いた実際のZIPファイルへの通常リンクで、押すとその場でダウンロードが始まります。このページではダウンロード完了を確認できません。まずブラウザのダウンロード一覧でファイル名を確認してください。端末ごとの探し方はこちらです。</p>
+<p class="xmp-note" style="margin:0 0 12px"><b>ダウンロードしたZIPが開けない・サイズがおかしいとき：</b>以前の方式では、端末に届く段階で<b>中身の違う小さなデータ（12バイト前後）がZIPの名前で残ってしまう</b>ことがありました。そのファイルは解凍も読み込みもできないので、<b>「ファイル」アプリで削除</b>してください。現在の<b>「ZIPをダウンロード」</b>は、サイト上に置いた実際のZIPファイルへの通常リンクで、押すとその場でZIP1つだけをダウンロードします。ダウンロード一覧に出ない場合は、アプリ内ブラウザではなくSafari／Chromeで開き直してください。正常なZIPは<b>約4.1KB</b>です。</p>
 <div class="xmp-save-grid">
 <div class="xmp-save-item"><h5>Windows（パソコン）</h5><p>通常はエクスプローラーの<b>「ダウンロード」</b>に <b>○○.zip</b> が入ります。中身は .xmp 1つで、LightroomはZIPのまま読み込めます。ブラウザで別のダウンロード先を設定している場合はそちらです。見つからないときは Chrome／Edge の<b>ダウンロード履歴（Ctrl＋J）</b>から「フォルダに表示」で場所を確認できます。</p></div>
 <div class="xmp-save-item"><h5>Mac（パソコン）</h5><p>通常は Finder のサイドバーにある<b>「ダウンロード」</b>フォルダに入ります。ブラウザで別のダウンロード先を設定している場合はそちらです。見つからないときはブラウザのダウンロード一覧（Chrome は <b>⌘＋Shift＋J</b>、Safari はツールバーのダウンロードボタン）で確認してください。</p></div>
@@ -1755,8 +1756,8 @@ timer=setTimeout(cleanup, 3200);
 <p style="margin:0 0 10px;font-size:13px;line-height:1.65;color:var(--ink2)"><b>はじめに：</b>このページを <b>Muse アプリの中</b>や LINE などのアプリ内ブラウザで開いていると、ダウンロードが止められて反応しないことがあります。<b>Safari で開き直して</b>から始めてください（画面の「…」や共有メニューから「Safariで開く」を選ぶか、このページの URL をコピーして Safari に貼り付けて開きます）。</p>
 <ol class="ig-steps">
 <li><span class="ig-num">1</span><div><b>使いたいプリセットの詳細を開く</b><span>上の「検索」タブからプリセットを探し、カードをタップして詳細を開きます。</span></div></li>
-<li><span class="ig-num">2</span><div><b>「ZIPをダウンロード」をタップする</b><span>詳細の上のほうにあるリンクです。共有シートも中間案内も出ず、そのZIP専用のダウンロード画面が新しいタブで直接開きます。そこの「○○.zipをダウンロード」を押してください。Safariが確認を出したら「ダウンロード」を選びます。</span></div></li>
-<li><span class="ig-num">3</span><div><b>Safariのダウンロード一覧で確認する</b><span>このページでは完了を確認できないので、Safariのダウンロード一覧にZIP名（例：<b>car-metallic.zip</b>）が1つだけ出ているか確認してください。通常は「ファイル」アプリの<b>ブラウズ → ダウンロード</b>に入りますが、Safariの設定により場所は変わります。サイズは約4.1KBです。</span><span class="ig-path">ZIPをダウンロード → ダウンロード画面 → Safariのダウンロード一覧 → ○○.zip</span></div></li>
+<li><span class="ig-num">2</span><div><b>「ZIPをダウンロード」をタップする</b><span>詳細の上のほうにあるリンクです。保存用画面も新しいタブも共有シートも挟まず、押したその場でSafariの通常ダウンロードになります。Safariが確認を出したら「ダウンロード」を選びます。</span></div></li>
+<li><span class="ig-num">3</span><div><b>Safariのダウンロード一覧で確認する</b><span>このページでは完了を確認できないので、Safariのダウンロード一覧にZIP名（例：<b>car-metallic.zip</b>）が1つだけ出ているか確認してください。通常は「ファイル」アプリの<b>ブラウズ → ダウンロード</b>に入りますが、Safariの設定により場所は変わります。サイズは約4.1KBです。</span><span class="ig-path">ZIPをダウンロード → Safariのダウンロード一覧 → ○○.zip</span></div></li>
 <li><span class="ig-num">4</span><div><b>「ファイル」アプリでZIPをタップして解凍する</b><span>LightroomモバイルはZIPのままでは読み込めません。ZIPをタップすると同じ場所にフォルダができ、中に <b>○○.xmp</b> が1つ入っています。次のSTEPではこの .xmp を選びます。</span><span class="ig-path">ファイル → ブラウズ → ダウンロード → ○○.zipをタップ → ○○.xmp</span></div></li>
 </ol>
 <p style="margin:10px 0 0;font-size:13px;line-height:1.65;color:var(--ink2)">ダウンロード一覧に出ないときは、アプリ内ブラウザで開いていないか確認し、<b>Safariで開き直して</b>からもう一度押してください。詳細には手入力用の数値コピーも残しています。<b>以前にダウンロードしたZIPが「ファイルが適していない」と出て解凍できない場合、そのZIPのサイズが12バイト前後しかないことがあります。</b>それはZIPではない壊れた古いファイルなので削除し、現在の「ZIPをダウンロード」から受け取り直してください。</p>
@@ -1780,7 +1781,7 @@ timer=setTimeout(cleanup, 3200);
 <li><b>ダウンロードリンクが反応しない・一覧に出ない：</b> このページを <b>Muse アプリの中</b>や LINE・Instagram などのアプリ内ブラウザで開いていると、ダウンロード自体が止められてしまいます。ページの不具合ではないので、<b>Safari でこのページを開き直して</b>からダウンロードし直してください（画面の「…」や共有メニュー→「Safariで開く」、または URL をコピーして Safari に貼り付け）。</li>
 <li><b>ファイルがグレーで選べない：</b> モバイル版が選べるのは <b>.xmp</b> だけです。ZIPやフォルダは選べません。先に「ファイル」アプリでZIPをタップして解凍し、できたフォルダの中の <b>.xmp</b> を選んでください。</li>
 <li><b>ZIPが解凍できない（「ファイルが適していない」などと出る）：</b> まず「ファイル」アプリでZIPの<b>サイズ</b>を確認してください。<b>12バイト前後しかない場合は、ZIPではない壊れた古いファイル</b>です。そのファイルは削除し、<b>STEP Aの「ZIPをダウンロード」</b>で取り直してください。正常なZIPは約4.1KBです。</li>
-<li><b>ファイル名が「Unknown」になっている：</b> 現在のダウンロード画面は <b>○○.zip</b> というファイル名を指定していますが、ブラウザ側の都合で「Unknown」（拡張子なし）になっている場合は、「ファイル」アプリでそのファイルを長押し→「名前を変更」で、プリセットの英語ID＋<b>.zip</b> に変えてから解凍してください。</li>
+<li><b>ファイル名が「Unknown」になっている：</b> 現在のダウンロードリンクは <b>○○.zip</b> というファイル名を指定していますが、ブラウザ側の都合で「Unknown」（拡張子なし）になっている場合は、「ファイル」アプリでそのファイルを長押し→「名前を変更」で、プリセットの英語ID＋<b>.zip</b> に変えてから解凍してください。</li>
 <li><b>「Unknown」をリネームしても開けない：</b> 現在このページが保存するのはZIPのみなので、正しい拡張子は <b>.zip</b> です。.xmpに変えると解凍できません。リネーム時に「拡張子を変更しますか？」と聞かれたら「.zipを使用」を選んでください。それでも開けない場合はサイズを確認してください（正常なZIPは約4.1KB。数十バイトしかない場合は壊れた古いファイルなので削除し、現在の「ZIPをダウンロード」から受け取り直してください）。</li>
 <li><b>ファイルが見つからない：</b> まずSafariのダウンロード一覧を確認し、「ファイル」アプリ →「ブラウズ」でダウンロード先を開くか、ファイルアプリの検索で <b>プリセットの英語ID（例：car-metallic）</b> を検索してください。詳しい探し方は上の <a href="#howtoXmpSave">「ZIPのダウンロード先」</a> にあります。</li>
 <li><b>「プリセットを読み込む」がメニューにない：</b> まず確認するのは開いている場所です。この項目は、<b>写真の編集画面 →「プリセット」→ カテゴリ「あなた」の最上位</b>で「…」を開いたときだけ表示されます。「おすすめ」「プレミアム」のタブや、グループの中に入った状態では<b>項目自体が出てきません</b>（STEP B の 3 に戻って「あなた」を開き直してください）。ライブラリの一覧画面でも出ません。それでも無い場合は<b>アプリのバージョン</b>が原因です。iPhone／iPad版 Lightroom に「プリセットを読み込む」が追加されたのは <b>2024年6月のアップデート</b>で、それより古いバージョンには<b>項目自体が存在しません</b>。App Store で Lightroom を最新版に更新してから開き直してください。<b>iPadでは読み込めたのに iPhone では項目が出ない</b>場合は、端末ごとにアプリの更新状態が違うことが典型的な原因なので、iPhone 側の更新を確認してください。更新しても出ないときは、パソコン版 Lightroom で読み込んで同じ Adobe ID で同期させる方法でも取り込めます。</li>
@@ -6640,122 +6641,204 @@ var cc=channelCurvePoints(p);
 return '<x:xmpmeta xmlns:x="adobe:ns:meta/" x:xmptk="Muse Lightroom Preset Collection">\n <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">\n <rdf:Description rdf:about="" xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/" xmlns:xmp="http://ns.adobe.com/xap/1.0/"\n crs:PresetType="Normal"\n crs:Cluster=""\n crs:UUID="MUSE-'+p.id.toUpperCase()+'"\n crs:SupportsAmount="False"\n crs:SupportsColor="True"\n crs:SupportsMonochrome="'+(p.treatment==="白黒"?"True":"False")+'"\n crs:SupportsHighDynamicRange="True"\n crs:SupportsNormalDynamicRange="True"\n crs:SupportsSceneReferred="True"\n crs:SupportsOutputReferred="True"\n crs:CameraModelRestriction=""\n crs:Copyright=""\n crs:ContactInfo=""\n'+lines.join("\n")+'\n crs:Group=""\n crs:Name="'+p.name+'"\n crs:ToneCurveName2012="Custom">\n <crs:ToneCurvePV2012>'+curveSeq(toneYs)+'</crs:ToneCurvePV2012>\n <crs:ToneCurvePV2012Red>'+chanSeq(cc.R)+'</crs:ToneCurvePV2012Red>\n <crs:ToneCurvePV2012Green>'+chanSeq(cc.G)+'</crs:ToneCurvePV2012Green>\n <crs:ToneCurvePV2012Blue>'+chanSeq(cc.B)+'</crs:ToneCurvePV2012Blue>\n </rdf:Description>\n </rdf:RDF>\n</x:xmpmeta>';
 }
 
-/* ---------- ZIP 生成（ページ内で完結させる） ----------
-   サーバー上のファイルへリンクすると、端末側で中身の違う小さなファイル（12バイト等）が
-   保存されてしまう事例が続いたため、ZIPも .xmp と同じくページ内でその場で組み立てる。
-   無圧縮（ストア形式）・属性情報なしの最も基本的なZIPで、iPhone標準の解凍でも開ける。 */
-function crc32(bytes){
-var table=crc32._t;
-if(!table){ table=[]; for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++){ c=(c&1)? (0xEDB88320^(c>>>1)) : (c>>>1); } table[n]=c>>>0; } crc32._t=table; }
-var crc=0xFFFFFFFF;
-for(var i=0;i<bytes.length;i++){ crc=table[(crc^bytes[i])&0xFF]^(crc>>>8); }
-return (crc^0xFFFFFFFF)>>>0;
-}
-function zipStoreBytes(fileName, text){
-var enc=new TextEncoder();
-var data=enc.encode(text);
-var nameBytes=enc.encode(fileName);
-var crc=crc32(data);
-var size=data.length;
-var now=new Date();
-var dosTime=((now.getHours()<<11)|((now.getMinutes())<<5)|((now.getSeconds()/2)|0))&0xFFFF;
-var dosDate=(((now.getFullYear()-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate())&0xFFFF;
-function u16(v){ return [v&0xFF,(v>>>8)&0xFF]; }
-function u32(v){ return [v&0xFF,(v>>>8)&0xFF,(v>>>16)&0xFF,(v>>>24)&0xFF]; }
-var local=[].concat(u32(0x04034b50),u16(20),u16(0),u16(0),u16(dosTime),u16(dosDate),u32(crc),u32(size),u32(size),u16(nameBytes.length),u16(0));
-var cdOffset=30+nameBytes.length+size;
-var central=[].concat(u32(0x02014b50),u16(20),u16(20),u16(0),u16(0),u16(dosTime),u16(dosDate),u32(crc),u32(size),u32(size),u16(nameBytes.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(0));
-var cdSize=46+nameBytes.length;
-var end=[].concat(u32(0x06054b50),u16(0),u16(0),u16(1),u16(1),u32(cdSize),u32(cdOffset),u16(0));
-var out=new Uint8Array(30+nameBytes.length+size+cdSize+22);
-var o=0;
-out.set(local,o); o+=30;
-out.set(nameBytes,o); o+=nameBytes.length;
-out.set(data,o); o+=size;
-out.set(central,o); o+=46;
-out.set(nameBytes,o); o+=nameBytes.length;
-out.set(end,o);
-return out;
-}
-function zipStoreBlob(fileName, text){
-return new Blob([zipStoreBytes(fileName, text)], {type:"application/zip"});
-}
-/* プリセットのダウンロード画面（詳細から直接・1ファイル専用）。
-   2026-12-12の実機スクリーンショットで、旧画面は「保存／共有」を押すと
-   共有シートが先に出て、キャンセル後の中間案内から「新しいタブで開いて保存」を
-   もう一度押す導線だった。希望は、その中間を省略して2枚目のダウンロード画面へ
-   直接行くこと。そこで詳細を開いた時点でZIP専用の保存用ページだけを
-   ページ内で用意し、詳細の通常リンク（target=_blank）へ直接つなぐ。
-   タップ時の非同期処理、window.open、プログラムによる押し直し、共有シートは
-   使わないので、Safariにポップアップ扱いされる経路も中間画面もない。
-   blobリンクに rel=noopener を付けるとタブが開かない事例があったため付けない。
-   保存用ページはそのファイルのバイト列だけを持ち、開いた時点でファイル名つき
-   FileのURLを単一のダウンロードリンクへ設定する。ボタンは1つだけで、
-   共有シートや「ファイルに保存」は置かない。中身・値・ファイル名は従来同一で、
-   サーバー上のプリセットファイルへの直接リンクは使わない（過去に端末で
-   12バイトの別データになった経路のため）。詳細は再描画のたびに作り直すので
-   古いハンドラは残らず、直前の詳細のURLもすぐには破棄せず1分後に片付ける。 */
-var presetPageUrls=[];
-function savePageEsc(v){ return String(v==null?"":v).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
-function bytesToBase64(bytes){
-var bin="";
-for(var i=0;i<bytes.length;i+=32768){ bin+=String.fromCharCode.apply(null, bytes.subarray(i,i+32768)); }
-return btoa(bin);
-}
-function presetSavePageUrl(fileName, bytes, type, presetName, stepsHtml){
-var name=savePageEsc(fileName);
-var html='<!doctype html>\n<html lang="ja">\n<head>\n<meta charset="utf-8">\n'+
-'<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'+
-'<title>「'+name+'」を保存 | CAPBASE</title>\n<style>\n'+
-':root{color-scheme:light dark;--bg:#f5f6f8;--panel:#fff;--ink:#171a1f;--ink2:#4b5563;--line:#d8dde5;--blue:#0b6fc4}\n'+
-'@media (prefers-color-scheme:dark){:root{--bg:#0d0f12;--panel:#191c21;--ink:#f3f5f7;--ink2:#b8c0ca;--line:#30363f;--blue:#0877d6}}\n'+
-'*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.7}\n'+
-'main{max-width:640px;margin:0 auto;padding:34px 20px calc(34px + env(safe-area-inset-bottom,0px))}\n'+
-'.brand{margin:0 0 18px;color:var(--ink2);font-size:13px;font-weight:700;letter-spacing:.12em}\n'+
-'h1{margin:0 0 18px;font-size:28px;line-height:1.35;overflow-wrap:anywhere}p{margin:0 0 16px;font-size:16px}\n'+
-'.meta{color:var(--ink2);font-size:14px}.meta code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;color:var(--ink)}\n'+
-'.download{display:flex;align-items:center;justify-content:center;min-height:64px;margin:24px 0 18px;padding:14px 18px;border-radius:14px;background:var(--blue);color:#fff;font-size:18px;font-weight:800;line-height:1.4;text-align:center;text-decoration:none;overflow-wrap:anywhere}\n'+
-'.download:focus-visible{outline:3px solid var(--ink);outline-offset:3px}\n'+
-'section{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}section p:last-child{margin-bottom:0}\n'+
-'.path{font-weight:700}.back{margin-top:18px;color:var(--ink2);font-size:14px}\n'+
-'</style>\n</head>\n<body>\n<main>\n<p class="brand">CAPBASE</p>\n'+
-'<h1>「'+name+'」を保存</h1>\n'+
-'<p>このページは、プリセット集が作ったファイル（<b>'+name+'</b>）を、<b>そのままのファイル名で保存するためのページ</b>です。下のボタンを押してください。</p>\n'+
-'<p class="meta"><code>'+name+'</code> ・ '+bytes.length.toLocaleString("ja-JP")+'バイト ・ '+savePageEsc(presetName)+'</p>\n'+
-'<a class="download" id="download" download="'+name+'" type="'+type+'">「'+name+'」をダウンロード</a>\n'+
-'<section>'+stepsHtml+
-'<p><b>ファイル名が「Unknown」になってしまった場合：</b>中身は正しいファイルです。「ファイル」アプリで「Unknown」を長押し→「名前を変更」で <b>'+name+'</b> に変えれば、そのまま使えます。このページで扱っているファイルは '+name+' なので、名前は必ずこの通りにしてください（中身と違う拡張子にすると開けません）。</p></section>\n'+
-'<p class="back">ダウンロードが終わったら、このタブは閉じて大丈夫です。</p>\n</main>\n'+
-'<script>\n(function(){\n'+
-'var bin=atob('+JSON.stringify(bytesToBase64(bytes))+');\n'+
-'var bytes=new Uint8Array(bin.length);\n'+
-'for(var i=0;i<bin.length;i++){ bytes[i]=bin.charCodeAt(i); }\n'+
-'var file=new File([bytes], '+JSON.stringify(fileName)+', {type:'+JSON.stringify(type)+'});\n'+
-'document.getElementById("download").href=URL.createObjectURL(file);\n'+
-'})();\n<\/script>\n</body>\n</html>';
-return URL.createObjectURL(new Blob([html], {type:"text/html;charset=utf-8"}));
-}
+/* ---------- プリセットZIP（サイト上の実ファイル） ----------
+   2026-12-12の実機スクリーンショットで、ページ内で作った保存用画面（blob）の
+   ボタンを押すと、iPhoneではSafariのダウンロードにならず、ZIPプレビューと
+   「"Outlook"で開く／その他…」へ遷移した。blob/data URLではiOSでdownload属性が
+   効かないため、その工夫は繰り返さない。
+   全179件のZIPを実ファイルとして assets/presets/ に置き、詳細の
+   「ZIPをダウンロード」自体を、同一オリジン上の実ZIPへの通常リンク
+   （download属性に正確な .zip 名、targetなし、clickハンドラなし）にする。
+   押すとその場でブラウザの通常ダウンロードになり、保存用画面・新しいタブ・
+   共有シート・プレビュー遷移を挟まない。中身は従来同一の .xmp 1つだけ
+   （無圧縮ストア形式、例：teal-orange.zip は4,188バイト）。
+   参照は公開／書き出しが検出できるよう、ファイル名からの動的生成ではなく
+   全件を明示的な静的リテラルで並べる。
+   過去に公開側のサーバーファイルが12バイト化した実績があるため、公開後は
+   代表ZIPが実際に約4KBで配信されるかの確認が必要（12バイト級は正常ではない）。 */
+var PRESET_ZIP_FILES={
+"teal-orange":"assets/presets/teal-orange.zip",
+"cinema-fade":"assets/presets/cinema-fade.zip",
+"kodak-gold":"assets/presets/kodak-gold.zip",
+"classic-chrome":"assets/presets/classic-chrome.zip",
+"mono-hard":"assets/presets/mono-hard.zip",
+"mono-soft":"assets/presets/mono-soft.zip",
+"vivid-pop":"assets/presets/vivid-pop.zip",
+"pastel-airy":"assets/presets/pastel-airy.zip",
+"portrait-skin":"assets/presets/portrait-skin.zip",
+"car-metallic":"assets/presets/car-metallic.zip",
+"night-neon":"assets/presets/night-neon.zip",
+"sunset-warm":"assets/presets/sunset-warm.zip",
+"nature-green":"assets/presets/nature-green.zip",
+"retro-70s":"assets/presets/retro-70s.zip",
+"cafe-warm":"assets/presets/cafe-warm.zip",
+"urban-cool":"assets/presets/urban-cool.zip",
+"themepark-castle":"assets/presets/themepark-castle.zip",
+"themepark-night":"assets/presets/themepark-night.zip",
+"daily-snap":"assets/presets/daily-snap.zip",
+"night-bluehour":"assets/presets/night-bluehour.zip",
+"portrait-landscape":"assets/presets/portrait-landscape.zip",
+"autumn-crimson":"assets/presets/autumn-crimson.zip",
+"landscape-clear":"assets/presets/landscape-clear.zip",
+"noir-cinema":"assets/presets/noir-cinema.zip",
+"warm-drama":"assets/presets/warm-drama.zip",
+"thriller-blue":"assets/presets/thriller-blue.zip",
+"vintage-cinema":"assets/presets/vintage-cinema.zip",
+"hollywood-glow":"assets/presets/hollywood-glow.zip",
+"film-portra":"assets/presets/film-portra.zip",
+"film-ektar":"assets/presets/film-ektar.zip",
+"film-cinestill":"assets/presets/film-cinestill.zip",
+"film-instant":"assets/presets/film-instant.zip",
+"film-expired":"assets/presets/film-expired.zip",
+"mono-sepia":"assets/presets/mono-sepia.zip",
+"mono-infrared":"assets/presets/mono-infrared.zip",
+"mono-lowkey":"assets/presets/mono-lowkey.zip",
+"mono-highkey":"assets/presets/mono-highkey.zip",
+"pop-anime":"assets/presets/pop-anime.zip",
+"pop-candy":"assets/presets/pop-candy.zip",
+"pop-festival":"assets/presets/pop-festival.zip",
+"portrait-beauty":"assets/presets/portrait-beauty.zip",
+"portrait-mens":"assets/presets/portrait-mens.zip",
+"portrait-kids":"assets/presets/portrait-kids.zip",
+"portrait-wedding":"assets/presets/portrait-wedding.zip",
+"portrait-street":"assets/presets/portrait-street.zip",
+"themepark-fireworks":"assets/presets/themepark-fireworks.zip",
+"themepark-christmas":"assets/presets/themepark-christmas.zip",
+"themepark-rainy":"assets/presets/themepark-rainy.zip",
+"car-nightdrive":"assets/presets/car-nightdrive.zip",
+"car-sunset":"assets/presets/car-sunset.zip",
+"car-rain":"assets/presets/car-rain.zip",
+"car-detail":"assets/presets/car-detail.zip",
+"street-golden":"assets/presets/street-golden.zip",
+"night-stars":"assets/presets/night-stars.zip",
+"night-longexp":"assets/presets/night-longexp.zip",
+"night-fireworks":"assets/presets/night-fireworks.zip",
+"night-illumi-soft":"assets/presets/night-illumi-soft.zip",
+"landscape-mountain":"assets/presets/landscape-mountain.zip",
+"landscape-ocean":"assets/presets/landscape-ocean.zip",
+"landscape-desert":"assets/presets/landscape-desert.zip",
+"landscape-waterfall":"assets/presets/landscape-waterfall.zip",
+"landscape-morning":"assets/presets/landscape-morning.zip",
+"daily-window":"assets/presets/daily-window.zip",
+"daily-station":"assets/presets/daily-station.zip",
+"food-sweets":"assets/presets/food-sweets.zip",
+"food-grill":"assets/presets/food-grill.zip",
+"daily-market":"assets/presets/daily-market.zip",
+"spring-sakura":"assets/presets/spring-sakura.zip",
+"spring-freshgreen":"assets/presets/spring-freshgreen.zip",
+"summer-tropical":"assets/presets/summer-tropical.zip",
+"autumn-goldleaf":"assets/presets/autumn-goldleaf.zip",
+"winter-frost":"assets/presets/winter-frost.zip",
+"pet-dog":"assets/presets/pet-dog.zip",
+"pet-cat":"assets/presets/pet-cat.zip",
+"wild-bird":"assets/presets/wild-bird.zip",
+"arch-modern":"assets/presets/arch-modern.zip",
+"arch-classic":"assets/presets/arch-classic.zip",
+"interior-cozy":"assets/presets/interior-cozy.zip",
+"sports-action":"assets/presets/sports-action.zip",
+"sports-stadium":"assets/presets/sports-stadium.zip",
+"cinema-wes-pastel":"assets/presets/cinema-wes-pastel.zip",
+"cinema-cyberpunk":"assets/presets/cinema-cyberpunk.zip",
+"cinema-kdrama":"assets/presets/cinema-kdrama.zip",
+"cinema-roadmovie":"assets/presets/cinema-roadmovie.zip",
+"film-fuji400h":"assets/presets/film-fuji400h.zip",
+"film-crossprocess":"assets/presets/film-crossprocess.zip",
+"film-bleachbypass":"assets/presets/film-bleachbypass.zip",
+"mono-trix":"assets/presets/mono-trix.zip",
+"mono-fog":"assets/presets/mono-fog.zip",
+"mono-architect":"assets/presets/mono-architect.zip",
+"pop-y2k":"assets/presets/pop-y2k.zip",
+"pop-harajuku":"assets/presets/pop-harajuku.zip",
+"pop-vaporwave":"assets/presets/pop-vaporwave.zip",
+"portrait-waso":"assets/presets/portrait-waso.zip",
+"portrait-business":"assets/presets/portrait-business.zip",
+"portrait-cosplay":"assets/presets/portrait-cosplay.zip",
+"portrait-couple":"assets/presets/portrait-couple.zip",
+"themepark-halloween":"assets/presets/themepark-halloween.zip",
+"themepark-splash":"assets/presets/themepark-splash.zip",
+"car-classic":"assets/presets/car-classic.zip",
+"bike-touring":"assets/presets/bike-touring.zip",
+"car-motorsport":"assets/presets/car-motorsport.zip",
+"car-race-panning":"assets/presets/car-race-panning.zip",
+"car-street-panning":"assets/presets/car-street-panning.zip",
+"street-rain-reflection":"assets/presets/street-rain-reflection.zip",
+"night-factory":"assets/presets/night-factory.zip",
+"night-harbor":"assets/presets/night-harbor.zip",
+"night-yozakura":"assets/presets/night-yozakura.zip",
+"landscape-terrace":"assets/presets/landscape-terrace.zip",
+"landscape-flowerfield":"assets/presets/landscape-flowerfield.zip",
+"landscape-camp":"assets/presets/landscape-camp.zip",
+"daily-rainyday":"assets/presets/daily-rainyday.zip",
+"food-steam":"assets/presets/food-steam.zip",
+"product-still":"assets/presets/product-still.zip",
+"rainy-hydrangea":"assets/presets/rainy-hydrangea.zip",
+"summer-sunflower":"assets/presets/summer-sunflower.zip",
+"autumn-cosmos":"assets/presets/autumn-cosmos.zip",
+"animal-horse":"assets/presets/animal-horse.zip",
+"aquarium-deep":"assets/presets/aquarium-deep.zip",
+"arch-shrine":"assets/presets/arch-shrine.zip",
+"sports-soccer":"assets/presets/sports-soccer.zip",
+"sports-surf":"assets/presets/sports-surf.zip",
+"night-startrail":"assets/presets/night-startrail.zip",
+"night-milkyway-portrait":"assets/presets/night-milkyway-portrait.zip",
+"night-star-clear":"assets/presets/night-star-clear.zip",
+"night-meteor":"assets/presets/night-meteor.zip",
+"dark-lift":"assets/presets/dark-lift.zip",
+"dark-mood":"assets/presets/dark-mood.zip",
+"pale-mist":"assets/presets/pale-mist.zip",
+"pale-sakura":"assets/presets/pale-sakura.zip",
+"pale-mint":"assets/presets/pale-mint.zip",
+"pale-cream":"assets/presets/pale-cream.zip",
+"pale-sky":"assets/presets/pale-sky.zip",
+"vivid-max":"assets/presets/vivid-max.zip",
+"film-pola":"assets/presets/film-pola.zip",
+"snow-white":"assets/presets/snow-white.zip",
+"portrait-sheer":"assets/presets/portrait-sheer.zip",
+"night-twilight":"assets/presets/night-twilight.zip",
+"light-studio":"assets/presets/light-studio.zip",
+"light-dramatic":"assets/presets/light-dramatic.zip",
+"light-gel":"assets/presets/light-gel.zip",
+"light-product":"assets/presets/light-product.zip",
+"light-nightflash":"assets/presets/light-nightflash.zip",
+"aquarium-indoor-tank":"assets/presets/aquarium-indoor-tank.zip",
+"aquarium-indoor-jelly":"assets/presets/aquarium-indoor-jelly.zip",
+"aquarium-indoor-tropical":"assets/presets/aquarium-indoor-tropical.zip",
+"aquarium-outdoor-dolphin":"assets/presets/aquarium-outdoor-dolphin.zip",
+"aquarium-outdoor-penguin":"assets/presets/aquarium-outdoor-penguin.zip",
+"aquarium-outdoor-splash":"assets/presets/aquarium-outdoor-splash.zip",
+"dark-backlight":"assets/presets/dark-backlight.zip",
+"dark-highiso":"assets/presets/dark-highiso.zip",
+"animal-zoo":"assets/presets/animal-zoo.zip",
+"pet-run":"assets/presets/pet-run.zip",
+"arch-bridge":"assets/presets/arch-bridge.zip",
+"interior-bright":"assets/presets/interior-bright.zip",
+"sports-indoor":"assets/presets/sports-indoor.zip",
+"sports-skate":"assets/presets/sports-skate.zip",
+"winter-bokeh":"assets/presets/winter-bokeh.zip",
+"summer-rainbow":"assets/presets/summer-rainbow.zip",
+"car-drift":"assets/presets/car-drift.zip",
+"street-motion":"assets/presets/street-motion.zip",
+"portrait-flare":"assets/presets/portrait-flare.zip",
+"portrait-snow":"assets/presets/portrait-snow.zip",
+"landscape-longexp":"assets/presets/landscape-longexp.zip",
+"landscape-cloudsea":"assets/presets/landscape-cloudsea.zip",
+"food-sushi":"assets/presets/food-sushi.zip",
+"night-moon":"assets/presets/night-moon.zip",
+"film-disposable":"assets/presets/film-disposable.zip",
+"themepark-ride":"assets/presets/themepark-ride.zip",
+"pale-snow":"assets/presets/pale-snow.zip",
+"filter-black-mist":"assets/presets/filter-black-mist.zip",
+"filter-white-mist":"assets/presets/filter-white-mist.zip",
+"filter-cpl-landscape":"assets/presets/filter-cpl-landscape.zip",
+"filter-cpl-car":"assets/presets/filter-cpl-car.zip",
+"filter-nd-sea":"assets/presets/filter-nd-sea.zip",
+"filter-nd-waterfall":"assets/presets/filter-nd-waterfall.zip",
+"filter-gnd-sunset":"assets/presets/filter-gnd-sunset.zip",
+"filter-cross-night":"assets/presets/filter-cross-night.zip",
+"filter-lightpollution-stars":"assets/presets/filter-lightpollution-stars.zip"
+};
 function makePresetFiles(p){
-var xmpName=p.id+".xmp", zipName=p.id+".zip";
-var xmpText=xmpFor(p);
-
-var zipBytes=zipStoreBytes(xmpName, xmpText);
-
-
-
-var zipSteps='<p><b>保存できたら：</b>まずブラウザのダウンロード一覧で <b>'+zipName+'</b> が1つだけ入っているか確認してください。通常はダウンロード先（iPhone／iPadは「ファイル」アプリ → ブラウズ → ダウンロード）に入ります。</p>'+
-'<p>パソコン版Lightroomは <b>'+zipName+'</b> をZIPのまま読み込めます。iPhone／iPadのLightroomモバイルはZIPのままでは読み込めないので、「ファイル」アプリでZIPをタップして解凍し、中の <b>'+xmpName+'</b> をLightroomの「プリセットを読み込む」で選んでください。</p>'+
-'<p class="path">Lightroomで写真を開く → プリセット →「あなた」の最上位 →「…」→「プリセットを読み込む</p>';
-var urls=[presetSavePageUrl(zipName, zipBytes, "application/zip", p.name, zipSteps)];
-
-
-
-var oldUrls=presetPageUrls;
-presetPageUrls=urls;
-if(oldUrls.length){
-setTimeout(function(){ oldUrls.forEach(function(u){ try{ URL.revokeObjectURL(u); }catch(e){} }); }, 60000);
-}
-return {xmpName:xmpName, zipName:zipName, zipPageUrl:urls[0], zipSize:zipBytes.length};
+return {xmpName:p.id+".xmp", zipName:p.id+".zip", zipUrl:PRESET_ZIP_FILES[p.id]};
 }
 
 /* ---------- 描画：カード ---------- */
@@ -7212,8 +7295,8 @@ detailCard.innerHTML =
 '<h2>'+p.name+'<span class="en">'+p.en+'</span></h2><p>'+p.desc+'</p>'+
 '<div class="meta">'+p.best.map(function(b){return '<span class="tag">'+b+'</span>';}).join("")+'<span class="tag">処理：'+p.treatment+'</span></div>'+
 '<div class="xmp-fast">'+
-'<a class="btn primary xmp-main" id="btnZipDownload" href="'+presetFiles.zipPageUrl+'" target="_blank" aria-describedby="zipFastHint">ZIPをダウンロード</a>'+
-'<p class="xmp-fast-hint" id="zipFastHint">押すと <span class="xmp-fname">'+presetFiles.zipName+'</span> 専用のダウンロード画面が新しいタブで直接開きます（中に '+presetFiles.xmpName+' が1つ入り）。iPhone／iPadはSafariでダウンロード後、「ファイル」アプリでZIPをタップして解凍してください。</p>'+
+'<a class="btn primary xmp-main" id="btnZipDownload" href="'+presetFiles.zipUrl+'" download="'+presetFiles.zipName+'" type="application/zip" aria-describedby="zipFastHint">ZIPをダウンロード</a>'+
+'<p class="xmp-fast-hint" id="zipFastHint">押すとその場で <span class="xmp-fname">'+presetFiles.zipName+'</span> をダウンロードします（中に '+presetFiles.xmpName+' が1つ入り）。Safariが確認を出したら「ダウンロード」を選んでください。iPhone／iPadはダウンロード後、「ファイル」アプリでZIPをタップして解凍してください。</p>'+
 '</div>'+
 '<div class="actions secondary-actions">'+
 '<button class="btn" id="btnCopyAll">このプリセットの数値をコピー</button>'+
@@ -7221,7 +7304,7 @@ detailCard.innerHTML =
 
 '<button class="btn" id="btnClose">閉じる</button>'+
 '</div>'+
-'<details class="xmp-help"><summary>ダウンロードできないとき・読み込み方・「Unknown」の対処</summary><p class="xmp-note"><b>ファイル保存はZIPのみです。</b>上の<b>「ZIPをダウンロード」</b>を1回押すと、共有シート・キャンセル文・中間ボタンを挟まず、<span class="xmp-fname">'+presetFiles.zipName+'</span> 専用の<b>ダウンロード画面が新しいタブで直接開きます</b>。開いた画面のダウンロードボタン1つでZIP1つだけを受け取れます。Safariが確認を出したら「ダウンロード」を選んでください。行き先はブラウザの設定に従い、通常は<b>「ダウンロード」フォルダ</b>（iPhone／iPadは「ファイル」アプリ → ブラウズ → ダウンロード）です。このページでは完了を確認できないので、ブラウザのダウンロード一覧でZIP名とサイズ（約4.1KB）を確認してください。一覧に出ない・反応しない場合は、アプリ内ブラウザではなくSafari（AndroidはChrome）で開き直してください。手入力用の数値コピーも使えます。ZIPの中にはLightroom読み込み用の <span class="xmp-fname">'+presetFiles.xmpName+'</span> が1つだけ入っています。<b>パソコン版LightroomはZIPのまま</b>読み込めます（Classicは現像モジュールのプリセットパネル「＋」→「読み込み」、デスクトップ版はプリセットパネルの「…」→「プリセットを読み込み」）。<b>iPhone／iPad版はZIPのままでは読み込めない</b>ので、Safariでダウンロード後、「ファイル」アプリでZIPをタップして解凍し、Lightroomで写真を開いて<b>「プリセット」→「あなた」の最上位 →「…」→「プリセットを読み込む」</b>から中の .xmp を選んでください（グループの中では読み込み項目が出ないので、上部の「‹」で戻ってください。詳しくは <a href="#howtoIphone">iPhone版の読み込み方</a>）。ファイル名が<b>「Unknown」</b>になっている場合は、「ファイル」アプリで長押し→「名前を変更」で <b>'+presetFiles.zipName+'</b> に変えてください。<b>以前のZIPが12バイト前後しかない場合、それはZIPではない壊れたファイルです。</b>削除して、この詳細から受け取り直してください。ダウンロード先は <a href="#howtoXmpSave">ZIPのダウンロード先</a>、アプリごとの手順は <a href="#howtoXmp">ZIPの読み込み手順</a> を見てください。</p></details>'+
+'<details class="xmp-help"><summary>ダウンロードできないとき・読み込み方・「Unknown」の対処</summary><p class="xmp-note"><b>ファイル保存はZIPのみです。</b>上の<b>「ZIPをダウンロード」</b>は、サイト上に置いた実際のZIPファイル <span class="xmp-fname">'+presetFiles.zipName+'</span> への通常リンクです。1回押すと、保存用画面・新しいタブ・共有シートを挟まず、その場でZIP1つだけを通常ダウンロードします。Safariが確認を出したら「ダウンロード」を選んでください。行き先はブラウザの設定に従い、通常は<b>「ダウンロード」フォルダ</b>（iPhone／iPadは「ファイル」アプリ → ブラウズ → ダウンロード）です。このページでは完了を確認できないので、ブラウザのダウンロード一覧でZIP名とサイズ（約4.1KB）を確認してください。一覧に出ない・反応しない場合は、アプリ内ブラウザではなくSafari（AndroidはChrome）で開き直してください。手入力用の数値コピーも使えます。ZIPの中にはLightroom読み込み用の <span class="xmp-fname">'+presetFiles.xmpName+'</span> が1つだけ入っています。<b>パソコン版LightroomはZIPのまま</b>読み込めます（Classicは現像モジュールのプリセットパネル「＋」→「読み込み」、デスクトップ版はプリセットパネルの「…」→「プリセットを読み込み」）。<b>iPhone／iPad版はZIPのままでは読み込めない</b>ので、Safariでダウンロード後、「ファイル」アプリでZIPをタップして解凍し、Lightroomで写真を開いて<b>「プリセット」→「あなた」の最上位 →「…」→「プリセットを読み込む」</b>から中の .xmp を選んでください（グループの中では読み込み項目が出ないので、上部の「‹」で戻ってください。詳しくは <a href="#howtoIphone">iPhone版の読み込み方</a>）。ファイル名が<b>「Unknown」</b>になっている場合は、「ファイル」アプリで長押し→「名前を変更」で <b>'+presetFiles.zipName+'</b> に変えてください。<b>以前のZIPが12バイト前後しかない場合、それはZIPではない壊れたファイルです。</b>削除して、この詳細から受け取り直してください。ダウンロード先は <a href="#howtoXmpSave">ZIPのダウンロード先</a>、アプリごとの手順は <a href="#howtoXmp">ZIPの読み込み手順</a> を見てください。</p></details>'+
 '</div>'+
 '<div class="compare" id="cmp" style="background:'+(p.tone||"#333")+'">'+
 '<img src="'+p.img+'" alt="'+p.alt+'（補正前）" '+cmpLoad+' decoding="async">'+
@@ -7267,8 +7350,8 @@ copyText(fullText(p), "このプリセットの数値をコピーしました");
 
 
 
-/* ZIPリンクにはclickハンドラを付けない。詳細表示時点で用意した
-   専用ダウンロード画面へ、通常リンクのネイティブ動作だけで直接進む。 */
+/* ZIPリンクにはclickハンドラを付けない。実ZIPファイルへの通常リンク
+   （download属性つき・targetなし）のネイティブ動作だけでダウンロードする。 */
 detailCard.querySelectorAll("[data-mask]").forEach(function(btn){
 btn.addEventListener("click", function(){ openMask(btn.getAttribute("data-mask"), true);});
 });
@@ -7463,8 +7546,6 @@ var IMG_SUBJ = {
 "assets/img-1a6e1df359622aaf.jpg":"雨上がりの虹",
 "assets/img-f35c2149e82966aa.jpg":"ドリフトの白煙",
 "assets/img-91c98884310aeec2.jpg":"交差点の人の流れ",
-"assets/img-189b501017ebb086.jpg":"逆光フレアのポートレート",
-"assets/img-9bce06f07f560659.jpg":"雪の中のポートレート",
 "assets/img-a6dcb12168ec502a.jpg":"長時間露光の海",
 "assets/img-e624e4185d2552e4.jpg":"雲海と日の出",
 "assets/img-274652500ec1aa7a.jpg":"寿司の盛り合わせ",
@@ -7473,7 +7554,6 @@ var IMG_SUBJ = {
 "assets/img-afdff77da5184322.jpg":"天の川と山の稜線",
 "assets/img-4b50c38789324851.jpg":"円を描く星の軌跡",
 "assets/img-5e288aa86865ee53.jpg":"流れる流星と星空",
-"assets/img-b401c8c50648bcb1.jpg":"天の川の下の人物シルエット",
 "assets/img-8a62b083e2030420.jpg":"夜空に開く花火",
 "assets/img-93f4a3819606826a.jpg":"工場夜景",
 "assets/img-828723db30b2e0ff.jpg":"港の灯りと水面",
@@ -7509,11 +7589,6 @@ var IMG_SUBJ = {
 "assets/img-e8871eedfc0dde14.jpg":"ケーキとスイーツ",
 "assets/img-cf36856ea4edf66a.jpg":"グリル料理",
 "assets/img-028823813ce5a68e.jpg":"プロダクト（物撮り）",
-"assets/img-4a0726886888d2dc.jpg":"ウェディングの二人",
-"assets/img-aa72aa076a2ae123.jpg":"着物姿の人物",
-"assets/img-befa0580547cf477.jpg":"スーツのビジネスマン",
-"assets/img-a78d80918944d2cd.jpg":"遊ぶ子どもたち",
-"assets/img-24d4b72c07b90fa3.jpg":"笑うカップル",
 "assets/img-6fd59e19906f87a4.jpg":"サッカーの試合",
 "assets/img-1faf125d10308fed.jpg":"波に乗るサーファー",
 "assets/img-4b36b41ee33fa535.jpg":"夜のスタジアム",
@@ -7530,7 +7605,6 @@ var IMG_SUBJ = {
 "assets/img-af54a030d0a2148c.jpg":"夕方の光の街角",
 "assets/img-a47bf7159d50b2a9.jpg":"夜の交差点とネオン",
 "assets/img-35f060ef47dac688.jpg":"街のスナップ",
-"assets/img-a88e7dc8c3de34b2.jpg":"ポートレート",
 "assets/img-7f9c5f3e39e631db.jpg":"スポーツカー",
 "assets/img-ca813342625e9656.jpg":"観覧車とテーマパーク",
 "assets/img-11a93c4fdfa38fac.jpg":"テーマパークのお城",
