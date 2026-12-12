@@ -1431,7 +1431,7 @@ timer=setTimeout(cleanup, 3200);
 <button class="photo-tile" type="button" data-home-cat="水族館" aria-label="水族館のプリセットを見る"><img src="assets/img-1033d34a6295431a.webp" data-full="assets/img-e1732c6732477c11.jpg" width="800" height="600" alt="暗い水槽で光るクラゲの群れ" loading="lazy" decoding="async"><span>水族館</span></button>
 </div>
 <div class="home-block">
-<div class="home-section-head"><h3>作例アイデア</h3><button class="home-more" type="button" data-goto-view="ideas">46件すべて見る →</button></div>
+<div class="home-section-head"><h3>作例アイデア</h3><button class="home-more" type="button" data-goto-view="ideas">76件すべて見る →</button></div>
 <div class="home-idea-tiles">
 <button class="photo-tile" type="button" data-goto-view="ideas" aria-label="作例アイデアの一覧を開く"><img src="assets/img-f8c2024ff696b505.webp" data-full="assets/img-fed3a6157e73afc5.jpg" width="800" height="600" alt="夕日に映えるスポーツカー" loading="lazy" decoding="async"><span>撮る前に、写真から選ぶ<small>車・人物・街・星空… 構図と立ち位置つき</small></span></button>
 <button class="photo-tile" type="button" data-ideas-random aria-label="今日の1枚をランダムに引く"><img src="assets/img-aac4f5cbf85ca962.webp" data-full="assets/img-531baa2455c7e152.jpg" width="800" height="600" alt="雨に濡れた夜の街路と傘の人" loading="lazy" decoding="async"><span>今日の1枚を引く<small>考えが浮かばない日に</small></span></button>
@@ -1477,6 +1477,7 @@ timer=setTimeout(cleanup, 3200);
 <section class="news" id="newsSec" aria-labelledby="newsTitle">
 <div class="news-head"><h2 id="newsTitle">お知らせ</h2><span class="news-badge">更新情報</span></div>
 <ul class="news-list">
+<li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>作例アイデアを46件から76件へ増やしました。</b>薄かった被写体を優先し、<b>車15件・人物15件・街14件・自然18件・夜と星空16件・食べ物9件・動物と水族館11件</b>になりました（複数区分の作例を含む）。車は雨のヘッドライト、並んだ車、車内、ホイール、駐車場を追加し、ほかもスケート、建築、工場夜景、流星、霧、滝、ラーメン、朝食、馬、ペンギン、サメなど、構図の狙いが違う30件です。追加分にも構図の線、立ち位置、設定の目安、失敗しやすい点、関連プリセットやガイドへのリンクを付けました。一覧は軽量サムネイルと遅延読み込みのままです。<a href="#ideasSec">作例アイデアを見る</a>。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>「作例」タブを追加しました — 撮る前に、写真からアイデアを探せます。</b>「何をどう撮ろう」が浮かばないときのために、<b>車を厚めに、人物・街・自然・夜と星空・食べ物・動物と水族館まで46件</b>の作例を写真で並べました。<b>被写体・条件（逆光／雨／屋内など）・気分（迫力／淡い／静か／動きなど）</b>を組み合わせて絞り込め、考えが浮かばない日は<b>「今日の1枚を引く」</b>でランダムに1件出ます。作例を開くと大きな写真に<b>三分割と主役の位置、線の流れ</b>を重ねて表示でき（切り替え可）、構図のポイント・立ち位置と高さ・<b>設定の目安</b>（作例写真の実データではなく出発点です）・失敗しやすい点が短くまとまっています。そこから<b>仕上げに近いプリセット</b>や、対応する<b>撮り方・撮影設定ガイド</b>へもそのまま進めます。写真は従来どおりPexelsのフリー素材で、ホームにも入口を置きました。<a href="#ideasSec">作例アイデアを見る</a>。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>ホームを写真主役にしました。</b>長い説明を下げ、写真からプリセットや道具を選べるようにしました。機能と詳しい解説はそのままです。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>LightroomへのXMP読み込みを、最短の導線にしました。</b>WebからLightroomモバイルのプリセット一覧へ直接登録する入口はないため、プリセット詳細の最初に<b>「Lightroom用XMPを保存」</b>を置き、ZIPの解凍なしで単体XMPを保存できるようにしました。保存を試みると、その場に<b>実際のファイル名と、写真を開く → プリセット →「あなた」の最上位 →「…」→「プリセットを読み込む」</b>までの次の手順が出ます。ZIPはパソコン向けの副次的な選択として残し、数値コピーやプリセット内容は変えていません。</p></li>
@@ -9567,2039 +9568,3461 @@ if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
 </script>
 <script>
 "use strict";
-/* 作例アイデアのデータ。写真は既存のPexelsフリー素材と既存サムネイルの再利用のみ */
+/* 作例アイデアのデータ。写真はPexelsフリー素材で、既存を優先し不足する車・食べ物だけ追加 */
 var IDEAS = [
-{
-"id": "car-sunset-space",
-"title": "夕日と車を離して置く",
-"img": "assets/img-fed3a6157e73afc5.jpg",
-"thumb": "assets/img-f8c2024ff696b505.webp",
-"tone": "#8d6d36",
-"alt": "夕日に映えるスポーツカー",
-"subjects": [
-"車・乗り物"
-],
-"conds": [
-"朝・夕方",
-"逆光"
-],
-"moods": [
-"静か",
-"迫力"
-],
-"aim": "車を真ん中に置かず、夕日と向かい合わせにする。",
-"points": [
-"車は左の三分割、夕日は右上へ離す",
-"地平線を下寄りにして空を大きく",
-"路面を少し入れて車の置き場所を作る"
-],
-"pos": "車の斜め後ろ、しゃがんでヘッドライトの高さ。夕日が車体に重ならない位置まで横に動く。",
-"settings": "50〜85mm・F4〜5.6・1/250秒・ISO100〜400",
-"fail": "太陽が車体に重なると輪郭が溶ける。空が白飛びしたら露出補正を−0.7ほど。",
-"focus": [
-28,
-50
-],
-"focusLabel": "車",
-"presets": [
-"car-sunset",
-"car-metallic"
-],
-"tech": [
-"car-static",
-"愛車・静止"
-],
-"shoot": "car-day"
-},
-{
-"id": "car-tail-night",
-"title": "テールランプを主役に低く",
-"img": "assets/img-2540858e197066d3.jpg",
-"thumb": "assets/img-09ac56615b105082.webp",
-"tone": "#393437",
-"alt": "夜の路上の黒いスポーツカー",
-"subjects": [
-"車・乗り物",
-"夜・星空"
-],
-"conds": [
-"夜"
-],
-"moods": [
-"迫力"
-],
-"aim": "夜の車は全体より、光るテールランプと面の反射で見せる。",
-"points": [
-"ランプが三分割の交点に来るよう寄る",
-"暗い背景を選んで車体を浮かせる",
-"路面の反射を下に少し残す"
-],
-"pos": "車の斜め後ろ2〜4m、膝をつくくらい低く。街灯がボディの肩に線を引く場所を探す。",
-"settings": "35〜50mm・F2.8〜4・1/60〜1/125秒・ISO800〜3200",
-"fail": "ランプだけ飛んで車体が真っ黒になりやすい。少し明るめに撮って黒は後で締める。",
-"focus": [
-42,
-48
-],
-"focusLabel": "テールランプとリア",
-"presets": [
-"car-nightdrive",
-"dark-mood"
-],
-"tech": [
-"car-static",
-"愛車・静止"
-],
-"shoot": "night-city"
-},
-{
-"id": "car-headlight",
-"title": "ヘッドライトだけで切り取る",
-"img": "assets/img-c53b1022315ace57.jpg",
-"thumb": "assets/img-7b492f79aa848ab0.webp",
-"tone": "#912231",
-"alt": "赤いスポーツカーのヘッドライトの寄り",
-"subjects": [
-"車・乗り物"
-],
-"conds": [
-"屋内",
-"青空・日中"
-],
-"moods": [
-"迫力",
-"静か"
-],
-"aim": "車全体を撮らず、ライトとフェンダーの曲線だけにする。",
-"points": [
-"ライトを右の三分割に置き、曲線を斜めに流す",
-"背景が入らないまで寄る",
-"反射が一番きれいな角度で止める"
-],
-"pos": "フロントの斜め前1m前後、ライトと同じ高さ。数cmずつ動いて反射の形を見る。",
-"settings": "85〜135mm・F2.8〜4・1/250秒・ISO100〜800",
-"fail": "自分の姿が映り込む。黒い服で、映り込みが曲線に沿う位置までずれる。",
-"focus": [
-63,
-42
-],
-"focusLabel": "ヘッドライト",
-"presets": [
-"car-detail"
-],
-"tech": [
-"car-static",
-"愛車・静止"
-],
-"shoot": "car-day"
-},
-{
-"id": "car-wall-side",
-"title": "建物の壁を背景に真横から",
-"img": "assets/img-f193dabd23c70115.jpg",
-"thumb": "assets/img-70fa3ab4fdeaba94.webp",
-"tone": "#89755e",
-"alt": "建物の壁の前に停まるクラシックカー",
-"subjects": [
-"車・乗り物",
-"街"
-],
-"conds": [
-"青空・日中"
-],
-"moods": [
-"静か"
-],
-"aim": "車のシルエットが一番伝わる真横を、壁の前で平面みたいに撮る。",
-"points": [
-"車体と壁を平行にして歪みを出さない",
-"窓や扉のリズムを車の上に残す",
-"前後に少し余白を置く"
-],
-"pos": "車の真横、ドアの高さ。離れて望遠気味にすると壁が近づいて絵になる。",
-"settings": "70〜100mm・F5.6〜8・1/250秒・ISO100〜400",
-"fail": "電柱や標識が車体から生えやすい。撮る前に四隅と屋根の上を確認。",
-"focus": [
-58,
-55
-],
-"focusLabel": "車体全体",
-"presets": [
-"car-classic",
-"retro-70s"
-],
-"tech": [
-"car-static",
-"愛車・静止"
-],
-"shoot": "car-day"
-},
-{
-"id": "car-drift-smoke",
-"title": "白煙の流れを残す",
-"img": "assets/img-f35c2149e82966aa.jpg",
-"thumb": "assets/img-5552109cee29148f.webp",
-"tone": "#465e5c",
-"alt": "白煙を上げてドリフトする競技車両",
-"subjects": [
-"車・乗り物"
-],
-"conds": [
-"青空・日中"
-],
-"moods": [
-"動き",
-"迫力"
-],
-"aim": "車だけでなく、後ろに伸びる白煙まで入れて速さを見せる。",
-"points": [
-"車は進行方向と反対側に置き、煙の場所を空ける",
-"タイヤ痕の曲線を手前に入れる",
-"車体が止まる下限までシャッターを落とす"
-],
-"pos": "コーナー出口が見える観客席や撮影エリアから。車が横切る場所で体ごと回す。",
-"settings": "100〜200mm・F8〜11・1/60〜1/125秒・ISO100〜400",
-"fail": "煙でピントを外しやすい。AF-Cで車体前半を追い、連写から選ぶ。",
-"focus": [
-30,
-58
-],
-"focusLabel": "車体",
-"presets": [
-"car-drift",
-"car-motorsport"
-],
-"line": [
-38,
-62,
-92,
-52,
-"白煙の流れ"
-],
-"tech": [
-"panning",
-"流し撮り"
-],
-"shoot": "race-panning"
-},
-{
-"id": "car-race-pan",
-"title": "コーナーで背景を流す",
-"img": "assets/img-5f972ca324e1da87.jpg",
-"thumb": "assets/img-49460352e4172f93.webp",
-"tone": "#907b5f",
-"alt": "サーキットを走るレーシングカー",
-"subjects": [
-"車・乗り物"
-],
-"conds": [
-"青空・日中"
-],
-"moods": [
-"動き",
-"迫力"
-],
-"aim": "車は止めて、芝生と路面だけを横に流す流し撮りの基本形。",
-"points": [
-"車を画面の中央やや後ろに置く",
-"背景に色の帯がある場所を選ぶ",
-"シャッターを少しずつ遅くして限界を探る"
-],
-"pos": "車が真横を通る場所。腰から回して、シャッターの後も振り抜く。",
-"settings": "100〜200mm・F8〜13・1/60〜1/160秒・ISO100〜400",
-"fail": "止めようとして振りが止まるのが一番の失敗。まず1/160秒で成功を作る。",
-"focus": [
-48,
-55
-],
-"focusLabel": "車体",
-"presets": [
-"car-race-panning",
-"car-motorsport"
-],
-"line": [
-6,
-72,
-94,
-72,
-"流れる路面"
-],
-"tech": [
-"panning",
-"流し撮り"
-],
-"shoot": "race-panning"
-},
-{
-"id": "car-road-lines",
-"title": "道路の線で速さを見せる",
-"img": "assets/img-7f9c5f3e39e631db.jpg",
-"thumb": "assets/img-4e75cabf83f0a7b2.webp",
-"tone": "#919295",
-"alt": "夕方の道路を走る黒いスポーツカー",
-"subjects": [
-"車・乗り物"
-],
-"conds": [
-"朝・夕方"
-],
-"moods": [
-"動き",
-"迫力"
-],
-"aim": "車線やガードレールの線を斜めに入れると、静止画でも走って見える。",
-"points": [
-"車は右寄り、線は左下から車へ向ける",
-"空を広く残して夕方の色を入れる",
-"背景が流れる速さまでシャッターを落とす"
-],
-"pos": "撮影が許可された場所や歩道橋など、安全な位置からのみ。走行中の車内からは撮らない。",
-"settings": "70〜135mm・F8〜11・1/60〜1/125秒・ISO100〜400",
-"fail": "線が車体を横切ると散らかる。線の先が車に届く立ち位置まで動く。",
-"focus": [
-60,
-58
-],
-"focusLabel": "車体",
-"presets": [
-"car-metallic",
-"car-street-panning"
-],
-"line": [
-4,
-96,
-52,
-64,
-"道路の線"
-],
-"tech": [
-"panning",
-"流し撮り"
-],
-"shoot": "street-panning"
-},
-{
-"id": "car-high-angle",
-"title": "上から斜めに、面を見せる",
-"img": "assets/img-6a59799a5f618a30.jpg",
-"thumb": "assets/img-131b7bd2c6a882e4.webp",
-"tone": "#505051",
-"alt": "上から見たメタリックグレーのスポーツカー",
-"subjects": [
-"車・乗り物"
-],
-"conds": [
-"屋内"
-],
-"moods": [
-"静か",
-"迫力"
-],
-"aim": "低い車は上から見ると、ボンネットとルーフの面の広さが主役になる。",
-"points": [
-"車体を対角線に置く",
-"床や壁は無地に近い場所を選ぶ",
-"反射が面を分ける角度で止める"
-],
-"pos": "階段や段差の上から斜め前へ。CPLがあればガラスの反射を回して整える。",
-"settings": "35〜50mm・F5.6〜8・1/125秒・ISO100〜800",
-"fail": "広角で寄りすぎると鼻先だけ大きくなる。離れて50mm前後が無難。",
-"focus": [
-62,
-50
-],
-"focusLabel": "ボンネットとルーフ",
-"presets": [
-"filter-cpl-car",
-"car-metallic"
-],
-"tech": [
-"car-static",
-"愛車・静止"
-],
-"shoot": "car-day"
-},
-{
-"id": "bike-mountain-road",
-"title": "山道のカーブに乗り物を小さく",
-"img": "assets/img-acc0542607250ba9.jpg",
-"thumb": "assets/img-2392f2a6c665311c.webp",
-"tone": "#5f6869",
-"alt": "山道を走るライダーと山並み",
-"subjects": [
-"車・乗り物",
-"自然"
-],
-"conds": [
-"青空・日中"
-],
-"moods": [
-"迫力",
-"静か"
-],
-"aim": "乗り物を大きく撮らず、道と山の大きさの中に置く旅の1枚。",
-"points": [
-"道のS字を画面の主役にする",
-"乗り物は下の三分割に小さく",
-"山の層が重なる場所で待つ"
-],
-"pos": "カーブを見下ろせる展望所や路肩の安全な場所から、望遠で道を圧縮する。",
-"settings": "70〜135mm・F8・1/500秒・ISO100〜400",
-"fail": "乗り物が小さすぎて見つからない。画面の1割前後を目安に。",
-"focus": [
-40,
-74
-],
-"focusLabel": "ライダー",
-"presets": [
-"bike-touring"
-],
-"line": [
-8,
-96,
-46,
-58,
-"山道の線"
-],
-"tech": [
-"landscape",
-"風景"
-]
-},
-{
-"id": "train-platform",
-"title": "ホームの屋根を額縁にする",
-"img": "assets/img-809f39432e2b3edf.jpg",
-"thumb": "assets/img-941a84e14773cdaa.webp",
-"tone": "#575653",
-"alt": "夕方の駅ホームに入る電車",
-"subjects": [
-"車・乗り物",
-"街"
-],
-"conds": [
-"朝・夕方"
-],
-"moods": [
-"静か"
-],
-"aim": "屋根とホームの線で電車を囲むと、駅の奥行きがそのまま構図になる。",
-"points": [
-"電車の側面を斜めに伸ばす",
-"屋根の暗さを上の額縁に",
-"夕方の空が抜ける方向を向く"
-],
-"pos": "ホーム端の安全な位置で、黄色い線の内側から。電車が止まっている間に。",
-"settings": "35〜50mm・F5.6〜8・1/250秒・ISO100〜800",
-"fail": "水平が傾くと線が多い分すぐ分かる。屋根の柱で垂直を合わせる。",
-"focus": [
-52,
-55
-],
-"focusLabel": "電車",
-"presets": [
-"daily-station",
-"cinema-fade"
-],
-"line": [
-16,
-100,
-48,
-52,
-"ホームの線"
-],
-"tech": [
-"snap",
-"スナップ"
-],
-"shoot": "snap-street"
-},
-{
-"id": "portrait-flare-idea",
-"title": "逆光フレアで顔半分",
-"img": "assets/img-5f67ab5cf24eafa4.jpg",
-"thumb": "assets/img-c00cbb950c386872.webp",
-"tone": "#cead99",
-"alt": "夕日のフレアに包まれた女性",
-"subjects": [
-"人物"
-],
-"conds": [
-"朝・夕方",
-"逆光"
-],
-"moods": [
-"淡い"
-],
-"aim": "夕日を顔のすぐ横に置いて、光そのものを写す。",
-"points": [
-"顔は左の三分割、光はそのすぐ横",
-"髪の輪郭が光る角度を探す",
-"背景は明るく飛ばしてよい"
-],
-"pos": "夕日を背にした相手の正面やや斜め、目の高さ。太陽が髪に隠れる位置でフレア量を調節。",
-"settings": "85mm・F1.8〜2.8・1/500秒・ISO100〜400",
-"fail": "顔が暗くなりすぎたら露出補正＋1前後。ピントは手前の瞳へ。",
-"focus": [
-22,
-38
-],
-"focusLabel": "顔",
-"presets": [
-"portrait-flare",
-"kodak-gold"
-],
-"tech": [
-"portrait",
-"ポートレート"
-],
-"shoot": "light-silhouette"
-},
-{
-"id": "portrait-snow-idea",
-"title": "雪の背景を白くする",
-"img": "assets/img-bdf6b8e5ad88c74c.jpg",
-"thumb": "assets/img-31a2020112d5053a.webp",
-"tone": "#bdc8d8",
-"alt": "雪景色の中で白い帽子をかぶった女性",
-"subjects": [
-"人物",
-"自然"
-],
-"conds": [
-"青空・日中"
-],
-"moods": [
-"淡い",
-"静か"
-],
-"aim": "背景の雪を白く飛ばすと、服と髪の色だけが残る。",
-"points": [
-"人物は中央でもよい、左右は白い余白",
-"背景に木の暗さが入らない場所へ",
-"目線の高さに三分割の上の線"
-],
-"pos": "雪原や雪の斜面を背に、相手と目の高さ。曇りの日が一番やわらかい。",
-"settings": "85〜135mm・F2.8〜4・1/500秒・ISO100〜400",
-"fail": "雪が灰色になるので露出補正＋0.7〜1.3。肌が飛ぶ手前で止める。",
-"focus": [
-50,
-40
-],
-"focusLabel": "顔",
-"presets": [
-"portrait-snow",
-"pale-snow"
-],
-"tech": [
-"portrait",
-"ポートレート"
-],
-"shoot": "light-highkey"
-},
-{
-"id": "portrait-window-idea",
-"title": "窓光の横顔",
-"img": "assets/img-574351724e9570df.jpg",
-"thumb": "assets/img-9050b46d871ec8a8.webp",
-"tone": "#c0b3ac",
-"alt": "窓辺で本を読む女性",
-"subjects": [
-"人物"
-],
-"conds": [
-"屋内",
-"青空・日中"
-],
-"moods": [
-"静か",
-"淡い"
-],
-"aim": "窓の横に座ってもらうだけで、光の方向が決まる室内の定番。",
-"points": [
-"顔は右の三分割、視線の先に余白",
-"本や手元まで入れると場面になる",
-"窓枠の線を縦の基準に"
-],
-"pos": "窓と平行に座り、カメラは窓と反対側から。レースカーテン越しが柔らかい。",
-"settings": "50〜85mm・F2〜2.8・1/125〜1/250秒・ISO400〜1600",
-"fail": "室内の照明が混ざると色が濁る。部屋の明かりは消すのが近道。",
-"focus": [
-62,
-34
-],
-"focusLabel": "横顔",
-"presets": [
-"daily-window",
-"mono-soft"
-],
-"tech": [
-"portrait",
-"ポートレート"
-],
-"shoot": "light-highkey"
-},
-{
-"id": "portrait-small-landscape",
-"title": "人を小さく、風景を大きく",
-"img": "assets/img-9299c5713de11d27.jpg",
-"thumb": "assets/img-6da14b66a24d3d55.webp",
-"tone": "#899897",
-"alt": "山並みを望む場所に立つ白い服の女性",
-"subjects": [
-"人物",
-"自然"
-],
-"conds": [
-"青空・日中"
-],
-"moods": [
-"静か",
-"迫力"
-],
-"aim": "人物写真でも、主役を小さくすると場所の記憶が残る。",
-"points": [
-"人物は右の三分割に全身で小さく",
-"山の層や海の広さを画面の大半に",
-"足元の地面を少し入れて立たせる"
-],
-"pos": "展望所で相手から10m以上離れ、望遠で風景を引き寄せる。",
-"settings": "70〜135mm・F5.6〜8・1/500秒・ISO100〜400",
-"fail": "人が背景に溶ける。白や赤など、背景と反対の色の服が効く。",
-"focus": [
-84,
-48
-],
-"focusLabel": "人物",
-"presets": [
-"portrait-landscape",
-"landscape-clear"
-],
-"tech": [
-"portrait",
-"ポートレート"
-],
-"shoot": "portrait-landscape"
-},
-{
-"id": "portrait-gel-idea",
-"title": "2色の光で顔を分ける",
-"img": "assets/img-79e21e292158ac47.jpg",
-"thumb": "assets/img-d1040884c9777bdb.webp",
-"tone": "#2b1e58",
-"alt": "青とマゼンタの光に照らされた女性",
-"subjects": [
-"人物"
-],
-"conds": [
-"屋内",
-"夜"
-],
-"moods": [
-"カラフル",
-"迫力"
-],
-"aim": "青とマゼンタのように、左右で色の違う光を当てると一気に作品になる。",
-"points": [
-"顔の真ん中で色が分かれる位置を探す",
-"背景は暗く落として色だけ残す",
-"手や髪で画面に動きを足す"
-],
-"pos": "暗い部屋で、カラージェルやRGBライトを左右斜め前に。カメラは目の高さ。",
-"settings": "50〜85mm・F2.8〜4・1/125秒・ISO400〜1600",
-"fail": "色が混ざると灰色になる。ライト同士が相手を照らさないよう角度を分ける。",
-"focus": [
-48,
-62
-],
-"focusLabel": "顔",
-"presets": [
-"light-gel",
-"cinema-cyberpunk"
-],
-"tech": [
-"portrait",
-"ポートレート"
-],
-"shoot": "light-gel"
-},
-{
-"id": "portrait-night-bokeh",
-"title": "夜の玉ボケを背負う",
-"img": "assets/img-5f8ba5f1a04bcad4.jpg",
-"thumb": "assets/img-9556e3dead0a6e4b.webp",
-"tone": "#665a53",
-"alt": "街の玉ボケを背にした夜のポートレート",
-"subjects": [
-"人物",
-"夜・星空"
-],
-"conds": [
-"夜"
-],
-"moods": [
-"カラフル",
-"静か"
-],
-"aim": "イルミネーションから離れて立つと、背景が大きな玉ボケになる。",
-"points": [
-"顔は三分割の交点、玉ボケは反対側に",
-"光源と相手の距離をできるだけ離す",
-"顔には街灯や店の光を借りる"
-],
-"pos": "光る並木や店先の前、相手は光から5m以上手前。開放近くで。",
-"settings": "85mm・F1.8〜2.8・1/125〜1/250秒・ISO800〜3200",
-"fail": "顔だけ暗いときは明るい看板の前に移動。フラッシュ直射は玉ボケが消える。",
-"focus": [
-62,
-42
-],
-"focusLabel": "顔",
-"presets": [
-"filter-black-mist",
-"winter-bokeh"
-],
-"tech": [
-"portrait",
-"ポートレート"
-],
-"shoot": "themepark-night"
-},
-{
-"id": "portrait-kimono-flower",
-"title": "花の枝と和装",
-"img": "assets/img-09cea40b1d62b30f.jpg",
-"thumb": "assets/img-cd7393d05e7ba0fb.webp",
-"tone": "#5e5953",
-"alt": "白い花の木の前に立つ着物姿の女性",
-"subjects": [
-"人物",
-"自然"
-],
-"conds": [
-"青空・日中"
-],
-"moods": [
-"静か",
-"淡い"
-],
-"aim": "花を背景いっぱいにすると、着物の柄と花が一枚の模様になる。",
-"points": [
-"人物は右寄り、花の枝を左に残す",
-"帯まで入る引きで柄を見せる",
-"枝が顔を横切らない位置へ"
-],
-"pos": "花の木のすぐ前、少し離れて望遠で花を圧縮する。曇りか日陰が色がきれい。",
-"settings": "85〜135mm・F2.8〜4・1/500秒・ISO100〜400",
-"fail": "枝が頭から生えやすい。撮る前に頭のまわりだけ確認する。",
-"focus": [
-78,
-45
-],
-"focusLabel": "人物",
-"presets": [
-"portrait-waso",
-"spring-sakura"
-],
-"tech": [
-"portrait",
-"ポートレート"
-],
-"shoot": "portrait-landscape"
-},
-{
-"id": "portrait-kids-eye",
-"title": "子どもの目線まで下がる",
-"img": "assets/img-d5e54e2128db731f.jpg",
-"thumb": "assets/img-2f1cec3623be7da5.webp",
-"tone": "#9a9998",
-"alt": "頬を寄せて笑う子ども",
-"subjects": [
-"人物"
-],
-"conds": [
-"青空・日中"
-],
-"moods": [
-"カラフル",
-"動き"
-],
-"aim": "上から撮らず同じ高さに下がると、表情がぐっと近くなる。",
-"points": [
-"顔を三分割の交点に大きく",
-"手前の腕や遊具をぼかして奥行きに",
-"背景は明るく単純な場所へ"
-],
-"pos": "地面に座るか寝転んで、子どもの目の高さ。声をかけて目線が来た瞬間に連写。",
-"settings": "50〜85mm・F2.8〜4・1/500秒以上・ISO100〜800",
-"fail": "動きが速いのでシャッター優先。ピントは瞳認識AFに任せてよい。",
-"focus": [
-40,
-64
-],
-"focusLabel": "顔",
-"presets": [
-"portrait-kids",
-"film-portra"
-],
-"tech": [
-"portrait",
-"ポートレート"
-]
-},
-{
-"id": "street-rain-umbrella",
-"title": "雨の路面と傘の人",
-"img": "assets/img-531baa2455c7e152.jpg",
-"thumb": "assets/img-aac4f5cbf85ca962.webp",
-"tone": "#45434a",
-"alt": "雨に濡れた夜の街路",
-"subjects": [
-"街",
-"夜・星空"
-],
-"conds": [
-"雨",
-"夜"
-],
-"moods": [
-"カラフル",
-"静か"
-],
-"aim": "雨の日は路面が鏡になる。傘の人が反射の上に来るまで待つ。",
-"points": [
-"画面の下半分を反射に使う",
-"人は小さく、反射の真上に",
-"信号や看板の色を左右に分ける"
-],
-"pos": "交差点の少し高い場所や歩道橋から。人が渡るタイミングを待つ。",
-"settings": "35〜50mm・F4〜5.6・1/125〜1/250秒・ISO800〜3200",
-"fail": "レンズの水滴で全体が眠くなる。フードとこまめな拭き取りを。",
-"focus": [
-56,
-70
-],
-"focusLabel": "傘の人",
-"presets": [
-"street-rain-reflection",
-"car-rain"
-],
-"line": [
-50,
-100,
-54,
-72,
-"路面の反射"
-],
-"tech": [
-"night",
-"夜景・光跡"
-],
-"shoot": "night-city"
-},
-{
-"id": "street-neon-alley",
-"title": "ネオンの路地を反射で倍にする",
-"img": "assets/img-a47bf7159d50b2a9.jpg",
-"thumb": "assets/img-0d56dfbd5fbad85e.webp",
-"tone": "#45363e",
-"alt": "ネオン看板と濡れた路面の路地",
-"subjects": [
-"街",
-"夜・星空"
-],
-"conds": [
-"夜",
-"雨"
-],
-"moods": [
-"カラフル"
-],
-"aim": "狭い路地と濡れた路面で、看板の色が上下に繰り返される。",
-"points": [
-"路地の奥を中央やや上に",
-"反射を下半分に大きく",
-"通り過ぎる人を1人入れると場面になる"
-],
-"pos": "路地の入口で少ししゃがみ、路面に近づくほど反射が伸びる。",
-"settings": "24〜35mm・F4〜5.6・1/60〜1/125秒・ISO1600〜6400",
-"fail": "看板が白飛びしやすい。露出補正−0.7で色を残す。",
-"focus": [
-58,
-48
-],
-"focusLabel": "路地の奥",
-"presets": [
-"night-neon",
-"teal-orange"
-],
-"tech": [
-"night",
-"夜景・光跡"
-],
-"shoot": "night-city"
-},
-{
-"id": "street-long-shadow",
-"title": "長い影とシルエット",
-"img": "assets/img-af54a030d0a2148c.jpg",
-"thumb": "assets/img-c6f134554eed2835.webp",
-"tone": "#433024",
-"alt": "夕日の横断歩道と長い影",
-"subjects": [
-"街",
-"人物"
-],
-"conds": [
-"朝・夕方",
-"逆光"
-],
-"moods": [
-"迫力",
-"静か"
-],
-"aim": "夕方の横断歩道は、影の長さそのものが構図になる。",
-"points": [
-"人を逆光で黒く落とす",
-"影が手前へ伸びる方向を向く",
-"白線の斜めを画面に入れる"
-],
-"pos": "太陽が低くなった交差点で、影がこちらへ伸びる側に立つ。",
-"settings": "35〜50mm・F8・1/500秒・ISO100〜400",
-"fail": "顔を出そうとすると中途半端。露出補正−1で影に振り切る。",
-"focus": [
-48,
-62
-],
-"focusLabel": "人のシルエット",
-"presets": [
-"street-golden",
-"dark-backlight"
-],
-"line": [
-30,
-100,
-46,
-70,
-"長い影"
-],
-"tech": [
-"snap",
-"スナップ"
-],
-"shoot": "light-silhouette"
-},
-{
-"id": "street-crowd-flow",
-"title": "人の流れだけ流す",
-"img": "assets/img-91c98884310aeec2.jpg",
-"thumb": "assets/img-d34c6a1267fc172c.webp",
-"tone": "#514f51",
-"alt": "スローシャッターで流れる交差点の人の流れ",
-"subjects": [
-"街"
-],
-"conds": [
-"朝・夕方",
-"青空・日中"
-],
-"moods": [
-"動き"
-],
-"aim": "三脚で街を止め、人だけをスローシャッターで流れにする。",
-"points": [
-"横断歩道の白線を斜めに入れる",
-"看板の建物は上半分で止める",
-"人の密度が一番高い信号の瞬間を狙う"
-],
-"pos": "交差点を見渡せる場所に三脚か手すり固定。人の流れと平行に構える。",
-"settings": "24〜35mm・F11〜16・1/4〜1秒・ISO100（昼はND）",
-"fail": "遅すぎると人が消える。1/4秒から試して好みの残り具合を探る。",
-"focus": [
-50,
-66
-],
-"focusLabel": "人の流れ",
-"presets": [
-"street-motion",
-"mono-hard"
-],
-"line": [
-8,
-100,
-44,
-68,
-"横断歩道の線"
-],
-"tech": [
-"snap",
-"スナップ"
-],
-"shoot": "snap-street"
-},
-{
-"id": "street-market-color",
-"title": "屋台の色を奥へ並べる",
-"img": "assets/img-88e5977eba8b9914.jpg",
-"thumb": "assets/img-f7114b0947c4cca6.webp",
-"tone": "#63473c",
-"alt": "果物が並ぶ市場の屋台",
-"subjects": [
-"街",
-"食べ物"
-],
-"conds": [
-"青空・日中"
-],
-"moods": [
-"カラフル"
-],
-"aim": "市場の色は、通路の斜めに沿って並べると奥行きが出る。",
-"points": [
-"果物や商品を手前から奥へ斜めに",
-"働く人を1人入れると生活が見える",
-"色の塊が左右に分かれる場所へ"
-],
-"pos": "通路の端から少し高い位置で。店の人に声をかけてからが気持ちよい。",
-"settings": "35〜50mm・F5.6〜8・1/250秒・ISO100〜800",
-"fail": "色が多すぎて散らかる。主役の色を1つ決めて、それが大きい場所へ。",
-"focus": [
-55,
-60
-],
-"focusLabel": "屋台の色",
-"presets": [
-"daily-market",
-"vivid-pop"
-],
-"line": [
-18,
-100,
-50,
-62,
-"通路の線"
-],
-"tech": [
-"snap",
-"スナップ"
-],
-"shoot": "snap-street"
-},
-{
-"id": "stars-milkyway-ridge",
-"title": "稜線に天の川を立てる",
-"img": "assets/img-afdff77da5184322.jpg",
-"thumb": "assets/img-04ebb9221d6b033c.webp",
-"tone": "#363c3e",
-"alt": "雪山に昇る天の川",
-"subjects": [
-"夜・星空",
-"自然"
-],
-"conds": [
-"夜"
-],
-"moods": [
-"静か",
-"迫力"
-],
-"aim": "山の稜線を下に置くと、天の川の立ち上がりが見える。",
-"points": [
-"前景は下1/3まで",
-"天の川は斜めに画面を横切らせる",
-"一番濃い部分を三分割の交点へ"
-],
-"pos": "街明かりの少ない展望所に三脚。新月前後、目が慣れるまで待つ。",
-"settings": "14〜24mm・F1.4〜2.8・15〜20秒・ISO3200",
-"fail": "ピントは無限遠マークでなく、拡大表示で星が一番小さい位置へ。",
-"focus": [
-70,
-28
-],
-"focusLabel": "天の川の濃い部分",
-"presets": [
-"night-stars",
-"night-star-clear"
-],
-"line": [
-38,
-6,
-82,
-52,
-"天の川の流れ"
-],
-"tech": [
-"stars",
-"星空"
-],
-"shoot": "stars-milkyway"
-},
-{
-"id": "stars-trails-idea",
-"title": "北極星を中心に同心円",
-"img": "assets/img-4b50c38789324851.jpg",
-"thumb": "assets/img-58b3d72cee733ed7.webp",
-"tone": "#152432",
-"alt": "同心円を描く星の軌跡",
-"subjects": [
-"夜・星空"
-],
-"conds": [
-"夜"
-],
-"moods": [
-"静か",
-"動き"
-],
-"aim": "北を向いて連写すると、星が円を描く時間の写真になる。",
-"points": [
-"北極星は中央から少しずらすと動きが出る",
-"木や建物のシルエットを下に",
-"最低30分ぶん撮ると線が伸びる"
-],
-"pos": "北の空が開けた場所に三脚を固定し、途中で触らない。",
-"settings": "14〜24mm・F2.8〜4・30秒×連写・ISO800〜1600",
-"fail": "結露と電池切れが二大失敗。レンズヒーターと予備電池を。",
-"focus": [
-50,
-64
-],
-"focusLabel": "円の中心",
-"presets": [
-"night-startrail"
-],
-"tech": [
-"stars",
-"星空"
-],
-"shoot": "stars-trails"
-},
-{
-"id": "stars-tent",
-"title": "テントの灯りと星空",
-"img": "assets/img-77624e5af291e1ab.jpg",
-"thumb": "assets/img-7dce640763f4a5a9.webp",
-"tone": "#453935",
-"alt": "星空の下で中から光るテント",
-"subjects": [
-"夜・星空",
-"自然"
-],
-"conds": [
-"夜"
-],
-"moods": [
-"静か"
-],
-"aim": "中から光るテントがあると、星空に人の気配が入る。",
-"points": [
-"テントは下の中央、空を大きく",
-"灯りは弱めにして星と釣り合わせる",
-"木のシルエットで左右を締める"
-],
-"pos": "テントから5〜10m離れて低めの三脚。中にランタンを1つ。",
-"settings": "14〜24mm・F2.8・15〜20秒・ISO1600〜3200",
-"fail": "テントだけ明るすぎる。ランタンを最弱か、布で減光する。",
-"focus": [
-50,
-70
-],
-"focusLabel": "テント",
-"presets": [
-"landscape-camp",
-"night-star-clear"
-],
-"tech": [
-"stars",
-"星空"
-],
-"shoot": "stars-milkyway"
-},
-{
-"id": "stars-person-small",
-"title": "天の川の下に人を小さく",
-"img": "assets/img-46f35f2ce74a910d.jpg",
-"thumb": "assets/img-9c0deb65d87fdc35.webp",
-"tone": "#392940",
-"alt": "天の川の下の岩に立つ人物",
-"subjects": [
-"夜・星空",
-"人物"
-],
-"conds": [
-"夜"
-],
-"moods": [
-"静か",
-"迫力"
-],
-"aim": "人をシルエットで小さく置くと、空の大きさが伝わる。",
-"points": [
-"人物は右下の三分割に小さく",
-"天の川の流れを人物の上へ",
-"岩や丘の上に立ってもらうと輪郭が出る"
-],
-"pos": "相手から離れて三脚。露光の間だけ止まってもらう。",
-"settings": "20〜24mm・F2.8・13〜20秒・ISO3200〜6400",
-"fail": "人が動くと輪郭がにじむ。合図してから露光し、数枚撮って選ぶ。",
-"focus": [
-78,
-66
-],
-"focusLabel": "人物のシルエット",
-"presets": [
-"night-milkyway-portrait",
-"night-stars"
-],
-"line": [
-52,
-4,
-76,
-58,
-"天の川の流れ"
-],
-"tech": [
-"stars",
-"星空"
-],
-"shoot": "stars-portrait"
-},
-{
-"id": "night-moon-city",
-"title": "望遠で月を街に近づける",
-"img": "assets/img-776582c45add217b.jpg",
-"thumb": "assets/img-e81b2687683768b4.webp",
-"tone": "#1a1f1e",
-"alt": "街の上に昇る大きな満月",
-"subjects": [
-"夜・星空",
-"街"
-],
-"conds": [
-"夜"
-],
-"moods": [
-"迫力"
-],
-"aim": "離れて望遠で撮ると、月が建物のすぐ後ろにあるように見える。",
-"points": [
-"月は三分割の交点、建物は下に",
-"月の出直後の低い位置を狙う",
-"建物の灯りで大きさの比較を作る"
-],
-"pos": "月が建物や山の上に来る方角を先に調べて、遠くから狙う。",
-"settings": "200〜400mm・F5.6〜8・1/125〜1/250秒・ISO400〜1600",
-"fail": "月は思ったより明るい。街に合わせると月が真っ白になるので中間を狙う。",
-"focus": [
-30,
-38
-],
-"focusLabel": "月",
-"presets": [
-"night-moon"
-],
-"tech": [
-"night",
-"夜景・光跡"
-]
-},
-{
-"id": "night-fireworks-fill",
-"title": "花火で画面を埋める",
-"img": "assets/img-8a62b083e2030420.jpg",
-"thumb": "assets/img-b6aac2b24805ce67.webp",
-"tone": "#5d484c",
-"alt": "夜空に開く花火",
-"subjects": [
-"夜・星空"
-],
-"conds": [
-"夜"
-],
-"moods": [
-"カラフル",
-"迫力"
-],
-"aim": "引きの花火もよいけれど、寄って画面いっぱいも迫力がある。",
-"points": [
-"開いた花火が四隅に届く画角に",
-"中心を少しずらして重なりを見せる",
-"煙が少ない序盤に多めに撮る"
-],
-"pos": "打ち上げ位置が見える場所に三脚。最初の数発で画角を決める。",
-"settings": "50〜100mm・F8〜11・バルブ4〜8秒・ISO100",
-"fail": "ピントは花火でなく、事前に遠くの明かりで合わせてMF固定。",
-"focus": [
-50,
-38
-],
-"focusLabel": "花火の中心",
-"presets": [
-"night-fireworks",
-"themepark-fireworks"
-],
-"tech": [
-"fireworks",
-"花火"
-],
-"shoot": "fireworks"
-},
-{
-"id": "night-bridge-reflection",
-"title": "橋と反射を上下半々に",
-"img": "assets/img-a7ed61c0aae862fa.jpg",
-"thumb": "assets/img-a018e71a1dc35561.webp",
-"tone": "#282b30",
-"alt": "水面に灯りが映る夜の斜張橋",
-"subjects": [
-"夜・星空",
-"街"
-],
-"conds": [
-"夜"
-],
-"moods": [
-"静か"
-],
-"aim": "水面の反射まで入れると、橋の灯りが2倍になる。",
-"points": [
-"水面を下半分まで大きく",
-"主塔は中央から少しずらす",
-"風が止んだ瞬間に反射が伸びる"
-],
-"pos": "対岸の低い場所に三脚。船が通った後は水面が落ち着くまで待つ。",
-"settings": "24〜50mm・F8〜11・10〜20秒・ISO100",
-"fail": "灯りが飛びやすい。少し暗めに撮って、黒い空を残す。",
-"focus": [
-52,
-46
-],
-"focusLabel": "橋の主塔",
-"presets": [
-"arch-bridge",
-"night-longexp"
-],
-"line": [
-8,
-58,
-96,
-44,
-"橋の線"
-],
-"tech": [
-"night",
-"夜景・光跡"
-],
-"shoot": "night-city"
-},
-{
-"id": "nature-cloudsea",
-"title": "雲海に手前の草を入れる",
-"img": "assets/img-e624e4185d2552e4.jpg",
-"thumb": "assets/img-845b57282f0b03dd.webp",
-"tone": "#97866d",
-"alt": "山並みを埋める雲海と昇る太陽",
-"subjects": [
-"自然"
-],
-"conds": [
-"朝・夕方",
-"逆光"
-],
-"moods": [
-"静か",
-"迫力"
-],
-"aim": "雲海だけより、手前の草や岩があると高さが伝わる。",
-"points": [
-"太陽は三分割の交点",
-"手前の草を下の隅に",
-"山の層が重なる方向を向く"
-],
-"pos": "日の出前に山頂や展望所へ。少し低く構えて手前を入れる。",
-"settings": "24〜50mm・F8〜11・1/125〜1/500秒・ISO100〜400",
-"fail": "空と雲の明暗差が大きい。空が飛ぶ手前まで暗めに。",
-"focus": [
-28,
-28
-],
-"focusLabel": "太陽",
-"presets": [
-"landscape-cloudsea",
-"sunset-warm"
-],
-"tech": [
-"landscape",
-"風景"
-],
-"shoot": "sunset-landscape"
-},
-{
-"id": "nature-sea-longexp",
-"title": "岩場の波を絹にする",
-"img": "assets/img-a6dcb12168ec502a.jpg",
-"thumb": "assets/img-e06e7550e53a85aa.webp",
-"tone": "#71624a",
-"alt": "長時間露光で絹のようになった岩場の波",
-"subjects": [
-"自然"
-],
-"conds": [
-"朝・夕方"
-],
-"moods": [
-"静か",
-"動き"
-],
-"aim": "長時間露光で波だけを柔らかくし、岩の硬さと比べる。",
-"points": [
-"岩を手前から奥へ斜めに",
-"水平線は上の三分割",
-"波が引く瞬間にシャッターを切る"
-],
-"pos": "岩場の低い位置に三脚。足場と波の届く範囲を先に確認。",
-"settings": "16〜24mm・F8〜11・2〜8秒・ISO100（明るければND）",
-"fail": "長すぎると波の形が消える。2秒、4秒、8秒と撮り比べる。",
-"focus": [
-50,
-62
-],
-"focusLabel": "岩と波",
-"presets": [
-"landscape-longexp",
-"filter-nd-sea"
-],
-"line": [
-20,
-100,
-56,
-48,
-"岩の並び"
-],
-"tech": [
-"landscape",
-"風景"
-],
-"shoot": "sunset-landscape"
-},
-{
-"id": "nature-sakura-river",
-"title": "川の線に沿う桜並木",
-"img": "assets/img-1807bb37b5a276d5.jpg",
-"thumb": "assets/img-6e44e49f30fbe613.webp",
-"tone": "#897d6f",
-"alt": "青空と満開の桜",
-"subjects": [
-"自然"
-],
-"conds": [
-"青空・日中"
-],
-"moods": [
-"淡い",
-"静か"
-],
-"aim": "川や道の線があると、桜の量が奥行きとして伝わる。",
-"points": [
-"川を下の中央から奥へ",
-"桜は左右から被さるように",
-"水面の反射を少し残す"
-],
-"pos": "橋の上や川沿いの少し高い場所から、並木の真ん中を向く。",
-"settings": "35〜70mm・F8・1/500秒・ISO100〜400",
-"fail": "空が白い日は花が溶ける。空を減らして川と花だけにする。",
-"focus": [
-50,
-52
-],
-"focusLabel": "川の奥",
-"presets": [
-"spring-sakura",
-"pale-sakura"
-],
-"line": [
-38,
-100,
-50,
-50,
-"川の線"
-],
-"tech": [
-"landscape",
-"風景"
-]
-},
-{
-"id": "nature-autumn-path",
-"title": "落ち葉の道をS字に",
-"img": "assets/img-c70f2c54c7d69597.jpg",
-"thumb": "assets/img-b1070d1fec53d607.webp",
-"tone": "#7b483b",
-"alt": "真っ赤な紅葉の林道",
-"subjects": [
-"自然"
-],
-"conds": [
-"青空・日中"
-],
-"moods": [
-"カラフル",
-"静か"
-],
-"aim": "道の曲がりがあると、紅葉の中を歩く感じが出る。",
-"points": [
-"道は下の隅からS字に奥へ",
-"赤い木を片側に寄せて色の塊に",
-"落ち葉の手前を大きく"
-],
-"pos": "道が曲がる場所で少し低く。人や自転車が来たら小さく入れてもよい。",
-"settings": "24〜50mm・F8・1/250〜1/500秒・ISO100〜400",
-"fail": "晴天の昼は色が硬い。曇りか朝夕の方が紅葉は深い。",
-"focus": [
-62,
-56
-],
-"focusLabel": "道の曲がり",
-"presets": [
-"autumn-crimson"
-],
-"line": [
-30,
-100,
-66,
-52,
-"道のS字"
-],
-"tech": [
-"landscape",
-"風景"
-]
-},
-{
-"id": "nature-hydrangea-rain",
-"title": "雨粒のアジサイに寄る",
-"img": "assets/img-cc495fb4bc12260d.jpg",
-"thumb": "assets/img-1e98166d5f32dee0.webp",
-"tone": "#6a2377",
-"alt": "雨粒をまとうアジサイ",
-"subjects": [
-"自然"
-],
-"conds": [
-"雨",
-"青空・日中"
-],
-"moods": [
-"淡い",
-"カラフル"
-],
-"aim": "雨上がりの花は、雨粒まで写すと季節が分かる。",
-"points": [
-"一番きれいな花房を中央やや左に",
-"背景は暗い葉で落とす",
-"雨粒に光が入る角度を探す"
-],
-"pos": "花と同じ高さまでしゃがみ、望遠で背景をぼかす。",
-"settings": "85〜135mm・F2.8〜4・1/250秒・ISO100〜800",
-"fail": "風で揺れてピントが合わない。シャッターを上げて連写から選ぶ。",
-"focus": [
-48,
-50
-],
-"focusLabel": "花房",
-"presets": [
-"rainy-hydrangea",
-"pale-mist"
-],
-"tech": [
-"landscape",
-"風景"
-]
-},
-{
-"id": "nature-sunflower-sky",
-"title": "空を大きく、ヒマワリは下に",
-"img": "assets/img-53082f168779bdc7.jpg",
-"thumb": "assets/img-68dc170e3d5bcfb1.webp",
-"tone": "#5a9580",
-"alt": "青空のヒマワリ畑",
-"subjects": [
-"自然"
-],
-"conds": [
-"青空・日中"
-],
-"moods": [
-"カラフル"
-],
-"aim": "夏の空が主役の日は、花畑を下1/3に置く方が気持ちよい。",
-"points": [
-"地平線は下の三分割",
-"雲の形がよい方向を向く",
-"手前の花を1本大きく入れてもよい"
-],
-"pos": "花畑の端で少し低く、広角で空を広く。午前中は花が元気。",
-"settings": "16〜24mm・F8〜11・1/500秒・ISO100〜400",
-"fail": "昼の直射は色が飽和する。露出補正−0.3で黄色を残す。",
-"focus": [
-50,
-76
-],
-"focusLabel": "花畑",
-"presets": [
-"summer-sunflower",
-"vivid-max"
-],
-"line": [
-2,
-66,
-98,
-66,
-"地平線"
-],
-"tech": [
-"landscape",
-"風景"
-]
-},
-{
-"id": "nature-rainbow-foot",
-"title": "虹の足元に家を置く",
-"img": "assets/img-1a6e1df359622aaf.jpg",
-"thumb": "assets/img-c790a40604aeb817.webp",
-"tone": "#8d897d",
-"alt": "雨上がりの空に架かる虹",
-"subjects": [
-"自然"
-],
-"conds": [
-"雨",
-"朝・夕方"
-],
-"moods": [
-"静か",
-"カラフル"
-],
-"aim": "虹だけより、足元の家や木があると大きさが分かる。",
-"points": [
-"虹の足元を三分割の交点に",
-"地面は下の少しだけ",
-"暗い雲が背景の日が一番濃い"
-],
-"pos": "雨上がり、太陽と反対側の空を見る。虹は数分で消えるのでまず1枚。",
-"settings": "24〜50mm・F8・1/500秒・ISO100〜400",
-"fail": "明るく撮ると虹が薄くなる。露出補正−0.7前後で色を残す。",
-"focus": [
-36,
-80
-],
-"focusLabel": "虹の足元",
-"presets": [
-"summer-rainbow"
-],
-"line": [
-36,
-80,
-88,
-4,
-"虹のアーチ"
-],
-"tech": [
-"landscape",
-"風景"
-],
-"shoot": "sunset-landscape"
-},
-{
-"id": "food-latte-window",
-"title": "窓際のラテアートを斜め上から",
-"img": "assets/img-cc0a7a126af5e8f8.jpg",
-"thumb": "assets/img-a88734da898e363d.webp",
-"tone": "#4b3726",
-"alt": "窓際のテーブルに置かれたラテアートのカップ",
-"subjects": [
-"食べ物"
-],
-"conds": [
-"屋内",
-"青空・日中"
-],
-"moods": [
-"静か",
-"淡い"
-],
-"aim": "カップだけでなく、テーブルの木と窓の光まで入れるとカフェの空気になる。",
-"points": [
-"カップは中央やや左、スプーンの線を斜めに",
-"小さな植物や本を隅に1つ",
-"真上より45°が立体感が出る"
-],
-"pos": "窓際の席で、光が横から来る向きに座る。影が手前に伸びる位置へカップを置く。",
-"settings": "35〜50mm・F2.8〜4・1/125〜1/250秒・ISO400〜1600",
-"fail": "店の照明で色が転ぶ。窓の光が主になる席を選ぶのが先。",
-"focus": [
-45,
-45
-],
-"focusLabel": "カップ",
-"presets": [
-"cafe-warm",
-"retro-70s"
-],
-"tech": [
-"food",
-"料理・カフェ"
-],
-"shoot": "food-cafe"
-},
-{
-"id": "food-sweets-pour",
-"title": "かける瞬間を入れる",
-"img": "assets/img-e8871eedfc0dde14.jpg",
-"thumb": "assets/img-5869d6d9742c609a.webp",
-"tone": "#a0989d",
-"alt": "ベリーをのせたパンケーキ",
-"subjects": [
-"食べ物"
-],
-"conds": [
-"屋内",
-"青空・日中"
-],
-"moods": [
-"淡い",
-"動き"
-],
-"aim": "シロップやソースが落ちる瞬間があると、静かな料理写真に動きが出る。",
-"points": [
-"料理は中央、落ちる線を縦に",
-"背景は無地に近く単純に",
-"一番食べたい部分にピント"
-],
-"pos": "相手にかけてもらうか、連写で自分でかける。カメラは料理と同じ高さに近く。",
-"settings": "50〜85mm・F2.8〜4・1/500秒・ISO400〜1600",
-"fail": "線が細くて写らない。暗めの背景の前だとシロップが見える。",
-"focus": [
-48,
-56
-],
-"focusLabel": "パンケーキ",
-"presets": [
-"food-sweets",
-"pale-cream"
-],
-"line": [
-50,
-2,
-50,
-34,
-"シロップの線"
-],
-"tech": [
-"food",
-"料理・カフェ"
-],
-"shoot": "food-cafe"
-},
-{
-"id": "food-sushi-row",
-"title": "並びを斜めに、奥をぼかす",
-"img": "assets/img-274652500ec1aa7a.jpg",
-"thumb": "assets/img-8ed6a5a990950e4f.webp",
-"tone": "#b79e8c",
-"alt": "皿に並んだ寿司",
-"subjects": [
-"食べ物"
-],
-"conds": [
-"屋内"
-],
-"moods": [
-"静か",
-"カラフル"
-],
-"aim": "寿司や小皿の並びは、斜めから見るとリズムになる。",
-"points": [
-"手前の1貫を大きく、奥へ小さく",
-"皿の縁の線を斜めに",
-"緑のあしらいを色の点に"
-],
-"pos": "皿の斜め前から低めに。カウンターの光が手前に当たる席で。",
-"settings": "50〜85mm・F2.8〜4・1/125〜1/250秒・ISO800〜3200",
-"fail": "開放すぎると手前もぼける。F4前後で主役だけ確実に。",
-"focus": [
-55,
-46
-],
-"focusLabel": "手前の寿司",
-"presets": [
-"food-sushi"
-],
-"line": [
-14,
-78,
-88,
-40,
-"皿の並び"
-],
-"tech": [
-"food",
-"料理・カフェ"
-],
-"shoot": "food-cafe"
-},
-{
-"id": "animal-cat-window",
-"title": "窓辺の猫と外の明るさ",
-"img": "assets/img-25056c0211ab2bad.jpg",
-"thumb": "assets/img-5dda2bc4c93e9ff4.webp",
-"tone": "#8e8d82",
-"alt": "窓辺でこちらを見る猫",
-"subjects": [
-"動物・水族館"
-],
-"conds": [
-"屋内",
-"青空・日中"
-],
-"moods": [
-"静か"
-],
-"aim": "窓の明るさを背景にすると、猫の輪郭と目の色が残る。",
-"points": [
-"猫は左の三分割、窓の余白を右に",
-"窓枠の線を縦横の基準に",
-"目線が来るまで静かに待つ"
-],
-"pos": "猫と同じ高さまで下がり、窓と平行に構える。声は最後の1回だけ。",
-"settings": "50〜85mm・F2.8〜4・1/250秒・ISO400〜1600",
-"fail": "窓に露出が引かれて猫が暗くなる。露出補正＋0.7前後。",
-"focus": [
-34,
-52
-],
-"focusLabel": "猫の顔",
-"presets": [
-"pet-cat",
-"mono-soft"
-],
-"tech": [
-"pet",
-"ペット・動物"
-]
-},
-{
-"id": "animal-dog-run",
-"title": "こちらへ駆けてくる犬",
-"img": "assets/img-d89bca22bfc7f494.jpg",
-"thumb": "assets/img-b7dfa14060b8787c.webp",
-"tone": "#82835a",
-"alt": "芝生をこちらへ駆けてくる犬",
-"subjects": [
-"動物・水族館"
-],
-"conds": [
-"青空・日中"
-],
-"moods": [
-"動き",
-"カラフル"
-],
-"aim": "横からより、正面から来る犬は表情と耳の動きが楽しい。",
-"points": [
-"犬は中央やや下、足元の余白を残す",
-"背景は芝生だけの単純な場所へ",
-"四足が浮いた瞬間を連写で拾う"
-],
-"pos": "地面に座って犬の目の高さ。呼ぶ人とカメラの位置をそろえる。",
-"settings": "70〜135mm・F4〜5.6・1/1000秒以上・ISO100〜800",
-"fail": "近づくほどピントが追いつかない。動物認識AF＋AF-Cで早めに連写。",
-"focus": [
-42,
-60
-],
-"focusLabel": "犬",
-"presets": [
-"pet-run",
-"pet-dog"
-],
-"tech": [
-"pet",
-"ペット・動物"
-]
-},
-{
-"id": "animal-bird-sky",
-"title": "空だけを背景に翼を広げる",
-"img": "assets/img-9ceded35e5aecc0b.jpg",
-"thumb": "assets/img-6f2965e18e1ba61f.webp",
-"tone": "#64b8d9",
-"alt": "青空で翼を広げるカモメ",
-"subjects": [
-"動物・水族館",
-"自然"
-],
-"conds": [
-"青空・日中"
-],
-"moods": [
-"静か",
-"動き"
-],
-"aim": "背景が空だけの日は、翼の形そのものが絵になる。",
-"points": [
-"鳥は中央から少しずらし、進む先に余白",
-"翼が一番広がった瞬間を狙う",
-"雲が少しあると高さが出る"
-],
-"pos": "海辺や川辺で鳥の通り道を見て、来る前から構える。",
-"settings": "200〜400mm・F5.6〜8・1/1600秒以上・ISO100〜800",
-"fail": "空が明るく鳥が暗くなる。露出補正＋0.7〜1.3。",
-"focus": [
-48,
-50
-],
-"focusLabel": "鳥",
-"presets": [
-"wild-bird"
-],
-"tech": [
-"bird",
-"野鳥"
-]
-},
-{
-"id": "aqua-jelly-dark",
-"title": "暗い水槽にクラゲを浮かせる",
-"img": "assets/img-e1732c6732477c11.jpg",
-"thumb": "assets/img-1033d34a6295431a.webp",
-"tone": "#213628",
-"alt": "暗い水槽で光るクラゲの群れ",
-"subjects": [
-"動物・水族館"
-],
-"conds": [
-"屋内",
-"夜"
-],
-"moods": [
-"静か",
-"淡い"
-],
-"aim": "背景の黒を残すと、クラゲの光だけが浮かぶ。",
-"points": [
-"一番大きい傘を三分割の交点に",
-"群れの密度に濃淡がある場所へ",
-"水槽の縁や人を入れない"
-],
-"pos": "ガラスに近づき、反射が消える角度で。混む時間は少し待つ。",
-"settings": "50〜85mm・F2〜2.8・1/125〜1/250秒・ISO1600〜6400",
-"fail": "ガラスの反射と手ブレ。レンズをガラスに近づけ、連写から選ぶ。",
-"focus": [
-36,
-46
-],
-"focusLabel": "クラゲの傘",
-"presets": [
-"aquarium-indoor-jelly",
-"aquarium-deep"
-]
-},
-{
-"id": "aqua-tank-light",
-"title": "大水槽の光の筋",
-"img": "assets/img-61dbd4b2d1e51bca.jpg",
-"thumb": "assets/img-0ed93708d5be2dd0.webp",
-"tone": "#067ba8",
-"alt": "光の筋が差す大水槽を泳ぐ魚の群れ",
-"subjects": [
-"動物・水族館"
-],
-"conds": [
-"屋内"
-],
-"moods": [
-"静か",
-"迫力"
-],
-"aim": "魚より、水に差す光の筋を主役にすると水族館らしくなる。",
-"points": [
-"光の筋を斜めに画面へ",
-"魚の群れが筋を横切る瞬間を待つ",
-"下に人のシルエットを入れても大きさが出る"
-],
-"pos": "水槽から少し離れて全体を見て、光が一番強い場所へ移動する。",
-"settings": "24〜35mm・F4〜5.6・1/125〜1/250秒・ISO1600〜6400",
-"fail": "青被りは後で直せる。まず光の筋が飛ばない明るさで。",
-"focus": [
-50,
-50
-],
-"focusLabel": "光の筋と魚群",
-"presets": [
-"aquarium-indoor-tank"
-],
-"line": [
-30,
-2,
-58,
-96,
-"光の筋"
-]
-},
-{
-"id": "aqua-dolphin-jump",
-"title": "そろって跳ぶ瞬間",
-"img": "assets/img-45c5da0813f09bfb.jpg",
-"thumb": "assets/img-951c050305a587e1.webp",
-"tone": "#569495",
-"alt": "屋外プールでそろってジャンプするイルカ",
-"subjects": [
-"動物・水族館"
-],
-"conds": [
-"青空・日中"
-],
-"moods": [
-"動き",
-"カラフル"
-],
-"aim": "ショーは、跳ぶ前の合図を見ていると頂点で撮れる。",
-"points": [
-"水面は下の三分割、空と背景を上に",
-"イルカが並ぶ方向に画面を広く",
-"頂点の少し前から連写"
-],
-"pos": "プール全体が見える少し高い席。トレーナーの合図で構える。",
-"settings": "100〜200mm・F5.6〜8・1/1600秒以上・ISO100〜800",
-"fail": "水しぶきでピントが迷う。ゾーンAFを跳ぶ場所に置いて待つ。",
-"focus": [
-52,
-64
-],
-"focusLabel": "イルカ",
-"presets": [
-"aquarium-outdoor-dolphin",
-"aquarium-outdoor-splash"
-],
-"line": [
-2,
-58,
-98,
-58,
-"水面"
-],
-"tech": [
-"sports",
-"スポーツ"
-]
-}
+  {
+    "id": "car-sunset-space",
+    "title": "夕日と車を離して置く",
+    "img": "assets/img-fed3a6157e73afc5.jpg",
+    "thumb": "assets/img-f8c2024ff696b505.webp",
+    "tone": "#8d6d36",
+    "alt": "夕日に映えるスポーツカー",
+    "subjects": [
+      "車・乗り物"
+    ],
+    "conds": [
+      "朝・夕方",
+      "逆光"
+    ],
+    "moods": [
+      "静か",
+      "迫力"
+    ],
+    "aim": "車を真ん中に置かず、夕日と向かい合わせにする。",
+    "points": [
+      "車は左の三分割、夕日は右上へ離す",
+      "地平線を下寄りにして空を大きく",
+      "路面を少し入れて車の置き場所を作る"
+    ],
+    "pos": "車の斜め後ろ、しゃがんでヘッドライトの高さ。夕日が車体に重ならない位置まで横に動く。",
+    "settings": "50〜85mm・F4〜5.6・1/250秒・ISO100〜400",
+    "fail": "太陽が車体に重なると輪郭が溶ける。空が白飛びしたら露出補正を−0.7ほど。",
+    "focus": [
+      28,
+      50
+    ],
+    "focusLabel": "車",
+    "presets": [
+      "car-sunset",
+      "car-metallic"
+    ],
+    "tech": [
+      "car-static",
+      "愛車・静止"
+    ],
+    "shoot": "car-day"
+  },
+  {
+    "id": "car-tail-night",
+    "title": "テールランプを主役に低く",
+    "img": "assets/img-2540858e197066d3.jpg",
+    "thumb": "assets/img-09ac56615b105082.webp",
+    "tone": "#393437",
+    "alt": "夜の路上の黒いスポーツカー",
+    "subjects": [
+      "車・乗り物",
+      "夜・星空"
+    ],
+    "conds": [
+      "夜"
+    ],
+    "moods": [
+      "迫力"
+    ],
+    "aim": "夜の車は全体より、光るテールランプと面の反射で見せる。",
+    "points": [
+      "ランプが三分割の交点に来るよう寄る",
+      "暗い背景を選んで車体を浮かせる",
+      "路面の反射を下に少し残す"
+    ],
+    "pos": "車の斜め後ろ2〜4m、膝をつくくらい低く。街灯がボディの肩に線を引く場所を探す。",
+    "settings": "35〜50mm・F2.8〜4・1/60〜1/125秒・ISO800〜3200",
+    "fail": "ランプだけ飛んで車体が真っ黒になりやすい。少し明るめに撮って黒は後で締める。",
+    "focus": [
+      42,
+      48
+    ],
+    "focusLabel": "テールランプとリア",
+    "presets": [
+      "car-nightdrive",
+      "dark-mood"
+    ],
+    "tech": [
+      "car-static",
+      "愛車・静止"
+    ],
+    "shoot": "night-city"
+  },
+  {
+    "id": "car-headlight",
+    "title": "ヘッドライトだけで切り取る",
+    "img": "assets/img-c53b1022315ace57.jpg",
+    "thumb": "assets/img-7b492f79aa848ab0.webp",
+    "tone": "#912231",
+    "alt": "赤いスポーツカーのヘッドライトの寄り",
+    "subjects": [
+      "車・乗り物"
+    ],
+    "conds": [
+      "屋内",
+      "青空・日中"
+    ],
+    "moods": [
+      "迫力",
+      "静か"
+    ],
+    "aim": "車全体を撮らず、ライトとフェンダーの曲線だけにする。",
+    "points": [
+      "ライトを右の三分割に置き、曲線を斜めに流す",
+      "背景が入らないまで寄る",
+      "反射が一番きれいな角度で止める"
+    ],
+    "pos": "フロントの斜め前1m前後、ライトと同じ高さ。数cmずつ動いて反射の形を見る。",
+    "settings": "85〜135mm・F2.8〜4・1/250秒・ISO100〜800",
+    "fail": "自分の姿が映り込む。黒い服で、映り込みが曲線に沿う位置までずれる。",
+    "focus": [
+      63,
+      42
+    ],
+    "focusLabel": "ヘッドライト",
+    "presets": [
+      "car-detail"
+    ],
+    "tech": [
+      "car-static",
+      "愛車・静止"
+    ],
+    "shoot": "car-day"
+  },
+  {
+    "id": "car-wall-side",
+    "title": "建物の壁を背景に真横から",
+    "img": "assets/img-f193dabd23c70115.jpg",
+    "thumb": "assets/img-70fa3ab4fdeaba94.webp",
+    "tone": "#89755e",
+    "alt": "建物の壁の前に停まるクラシックカー",
+    "subjects": [
+      "車・乗り物",
+      "街"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "静か"
+    ],
+    "aim": "車のシルエットが一番伝わる真横を、壁の前で平面みたいに撮る。",
+    "points": [
+      "車体と壁を平行にして歪みを出さない",
+      "窓や扉のリズムを車の上に残す",
+      "前後に少し余白を置く"
+    ],
+    "pos": "車の真横、ドアの高さ。離れて望遠気味にすると壁が近づいて絵になる。",
+    "settings": "70〜100mm・F5.6〜8・1/250秒・ISO100〜400",
+    "fail": "電柱や標識が車体から生えやすい。撮る前に四隅と屋根の上を確認。",
+    "focus": [
+      58,
+      55
+    ],
+    "focusLabel": "車体全体",
+    "presets": [
+      "car-classic",
+      "retro-70s"
+    ],
+    "tech": [
+      "car-static",
+      "愛車・静止"
+    ],
+    "shoot": "car-day"
+  },
+  {
+    "id": "car-drift-smoke",
+    "title": "白煙の流れを残す",
+    "img": "assets/img-f35c2149e82966aa.jpg",
+    "thumb": "assets/img-5552109cee29148f.webp",
+    "tone": "#465e5c",
+    "alt": "白煙を上げてドリフトする競技車両",
+    "subjects": [
+      "車・乗り物"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "動き",
+      "迫力"
+    ],
+    "aim": "車だけでなく、後ろに伸びる白煙まで入れて速さを見せる。",
+    "points": [
+      "車は進行方向と反対側に置き、煙の場所を空ける",
+      "タイヤ痕の曲線を手前に入れる",
+      "車体が止まる下限までシャッターを落とす"
+    ],
+    "pos": "コーナー出口が見える観客席や撮影エリアから。車が横切る場所で体ごと回す。",
+    "settings": "100〜200mm・F8〜11・1/60〜1/125秒・ISO100〜400",
+    "fail": "煙でピントを外しやすい。AF-Cで車体前半を追い、連写から選ぶ。",
+    "focus": [
+      30,
+      58
+    ],
+    "focusLabel": "車体",
+    "presets": [
+      "car-drift",
+      "car-motorsport"
+    ],
+    "line": [
+      38,
+      62,
+      92,
+      52,
+      "白煙の流れ"
+    ],
+    "tech": [
+      "panning",
+      "流し撮り"
+    ],
+    "shoot": "race-panning"
+  },
+  {
+    "id": "car-race-pan",
+    "title": "コーナーで背景を流す",
+    "img": "assets/img-5f972ca324e1da87.jpg",
+    "thumb": "assets/img-49460352e4172f93.webp",
+    "tone": "#907b5f",
+    "alt": "サーキットを走るレーシングカー",
+    "subjects": [
+      "車・乗り物"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "動き",
+      "迫力"
+    ],
+    "aim": "車は止めて、芝生と路面だけを横に流す流し撮りの基本形。",
+    "points": [
+      "車を画面の中央やや後ろに置く",
+      "背景に色の帯がある場所を選ぶ",
+      "シャッターを少しずつ遅くして限界を探る"
+    ],
+    "pos": "車が真横を通る場所。腰から回して、シャッターの後も振り抜く。",
+    "settings": "100〜200mm・F8〜13・1/60〜1/160秒・ISO100〜400",
+    "fail": "止めようとして振りが止まるのが一番の失敗。まず1/160秒で成功を作る。",
+    "focus": [
+      48,
+      55
+    ],
+    "focusLabel": "車体",
+    "presets": [
+      "car-race-panning",
+      "car-motorsport"
+    ],
+    "line": [
+      6,
+      72,
+      94,
+      72,
+      "流れる路面"
+    ],
+    "tech": [
+      "panning",
+      "流し撮り"
+    ],
+    "shoot": "race-panning"
+  },
+  {
+    "id": "car-road-lines",
+    "title": "道路の線で速さを見せる",
+    "img": "assets/img-7f9c5f3e39e631db.jpg",
+    "thumb": "assets/img-4e75cabf83f0a7b2.webp",
+    "tone": "#919295",
+    "alt": "夕方の道路を走る黒いスポーツカー",
+    "subjects": [
+      "車・乗り物"
+    ],
+    "conds": [
+      "朝・夕方"
+    ],
+    "moods": [
+      "動き",
+      "迫力"
+    ],
+    "aim": "車線やガードレールの線を斜めに入れると、静止画でも走って見える。",
+    "points": [
+      "車は右寄り、線は左下から車へ向ける",
+      "空を広く残して夕方の色を入れる",
+      "背景が流れる速さまでシャッターを落とす"
+    ],
+    "pos": "撮影が許可された場所や歩道橋など、安全な位置からのみ。走行中の車内からは撮らない。",
+    "settings": "70〜135mm・F8〜11・1/60〜1/125秒・ISO100〜400",
+    "fail": "線が車体を横切ると散らかる。線の先が車に届く立ち位置まで動く。",
+    "focus": [
+      60,
+      58
+    ],
+    "focusLabel": "車体",
+    "presets": [
+      "car-metallic",
+      "car-street-panning"
+    ],
+    "line": [
+      4,
+      96,
+      52,
+      64,
+      "道路の線"
+    ],
+    "tech": [
+      "panning",
+      "流し撮り"
+    ],
+    "shoot": "street-panning"
+  },
+  {
+    "id": "car-high-angle",
+    "title": "上から斜めに、面を見せる",
+    "img": "assets/img-6a59799a5f618a30.jpg",
+    "thumb": "assets/img-131b7bd2c6a882e4.webp",
+    "tone": "#505051",
+    "alt": "上から見たメタリックグレーのスポーツカー",
+    "subjects": [
+      "車・乗り物"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "静か",
+      "迫力"
+    ],
+    "aim": "低い車は上から見ると、ボンネットとルーフの面の広さが主役になる。",
+    "points": [
+      "車体を対角線に置く",
+      "床や壁は無地に近い場所を選ぶ",
+      "反射が面を分ける角度で止める"
+    ],
+    "pos": "階段や段差の上から斜め前へ。CPLがあればガラスの反射を回して整える。",
+    "settings": "35〜50mm・F5.6〜8・1/125秒・ISO100〜800",
+    "fail": "広角で寄りすぎると鼻先だけ大きくなる。離れて50mm前後が無難。",
+    "focus": [
+      62,
+      50
+    ],
+    "focusLabel": "ボンネットとルーフ",
+    "presets": [
+      "filter-cpl-car",
+      "car-metallic"
+    ],
+    "tech": [
+      "car-static",
+      "愛車・静止"
+    ],
+    "shoot": "car-day"
+  },
+  {
+    "id": "bike-mountain-road",
+    "title": "山道のカーブに乗り物を小さく",
+    "img": "assets/img-acc0542607250ba9.jpg",
+    "thumb": "assets/img-2392f2a6c665311c.webp",
+    "tone": "#5f6869",
+    "alt": "山道を走るライダーと山並み",
+    "subjects": [
+      "車・乗り物",
+      "自然"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "迫力",
+      "静か"
+    ],
+    "aim": "乗り物を大きく撮らず、道と山の大きさの中に置く旅の1枚。",
+    "points": [
+      "道のS字を画面の主役にする",
+      "乗り物は下の三分割に小さく",
+      "山の層が重なる場所で待つ"
+    ],
+    "pos": "カーブを見下ろせる展望所や路肩の安全な場所から、望遠で道を圧縮する。",
+    "settings": "70〜135mm・F8・1/500秒・ISO100〜400",
+    "fail": "乗り物が小さすぎて見つからない。画面の1割前後を目安に。",
+    "focus": [
+      40,
+      74
+    ],
+    "focusLabel": "ライダー",
+    "presets": [
+      "bike-touring"
+    ],
+    "line": [
+      8,
+      96,
+      46,
+      58,
+      "山道の線"
+    ],
+    "tech": [
+      "landscape",
+      "風景"
+    ]
+  },
+  {
+    "id": "train-platform",
+    "title": "ホームの屋根を額縁にする",
+    "img": "assets/img-809f39432e2b3edf.jpg",
+    "thumb": "assets/img-941a84e14773cdaa.webp",
+    "tone": "#575653",
+    "alt": "夕方の駅ホームに入る電車",
+    "subjects": [
+      "車・乗り物",
+      "街"
+    ],
+    "conds": [
+      "朝・夕方"
+    ],
+    "moods": [
+      "静か"
+    ],
+    "aim": "屋根とホームの線で電車を囲むと、駅の奥行きがそのまま構図になる。",
+    "points": [
+      "電車の側面を斜めに伸ばす",
+      "屋根の暗さを上の額縁に",
+      "夕方の空が抜ける方向を向く"
+    ],
+    "pos": "ホーム端の安全な位置で、黄色い線の内側から。電車が止まっている間に。",
+    "settings": "35〜50mm・F5.6〜8・1/250秒・ISO100〜800",
+    "fail": "水平が傾くと線が多い分すぐ分かる。屋根の柱で垂直を合わせる。",
+    "focus": [
+      52,
+      55
+    ],
+    "focusLabel": "電車",
+    "presets": [
+      "daily-station",
+      "cinema-fade"
+    ],
+    "line": [
+      16,
+      100,
+      48,
+      52,
+      "ホームの線"
+    ],
+    "tech": [
+      "snap",
+      "スナップ"
+    ],
+    "shoot": "snap-street"
+  },
+  {
+    "id": "car-rain-headlights",
+    "title": "雨粒とヘッドライトに寄る",
+    "img": "assets/img-505c51c7fea54e6a.jpg",
+    "thumb": "assets/img-84a26ef90b09e7ab.webp",
+    "tone": "#133b53",
+    "alt": "雨粒の付いた青いスポーツカーのフロントとヘッドライト",
+    "subjects": [
+      "車・乗り物"
+    ],
+    "conds": [
+      "夜",
+      "雨"
+    ],
+    "moods": [
+      "迫力"
+    ],
+    "aim": "雨の日は車全体を説明せず、濡れた面とライトの線だけを大きく見せる。",
+    "points": [
+      "ライトの細い線を画面の横軸にする",
+      "ボンネットの雨粒が読めるまで寄る",
+      "濡れた路面を下端に少し残す"
+    ],
+    "pos": "フロントの斜め前で低く構え、ライトが左右へ伸びる位置まで少しずつ横移動する。",
+    "settings": "35〜50mm・F2.8〜4・1/125秒・ISO800〜3200",
+    "fail": "ライトの白飛びで形が消えやすい。少し暗めに撮り、雨粒の明るさは後で戻す。",
+    "focus": [
+      68,
+      47
+    ],
+    "focusLabel": "ヘッドライト",
+    "presets": [
+      "car-rain",
+      "street-rain-reflection"
+    ],
+    "line": [
+      7,
+      50,
+      84,
+      44,
+      "ライトの線"
+    ],
+    "tech": [
+      "car-static",
+      "愛車・静止"
+    ],
+    "shoot": "night-city"
+  },
+  {
+    "id": "car-meet-lineup",
+    "title": "並んだ車を奥へ小さくする",
+    "img": "assets/img-0d02119dfe5f6301.jpg",
+    "thumb": "assets/img-008ac0a281248aec.webp",
+    "tone": "#6e685a",
+    "alt": "夕方の駐車場に斜めに並ぶスポーツカーの列",
+    "subjects": [
+      "車・乗り物"
+    ],
+    "conds": [
+      "朝・夕方"
+    ],
+    "moods": [
+      "迫力",
+      "静か"
+    ],
+    "aim": "手前の一台を大きく置き、同じ向きの車が奥へ続くリズムをイベントらしく見せる。",
+    "points": [
+      "手前の車を右下に大きく入れる",
+      "フロントの並びを斜めの列にする",
+      "空と木を残して場所の時間帯を伝える"
+    ],
+    "pos": "列の端から少し離れ、バンパーの高さでしゃがむ。手前だけが重なりすぎない角度を探す。",
+    "settings": "24〜35mm・F5.6〜8・1/250秒・ISO100〜400",
+    "fail": "人が列を横切ると線が途切れる。数秒待つか、車同士の間隔が読める位置へ動く。",
+    "focus": [
+      78,
+      57
+    ],
+    "focusLabel": "手前の一台",
+    "presets": [
+      "car-metallic",
+      "car-sunset"
+    ],
+    "line": [
+      88,
+      63,
+      9,
+      56,
+      "車の並び"
+    ],
+    "tech": [
+      "car-static",
+      "愛車・静止"
+    ],
+    "shoot": "car-day"
+  },
+  {
+    "id": "car-cockpit",
+    "title": "ステアリングを左に置く",
+    "img": "assets/img-843ada5ee6df2af2.jpg",
+    "thumb": "assets/img-6ee626d1af3b1278.webp",
+    "tone": "#26201b",
+    "alt": "スポーツカーのステアリングとダッシュボードの寄り",
+    "subjects": [
+      "車・乗り物"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "静か",
+      "迫力"
+    ],
+    "aim": "外観ではなく、運転席に座った目線の近さで車の性格を伝える。",
+    "points": [
+      "ステアリングの円を左寄りに置く",
+      "メーターとダッシュボードを右へ続ける",
+      "赤い差し色を画面の小さな点にする"
+    ],
+    "pos": "ドアを開けた横から、ステアリング中心と同じ高さ。反射がメーターを隠さない角度で止める。",
+    "settings": "24〜35mm・F4〜5.6・1/125秒・ISO400〜1600",
+    "fail": "広角で円が歪みやすい。少し離れて切り取り、ステアリングを端へ寄せすぎない。",
+    "focus": [
+      35,
+      55
+    ],
+    "focusLabel": "ステアリング",
+    "presets": [
+      "car-detail",
+      "dark-mood"
+    ],
+    "line": [
+      48,
+      24,
+      96,
+      34,
+      "ダッシュボードの流れ"
+    ],
+    "tech": [
+      "car-static",
+      "愛車・静止"
+    ],
+    "shoot": "car-day"
+  },
+  {
+    "id": "car-wheel-brake",
+    "title": "ホイールの円で画面を埋める",
+    "img": "assets/img-84c40d075fe92ddd.jpg",
+    "thumb": "assets/img-d63f6540a454a659.webp",
+    "tone": "#25201d",
+    "alt": "ブレーキディスクが見える黒いスポーツカーのホイール",
+    "subjects": [
+      "車・乗り物"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "迫力",
+      "静か"
+    ],
+    "aim": "タイヤの円とスポークの放射線だけで、足まわりの密度を見せる。",
+    "points": [
+      "ホイール中心を少し右へ外す",
+      "タイヤの縁で上下を切り、円を大きくする",
+      "キャリパーの文字とディスクの穴を残す"
+    ],
+    "pos": "ホイールの真横で中心と同じ高さ。スポークの後ろにキャリパーが隠れない位置まで数cm動く。",
+    "settings": "70〜100mm・F4〜5.6・1/250秒・ISO100〜800",
+    "fail": "斜めすぎると円が楕円になる。真横を基準にし、必要な分だけ角度を付ける。",
+    "focus": [
+      58,
+      48
+    ],
+    "focusLabel": "ホイール中心",
+    "presets": [
+      "car-detail",
+      "car-metallic"
+    ],
+    "line": [
+      18,
+      88,
+      84,
+      12,
+      "スポークの斜線"
+    ],
+    "tech": [
+      "car-static",
+      "愛車・静止"
+    ],
+    "shoot": "car-day"
+  },
+  {
+    "id": "car-garage-center",
+    "title": "駐車場の奥に赤を置く",
+    "img": "assets/img-bc479067369e9b02.jpg",
+    "thumb": "assets/img-6d76fc81b44fafa9.webp",
+    "tone": "#3a3039",
+    "alt": "地下駐車場の中央に停まる赤いスポーツカーの後ろ姿",
+    "subjects": [
+      "車・乗り物"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "静か",
+      "迫力"
+    ],
+    "aim": "無機質な柱と天井の線を額縁にして、車体の色だけを浮かせる。",
+    "points": [
+      "車は中央下寄りに置く",
+      "柱と配管の線を左右に残す",
+      "床の余白で静けさを作る"
+    ],
+    "pos": "車の真後ろから離れ、テールランプより少し低い位置。左右の柱が車体に刺さらない場所を選ぶ。",
+    "settings": "35〜50mm・F4〜5.6・1/60〜1/125秒・ISO800〜3200",
+    "fail": "蛍光灯で色が転びやすい。白い柱を基準に色温度を整え、赤を飽和させすぎない。",
+    "focus": [
+      50,
+      58
+    ],
+    "focusLabel": "赤い車体",
+    "presets": [
+      "car-nightdrive",
+      "dark-mood"
+    ],
+    "line": [
+      4,
+      92,
+      40,
+      66,
+      "床の奥行き"
+    ],
+    "tech": [
+      "car-static",
+      "愛車・静止"
+    ],
+    "shoot": "night-city"
+  },
+  {
+    "id": "portrait-flare-idea",
+    "title": "逆光フレアで顔半分",
+    "img": "assets/img-5f67ab5cf24eafa4.jpg",
+    "thumb": "assets/img-c00cbb950c386872.webp",
+    "tone": "#cead99",
+    "alt": "夕日のフレアに包まれた女性",
+    "subjects": [
+      "人物"
+    ],
+    "conds": [
+      "朝・夕方",
+      "逆光"
+    ],
+    "moods": [
+      "淡い"
+    ],
+    "aim": "夕日を顔のすぐ横に置いて、光そのものを写す。",
+    "points": [
+      "顔は左の三分割、光はそのすぐ横",
+      "髪の輪郭が光る角度を探す",
+      "背景は明るく飛ばしてよい"
+    ],
+    "pos": "夕日を背にした相手の正面やや斜め、目の高さ。太陽が髪に隠れる位置でフレア量を調節。",
+    "settings": "85mm・F1.8〜2.8・1/500秒・ISO100〜400",
+    "fail": "顔が暗くなりすぎたら露出補正＋1前後。ピントは手前の瞳へ。",
+    "focus": [
+      22,
+      38
+    ],
+    "focusLabel": "顔",
+    "presets": [
+      "portrait-flare",
+      "kodak-gold"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "light-silhouette"
+  },
+  {
+    "id": "portrait-snow-idea",
+    "title": "雪の背景を白くする",
+    "img": "assets/img-bdf6b8e5ad88c74c.jpg",
+    "thumb": "assets/img-31a2020112d5053a.webp",
+    "tone": "#bdc8d8",
+    "alt": "雪景色の中で白い帽子をかぶった女性",
+    "subjects": [
+      "人物",
+      "自然"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "淡い",
+      "静か"
+    ],
+    "aim": "背景の雪を白く飛ばすと、服と髪の色だけが残る。",
+    "points": [
+      "人物は中央でもよい、左右は白い余白",
+      "背景に木の暗さが入らない場所へ",
+      "目線の高さに三分割の上の線"
+    ],
+    "pos": "雪原や雪の斜面を背に、相手と目の高さ。曇りの日が一番やわらかい。",
+    "settings": "85〜135mm・F2.8〜4・1/500秒・ISO100〜400",
+    "fail": "雪が灰色になるので露出補正＋0.7〜1.3。肌が飛ぶ手前で止める。",
+    "focus": [
+      50,
+      40
+    ],
+    "focusLabel": "顔",
+    "presets": [
+      "portrait-snow",
+      "pale-snow"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "light-highkey"
+  },
+  {
+    "id": "portrait-window-idea",
+    "title": "窓光の横顔",
+    "img": "assets/img-574351724e9570df.jpg",
+    "thumb": "assets/img-9050b46d871ec8a8.webp",
+    "tone": "#c0b3ac",
+    "alt": "窓辺で本を読む女性",
+    "subjects": [
+      "人物"
+    ],
+    "conds": [
+      "屋内",
+      "青空・日中"
+    ],
+    "moods": [
+      "静か",
+      "淡い"
+    ],
+    "aim": "窓の横に座ってもらうだけで、光の方向が決まる室内の定番。",
+    "points": [
+      "顔は右の三分割、視線の先に余白",
+      "本や手元まで入れると場面になる",
+      "窓枠の線を縦の基準に"
+    ],
+    "pos": "窓と平行に座り、カメラは窓と反対側から。レースカーテン越しが柔らかい。",
+    "settings": "50〜85mm・F2〜2.8・1/125〜1/250秒・ISO400〜1600",
+    "fail": "室内の照明が混ざると色が濁る。部屋の明かりは消すのが近道。",
+    "focus": [
+      62,
+      34
+    ],
+    "focusLabel": "横顔",
+    "presets": [
+      "daily-window",
+      "mono-soft"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "light-highkey"
+  },
+  {
+    "id": "portrait-small-landscape",
+    "title": "人を小さく、風景を大きく",
+    "img": "assets/img-9299c5713de11d27.jpg",
+    "thumb": "assets/img-6da14b66a24d3d55.webp",
+    "tone": "#899897",
+    "alt": "山並みを望む場所に立つ白い服の女性",
+    "subjects": [
+      "人物",
+      "自然"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "静か",
+      "迫力"
+    ],
+    "aim": "人物写真でも、主役を小さくすると場所の記憶が残る。",
+    "points": [
+      "人物は右の三分割に全身で小さく",
+      "山の層や海の広さを画面の大半に",
+      "足元の地面を少し入れて立たせる"
+    ],
+    "pos": "展望所で相手から10m以上離れ、望遠で風景を引き寄せる。",
+    "settings": "70〜135mm・F5.6〜8・1/500秒・ISO100〜400",
+    "fail": "人が背景に溶ける。白や赤など、背景と反対の色の服が効く。",
+    "focus": [
+      84,
+      48
+    ],
+    "focusLabel": "人物",
+    "presets": [
+      "portrait-landscape",
+      "landscape-clear"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "portrait-landscape"
+  },
+  {
+    "id": "portrait-gel-idea",
+    "title": "2色の光で顔を分ける",
+    "img": "assets/img-79e21e292158ac47.jpg",
+    "thumb": "assets/img-d1040884c9777bdb.webp",
+    "tone": "#2b1e58",
+    "alt": "青とマゼンタの光に照らされた女性",
+    "subjects": [
+      "人物"
+    ],
+    "conds": [
+      "屋内",
+      "夜"
+    ],
+    "moods": [
+      "カラフル",
+      "迫力"
+    ],
+    "aim": "青とマゼンタのように、左右で色の違う光を当てると一気に作品になる。",
+    "points": [
+      "顔の真ん中で色が分かれる位置を探す",
+      "背景は暗く落として色だけ残す",
+      "手や髪で画面に動きを足す"
+    ],
+    "pos": "暗い部屋で、カラージェルやRGBライトを左右斜め前に。カメラは目の高さ。",
+    "settings": "50〜85mm・F2.8〜4・1/125秒・ISO400〜1600",
+    "fail": "色が混ざると灰色になる。ライト同士が相手を照らさないよう角度を分ける。",
+    "focus": [
+      48,
+      62
+    ],
+    "focusLabel": "顔",
+    "presets": [
+      "light-gel",
+      "cinema-cyberpunk"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "light-gel"
+  },
+  {
+    "id": "portrait-night-bokeh",
+    "title": "夜の玉ボケを背負う",
+    "img": "assets/img-5f8ba5f1a04bcad4.jpg",
+    "thumb": "assets/img-9556e3dead0a6e4b.webp",
+    "tone": "#665a53",
+    "alt": "街の玉ボケを背にした夜のポートレート",
+    "subjects": [
+      "人物",
+      "夜・星空"
+    ],
+    "conds": [
+      "夜"
+    ],
+    "moods": [
+      "カラフル",
+      "静か"
+    ],
+    "aim": "イルミネーションから離れて立つと、背景が大きな玉ボケになる。",
+    "points": [
+      "顔は三分割の交点、玉ボケは反対側に",
+      "光源と相手の距離をできるだけ離す",
+      "顔には街灯や店の光を借りる"
+    ],
+    "pos": "光る並木や店先の前、相手は光から5m以上手前。開放近くで。",
+    "settings": "85mm・F1.8〜2.8・1/125〜1/250秒・ISO800〜3200",
+    "fail": "顔だけ暗いときは明るい看板の前に移動。フラッシュ直射は玉ボケが消える。",
+    "focus": [
+      62,
+      42
+    ],
+    "focusLabel": "顔",
+    "presets": [
+      "filter-black-mist",
+      "winter-bokeh"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "themepark-night"
+  },
+  {
+    "id": "portrait-kimono-flower",
+    "title": "花の枝と和装",
+    "img": "assets/img-09cea40b1d62b30f.jpg",
+    "thumb": "assets/img-cd7393d05e7ba0fb.webp",
+    "tone": "#5e5953",
+    "alt": "白い花の木の前に立つ着物姿の女性",
+    "subjects": [
+      "人物",
+      "自然"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "静か",
+      "淡い"
+    ],
+    "aim": "花を背景いっぱいにすると、着物の柄と花が一枚の模様になる。",
+    "points": [
+      "人物は右寄り、花の枝を左に残す",
+      "帯まで入る引きで柄を見せる",
+      "枝が顔を横切らない位置へ"
+    ],
+    "pos": "花の木のすぐ前、少し離れて望遠で花を圧縮する。曇りか日陰が色がきれい。",
+    "settings": "85〜135mm・F2.8〜4・1/500秒・ISO100〜400",
+    "fail": "枝が頭から生えやすい。撮る前に頭のまわりだけ確認する。",
+    "focus": [
+      78,
+      45
+    ],
+    "focusLabel": "人物",
+    "presets": [
+      "portrait-waso",
+      "spring-sakura"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "portrait-landscape"
+  },
+  {
+    "id": "portrait-kids-eye",
+    "title": "子どもの目線まで下がる",
+    "img": "assets/img-d5e54e2128db731f.jpg",
+    "thumb": "assets/img-2f1cec3623be7da5.webp",
+    "tone": "#9a9998",
+    "alt": "頬を寄せて笑う子ども",
+    "subjects": [
+      "人物"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "カラフル",
+      "動き"
+    ],
+    "aim": "上から撮らず同じ高さに下がると、表情がぐっと近くなる。",
+    "points": [
+      "顔を三分割の交点に大きく",
+      "手前の腕や遊具をぼかして奥行きに",
+      "背景は明るく単純な場所へ"
+    ],
+    "pos": "地面に座るか寝転んで、子どもの目の高さ。声をかけて目線が来た瞬間に連写。",
+    "settings": "50〜85mm・F2.8〜4・1/500秒以上・ISO100〜800",
+    "fail": "動きが速いのでシャッター優先。ピントは瞳認識AFに任せてよい。",
+    "focus": [
+      40,
+      64
+    ],
+    "focusLabel": "顔",
+    "presets": [
+      "portrait-kids",
+      "film-portra"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ]
+  },
+  {
+    "id": "portrait-street-buildings",
+    "title": "建物の奥行きに人を立てる",
+    "img": "assets/img-0854d3321785e7f7.jpg",
+    "thumb": "assets/img-3faff47d8e285d76.webp",
+    "tone": "#969798",
+    "alt": "建物が並ぶ街路に立つ女性",
+    "subjects": [
+      "人物",
+      "街"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "静か",
+      "迫力"
+    ],
+    "aim": "街の建物を背景の模様にせず、奥へ細くなる線として人物に添える。",
+    "points": [
+      "人物は左の三分割へ置く",
+      "建物の列を右奥へ流す",
+      "横断歩道の白線を足元に残す"
+    ],
+    "pos": "人物の正面やや斜め、胸の高さ。安全な場所で、建物の消失点が顔に重ならない位置を探す。",
+    "settings": "35〜50mm・F2.8〜4・1/500秒・ISO100〜400",
+    "fail": "通行人が顔の後ろで重なりやすい。背景が空く瞬間まで待ち、連写に頼りすぎない。",
+    "focus": [
+      30,
+      50
+    ],
+    "focusLabel": "人物",
+    "presets": [
+      "portrait-street",
+      "urban-cool"
+    ],
+    "line": [
+      96,
+      18,
+      36,
+      48,
+      "建物の奥行き"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "snap-street"
+  },
+  {
+    "id": "portrait-hard-shadow",
+    "title": "顔の半分を影に預ける",
+    "img": "assets/img-50b42498155fb184.jpg",
+    "thumb": "assets/img-10e52b97c6e91e28.webp",
+    "tone": "#3f3127",
+    "alt": "硬い横光で顔の半分が影になった男性",
+    "subjects": [
+      "人物"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "迫力",
+      "静か"
+    ],
+    "aim": "表情を全部見せず、光と影の境界そのものをポートレートの主役にする。",
+    "points": [
+      "明るい目を左の三分割に置く",
+      "影の面を右に大きく残す",
+      "背景の情報をほぼ消す"
+    ],
+    "pos": "顔の正面から少し横へ。光源は被写体の横に置き、鼻筋の近くで明暗が切り替わる角度を探す。",
+    "settings": "85〜100mm・F4〜5.6・1/200秒・ISO100〜400",
+    "fail": "影側の目が完全に消えると不自然になりやすい。顔を数度だけ光へ回す。",
+    "focus": [
+      30,
+      40
+    ],
+    "focusLabel": "光の当たる目",
+    "presets": [
+      "light-dramatic",
+      "portrait-mens"
+    ],
+    "line": [
+      45,
+      2,
+      42,
+      98,
+      "光と影の境界"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "light-direction"
+  },
+  {
+    "id": "person-skate-wall",
+    "title": "無地の壁で跳躍を止める",
+    "img": "assets/img-921c6f10a53b27df.jpg",
+    "thumb": "assets/img-6655a6b3ad1c87f5.webp",
+    "tone": "#9ea3a3",
+    "alt": "コンクリートの壁の前で跳ぶスケートボーダー",
+    "subjects": [
+      "人物",
+      "街"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "動き",
+      "迫力"
+    ],
+    "aim": "背景を無地にして、体とボードの形だけが一瞬で読めるようにする。",
+    "points": [
+      "跳ぶ場所を中央に空けて待つ",
+      "壁と地面の境目を下の三分割へ",
+      "手足が切れない余白を残す"
+    ],
+    "pos": "壁と平行な位置で低く構え、滑走の進行方向に少し余白を作る。",
+    "settings": "35〜70mm・F4〜5.6・1/1600秒以上・ISO100〜800",
+    "fail": "頂点より早く押すとボードと足が重なる。踏み切りの音を合図に短く連写する。",
+    "focus": [
+      50,
+      45
+    ],
+    "focusLabel": "スケートボーダー",
+    "presets": [
+      "sports-skate",
+      "sports-action"
+    ],
+    "line": [
+      2,
+      72,
+      98,
+      70,
+      "壁と地面の境目"
+    ],
+    "tech": [
+      "sports",
+      "スポーツ"
+    ]
+  },
+  {
+    "id": "portrait-cosplay-color",
+    "title": "衣装の色を顔の周りに集める",
+    "img": "assets/img-7d025c85fc14790e.jpg",
+    "thumb": "assets/img-6f49cdc38e879c09.webp",
+    "tone": "#77929c",
+    "alt": "青いウィッグとカラフルな衣装のコスプレ",
+    "subjects": [
+      "人物"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "カラフル"
+    ],
+    "aim": "背景の緑をぼかし、ウィッグと衣装の色が顔を囲む距離で撮る。",
+    "points": [
+      "顔は右の三分割へ置く",
+      "小道具の斜線を手前に入れる",
+      "背景の明るい点を頭から外す"
+    ],
+    "pos": "被写体の目線と同じ高さで、背景まで距離が取れる場所。衣装の立体感が出る斜めの光を選ぶ。",
+    "settings": "70〜100mm・F2.8〜4・1/500秒・ISO100〜400",
+    "fail": "鮮やかな色だけが飽和しやすい。露出は顔基準にし、衣装の色は後で整える。",
+    "focus": [
+      68,
+      45
+    ],
+    "focusLabel": "顔",
+    "presets": [
+      "portrait-cosplay",
+      "pop-harajuku"
+    ],
+    "line": [
+      35,
+      55,
+      48,
+      98,
+      "小道具の斜線"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ]
+  },
+  {
+    "id": "portrait-wedding-greenery",
+    "title": "緑の壁の前に白を置く",
+    "img": "assets/img-568d242fd70581b0.jpg",
+    "thumb": "assets/img-573db601d410bcd1.webp",
+    "tone": "#757456",
+    "alt": "緑の中で寄り添う新郎新婦",
+    "subjects": [
+      "人物"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "静か",
+      "淡い"
+    ],
+    "aim": "植物の細かい形を背景の面にして、白い衣装の輪郭を静かに立たせる。",
+    "points": [
+      "二人を右寄りにまとめ、緑の余白を左へ",
+      "葉が顔に重ならない場所を選ぶ",
+      "ドレスの裾まで入れて形を残す"
+    ],
+    "pos": "少し離れて胸の高さ。直射日光より、木陰の柔らかい光が顔に回る位置を探す。",
+    "settings": "70〜100mm・F3.5〜5.6・1/320秒・ISO100〜600",
+    "fail": "緑被りで白い衣装が濁りやすい。色温度は衣装を基準に確認する。",
+    "focus": [
+      68,
+      57
+    ],
+    "focusLabel": "新郎新婦",
+    "presets": [
+      "portrait-wedding",
+      "film-portra"
+    ],
+    "line": [
+      12,
+      98,
+      42,
+      18,
+      "植物の重なり"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "portrait-landscape"
+  },
+  {
+    "id": "street-rain-umbrella",
+    "title": "雨の路面と傘の人",
+    "img": "assets/img-531baa2455c7e152.jpg",
+    "thumb": "assets/img-aac4f5cbf85ca962.webp",
+    "tone": "#45434a",
+    "alt": "雨に濡れた夜の街路",
+    "subjects": [
+      "街",
+      "夜・星空"
+    ],
+    "conds": [
+      "雨",
+      "夜"
+    ],
+    "moods": [
+      "カラフル",
+      "静か"
+    ],
+    "aim": "雨の日は路面が鏡になる。傘の人が反射の上に来るまで待つ。",
+    "points": [
+      "画面の下半分を反射に使う",
+      "人は小さく、反射の真上に",
+      "信号や看板の色を左右に分ける"
+    ],
+    "pos": "交差点の少し高い場所や歩道橋から。人が渡るタイミングを待つ。",
+    "settings": "35〜50mm・F4〜5.6・1/125〜1/250秒・ISO800〜3200",
+    "fail": "レンズの水滴で全体が眠くなる。フードとこまめな拭き取りを。",
+    "focus": [
+      56,
+      70
+    ],
+    "focusLabel": "傘の人",
+    "presets": [
+      "street-rain-reflection",
+      "car-rain"
+    ],
+    "line": [
+      50,
+      100,
+      54,
+      72,
+      "路面の反射"
+    ],
+    "tech": [
+      "night",
+      "夜景・光跡"
+    ],
+    "shoot": "night-city"
+  },
+  {
+    "id": "street-neon-alley",
+    "title": "ネオンの路地を反射で倍にする",
+    "img": "assets/img-a47bf7159d50b2a9.jpg",
+    "thumb": "assets/img-0d56dfbd5fbad85e.webp",
+    "tone": "#45363e",
+    "alt": "ネオン看板と濡れた路面の路地",
+    "subjects": [
+      "街",
+      "夜・星空"
+    ],
+    "conds": [
+      "夜",
+      "雨"
+    ],
+    "moods": [
+      "カラフル"
+    ],
+    "aim": "狭い路地と濡れた路面で、看板の色が上下に繰り返される。",
+    "points": [
+      "路地の奥を中央やや上に",
+      "反射を下半分に大きく",
+      "通り過ぎる人を1人入れると場面になる"
+    ],
+    "pos": "路地の入口で少ししゃがみ、路面に近づくほど反射が伸びる。",
+    "settings": "24〜35mm・F4〜5.6・1/60〜1/125秒・ISO1600〜6400",
+    "fail": "看板が白飛びしやすい。露出補正−0.7で色を残す。",
+    "focus": [
+      58,
+      48
+    ],
+    "focusLabel": "路地の奥",
+    "presets": [
+      "night-neon",
+      "teal-orange"
+    ],
+    "tech": [
+      "night",
+      "夜景・光跡"
+    ],
+    "shoot": "night-city"
+  },
+  {
+    "id": "street-long-shadow",
+    "title": "長い影とシルエット",
+    "img": "assets/img-af54a030d0a2148c.jpg",
+    "thumb": "assets/img-c6f134554eed2835.webp",
+    "tone": "#433024",
+    "alt": "夕日の横断歩道と長い影",
+    "subjects": [
+      "街",
+      "人物"
+    ],
+    "conds": [
+      "朝・夕方",
+      "逆光"
+    ],
+    "moods": [
+      "迫力",
+      "静か"
+    ],
+    "aim": "夕方の横断歩道は、影の長さそのものが構図になる。",
+    "points": [
+      "人を逆光で黒く落とす",
+      "影が手前へ伸びる方向を向く",
+      "白線の斜めを画面に入れる"
+    ],
+    "pos": "太陽が低くなった交差点で、影がこちらへ伸びる側に立つ。",
+    "settings": "35〜50mm・F8・1/500秒・ISO100〜400",
+    "fail": "顔を出そうとすると中途半端。露出補正−1で影に振り切る。",
+    "focus": [
+      48,
+      62
+    ],
+    "focusLabel": "人のシルエット",
+    "presets": [
+      "street-golden",
+      "dark-backlight"
+    ],
+    "line": [
+      30,
+      100,
+      46,
+      70,
+      "長い影"
+    ],
+    "tech": [
+      "snap",
+      "スナップ"
+    ],
+    "shoot": "light-silhouette"
+  },
+  {
+    "id": "street-crowd-flow",
+    "title": "人の流れだけ流す",
+    "img": "assets/img-91c98884310aeec2.jpg",
+    "thumb": "assets/img-d34c6a1267fc172c.webp",
+    "tone": "#514f51",
+    "alt": "スローシャッターで流れる交差点の人の流れ",
+    "subjects": [
+      "街"
+    ],
+    "conds": [
+      "朝・夕方",
+      "青空・日中"
+    ],
+    "moods": [
+      "動き"
+    ],
+    "aim": "三脚で街を止め、人だけをスローシャッターで流れにする。",
+    "points": [
+      "横断歩道の白線を斜めに入れる",
+      "看板の建物は上半分で止める",
+      "人の密度が一番高い信号の瞬間を狙う"
+    ],
+    "pos": "交差点を見渡せる場所に三脚か手すり固定。人の流れと平行に構える。",
+    "settings": "24〜35mm・F11〜16・1/4〜1秒・ISO100（昼はND）",
+    "fail": "遅すぎると人が消える。1/4秒から試して好みの残り具合を探る。",
+    "focus": [
+      50,
+      66
+    ],
+    "focusLabel": "人の流れ",
+    "presets": [
+      "street-motion",
+      "mono-hard"
+    ],
+    "line": [
+      8,
+      100,
+      44,
+      68,
+      "横断歩道の線"
+    ],
+    "tech": [
+      "snap",
+      "スナップ"
+    ],
+    "shoot": "snap-street"
+  },
+  {
+    "id": "street-market-color",
+    "title": "屋台の色を奥へ並べる",
+    "img": "assets/img-88e5977eba8b9914.jpg",
+    "thumb": "assets/img-f7114b0947c4cca6.webp",
+    "tone": "#63473c",
+    "alt": "果物が並ぶ市場の屋台",
+    "subjects": [
+      "街",
+      "食べ物"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "カラフル"
+    ],
+    "aim": "市場の色は、通路の斜めに沿って並べると奥行きが出る。",
+    "points": [
+      "果物や商品を手前から奥へ斜めに",
+      "働く人を1人入れると生活が見える",
+      "色の塊が左右に分かれる場所へ"
+    ],
+    "pos": "通路の端から少し高い位置で。店の人に声をかけてからが気持ちよい。",
+    "settings": "35〜50mm・F5.6〜8・1/250秒・ISO100〜800",
+    "fail": "色が多すぎて散らかる。主役の色を1つ決めて、それが大きい場所へ。",
+    "focus": [
+      55,
+      60
+    ],
+    "focusLabel": "屋台の色",
+    "presets": [
+      "daily-market",
+      "vivid-pop"
+    ],
+    "line": [
+      18,
+      100,
+      50,
+      62,
+      "通路の線"
+    ],
+    "tech": [
+      "snap",
+      "スナップ"
+    ],
+    "shoot": "snap-street"
+  },
+  {
+    "id": "street-modern-pattern",
+    "title": "外壁の反復を見上げる",
+    "img": "assets/img-e8da1de6b2e0be8d.jpg",
+    "thumb": "assets/img-a4f94a5482386de3.webp",
+    "tone": "#8d8d8d",
+    "alt": "幾何学的な近代建築の外壁",
+    "subjects": [
+      "街"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "迫力",
+      "静か"
+    ],
+    "aim": "建物の全体ではなく、窓と影の反復が空へ細くなる形を撮る。",
+    "points": [
+      "建物の角を斜めの軸にする",
+      "空は細い三角だけ残す",
+      "窓のリズムが切れない範囲で寄る"
+    ],
+    "pos": "外壁の足元近くから見上げる。角が画面中央へ寄りすぎない位置まで横に動く。",
+    "settings": "16〜24mm・F8〜11・1/320秒・ISO100〜400",
+    "fail": "水平が少しずれると模様全体が落ち着かない。角の線を基準にカメラを整える。",
+    "focus": [
+      45,
+      50
+    ],
+    "focusLabel": "外壁の反復",
+    "presets": [
+      "arch-modern",
+      "mono-architect"
+    ],
+    "line": [
+      5,
+      98,
+      38,
+      2,
+      "建物の角"
+    ],
+    "tech": [
+      "snap",
+      "スナップ"
+    ],
+    "shoot": "snap-street"
+  },
+  {
+    "id": "street-pagoda-sky",
+    "title": "朱色の塔と空を分ける",
+    "img": "assets/img-3773b1e3f79235bc.jpg",
+    "thumb": "assets/img-029a58069597b0a1.webp",
+    "tone": "#447a7d",
+    "alt": "青空の下に立つ朱塗りの五重塔",
+    "subjects": [
+      "街"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "カラフル",
+      "静か"
+    ],
+    "aim": "空の青と塔の朱色を大きな色面にして、屋根の重なりを読ませる。",
+    "points": [
+      "塔は右寄り、空を上半分に",
+      "木々を下端の台座にする",
+      "屋根の先端が切れない余白を残す"
+    ],
+    "pos": "塔から離れ、少し低い位置。電線や枝が屋根に重ならない場所まで歩く。",
+    "settings": "50〜85mm・F5.6〜8・1/400秒・ISO100〜400",
+    "fail": "朱色を強くしすぎると屋根の影が潰れる。空の明るさを守って撮る。",
+    "focus": [
+      58,
+      62
+    ],
+    "focusLabel": "五重塔",
+    "presets": [
+      "arch-shrine",
+      "landscape-clear"
+    ],
+    "line": [
+      34,
+      79,
+      84,
+      79,
+      "屋根の横線"
+    ],
+    "tech": [
+      "snap",
+      "スナップ"
+    ],
+    "shoot": "snap-street"
+  },
+  {
+    "id": "city-bluehour-layers",
+    "title": "夕空と街灯を上下に分ける",
+    "img": "assets/img-dd769212778083bb.jpg",
+    "thumb": "assets/img-9ce66014771ba1b9.webp",
+    "tone": "#61727e",
+    "alt": "夕暮れの空と灯り始めた都市のスカイライン",
+    "subjects": [
+      "街",
+      "夜・星空"
+    ],
+    "conds": [
+      "朝・夕方"
+    ],
+    "moods": [
+      "静か",
+      "迫力"
+    ],
+    "aim": "空に色が残る短い時間に、建物の灯りとグラデーションを同時に入れる。",
+    "points": [
+      "地平線を中央近くに置く",
+      "高いビルを右の三分割へ",
+      "手前の街灯で奥行きを作る"
+    ],
+    "pos": "展望台や高台から三脚で。日没後、空の色と窓の灯りが釣り合う数分を待つ。",
+    "settings": "35〜70mm・F8〜11・2〜8秒・ISO100〜400",
+    "fail": "暗くなってからでは空が黒く沈む。明るいうちに構図とピントを決めておく。",
+    "focus": [
+      58,
+      58
+    ],
+    "focusLabel": "スカイライン",
+    "presets": [
+      "night-bluehour",
+      "night-twilight"
+    ],
+    "line": [
+      2,
+      48,
+      98,
+      48,
+      "地平線"
+    ],
+    "tech": [
+      "night",
+      "夜景・光跡"
+    ],
+    "shoot": "night-city"
+  },
+  {
+    "id": "stars-milkyway-ridge",
+    "title": "稜線に天の川を立てる",
+    "img": "assets/img-afdff77da5184322.jpg",
+    "thumb": "assets/img-04ebb9221d6b033c.webp",
+    "tone": "#363c3e",
+    "alt": "雪山に昇る天の川",
+    "subjects": [
+      "夜・星空",
+      "自然"
+    ],
+    "conds": [
+      "夜"
+    ],
+    "moods": [
+      "静か",
+      "迫力"
+    ],
+    "aim": "山の稜線を下に置くと、天の川の立ち上がりが見える。",
+    "points": [
+      "前景は下1/3まで",
+      "天の川は斜めに画面を横切らせる",
+      "一番濃い部分を三分割の交点へ"
+    ],
+    "pos": "街明かりの少ない展望所に三脚。新月前後、目が慣れるまで待つ。",
+    "settings": "14〜24mm・F1.4〜2.8・15〜20秒・ISO3200",
+    "fail": "ピントは無限遠マークでなく、拡大表示で星が一番小さい位置へ。",
+    "focus": [
+      70,
+      28
+    ],
+    "focusLabel": "天の川の濃い部分",
+    "presets": [
+      "night-stars",
+      "night-star-clear"
+    ],
+    "line": [
+      38,
+      6,
+      82,
+      52,
+      "天の川の流れ"
+    ],
+    "tech": [
+      "stars",
+      "星空"
+    ],
+    "shoot": "stars-milkyway"
+  },
+  {
+    "id": "stars-trails-idea",
+    "title": "北極星を中心に同心円",
+    "img": "assets/img-4b50c38789324851.jpg",
+    "thumb": "assets/img-58b3d72cee733ed7.webp",
+    "tone": "#152432",
+    "alt": "同心円を描く星の軌跡",
+    "subjects": [
+      "夜・星空"
+    ],
+    "conds": [
+      "夜"
+    ],
+    "moods": [
+      "静か",
+      "動き"
+    ],
+    "aim": "北を向いて連写すると、星が円を描く時間の写真になる。",
+    "points": [
+      "北極星は中央から少しずらすと動きが出る",
+      "木や建物のシルエットを下に",
+      "最低30分ぶん撮ると線が伸びる"
+    ],
+    "pos": "北の空が開けた場所に三脚を固定し、途中で触らない。",
+    "settings": "14〜24mm・F2.8〜4・30秒×連写・ISO800〜1600",
+    "fail": "結露と電池切れが二大失敗。レンズヒーターと予備電池を。",
+    "focus": [
+      50,
+      64
+    ],
+    "focusLabel": "円の中心",
+    "presets": [
+      "night-startrail"
+    ],
+    "tech": [
+      "stars",
+      "星空"
+    ],
+    "shoot": "stars-trails"
+  },
+  {
+    "id": "stars-tent",
+    "title": "テントの灯りと星空",
+    "img": "assets/img-77624e5af291e1ab.jpg",
+    "thumb": "assets/img-7dce640763f4a5a9.webp",
+    "tone": "#453935",
+    "alt": "星空の下で中から光るテント",
+    "subjects": [
+      "夜・星空",
+      "自然"
+    ],
+    "conds": [
+      "夜"
+    ],
+    "moods": [
+      "静か"
+    ],
+    "aim": "中から光るテントがあると、星空に人の気配が入る。",
+    "points": [
+      "テントは下の中央、空を大きく",
+      "灯りは弱めにして星と釣り合わせる",
+      "木のシルエットで左右を締める"
+    ],
+    "pos": "テントから5〜10m離れて低めの三脚。中にランタンを1つ。",
+    "settings": "14〜24mm・F2.8・15〜20秒・ISO1600〜3200",
+    "fail": "テントだけ明るすぎる。ランタンを最弱か、布で減光する。",
+    "focus": [
+      50,
+      70
+    ],
+    "focusLabel": "テント",
+    "presets": [
+      "landscape-camp",
+      "night-star-clear"
+    ],
+    "tech": [
+      "stars",
+      "星空"
+    ],
+    "shoot": "stars-milkyway"
+  },
+  {
+    "id": "stars-person-small",
+    "title": "天の川の下に人を小さく",
+    "img": "assets/img-46f35f2ce74a910d.jpg",
+    "thumb": "assets/img-9c0deb65d87fdc35.webp",
+    "tone": "#392940",
+    "alt": "天の川の下の岩に立つ人物",
+    "subjects": [
+      "夜・星空",
+      "人物"
+    ],
+    "conds": [
+      "夜"
+    ],
+    "moods": [
+      "静か",
+      "迫力"
+    ],
+    "aim": "人をシルエットで小さく置くと、空の大きさが伝わる。",
+    "points": [
+      "人物は右下の三分割に小さく",
+      "天の川の流れを人物の上へ",
+      "岩や丘の上に立ってもらうと輪郭が出る"
+    ],
+    "pos": "相手から離れて三脚。露光の間だけ止まってもらう。",
+    "settings": "20〜24mm・F2.8・13〜20秒・ISO3200〜6400",
+    "fail": "人が動くと輪郭がにじむ。合図してから露光し、数枚撮って選ぶ。",
+    "focus": [
+      78,
+      66
+    ],
+    "focusLabel": "人物のシルエット",
+    "presets": [
+      "night-milkyway-portrait",
+      "night-stars"
+    ],
+    "line": [
+      52,
+      4,
+      76,
+      58,
+      "天の川の流れ"
+    ],
+    "tech": [
+      "stars",
+      "星空"
+    ],
+    "shoot": "stars-portrait"
+  },
+  {
+    "id": "night-moon-city",
+    "title": "望遠で月を街に近づける",
+    "img": "assets/img-776582c45add217b.jpg",
+    "thumb": "assets/img-e81b2687683768b4.webp",
+    "tone": "#1a1f1e",
+    "alt": "街の上に昇る大きな満月",
+    "subjects": [
+      "夜・星空",
+      "街"
+    ],
+    "conds": [
+      "夜"
+    ],
+    "moods": [
+      "迫力"
+    ],
+    "aim": "離れて望遠で撮ると、月が建物のすぐ後ろにあるように見える。",
+    "points": [
+      "月は三分割の交点、建物は下に",
+      "月の出直後の低い位置を狙う",
+      "建物の灯りで大きさの比較を作る"
+    ],
+    "pos": "月が建物や山の上に来る方角を先に調べて、遠くから狙う。",
+    "settings": "200〜400mm・F5.6〜8・1/125〜1/250秒・ISO400〜1600",
+    "fail": "月は思ったより明るい。街に合わせると月が真っ白になるので中間を狙う。",
+    "focus": [
+      30,
+      38
+    ],
+    "focusLabel": "月",
+    "presets": [
+      "night-moon"
+    ],
+    "tech": [
+      "night",
+      "夜景・光跡"
+    ]
+  },
+  {
+    "id": "night-fireworks-fill",
+    "title": "花火で画面を埋める",
+    "img": "assets/img-8a62b083e2030420.jpg",
+    "thumb": "assets/img-b6aac2b24805ce67.webp",
+    "tone": "#5d484c",
+    "alt": "夜空に開く花火",
+    "subjects": [
+      "夜・星空"
+    ],
+    "conds": [
+      "夜"
+    ],
+    "moods": [
+      "カラフル",
+      "迫力"
+    ],
+    "aim": "引きの花火もよいけれど、寄って画面いっぱいも迫力がある。",
+    "points": [
+      "開いた花火が四隅に届く画角に",
+      "中心を少しずらして重なりを見せる",
+      "煙が少ない序盤に多めに撮る"
+    ],
+    "pos": "打ち上げ位置が見える場所に三脚。最初の数発で画角を決める。",
+    "settings": "50〜100mm・F8〜11・バルブ4〜8秒・ISO100",
+    "fail": "ピントは花火でなく、事前に遠くの明かりで合わせてMF固定。",
+    "focus": [
+      50,
+      38
+    ],
+    "focusLabel": "花火の中心",
+    "presets": [
+      "night-fireworks",
+      "themepark-fireworks"
+    ],
+    "tech": [
+      "fireworks",
+      "花火"
+    ],
+    "shoot": "fireworks"
+  },
+  {
+    "id": "night-bridge-reflection",
+    "title": "橋と反射を上下半々に",
+    "img": "assets/img-a7ed61c0aae862fa.jpg",
+    "thumb": "assets/img-a018e71a1dc35561.webp",
+    "tone": "#282b30",
+    "alt": "水面に灯りが映る夜の斜張橋",
+    "subjects": [
+      "夜・星空",
+      "街"
+    ],
+    "conds": [
+      "夜"
+    ],
+    "moods": [
+      "静か"
+    ],
+    "aim": "水面の反射まで入れると、橋の灯りが2倍になる。",
+    "points": [
+      "水面を下半分まで大きく",
+      "主塔は中央から少しずらす",
+      "風が止んだ瞬間に反射が伸びる"
+    ],
+    "pos": "対岸の低い場所に三脚。船が通った後は水面が落ち着くまで待つ。",
+    "settings": "24〜50mm・F8〜11・10〜20秒・ISO100",
+    "fail": "灯りが飛びやすい。少し暗めに撮って、黒い空を残す。",
+    "focus": [
+      52,
+      46
+    ],
+    "focusLabel": "橋の主塔",
+    "presets": [
+      "arch-bridge",
+      "night-longexp"
+    ],
+    "line": [
+      8,
+      58,
+      96,
+      44,
+      "橋の線"
+    ],
+    "tech": [
+      "night",
+      "夜景・光跡"
+    ],
+    "shoot": "night-city"
+  },
+  {
+    "id": "night-factory-water",
+    "title": "工場の灯りを水面で受ける",
+    "img": "assets/img-93f4a3819606826a.jpg",
+    "thumb": "assets/img-081eb14eec7c649d.webp",
+    "tone": "#474d4f",
+    "alt": "ライトアップされた夜の工場プラントと水面",
+    "subjects": [
+      "夜・星空"
+    ],
+    "conds": [
+      "夜"
+    ],
+    "moods": [
+      "迫力",
+      "静か"
+    ],
+    "aim": "配管とタンクの細部を、水面の暗い余白で支える。",
+    "points": [
+      "工場は中央の帯にまとめる",
+      "水面を下に残して反射を受ける",
+      "明るい塔を三分割の近くへ"
+    ],
+    "pos": "対岸や橋の安全な場所から三脚で。フェンスが画面に入らない高さを選ぶ。",
+    "settings": "70〜135mm・F8〜11・8〜20秒・ISO100〜400",
+    "fail": "明るい照明だけが飛びやすい。ハイライトを見ながら露光時間を短めから試す。",
+    "focus": [
+      55,
+      57
+    ],
+    "focusLabel": "工場の灯り",
+    "presets": [
+      "night-factory",
+      "night-longexp"
+    ],
+    "line": [
+      2,
+      79,
+      98,
+      79,
+      "水際"
+    ],
+    "tech": [
+      "night",
+      "夜景・光跡"
+    ],
+    "shoot": "night-city"
+  },
+  {
+    "id": "stars-meteor-space",
+    "title": "流星のために空を空ける",
+    "img": "assets/img-5e288aa86865ee53.jpg",
+    "thumb": "assets/img-637098b70c7fe64a.webp",
+    "tone": "#253450",
+    "alt": "山の稜線の上の夜空を流れる流星",
+    "subjects": [
+      "夜・星空"
+    ],
+    "conds": [
+      "夜"
+    ],
+    "moods": [
+      "静か",
+      "動き"
+    ],
+    "aim": "どこに流れるか分からない被写体は、地上を少なくして空の面積で待つ。",
+    "points": [
+      "稜線は下端の細い影に",
+      "空を画面の大半にする",
+      "放射点の方向へ少し余白を残す"
+    ],
+    "pos": "暗い場所で三脚を固定し、同じ構図で撮り続ける。地上の形が単純な場所ほど流星が目立つ。",
+    "settings": "14〜24mm・F2〜2.8・8〜15秒・ISO1600〜6400",
+    "fail": "長すぎる露光では空が明るくなり流星が薄まる。短めを何枚も重ねる。",
+    "focus": [
+      83,
+      19
+    ],
+    "focusLabel": "流星",
+    "presets": [
+      "night-meteor",
+      "night-star-clear"
+    ],
+    "line": [
+      80,
+      5,
+      86,
+      33,
+      "流星の軌跡"
+    ],
+    "tech": [
+      "stars",
+      "星空"
+    ],
+    "shoot": "stars-milkyway"
+  },
+  {
+    "id": "night-yozakura-river",
+    "title": "夜桜を川の反射でつなぐ",
+    "img": "assets/img-e506ddb4ea838e04.jpg",
+    "thumb": "assets/img-8c704b660d4e3121.webp",
+    "tone": "#8c6050",
+    "alt": "川沿いにライトアップされた夜桜と反射",
+    "subjects": [
+      "夜・星空",
+      "自然"
+    ],
+    "conds": [
+      "夜"
+    ],
+    "moods": [
+      "カラフル",
+      "静か"
+    ],
+    "aim": "花そのものより、両岸と水面に伸びるピンクの帯を主役にする。",
+    "points": [
+      "川の流れを手前から奥へ",
+      "桜の枝で上部を囲む",
+      "提灯の明かりを小さな点に"
+    ],
+    "pos": "橋の上や川沿いの少し高い場所。人が画面中央を横切らない瞬間を待つ。",
+    "settings": "24〜35mm・F4〜5.6・1/30〜1/125秒・ISO800〜3200",
+    "fail": "照明で花が白く飛びやすい。明るい枝を基準に少し暗めへ寄せる。",
+    "focus": [
+      35,
+      58
+    ],
+    "focusLabel": "川と夜桜",
+    "presets": [
+      "night-yozakura",
+      "spring-sakura"
+    ],
+    "line": [
+      20,
+      98,
+      39,
+      35,
+      "川の流れ"
+    ],
+    "tech": [
+      "night",
+      "夜景・光跡"
+    ],
+    "shoot": "night-city"
+  },
+  {
+    "id": "night-ferris-part",
+    "title": "観覧車を全部入れない",
+    "img": "assets/img-615df4e26bda56bc.jpg",
+    "thumb": "assets/img-17797984c86b6d20.webp",
+    "tone": "#253130",
+    "alt": "色とりどりに光る夜の観覧車の一部",
+    "subjects": [
+      "夜・星空"
+    ],
+    "conds": [
+      "夜"
+    ],
+    "moods": [
+      "カラフル",
+      "迫力"
+    ],
+    "aim": "円を切って大きく入れ、ゴンドラとスポークの色線を模様にする。",
+    "points": [
+      "中心を右下寄りに置く",
+      "ゴンドラが端で半分にならないよう選ぶ",
+      "黒い空を色の隙間に残す"
+    ],
+    "pos": "観覧車の斜め下から見上げる。支柱が中心を隠さない位置まで少し歩く。",
+    "settings": "35〜70mm・F4〜5.6・1/125〜1/250秒・ISO800〜3200",
+    "fail": "遅いシャッターではゴンドラがにじむ。形を残す日はISOを上げて止める。",
+    "focus": [
+      62,
+      58
+    ],
+    "focusLabel": "観覧車の中心",
+    "presets": [
+      "themepark-night",
+      "night-neon"
+    ],
+    "line": [
+      62,
+      58,
+      14,
+      96,
+      "スポークの線"
+    ],
+    "tech": [
+      "themepark",
+      "テーマパーク"
+    ],
+    "shoot": "themepark-night"
+  },
+  {
+    "id": "nature-cloudsea",
+    "title": "雲海に手前の草を入れる",
+    "img": "assets/img-e624e4185d2552e4.jpg",
+    "thumb": "assets/img-845b57282f0b03dd.webp",
+    "tone": "#97866d",
+    "alt": "山並みを埋める雲海と昇る太陽",
+    "subjects": [
+      "自然"
+    ],
+    "conds": [
+      "朝・夕方",
+      "逆光"
+    ],
+    "moods": [
+      "静か",
+      "迫力"
+    ],
+    "aim": "雲海だけより、手前の草や岩があると高さが伝わる。",
+    "points": [
+      "太陽は三分割の交点",
+      "手前の草を下の隅に",
+      "山の層が重なる方向を向く"
+    ],
+    "pos": "日の出前に山頂や展望所へ。少し低く構えて手前を入れる。",
+    "settings": "24〜50mm・F8〜11・1/125〜1/500秒・ISO100〜400",
+    "fail": "空と雲の明暗差が大きい。空が飛ぶ手前まで暗めに。",
+    "focus": [
+      28,
+      28
+    ],
+    "focusLabel": "太陽",
+    "presets": [
+      "landscape-cloudsea",
+      "sunset-warm"
+    ],
+    "tech": [
+      "landscape",
+      "風景"
+    ],
+    "shoot": "sunset-landscape"
+  },
+  {
+    "id": "nature-sea-longexp",
+    "title": "岩場の波を絹にする",
+    "img": "assets/img-a6dcb12168ec502a.jpg",
+    "thumb": "assets/img-e06e7550e53a85aa.webp",
+    "tone": "#71624a",
+    "alt": "長時間露光で絹のようになった岩場の波",
+    "subjects": [
+      "自然"
+    ],
+    "conds": [
+      "朝・夕方"
+    ],
+    "moods": [
+      "静か",
+      "動き"
+    ],
+    "aim": "長時間露光で波だけを柔らかくし、岩の硬さと比べる。",
+    "points": [
+      "岩を手前から奥へ斜めに",
+      "水平線は上の三分割",
+      "波が引く瞬間にシャッターを切る"
+    ],
+    "pos": "岩場の低い位置に三脚。足場と波の届く範囲を先に確認。",
+    "settings": "16〜24mm・F8〜11・2〜8秒・ISO100（明るければND）",
+    "fail": "長すぎると波の形が消える。2秒、4秒、8秒と撮り比べる。",
+    "focus": [
+      50,
+      62
+    ],
+    "focusLabel": "岩と波",
+    "presets": [
+      "landscape-longexp",
+      "filter-nd-sea"
+    ],
+    "line": [
+      20,
+      100,
+      56,
+      48,
+      "岩の並び"
+    ],
+    "tech": [
+      "landscape",
+      "風景"
+    ],
+    "shoot": "sunset-landscape"
+  },
+  {
+    "id": "nature-sakura-river",
+    "title": "川の線に沿う桜並木",
+    "img": "assets/img-1807bb37b5a276d5.jpg",
+    "thumb": "assets/img-6e44e49f30fbe613.webp",
+    "tone": "#897d6f",
+    "alt": "青空と満開の桜",
+    "subjects": [
+      "自然"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "淡い",
+      "静か"
+    ],
+    "aim": "川や道の線があると、桜の量が奥行きとして伝わる。",
+    "points": [
+      "川を下の中央から奥へ",
+      "桜は左右から被さるように",
+      "水面の反射を少し残す"
+    ],
+    "pos": "橋の上や川沿いの少し高い場所から、並木の真ん中を向く。",
+    "settings": "35〜70mm・F8・1/500秒・ISO100〜400",
+    "fail": "空が白い日は花が溶ける。空を減らして川と花だけにする。",
+    "focus": [
+      50,
+      52
+    ],
+    "focusLabel": "川の奥",
+    "presets": [
+      "spring-sakura",
+      "pale-sakura"
+    ],
+    "line": [
+      38,
+      100,
+      50,
+      50,
+      "川の線"
+    ],
+    "tech": [
+      "landscape",
+      "風景"
+    ]
+  },
+  {
+    "id": "nature-autumn-path",
+    "title": "落ち葉の道をS字に",
+    "img": "assets/img-c70f2c54c7d69597.jpg",
+    "thumb": "assets/img-b1070d1fec53d607.webp",
+    "tone": "#7b483b",
+    "alt": "真っ赤な紅葉の林道",
+    "subjects": [
+      "自然"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "カラフル",
+      "静か"
+    ],
+    "aim": "道の曲がりがあると、紅葉の中を歩く感じが出る。",
+    "points": [
+      "道は下の隅からS字に奥へ",
+      "赤い木を片側に寄せて色の塊に",
+      "落ち葉の手前を大きく"
+    ],
+    "pos": "道が曲がる場所で少し低く。人や自転車が来たら小さく入れてもよい。",
+    "settings": "24〜50mm・F8・1/250〜1/500秒・ISO100〜400",
+    "fail": "晴天の昼は色が硬い。曇りか朝夕の方が紅葉は深い。",
+    "focus": [
+      62,
+      56
+    ],
+    "focusLabel": "道の曲がり",
+    "presets": [
+      "autumn-crimson"
+    ],
+    "line": [
+      30,
+      100,
+      66,
+      52,
+      "道のS字"
+    ],
+    "tech": [
+      "landscape",
+      "風景"
+    ]
+  },
+  {
+    "id": "nature-hydrangea-rain",
+    "title": "雨粒のアジサイに寄る",
+    "img": "assets/img-cc495fb4bc12260d.jpg",
+    "thumb": "assets/img-1e98166d5f32dee0.webp",
+    "tone": "#6a2377",
+    "alt": "雨粒をまとうアジサイ",
+    "subjects": [
+      "自然"
+    ],
+    "conds": [
+      "雨",
+      "青空・日中"
+    ],
+    "moods": [
+      "淡い",
+      "カラフル"
+    ],
+    "aim": "雨上がりの花は、雨粒まで写すと季節が分かる。",
+    "points": [
+      "一番きれいな花房を中央やや左に",
+      "背景は暗い葉で落とす",
+      "雨粒に光が入る角度を探す"
+    ],
+    "pos": "花と同じ高さまでしゃがみ、望遠で背景をぼかす。",
+    "settings": "85〜135mm・F2.8〜4・1/250秒・ISO100〜800",
+    "fail": "風で揺れてピントが合わない。シャッターを上げて連写から選ぶ。",
+    "focus": [
+      48,
+      50
+    ],
+    "focusLabel": "花房",
+    "presets": [
+      "rainy-hydrangea",
+      "pale-mist"
+    ],
+    "tech": [
+      "landscape",
+      "風景"
+    ]
+  },
+  {
+    "id": "nature-sunflower-sky",
+    "title": "空を大きく、ヒマワリは下に",
+    "img": "assets/img-53082f168779bdc7.jpg",
+    "thumb": "assets/img-68dc170e3d5bcfb1.webp",
+    "tone": "#5a9580",
+    "alt": "青空のヒマワリ畑",
+    "subjects": [
+      "自然"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "カラフル"
+    ],
+    "aim": "夏の空が主役の日は、花畑を下1/3に置く方が気持ちよい。",
+    "points": [
+      "地平線は下の三分割",
+      "雲の形がよい方向を向く",
+      "手前の花を1本大きく入れてもよい"
+    ],
+    "pos": "花畑の端で少し低く、広角で空を広く。午前中は花が元気。",
+    "settings": "16〜24mm・F8〜11・1/500秒・ISO100〜400",
+    "fail": "昼の直射は色が飽和する。露出補正−0.3で黄色を残す。",
+    "focus": [
+      50,
+      76
+    ],
+    "focusLabel": "花畑",
+    "presets": [
+      "summer-sunflower",
+      "vivid-max"
+    ],
+    "line": [
+      2,
+      66,
+      98,
+      66,
+      "地平線"
+    ],
+    "tech": [
+      "landscape",
+      "風景"
+    ]
+  },
+  {
+    "id": "nature-rainbow-foot",
+    "title": "虹の足元に家を置く",
+    "img": "assets/img-1a6e1df359622aaf.jpg",
+    "thumb": "assets/img-c790a40604aeb817.webp",
+    "tone": "#8d897d",
+    "alt": "雨上がりの空に架かる虹",
+    "subjects": [
+      "自然"
+    ],
+    "conds": [
+      "雨",
+      "朝・夕方"
+    ],
+    "moods": [
+      "静か",
+      "カラフル"
+    ],
+    "aim": "虹だけより、足元の家や木があると大きさが分かる。",
+    "points": [
+      "虹の足元を三分割の交点に",
+      "地面は下の少しだけ",
+      "暗い雲が背景の日が一番濃い"
+    ],
+    "pos": "雨上がり、太陽と反対側の空を見る。虹は数分で消えるのでまず1枚。",
+    "settings": "24〜50mm・F8・1/500秒・ISO100〜400",
+    "fail": "明るく撮ると虹が薄くなる。露出補正−0.7前後で色を残す。",
+    "focus": [
+      36,
+      80
+    ],
+    "focusLabel": "虹の足元",
+    "presets": [
+      "summer-rainbow"
+    ],
+    "line": [
+      36,
+      80,
+      88,
+      4,
+      "虹のアーチ"
+    ],
+    "tech": [
+      "landscape",
+      "風景"
+    ],
+    "shoot": "sunset-landscape"
+  },
+  {
+    "id": "nature-fog-layers",
+    "title": "霧で森を層に分ける",
+    "img": "assets/img-f007490d603314fb.jpg",
+    "thumb": "assets/img-c337fd0f71067f2b.webp",
+    "tone": "#858778",
+    "alt": "朝霧に包まれた森の重なり",
+    "subjects": [
+      "自然"
+    ],
+    "conds": [
+      "朝・夕方"
+    ],
+    "moods": [
+      "淡い",
+      "静か"
+    ],
+    "aim": "遠くほど薄くなる霧を使い、木々の濃さだけで奥行きを作る。",
+    "points": [
+      "濃い森を手前下に",
+      "霧の白い帯を中央へ",
+      "空と霧の境目を曖昧に残す"
+    ],
+    "pos": "谷や森を見下ろす場所で、霧が動く朝の短い時間を待つ。望遠で層を圧縮する。",
+    "settings": "70〜135mm・F5.6〜8・1/125秒・ISO100〜800",
+    "fail": "コントラストを強くすると霧の階調が消える。黒は手前の木だけに残す。",
+    "focus": [
+      50,
+      58
+    ],
+    "focusLabel": "霧の層",
+    "presets": [
+      "landscape-morning",
+      "mono-fog"
+    ],
+    "line": [
+      2,
+      69,
+      98,
+      55,
+      "森の稜線"
+    ],
+    "tech": [
+      "landscape",
+      "風景"
+    ]
+  },
+  {
+    "id": "nature-waterfall-rocks",
+    "title": "岩の額縁に滝を置く",
+    "img": "assets/img-fcb8d1b45be3f255.jpg",
+    "thumb": "assets/img-a88e13344624ff43.webp",
+    "tone": "#3d3723",
+    "alt": "苔むした岩の間を白糸になって流れる滝",
+    "subjects": [
+      "自然"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "静か",
+      "動き"
+    ],
+    "aim": "暗い岩で画面を囲み、白い水の流れだけを明るく浮かせる。",
+    "points": [
+      "滝は右寄り、岩を左の大きな面に",
+      "水面を下に残して流れを受ける",
+      "緑の明るい部分は上端だけに"
+    ],
+    "pos": "滝壺の少し上から三脚で。足場の安全を確かめ、岩の重なりが立体的に見える位置を選ぶ。",
+    "settings": "24〜35mm・F8〜11・0.5〜2秒・ISO100〜400",
+    "fail": "長く開けすぎると水の筋が消える。0.5秒から段階的に試す。",
+    "focus": [
+      58,
+      42
+    ],
+    "focusLabel": "滝の流れ",
+    "presets": [
+      "filter-nd-waterfall",
+      "landscape-waterfall"
+    ],
+    "line": [
+      60,
+      34,
+      36,
+      96,
+      "水の流れ"
+    ],
+    "tech": [
+      "landscape",
+      "風景"
+    ]
+  },
+  {
+    "id": "nature-terrace-curves",
+    "title": "棚田の曲線を斜めに重ねる",
+    "img": "assets/img-116bc3a089250ad3.jpg",
+    "thumb": "assets/img-f1613d3075e9b4e7.webp",
+    "tone": "#5c6841",
+    "alt": "山の斜面に曲線を描く緑の棚田",
+    "subjects": [
+      "自然"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "静か",
+      "カラフル"
+    ],
+    "aim": "一枚の田ではなく、等高線のような曲線の反復を画面全体に広げる。",
+    "points": [
+      "曲線が左下から右上へ続く向きに",
+      "小さな小屋を視線の止まりに",
+      "山の暗い緑を上部に残す"
+    ],
+    "pos": "棚田を見下ろす道や展望所から。望遠気味にすると曲線同士が近づいて模様になる。",
+    "settings": "70〜135mm・F8〜11・1/250秒・ISO100〜400",
+    "fail": "広く入れすぎると曲線が細く散る。反復が読める範囲まで切り取る。",
+    "focus": [
+      65,
+      58
+    ],
+    "focusLabel": "棚田の曲線",
+    "presets": [
+      "landscape-terrace",
+      "nature-green"
+    ],
+    "line": [
+      5,
+      80,
+      96,
+      34,
+      "棚田の流れ"
+    ],
+    "tech": [
+      "landscape",
+      "風景"
+    ]
+  },
+  {
+    "id": "food-latte-window",
+    "title": "窓際のラテアートを斜め上から",
+    "img": "assets/img-cc0a7a126af5e8f8.jpg",
+    "thumb": "assets/img-a88734da898e363d.webp",
+    "tone": "#4b3726",
+    "alt": "窓際のテーブルに置かれたラテアートのカップ",
+    "subjects": [
+      "食べ物"
+    ],
+    "conds": [
+      "屋内",
+      "青空・日中"
+    ],
+    "moods": [
+      "静か",
+      "淡い"
+    ],
+    "aim": "カップだけでなく、テーブルの木と窓の光まで入れるとカフェの空気になる。",
+    "points": [
+      "カップは中央やや左、スプーンの線を斜めに",
+      "小さな植物や本を隅に1つ",
+      "真上より45°が立体感が出る"
+    ],
+    "pos": "窓際の席で、光が横から来る向きに座る。影が手前に伸びる位置へカップを置く。",
+    "settings": "35〜50mm・F2.8〜4・1/125〜1/250秒・ISO400〜1600",
+    "fail": "店の照明で色が転ぶ。窓の光が主になる席を選ぶのが先。",
+    "focus": [
+      45,
+      45
+    ],
+    "focusLabel": "カップ",
+    "presets": [
+      "cafe-warm",
+      "retro-70s"
+    ],
+    "tech": [
+      "food",
+      "料理・カフェ"
+    ],
+    "shoot": "food-cafe"
+  },
+  {
+    "id": "food-sweets-pour",
+    "title": "かける瞬間を入れる",
+    "img": "assets/img-e8871eedfc0dde14.jpg",
+    "thumb": "assets/img-5869d6d9742c609a.webp",
+    "tone": "#a0989d",
+    "alt": "ベリーをのせたパンケーキ",
+    "subjects": [
+      "食べ物"
+    ],
+    "conds": [
+      "屋内",
+      "青空・日中"
+    ],
+    "moods": [
+      "淡い",
+      "動き"
+    ],
+    "aim": "シロップやソースが落ちる瞬間があると、静かな料理写真に動きが出る。",
+    "points": [
+      "料理は中央、落ちる線を縦に",
+      "背景は無地に近く単純に",
+      "一番食べたい部分にピント"
+    ],
+    "pos": "相手にかけてもらうか、連写で自分でかける。カメラは料理と同じ高さに近く。",
+    "settings": "50〜85mm・F2.8〜4・1/500秒・ISO400〜1600",
+    "fail": "線が細くて写らない。暗めの背景の前だとシロップが見える。",
+    "focus": [
+      48,
+      56
+    ],
+    "focusLabel": "パンケーキ",
+    "presets": [
+      "food-sweets",
+      "pale-cream"
+    ],
+    "line": [
+      50,
+      2,
+      50,
+      34,
+      "シロップの線"
+    ],
+    "tech": [
+      "food",
+      "料理・カフェ"
+    ],
+    "shoot": "food-cafe"
+  },
+  {
+    "id": "food-sushi-row",
+    "title": "並びを斜めに、奥をぼかす",
+    "img": "assets/img-274652500ec1aa7a.jpg",
+    "thumb": "assets/img-8ed6a5a990950e4f.webp",
+    "tone": "#b79e8c",
+    "alt": "皿に並んだ寿司",
+    "subjects": [
+      "食べ物"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "静か",
+      "カラフル"
+    ],
+    "aim": "寿司や小皿の並びは、斜めから見るとリズムになる。",
+    "points": [
+      "手前の1貫を大きく、奥へ小さく",
+      "皿の縁の線を斜めに",
+      "緑のあしらいを色の点に"
+    ],
+    "pos": "皿の斜め前から低めに。カウンターの光が手前に当たる席で。",
+    "settings": "50〜85mm・F2.8〜4・1/125〜1/250秒・ISO800〜3200",
+    "fail": "開放すぎると手前もぼける。F4前後で主役だけ確実に。",
+    "focus": [
+      55,
+      46
+    ],
+    "focusLabel": "手前の寿司",
+    "presets": [
+      "food-sushi"
+    ],
+    "line": [
+      14,
+      78,
+      88,
+      40,
+      "皿の並び"
+    ],
+    "tech": [
+      "food",
+      "料理・カフェ"
+    ],
+    "shoot": "food-cafe"
+  },
+  {
+    "id": "food-grill-top",
+    "title": "焼き目を右上に置く",
+    "img": "assets/img-cf36856ea4edf66a.jpg",
+    "thumb": "assets/img-2288d613a7d799a1.webp",
+    "tone": "#6c4835",
+    "alt": "鉄板に盛られたグリルステーキと野菜",
+    "subjects": [
+      "食べ物"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "迫力",
+      "カラフル"
+    ],
+    "aim": "皿の円を切って大きく入れ、焼き目と付け合わせの色を近くで見せる。",
+    "points": [
+      "肉は右上の三分割へ",
+      "ソースの小鉢を左に並べる",
+      "野菜の色を下端に散らす"
+    ],
+    "pos": "料理の真上やや斜めから。自分の影が鉄板に落ちないよう、窓や照明の反対側に立つ。",
+    "settings": "35〜50mm・F4〜5.6・1/125秒・ISO400〜1600",
+    "fail": "真上からだと湯気と立体感が消えやすい。少しだけ斜めにして厚みを残す。",
+    "focus": [
+      58,
+      38
+    ],
+    "focusLabel": "ステーキの焼き目",
+    "presets": [
+      "food-grill",
+      "food-steam"
+    ],
+    "line": [
+      10,
+      92,
+      74,
+      20,
+      "盛り付けの斜線"
+    ],
+    "tech": [
+      "food",
+      "料理・カフェ"
+    ],
+    "shoot": "food-cafe"
+  },
+  {
+    "id": "food-ramen-bowl",
+    "title": "器の縁と具材だけに寄る",
+    "img": "assets/img-fc68ae8e5f904a24.jpg",
+    "thumb": "assets/img-4af00bbaa58df0b2.webp",
+    "tone": "#999481",
+    "alt": "卵と青菜がのったラーメンの器",
+    "subjects": [
+      "食べ物"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "静か",
+      "淡い"
+    ],
+    "aim": "店内を説明せず、器の円と具材の色が読める距離まで近づく。",
+    "points": [
+      "器を中央下寄りに大きく",
+      "卵を視線の入口にする",
+      "背景は明るくぼかして消す"
+    ],
+    "pos": "器の斜め上45度ほど。レンズが湯気で曇らない距離を保ち、具材が重ならない向きへ器を回す。",
+    "settings": "50〜70mm・F3.5〜5.6・1/160秒・ISO400〜1600",
+    "fail": "近すぎると手前の器だけにピントが合う。卵か麺の山に測距点を置く。",
+    "focus": [
+      52,
+      55
+    ],
+    "focusLabel": "ラーメンの具材",
+    "presets": [
+      "food-steam",
+      "food-sushi"
+    ],
+    "line": [
+      18,
+      48,
+      84,
+      48,
+      "器の縁"
+    ],
+    "tech": [
+      "food",
+      "料理・カフェ"
+    ],
+    "shoot": "food-cafe"
+  },
+  {
+    "id": "food-breakfast-board",
+    "title": "朝食を真上の色面にする",
+    "img": "assets/img-9208a32d22a8c28c.jpg",
+    "thumb": "assets/img-eb23b652b639253d.webp",
+    "tone": "#9c9486",
+    "alt": "白いテーブルに並ぶトーストと果物の朝食",
+    "subjects": [
+      "食べ物"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "カラフル",
+      "静か"
+    ],
+    "aim": "真上から撮り、カッティングボードと小皿の配置そのものを絵にする。",
+    "points": [
+      "ボードを中央の縦の軸に",
+      "果物を四隅の色にする",
+      "テーブルの白い余白を残す"
+    ],
+    "pos": "テーブルの真上でカメラを水平に。影が長く伸びる窓際では、影の向きをそろえる。",
+    "settings": "24〜35mm・F5.6〜8・1/160秒・ISO200〜1000",
+    "fail": "カメラが傾くとボードの四角が歪む。水平表示を見ながら真上を保つ。",
+    "focus": [
+      52,
+      50
+    ],
+    "focusLabel": "トーストのボード",
+    "presets": [
+      "cafe-warm",
+      "vivid-pop"
+    ],
+    "line": [
+      35,
+      14,
+      35,
+      86,
+      "ボードの縦線"
+    ],
+    "tech": [
+      "food",
+      "料理・カフェ"
+    ],
+    "shoot": "food-cafe"
+  },
+  {
+    "id": "food-burger-hands",
+    "title": "手で大きさを伝える",
+    "img": "assets/img-acfb675311c6d645.jpg",
+    "thumb": "assets/img-052b80dd43460ec7.webp",
+    "tone": "#9c765f",
+    "alt": "食卓の上で両手に持たれたハンバーガー",
+    "subjects": [
+      "食べ物"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "動き",
+      "カラフル"
+    ],
+    "aim": "皿の上だけでは伝わらない厚みを、手と周りの食卓で見せる。",
+    "points": [
+      "バーガーは右寄りに大きく",
+      "手は下から入れて動きを作る",
+      "周りの皿はぼかして場面だけ残す"
+    ],
+    "pos": "持つ人の斜め前から、バーガーと同じ高さ。断面や具材が見える向きで一瞬止めてもらう。",
+    "settings": "35〜50mm・F3.5〜5.6・1/250秒・ISO400〜1600",
+    "fail": "手にピントを取られやすい。バンズの手前か具材に測距点を置く。",
+    "focus": [
+      58,
+      50
+    ],
+    "focusLabel": "ハンバーガー",
+    "presets": [
+      "cafe-warm",
+      "food-grill"
+    ],
+    "line": [
+      36,
+      98,
+      58,
+      56,
+      "手の入る方向"
+    ],
+    "tech": [
+      "food",
+      "料理・カフェ"
+    ],
+    "shoot": "food-cafe"
+  },
+  {
+    "id": "food-plating-tweezers",
+    "title": "仕上げの手元を切り取る",
+    "img": "assets/img-1a004e0155fd2aa2.jpg",
+    "thumb": "assets/img-124376b3a18a4c54.webp",
+    "tone": "#a68f7a",
+    "alt": "ピンセットで料理を仕上げる手元",
+    "subjects": [
+      "食べ物"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "静か",
+      "動き"
+    ],
+    "aim": "完成した皿ではなく、最後のひと手間が入る瞬間に寄る。",
+    "points": [
+      "料理は下の三分割へ",
+      "ピンセットの斜線を視線の案内に",
+      "手は上端だけ入れる"
+    ],
+    "pos": "作業の邪魔にならない斜め前から望遠気味に。手が止まる直前を狙って構える。",
+    "settings": "70〜100mm・F3.5〜5.6・1/320秒・ISO800〜3200",
+    "fail": "手元は速く、ピントが道具へ移りやすい。料理の置き場所に先に合わせて待つ。",
+    "focus": [
+      42,
+      72
+    ],
+    "focusLabel": "仕上げる料理",
+    "presets": [
+      "food-sushi",
+      "product-still"
+    ],
+    "line": [
+      8,
+      5,
+      42,
+      66,
+      "ピンセットの斜線"
+    ],
+    "tech": [
+      "food",
+      "料理・カフェ"
+    ],
+    "shoot": "food-cafe"
+  },
+  {
+    "id": "animal-cat-window",
+    "title": "窓辺の猫と外の明るさ",
+    "img": "assets/img-25056c0211ab2bad.jpg",
+    "thumb": "assets/img-5dda2bc4c93e9ff4.webp",
+    "tone": "#8e8d82",
+    "alt": "窓辺でこちらを見る猫",
+    "subjects": [
+      "動物・水族館"
+    ],
+    "conds": [
+      "屋内",
+      "青空・日中"
+    ],
+    "moods": [
+      "静か"
+    ],
+    "aim": "窓の明るさを背景にすると、猫の輪郭と目の色が残る。",
+    "points": [
+      "猫は左の三分割、窓の余白を右に",
+      "窓枠の線を縦横の基準に",
+      "目線が来るまで静かに待つ"
+    ],
+    "pos": "猫と同じ高さまで下がり、窓と平行に構える。声は最後の1回だけ。",
+    "settings": "50〜85mm・F2.8〜4・1/250秒・ISO400〜1600",
+    "fail": "窓に露出が引かれて猫が暗くなる。露出補正＋0.7前後。",
+    "focus": [
+      34,
+      52
+    ],
+    "focusLabel": "猫の顔",
+    "presets": [
+      "pet-cat",
+      "mono-soft"
+    ],
+    "tech": [
+      "pet",
+      "ペット・動物"
+    ]
+  },
+  {
+    "id": "animal-dog-run",
+    "title": "こちらへ駆けてくる犬",
+    "img": "assets/img-d89bca22bfc7f494.jpg",
+    "thumb": "assets/img-b7dfa14060b8787c.webp",
+    "tone": "#82835a",
+    "alt": "芝生をこちらへ駆けてくる犬",
+    "subjects": [
+      "動物・水族館"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "動き",
+      "カラフル"
+    ],
+    "aim": "横からより、正面から来る犬は表情と耳の動きが楽しい。",
+    "points": [
+      "犬は中央やや下、足元の余白を残す",
+      "背景は芝生だけの単純な場所へ",
+      "四足が浮いた瞬間を連写で拾う"
+    ],
+    "pos": "地面に座って犬の目の高さ。呼ぶ人とカメラの位置をそろえる。",
+    "settings": "70〜135mm・F4〜5.6・1/1000秒以上・ISO100〜800",
+    "fail": "近づくほどピントが追いつかない。動物認識AF＋AF-Cで早めに連写。",
+    "focus": [
+      42,
+      60
+    ],
+    "focusLabel": "犬",
+    "presets": [
+      "pet-run",
+      "pet-dog"
+    ],
+    "tech": [
+      "pet",
+      "ペット・動物"
+    ]
+  },
+  {
+    "id": "animal-bird-sky",
+    "title": "空だけを背景に翼を広げる",
+    "img": "assets/img-9ceded35e5aecc0b.jpg",
+    "thumb": "assets/img-6f2965e18e1ba61f.webp",
+    "tone": "#64b8d9",
+    "alt": "青空で翼を広げるカモメ",
+    "subjects": [
+      "動物・水族館",
+      "自然"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "静か",
+      "動き"
+    ],
+    "aim": "背景が空だけの日は、翼の形そのものが絵になる。",
+    "points": [
+      "鳥は中央から少しずらし、進む先に余白",
+      "翼が一番広がった瞬間を狙う",
+      "雲が少しあると高さが出る"
+    ],
+    "pos": "海辺や川辺で鳥の通り道を見て、来る前から構える。",
+    "settings": "200〜400mm・F5.6〜8・1/1600秒以上・ISO100〜800",
+    "fail": "空が明るく鳥が暗くなる。露出補正＋0.7〜1.3。",
+    "focus": [
+      48,
+      50
+    ],
+    "focusLabel": "鳥",
+    "presets": [
+      "wild-bird"
+    ],
+    "tech": [
+      "bird",
+      "野鳥"
+    ]
+  },
+  {
+    "id": "aqua-jelly-dark",
+    "title": "暗い水槽にクラゲを浮かせる",
+    "img": "assets/img-e1732c6732477c11.jpg",
+    "thumb": "assets/img-1033d34a6295431a.webp",
+    "tone": "#213628",
+    "alt": "暗い水槽で光るクラゲの群れ",
+    "subjects": [
+      "動物・水族館"
+    ],
+    "conds": [
+      "屋内",
+      "夜"
+    ],
+    "moods": [
+      "静か",
+      "淡い"
+    ],
+    "aim": "背景の黒を残すと、クラゲの光だけが浮かぶ。",
+    "points": [
+      "一番大きい傘を三分割の交点に",
+      "群れの密度に濃淡がある場所へ",
+      "水槽の縁や人を入れない"
+    ],
+    "pos": "ガラスに近づき、反射が消える角度で。混む時間は少し待つ。",
+    "settings": "50〜85mm・F2〜2.8・1/125〜1/250秒・ISO1600〜6400",
+    "fail": "ガラスの反射と手ブレ。レンズをガラスに近づけ、連写から選ぶ。",
+    "focus": [
+      36,
+      46
+    ],
+    "focusLabel": "クラゲの傘",
+    "presets": [
+      "aquarium-indoor-jelly",
+      "aquarium-deep"
+    ]
+  },
+  {
+    "id": "aqua-tank-light",
+    "title": "大水槽の光の筋",
+    "img": "assets/img-61dbd4b2d1e51bca.jpg",
+    "thumb": "assets/img-0ed93708d5be2dd0.webp",
+    "tone": "#067ba8",
+    "alt": "光の筋が差す大水槽を泳ぐ魚の群れ",
+    "subjects": [
+      "動物・水族館"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "静か",
+      "迫力"
+    ],
+    "aim": "魚より、水に差す光の筋を主役にすると水族館らしくなる。",
+    "points": [
+      "光の筋を斜めに画面へ",
+      "魚の群れが筋を横切る瞬間を待つ",
+      "下に人のシルエットを入れても大きさが出る"
+    ],
+    "pos": "水槽から少し離れて全体を見て、光が一番強い場所へ移動する。",
+    "settings": "24〜35mm・F4〜5.6・1/125〜1/250秒・ISO1600〜6400",
+    "fail": "青被りは後で直せる。まず光の筋が飛ばない明るさで。",
+    "focus": [
+      50,
+      50
+    ],
+    "focusLabel": "光の筋と魚群",
+    "presets": [
+      "aquarium-indoor-tank"
+    ],
+    "line": [
+      30,
+      2,
+      58,
+      96,
+      "光の筋"
+    ]
+  },
+  {
+    "id": "aqua-dolphin-jump",
+    "title": "そろって跳ぶ瞬間",
+    "img": "assets/img-45c5da0813f09bfb.jpg",
+    "thumb": "assets/img-951c050305a587e1.webp",
+    "tone": "#569495",
+    "alt": "屋外プールでそろってジャンプするイルカ",
+    "subjects": [
+      "動物・水族館"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "動き",
+      "カラフル"
+    ],
+    "aim": "ショーは、跳ぶ前の合図を見ていると頂点で撮れる。",
+    "points": [
+      "水面は下の三分割、空と背景を上に",
+      "イルカが並ぶ方向に画面を広く",
+      "頂点の少し前から連写"
+    ],
+    "pos": "プール全体が見える少し高い席。トレーナーの合図で構える。",
+    "settings": "100〜200mm・F5.6〜8・1/1600秒以上・ISO100〜800",
+    "fail": "水しぶきでピントが迷う。ゾーンAFを跳ぶ場所に置いて待つ。",
+    "focus": [
+      52,
+      64
+    ],
+    "focusLabel": "イルカ",
+    "presets": [
+      "aquarium-outdoor-dolphin",
+      "aquarium-outdoor-splash"
+    ],
+    "line": [
+      2,
+      58,
+      98,
+      58,
+      "水面"
+    ],
+    "tech": [
+      "sports",
+      "スポーツ"
+    ]
+  },
+  {
+    "id": "animal-dog-grass",
+    "title": "草の中から顔だけ出す",
+    "img": "assets/img-cbe60cbea6ab6b32.jpg",
+    "thumb": "assets/img-41a19409ba4217bc.webp",
+    "tone": "#627049",
+    "alt": "緑の草の中から顔を出す犬",
+    "subjects": [
+      "動物・水族館"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "静か",
+      "カラフル"
+    ],
+    "aim": "体を全部見せず、草の緑に囲まれた表情だけを小さく置く。",
+    "points": [
+      "顔は左の三分割へ",
+      "草の余白を大きく残す",
+      "目の高さに地平線を合わせる"
+    ],
+    "pos": "地面に近い位置で犬の目線まで下がる。無理に呼ばず、自然に顔が上がる瞬間を待つ。",
+    "settings": "85〜135mm・F3.5〜5.6・1/640秒・ISO100〜600",
+    "fail": "手前の草にピントを取られやすい。瞳へ小さな測距点を置く。",
+    "focus": [
+      38,
+      48
+    ],
+    "focusLabel": "犬の顔",
+    "presets": [
+      "pet-dog"
+    ],
+    "line": [
+      2,
+      38,
+      98,
+      38,
+      "草の境目"
+    ],
+    "tech": [
+      "pet",
+      "ペット・動物"
+    ]
+  },
+  {
+    "id": "animal-horses-dust",
+    "title": "逆光の砂煙と群れ",
+    "img": "assets/img-9aceff5068aef192.jpg",
+    "thumb": "assets/img-6a5295d1d8b39016.webp",
+    "tone": "#786356",
+    "alt": "砂煙を上げて駆ける馬の群れ",
+    "subjects": [
+      "動物・水族館"
+    ],
+    "conds": [
+      "朝・夕方",
+      "逆光"
+    ],
+    "moods": [
+      "動き",
+      "迫力"
+    ],
+    "aim": "一頭を切り離さず、重なる体と砂煙で群れの勢いを見せる。",
+    "points": [
+      "手前の一頭を左下に大きく",
+      "進行方向へ少し余白を残す",
+      "砂煙が光る場所を選ぶ"
+    ],
+    "pos": "柵の外など安全な場所から望遠で。太陽をやや正面に置き、群れが横切る位置で待つ。",
+    "settings": "100〜200mm・F5.6〜8・1/1600秒以上・ISO200〜1000",
+    "fail": "逆光で体が真っ黒になりやすい。砂煙の明るさを守りつつ少し明るめに撮る。",
+    "focus": [
+      42,
+      58
+    ],
+    "focusLabel": "手前の馬",
+    "presets": [
+      "animal-horse",
+      "sports-action"
+    ],
+    "line": [
+      5,
+      72,
+      96,
+      54,
+      "群れの流れ"
+    ],
+    "tech": [
+      "sports",
+      "スポーツ"
+    ]
+  },
+  {
+    "id": "aqua-penguins-edge",
+    "title": "プールの縁に三羽を並べる",
+    "img": "assets/img-6babc3561cc442a3.jpg",
+    "thumb": "assets/img-9f60588440d8c887.webp",
+    "tone": "#5f7168",
+    "alt": "屋外プールの縁に並ぶペンギン",
+    "subjects": [
+      "動物・水族館"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "静か"
+    ],
+    "aim": "水面の斜線とペンギンの白黒を、余白の多い構図で見せる。",
+    "points": [
+      "三羽は右寄りにまとめる",
+      "プールの縁を斜めに流す",
+      "水面を手前に大きく残す"
+    ],
+    "pos": "ペンギンの目線に近づける場所で低く構える。向きがそろう瞬間まで少し待つ。",
+    "settings": "70〜135mm・F5.6〜8・1/640秒・ISO100〜600",
+    "fail": "白い腹が飛びやすい。明るい日は少し暗めに撮って黒い羽毛を後で起こす。",
+    "focus": [
+      58,
+      62
+    ],
+    "focusLabel": "ペンギン",
+    "presets": [
+      "aquarium-outdoor-penguin"
+    ],
+    "line": [
+      2,
+      90,
+      98,
+      57,
+      "プールの縁"
+    ],
+    "tech": [
+      "pet",
+      "ペット・動物"
+    ]
+  },
+  {
+    "id": "aqua-clownfish",
+    "title": "イソギンチャクの中の橙",
+    "img": "assets/img-3fee185e9f7bfbd4.jpg",
+    "thumb": "assets/img-602066e703fd2963.webp",
+    "tone": "#897e6d",
+    "alt": "白いイソギンチャクの中のカクレクマノミ",
+    "subjects": [
+      "動物・水族館"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "カラフル",
+      "静か"
+    ],
+    "aim": "水槽全体ではなく、淡い触手の中で橙色だけが目立つ距離に寄る。",
+    "points": [
+      "魚は右下寄りに置く",
+      "触手で画面を埋める",
+      "暗い背景は上端だけに"
+    ],
+    "pos": "ガラスにレンズを近づけ、映り込みが少ない角度で。魚が触手から出る瞬間を待つ。",
+    "settings": "70〜100mm・F3.5〜5.6・1/250秒・ISO800〜3200",
+    "fail": "ガラス越しはピントが迷いやすい。触手の明暗で合わせてから魚を待つ。",
+    "focus": [
+      58,
+      68
+    ],
+    "focusLabel": "カクレクマノミ",
+    "presets": [
+      "aquarium-indoor-tropical"
+    ],
+    "line": [
+      10,
+      86,
+      92,
+      60,
+      "触手の流れ"
+    ]
+  },
+  {
+    "id": "aqua-shark-silhouettes",
+    "title": "サメの下に人の影を入れる",
+    "img": "assets/img-79217f5cea1ca717.jpg",
+    "thumb": "assets/img-eb9a603bed18381a.webp",
+    "tone": "#087797",
+    "alt": "青い大水槽を泳ぐサメと見上げる人々の影",
+    "subjects": [
+      "動物・水族館"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "迫力",
+      "静か"
+    ],
+    "aim": "人のシルエットを下端に入れ、水槽とサメの大きさを伝える。",
+    "points": [
+      "サメは中央を横切る位置に",
+      "人の影は下端の細い帯に",
+      "水面の明かりを上部に残す"
+    ],
+    "pos": "大水槽から少し離れ、サメが中央へ来る周回を待つ。人の頭がサメに重ならない場所を選ぶ。",
+    "settings": "24〜35mm・F3.5〜5.6・1/250秒・ISO800〜3200",
+    "fail": "青被りを消しすぎると水槽らしさがなくなる。青を残して黒い影だけ締める。",
+    "focus": [
+      55,
+      55
+    ],
+    "focusLabel": "サメ",
+    "presets": [
+      "aquarium-indoor-tank",
+      "aquarium-deep"
+    ],
+    "line": [
+      14,
+      59,
+      93,
+      52,
+      "サメの進む向き"
+    ]
+  }
 ];
 </script>
 <script>
 "use strict";
 /* ============ 作例アイデア（撮る前に写真から選ぶ） ============
-   写真は既存のPexelsフリー素材と既存サムネイルの再利用のみで、
+   写真はPexelsフリー素材（既存の再利用と、車・食べ物の不足分のみ追加）で、
    img / thumb は各データに文字列リテラルで明示してある。
    設定は作例写真の実データ（EXIF）ではなく、似せて撮るときの出発点の目安。 */
 (function(){
