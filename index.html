@@ -13156,7 +13156,8 @@ toggle.addEventListener("click", function(){
 var on=toggle.getAttribute("aria-pressed")!=="true";
 toggle.setAttribute("aria-pressed", on? "true":"false");
 toggle.textContent=on? "構図の線を表示中":"構図の線を隠しています";
-if(svg) svg.hidden=!on;
+/* SVG要素に hidden プロパティは無い（HTMLElement専用）ため、属性で切り替える */
+if(svg) svg.toggleAttribute("hidden", !on);
 });
 detailEl.querySelectorAll("[data-idea-back]").forEach(function(b){ b.addEventListener("click", closeIdea); });
 detailEl.querySelectorAll("[data-idea-random]").forEach(function(b){ b.addEventListener("click", function(){ drawRandom(false); }); });
