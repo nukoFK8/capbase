@@ -1251,6 +1251,22 @@ body[data-view="ideas"] #homePreview,body[data-view="ideas"] .sched-launcher,bod
 .idea-box li::before{content:""; position:absolute; left:1px; top:.62em; width:7px; height:7px; border-radius:50%; background:var(--accent)}
 .idea-settings{font-size:16px!important; font-weight:800; color:var(--ink)!important; line-height:1.65!important}
 .idea-settings-note{margin-top:6px!important; font-size:12.5px!important}
+.ideas-chip-light{border-color:#c98a12; background:#fff3d6; color:#5f4103}
+.ideas-chip-light[aria-pressed="true"]{background:#8a5c00; color:#fff; border-color:#8a5c00}
+@media (prefers-color-scheme: dark){.ideas-chip-light{background:#3d2f12; color:#ffd98a; border-color:#8a6a1f}.ideas-chip-light[aria-pressed="true"]{background:#e8b93d; color:#241a02; border-color:#e8b93d}}
+.idea-card-badge{position:absolute; left:8px; top:8px; z-index:1; background:rgba(20,18,12,.86); color:#ffd98a; border-radius:999px; padding:3px 9px; font-size:11px; font-weight:800; line-height:1.5}
+.idea-light{margin-top:18px; background:var(--panel); border:1px solid var(--line2); border-radius:18px; padding:17px 18px 18px}
+.idea-light h4{margin:0; font-size:17px; line-height:1.45}
+.idea-light-lead{margin:4px 0 0; font-size:12.5px; color:var(--ink2); line-height:1.65}
+.idea-light-grid{display:grid; grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr); gap:18px; margin-top:13px; align-items:start}
+.idea-plan{margin:0; background:var(--bg); border:1px solid var(--line2); border-radius:14px; padding:10px 10px 7px}
+.idea-plan svg{display:block; width:100%; height:auto}
+.idea-plan figcaption{font-size:11.5px; color:var(--ink2); line-height:1.55; padding:4px 4px 3px}
+.idea-light-specs{margin:0; display:grid; gap:11px}
+.idea-light-specs div{border-top:1px solid var(--line2); padding-top:9px}
+.idea-light-specs div:first-child{border-top:0; padding-top:0}
+.idea-light-specs dt{font-size:12px; font-weight:800; color:var(--accent-ink); line-height:1.5}
+.idea-light-specs dd{margin:2px 0 0; font-size:14px; line-height:1.72; color:var(--ink2); text-wrap:pretty}
 .idea-links{margin-top:22px}
 .idea-links h4{margin:0 0 10px; font-size:16px}
 .idea-preset-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px}
@@ -1279,6 +1295,8 @@ body[data-view="ideas"] #homePreview,body[data-view="ideas"] .sched-launcher,bod
 .idea-card-body h3{font-size:13.5px}
 .idea-frame{border-radius:15px}
 .idea-info{grid-template-columns:1fr; gap:10px}
+.idea-light{padding:15px 14px 16px; border-radius:16px}
+.idea-light-grid{grid-template-columns:1fr; gap:14px}
 .idea-preset-row{grid-template-columns:1fr}
 .idea-guide{flex:1 1 100%}
 .idea-detail-actions .ideas-random,.idea-detail-actions .ideas-back{flex:1 1 100%; justify-content:center; margin-top:0}
@@ -1431,9 +1449,9 @@ timer=setTimeout(cleanup, 3200);
 <button class="photo-tile" type="button" data-home-cat="水族館" aria-label="水族館のプリセットを見る"><img src="assets/img-1033d34a6295431a.webp" data-full="assets/img-e1732c6732477c11.jpg" width="800" height="600" alt="暗い水槽で光るクラゲの群れ" loading="lazy" decoding="async"><span>水族館</span></button>
 </div>
 <div class="home-block">
-<div class="home-section-head"><h3>作例アイデア</h3><button class="home-more" type="button" data-goto-view="ideas">76件すべて見る →</button></div>
+<div class="home-section-head"><h3>作例アイデア</h3><button class="home-more" type="button" data-goto-view="ideas">94件すべて見る →</button></div>
 <div class="home-idea-tiles">
-<button class="photo-tile" type="button" data-goto-view="ideas" aria-label="作例アイデアの一覧を開く"><img src="assets/img-f8c2024ff696b505.webp" data-full="assets/img-fed3a6157e73afc5.jpg" width="800" height="600" alt="夕日に映えるスポーツカー" loading="lazy" decoding="async"><span>撮る前に、写真から選ぶ<small>車・人物・街・星空… 構図と立ち位置つき</small></span></button>
+<button class="photo-tile" type="button" data-goto-view="ideas" aria-label="作例アイデアの一覧を開く"><img src="assets/img-f8c2024ff696b505.webp" data-full="assets/img-fed3a6157e73afc5.jpg" width="800" height="600" alt="夕日に映えるスポーツカー" loading="lazy" decoding="async"><span>撮る前に、写真から選ぶ<small>車・人物・ライティング… 構図と配置図つき</small></span></button>
 <button class="photo-tile" type="button" data-ideas-random aria-label="今日の1枚をランダムに引く"><img src="assets/img-aac4f5cbf85ca962.webp" data-full="assets/img-531baa2455c7e152.jpg" width="800" height="600" alt="雨に濡れた夜の街路と傘の人" loading="lazy" decoding="async"><span>今日の1枚を引く<small>考えが浮かばない日に</small></span></button>
 </div>
 </div>
@@ -1477,6 +1495,7 @@ timer=setTimeout(cleanup, 3200);
 <section class="news" id="newsSec" aria-labelledby="newsTitle">
 <div class="news-head"><h2 id="newsTitle">お知らせ</h2><span class="news-badge">更新情報</span></div>
 <ul class="news-list">
+<li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>ストロボやライティング機材を使う作例を18件追加し、作例アイデアは94件になりました。</b>天井バウンス、ソフトボックス1灯45度、レムブラント寄り、白背景ハイキー、ローキー、リムライト、カラージェル2灯、逆光のHSS、夜のスローシンクロ、夜の車の1灯、LEDで車のライトペインティング、物撮り2件、料理の定常光とレフ板、夕日のレフ板、アンブレラ、スヌート、背景ライトです。既存のカラージェルと硬い横光の2件にも配置を付け、<b>「機材」チップで配置図つき20件だけ</b>に絞れるようにしました。詳細には<b>カメラ・被写体・ライトの真上図、使う機材、位置・角度・高さ・距離、発光量の出発点、環境光とのバランス</b>を入れています。写真の実際の機材を断定するものではなく、近い見た目を狙う配置例です。ライティングプリセット、ストロボ1灯入門やカラージェルと2灯目、機材ガイドへも進めます。<a href="#ideasSec">作例アイデアを見る</a>。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>作例アイデアを46件から76件へ増やしました。</b>薄かった被写体を優先し、<b>車15件・人物15件・街14件・自然18件・夜と星空16件・食べ物9件・動物と水族館11件</b>になりました（複数区分の作例を含む）。車は雨のヘッドライト、並んだ車、車内、ホイール、駐車場を追加し、ほかもスケート、建築、工場夜景、流星、霧、滝、ラーメン、朝食、馬、ペンギン、サメなど、構図の狙いが違う30件です。追加分にも構図の線、立ち位置、設定の目安、失敗しやすい点、関連プリセットやガイドへのリンクを付けました。一覧は軽量サムネイルと遅延読み込みのままです。<a href="#ideasSec">作例アイデアを見る</a>。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>「作例」タブを追加しました — 撮る前に、写真からアイデアを探せます。</b>「何をどう撮ろう」が浮かばないときのために、<b>車を厚めに、人物・街・自然・夜と星空・食べ物・動物と水族館まで46件</b>の作例を写真で並べました。<b>被写体・条件（逆光／雨／屋内など）・気分（迫力／淡い／静か／動きなど）</b>を組み合わせて絞り込め、考えが浮かばない日は<b>「今日の1枚を引く」</b>でランダムに1件出ます。作例を開くと大きな写真に<b>三分割と主役の位置、線の流れ</b>を重ねて表示でき（切り替え可）、構図のポイント・立ち位置と高さ・<b>設定の目安</b>（作例写真の実データではなく出発点です）・失敗しやすい点が短くまとまっています。そこから<b>仕上げに近いプリセット</b>や、対応する<b>撮り方・撮影設定ガイド</b>へもそのまま進めます。写真は従来どおりPexelsのフリー素材で、ホームにも入口を置きました。<a href="#ideasSec">作例アイデアを見る</a>。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>ホームを写真主役にしました。</b>長い説明を下げ、写真からプリセットや道具を選べるようにしました。機能と詳しい解説はそのままです。</p></li>
@@ -9568,7 +9587,7 @@ if(el) el.scrollIntoView({behavior:"smooth", block:"start"});
 </script>
 <script>
 "use strict";
-/* 作例アイデアのデータ。写真はPexelsフリー素材で、既存を優先し不足する車・食べ物だけ追加 */
+/* 作例アイデアのデータ。写真はPexelsフリー素材で、既存を優先し不足分だけ追加 */
 var IDEAS = [
   {
     "id": "car-sunset-space",
@@ -10462,7 +10481,32 @@ var IDEAS = [
       "portrait",
       "ポートレート"
     ],
-    "shoot": "light-gel"
+    "shoot": "light-gel",
+    "lighting": {
+      "gear": "ストロボ2灯：マゼンタとシアンのジェル＋グリッド",
+      "place": "マゼンタは左45度、シアンは右45度。どちらも被写体から1〜1.5m、目の少し上。顔の真ん中で色が分かれるよう左右の角度をそろえる。",
+      "power": "どちらもマニュアル発光1/16から。1灯ずつ点けて、同じ明るさに見える量へ合わせる。",
+      "balance": "部屋を暗くし、ホワイトバランスを固定する。環境光が入るほど色は淡くなる。",
+      "note": "ジェルの色ごとに光の減り方が違う。同じ発光量でも同じ明るさにはならない。",
+      "plan": {
+        "subject": "人物",
+        "items": [
+          [
+            88,
+            164,
+            "マゼンタ",
+            "light"
+          ],
+          [
+            312,
+            164,
+            "シアン",
+            "light"
+          ]
+        ],
+        "bg": "暗い背景"
+      }
+    }
   },
   {
     "id": "portrait-night-bokeh",
@@ -10683,7 +10727,32 @@ var IDEAS = [
       "portrait",
       "ポートレート"
     ],
-    "shoot": "light-direction"
+    "shoot": "light-strobe",
+    "lighting": {
+      "gear": "ストロボ1灯（裸発光または標準リフレクター）＋黒レフ",
+      "place": "被写体の左真横、約1.5m、目の高さ。鼻筋の近くで明暗が切り替わる角度へ顔を少し回す。黒レフは右側近く。",
+      "power": "マニュアル発光1/16から。影を起こす補助光は入れない。",
+      "balance": "環境光をほぼ消す。白い壁が近いと影が埋まるので、壁から離れる。",
+      "note": "硬い影はモディファイアを外すか、ライトを遠ざけるほど強くなる。遠ざけたら発光量を上げる。",
+      "plan": {
+        "subject": "人物",
+        "items": [
+          [
+            76,
+            112,
+            "裸のストロボ",
+            "light"
+          ],
+          [
+            318,
+            132,
+            "黒レフ",
+            "ref"
+          ]
+        ],
+        "bg": "暗い背景"
+      }
+    }
   },
   {
     "id": "person-skate-wall",
@@ -13016,24 +13085,1202 @@ var IDEAS = [
       52,
       "サメの進む向き"
     ]
+  },
+  {
+    "id": "light-ceiling-bounce",
+    "title": "天井バウンスで屋内の顔を整える",
+    "img": "assets/img-8cef5aa20ff1d478.jpg",
+    "thumb": "assets/img-98797177288a8c12.webp",
+    "tone": "#5d5654",
+    "alt": "カフェの棚を背景に座る女性のポートレート",
+    "subjects": [
+      "人物"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "静か"
+    ],
+    "aim": "ストロボを人へ向けず白い天井へ当て、部屋の雰囲気を残したまま顔の暗さだけ起こす。",
+    "points": [
+      "顔は右の三分割、棚の情報は背景に残す",
+      "手とテーブルを下に入れて場面を伝える",
+      "背景から離して、のっぺりさせない"
+    ],
+    "pos": "被写体から約2m、目の高さ。白くて低い天井の真下に近い席を選ぶ。",
+    "settings": "35〜50mm・F4・1/125秒・ISO400〜800",
+    "fail": "天井が高い・色が濃いと光が弱く色も転ぶ。その日は白い壁バウンスか小型ソフトボックスへ切り替える。",
+    "focus": [
+      68,
+      40
+    ],
+    "focusLabel": "顔",
+    "presets": [
+      "light-studio",
+      "portrait-skin"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "light-strobe",
+    "lighting": {
+      "gear": "クリップオンストロボ1灯（カメラ上）＋キャッチライト板",
+      "place": "発光部を真上か少し後ろへ向け、被写体とカメラの間の白い天井（高さ2.5〜3mほど）で反射させる。距離はカメラから被写体まで約2m。",
+      "power": "TTL・発光補正−0.3から。顔が明るすぎれば−1.0へ、暗ければ0へ。",
+      "balance": "先にストロボなしで部屋が少し暗く写る設定を作り、顔だけをストロボで足す。シャッターを遅くすると部屋が明るくなる。",
+      "note": "TTLは構図で明るさが変わることがある。席と距離が決まったらマニュアル発光に固定すると安定する。",
+      "plan": {
+        "subject": "人物",
+        "items": [
+          [
+            200,
+            184,
+            "天井の反射",
+            "bounce"
+          ]
+        ],
+        "bg": "カフェの棚"
+      }
+    }
+  },
+  {
+    "id": "light-softbox-45",
+    "title": "ソフトボックス1灯を45度に",
+    "img": "assets/img-8d2efb6fb9132492.jpg",
+    "thumb": "assets/img-254a89fb8be430f2.webp",
+    "tone": "#604a35",
+    "alt": "横から柔らかい光を受ける女性のポートレート",
+    "subjects": [
+      "人物"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "静か"
+    ],
+    "aim": "迷ったらこれ。大きな面の光を斜め前45度に置くと、影の境目が柔らかい立体感になる。",
+    "points": [
+      "顔を右に寄せ、光の来る左側に余白を置く",
+      "視線の先を空ける",
+      "背景は明るさを落として顔へ集める"
+    ],
+    "pos": "被写体の正面から少し左、目の高さ。顔はライトへ少し向ける。",
+    "settings": "50〜85mm・F5.6・1/160秒・ISO100",
+    "fail": "ライトが遠いほど面が小さくなり影が硬くなる。柔らかくしたい日は、画面外ぎりぎりまで近づける。",
+    "focus": [
+      76,
+      58
+    ],
+    "focusLabel": "顔",
+    "presets": [
+      "light-studio",
+      "mono-soft"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "light-strobe",
+    "lighting": {
+      "gear": "ストロボ1灯＋60×90cm級ソフトボックス＋白レフ（任意）",
+      "place": "カメラ左45度、被写体から1〜1.5m。ソフトボックス中心は目の少し上で、顔へ向けて下へ傾ける。白レフは右側1mほど。",
+      "power": "マニュアル発光1/16から。暗ければ1/8、明るければ1/32へ。",
+      "balance": "部屋の光をほぼ消す設定から始める。背景を明るく残したいときだけシャッターを遅くする。",
+      "note": "同調速度は機種で違う（多くは1/160〜1/250秒）。黒い帯が出ない速度以下で撮る。",
+      "plan": {
+        "subject": "人物",
+        "items": [
+          [
+            92,
+            168,
+            "ソフトボックス",
+            "light"
+          ],
+          [
+            312,
+            158,
+            "白レフ",
+            "ref"
+          ]
+        ],
+        "bg": "壁・背景"
+      }
+    }
+  },
+  {
+    "id": "light-car-night-flash",
+    "title": "夜の車にストリップボックス1灯",
+    "img": "assets/img-b3cd86f22dfacbed.jpg",
+    "thumb": "assets/img-b29c375db5a2d932.webp",
+    "tone": "#3f4449",
+    "alt": "夜にヘッドライトを点けた黒い車のフロント",
+    "subjects": [
+      "車・乗り物",
+      "夜・星空"
+    ],
+    "conds": [
+      "夜"
+    ],
+    "moods": [
+      "迫力"
+    ],
+    "aim": "車全体を明るくせず、長い光の面をフェンダーへ映して、黒いボディの形だけを浮かせる。",
+    "points": [
+      "ヘッドライトを右上に置き、暗い路面を左へ",
+      "フロントの角で切って迫力を出す",
+      "光の映る帯が面に沿う角度を探す"
+    ],
+    "pos": "車の斜め前、ヘッドライトより少し低く。数十cmずつ横へ動き、映り込みの形を見る。",
+    "settings": "35〜50mm・F5.6・1/160秒・ISO100〜200",
+    "fail": "車は光を「照らす」より「映す」被写体。ライトかカメラを少し動かすだけで帯の位置が大きく変わる。",
+    "focus": [
+      78,
+      30
+    ],
+    "focusLabel": "ヘッドライト",
+    "presets": [
+      "car-nightdrive",
+      "car-metallic"
+    ],
+    "tech": [
+      "car-static",
+      "愛車・静止"
+    ],
+    "shoot": "light-strobe",
+    "lighting": {
+      "gear": "ストロボ1灯＋30×120cm級ストリップボックス＋高いスタンド",
+      "place": "カメラ右側、車の斜め前3〜4m。高さ2〜2.5mからフェンダーへ下向きに。ストリップは縦向きから始める。",
+      "power": "マニュアル発光1/4から。黒い車や遠い日は1/2へ、帯が飛べば1/8へ。",
+      "balance": "まずヘッドライトと街灯が飛びすぎない露出を決め、ボディの帯だけストロボで足す。背景はシャッターで調整する。",
+      "note": "車道や無断の場所では撮らない。スタンドは風で倒れるので重しを付け、車から倒れる距離を離す。",
+      "plan": {
+        "subject": "車",
+        "items": [
+          [
+            322,
+            182,
+            "ストリップボックス",
+            "light"
+          ]
+        ],
+        "bg": "暗い駐車場"
+      }
+    }
+  },
+  {
+    "id": "light-highkey-white",
+    "title": "白背景ハイキー、背景も光らせる",
+    "img": "assets/img-07558848daed946e.jpg",
+    "thumb": "assets/img-48eceacfb22caf23.webp",
+    "tone": "#d4c5bd",
+    "alt": "白背景の前に立つ女性の明るいポートレート",
+    "subjects": [
+      "人物"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "淡い",
+      "静か"
+    ],
+    "aim": "白背景がグレーに写るのは、背景に光が足りないから。人と背景を別々に光らせる。",
+    "points": [
+      "顔は左の三分割、白い余白を大きく",
+      "服も明るい色でそろえる",
+      "髪の輪郭だけを暗い線として残す"
+    ],
+    "pos": "目の高さから正面。被写体は背景から1.5〜2m離す。",
+    "settings": "50〜85mm・F5.6〜8・1/160秒・ISO100",
+    "fail": "背景を明るくしすぎると髪や肩の境目へ光が回り込む。白くなる最小限で止める。",
+    "focus": [
+      40,
+      62
+    ],
+    "focusLabel": "顔",
+    "presets": [
+      "light-studio",
+      "portrait-sheer"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "light-strobe",
+    "lighting": {
+      "gear": "ストロボ2灯：メインにソフトボックス、背景用に標準リフレクター",
+      "place": "メインは左45度・1.5m・目の少し上。背景灯は被写体の右後ろに隠し、白背景へ向ける。被写体と背景は1.5〜2m離す。",
+      "power": "メイン1/16、背景1/8から。背景は人より0.5〜1段明るいくらいが目安。",
+      "balance": "部屋の光は消してよい。先に人の露出を決め、背景灯だけを上げ下げして白さを作る。",
+      "note": "背景が広い全身では1灯だとムラが出る。背景灯を左右2灯にするか、写る範囲を狭める。",
+      "plan": {
+        "subject": "人物",
+        "items": [
+          [
+            92,
+            168,
+            "ソフトボックス",
+            "light"
+          ],
+          [
+            308,
+            72,
+            "背景ライト",
+            "bg",
+            238,
+            24
+          ]
+        ],
+        "bg": "白背景"
+      }
+    }
+  },
+  {
+    "id": "light-rembrandt",
+    "title": "レムブラント寄りの影を作る",
+    "img": "assets/img-dac567b2ee8cb5b2.jpg",
+    "thumb": "assets/img-b9ba8f6d0385f7c8.webp",
+    "tone": "#3a3836",
+    "alt": "片側に深い影が落ちる男性の寄り",
+    "subjects": [
+      "人物"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "迫力",
+      "静か"
+    ],
+    "aim": "高い斜め光で鼻の影を頬へつなぎ、影側の目の下に小さな光の三角を残す狙い。",
+    "points": [
+      "顔で画面を埋め、背景の情報を消す",
+      "明るい目を左の三分割へ",
+      "手で影の面に形を足す"
+    ],
+    "pos": "顔の正面、目の高さ。被写体はライトと反対へ顔を少し回す。",
+    "settings": "85〜100mm・F8・1/160秒・ISO100",
+    "fail": "三角は顔立ちと首の角度で消える。ライトの高さより先に、顎と顔の向きを数度ずつ変える。",
+    "focus": [
+      45,
+      45
+    ],
+    "focusLabel": "明るい目と鼻筋",
+    "presets": [
+      "light-dramatic",
+      "portrait-mens"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "light-strobe",
+    "lighting": {
+      "gear": "ストロボ1灯＋小さめソフトボックス（60cm級）＋黒レフ",
+      "place": "カメラ左45度、被写体から1〜1.2m。中心は頭より高く、下へ強めに傾ける。黒レフは右側近くに置いて照り返しを切る。",
+      "power": "マニュアル発光1/8から。影を起こす補助光は入れない。",
+      "balance": "環境光はほぼ消す。白い壁が近いと影が埋まるので、壁から離れるか黒レフを使う。",
+      "note": "距離を2倍にするとストロボの明るさは約1/4（2段）落ちる。位置を変えたら発光量も見直す。",
+      "plan": {
+        "subject": "人物",
+        "items": [
+          [
+            92,
+            150,
+            "ソフトボックス",
+            "light"
+          ],
+          [
+            314,
+            140,
+            "黒レフ",
+            "ref"
+          ]
+        ],
+        "bg": "暗い背景"
+      }
+    }
+  },
+  {
+    "id": "light-food-led",
+    "title": "料理を定常光と白レフで",
+    "img": "assets/img-0f3badb2ef945c20.jpg",
+    "thumb": "assets/img-31a1796ef507f895.webp",
+    "tone": "#7f7c75",
+    "alt": "暗いテーブルに置かれた白い皿の料理を真上から",
+    "subjects": [
+      "食べ物"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "静か"
+    ],
+    "aim": "見ながら直せる定常光で、皿の白を飛ばさず食材の影だけを整える。",
+    "points": [
+      "皿を中央に置き、暗いテーブルを額縁に",
+      "食材の高い部分にピント",
+      "余白の暗さで色を立たせる"
+    ],
+    "pos": "皿の真上。カメラと皿を平行にし、自分の影が入らない位置へ。",
+    "settings": "35〜50mm・F5.6・1/125秒・ISO200〜400",
+    "fail": "部屋の電球と色が混ざると白い皿がまだらになる。室内灯を消すか、LEDの色温度を合わせる。",
+    "focus": [
+      50,
+      50
+    ],
+    "focusLabel": "料理",
+    "presets": [
+      "light-product",
+      "food-sushi"
+    ],
+    "tech": [
+      "food",
+      "料理・カフェ"
+    ],
+    "shoot": "food-cafe",
+    "lighting": {
+      "gear": "LED定常光1灯＋拡散板（またはソフトボックス）＋白レフ＋三脚",
+      "place": "LEDは皿の左後ろ45度、40〜70cm、高さ50cmほどから斜め下へ。白レフは手前右に近づける。カメラは皿の真上。",
+      "power": "LED出力50％・5500K前後から。皿の白が飛んだら出力を下げるより、まず少し離す。",
+      "balance": "室内灯を消してLEDだけにするのが簡単。湯気を見せたい日は後ろからの光を強くする。",
+      "note": "定常光はストロボより弱いことが多い。手ぶれする場合は三脚を使い、ISOを上げすぎない。",
+      "plan": {
+        "subject": "料理",
+        "items": [
+          [
+            88,
+            72,
+            "LED＋拡散板",
+            "light"
+          ],
+          [
+            312,
+            178,
+            "白レフ",
+            "ref"
+          ]
+        ],
+        "bg": "暗いテーブル",
+        "camera": [
+          200,
+          232,
+          "カメラ（皿の真上）"
+        ]
+      }
+    }
+  },
+  {
+    "id": "light-rim",
+    "title": "後ろ1灯で輪郭だけ光らせる",
+    "img": "assets/img-f22bc335398868fc.jpg",
+    "thumb": "assets/img-1ec683e8bdb53793.webp",
+    "tone": "#3f4a4d",
+    "alt": "暗い中で輪郭だけが光る人物のシルエット",
+    "subjects": [
+      "人物",
+      "夜・星空"
+    ],
+    "conds": [
+      "屋内",
+      "夜"
+    ],
+    "moods": [
+      "迫力",
+      "静か"
+    ],
+    "aim": "前から照らさず、後ろの1灯で髪と肩の線だけを描く。",
+    "points": [
+      "横顔の形が読める向きに立つ",
+      "光の中心を頭の後ろへ",
+      "手の形をシルエットに足す"
+    ],
+    "pos": "被写体の正面から少し横、胸の高さ。ライト本体が体に隠れる位置を探す。",
+    "settings": "50〜85mm・F5.6・1/160秒・ISO100〜200",
+    "fail": "ライトが少しでも見えると画面が白く飛ぶ。体で隠し、レンズへ直接入る光をハレ切りで切る。",
+    "focus": [
+      46,
+      35
+    ],
+    "focusLabel": "頭と輪郭",
+    "presets": [
+      "light-dramatic",
+      "dark-mood"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "light-strobe",
+    "lighting": {
+      "gear": "ストロボ1灯＋標準リフレクター（グリッドがあると絞りやすい）",
+      "place": "被写体の左後ろ約2m、頭の高さ。カメラ方向へ向け、発光部は頭や肩の後ろに隠す。背景とは離す。",
+      "power": "マニュアル発光1/8から。輪郭が太く飛べば1/16へ。",
+      "balance": "前側の環境光を落とすほどシルエットになる。顔も少し見せたい日は白レフを前へ置く。",
+      "note": "光のもやは霧や煙がある場所で強く出る。煙が使えない場所では、輪郭の線だけを狙う。",
+      "plan": {
+        "subject": "人物",
+        "items": [
+          [
+            142,
+            52,
+            "ストロボ",
+            "light"
+          ]
+        ],
+        "bg": "暗い背景"
+      }
+    }
+  },
+  {
+    "id": "light-gel-two",
+    "title": "青とピンクのジェル2灯",
+    "img": "assets/img-e144ae829a2ceebc.jpg",
+    "thumb": "assets/img-f4c7d92b5b3936d7.webp",
+    "tone": "#565475",
+    "alt": "青い光とピンクの髪の輪郭が入る女性",
+    "subjects": [
+      "人物"
+    ],
+    "conds": [
+      "屋内",
+      "夜"
+    ],
+    "moods": [
+      "カラフル",
+      "迫力"
+    ],
+    "aim": "顔は青、髪の後ろはピンク。色の役割を分けると混ざって濁らない。",
+    "points": [
+      "顔を右上へ、暗い服を下に置く",
+      "髪のピンクの線を背景から離す",
+      "腕で画面左に形を作る"
+    ],
+    "pos": "目の高さ、顔の正面から少し左。暗い部屋で背景から離す。",
+    "settings": "50〜85mm・F4・1/160秒・ISO200",
+    "fail": "ジェルは光をかなり吸う。白い光と同じ発光量では暗いので、色ごとに別々に決める。",
+    "focus": [
+      68,
+      28
+    ],
+    "focusLabel": "顔",
+    "presets": [
+      "light-gel",
+      "cinema-cyberpunk"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "light-gel",
+    "lighting": {
+      "gear": "ストロボ2灯：青ジェル＋ソフトボックス、ピンクジェル＋グリッド",
+      "place": "青は左45度・1.2m・目の少し上。ピンクは右後ろ1.5〜2m、頭の高さから髪へ。互いの光が反対側へ回らない角度に。",
+      "power": "青1/16、ピンク1/8から。まず1灯ずつ点けて、役割の明るさを決める。",
+      "balance": "部屋の光を消し、ホワイトバランスは固定する。色を濃くしたい日は環境光をさらに落とす。",
+      "note": "耐熱でない色シートを発光部へ密着させない。LEDのRGBでも同じ配置で代用できる。",
+      "plan": {
+        "subject": "人物",
+        "items": [
+          [
+            92,
+            168,
+            "青ジェル",
+            "light"
+          ],
+          [
+            314,
+            58,
+            "ピンクジェル",
+            "light"
+          ]
+        ],
+        "bg": "暗い背景"
+      }
+    }
+  },
+  {
+    "id": "light-hss-backlight",
+    "title": "逆光をHSSで起こす",
+    "img": "assets/img-5ee760a96b5e4088.jpg",
+    "thumb": "assets/img-f6b33e531b71eeb0.webp",
+    "tone": "#a39c76",
+    "alt": "夕方の草の中で逆光を受ける女性",
+    "subjects": [
+      "人物",
+      "自然"
+    ],
+    "conds": [
+      "朝・夕方",
+      "逆光"
+    ],
+    "moods": [
+      "淡い",
+      "静か"
+    ],
+    "aim": "空の明るさを残したまま開放で撮り、暗い顔だけを近いストロボで起こす。",
+    "points": [
+      "顔は右の三分割、手前の草をぼかす",
+      "太陽は髪の後ろへ隠す",
+      "背景の明るい面を大きく残す"
+    ],
+    "pos": "被写体と同じ低さ。太陽がレンズへ直接入らない角度まで横に動く。",
+    "settings": "50〜85mm・F2.8・1/1000秒前後・ISO100（HSS）",
+    "fail": "HSSは発光が弱くなる。遠くから強くするより、ソフトボックスを画面外ぎりぎりまで近づける。",
+    "focus": [
+      58,
+      42
+    ],
+    "focusLabel": "顔",
+    "presets": [
+      "light-studio",
+      "portrait-flare"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "light-strobe",
+    "lighting": {
+      "gear": "HSS対応ストロボ1灯＋小型ソフトボックス＋無線トリガー",
+      "place": "太陽は右後ろ。ストロボはカメラ左45度、被写体から1〜1.5m、目の少し上。風がある日は人に持ってもらう。",
+      "power": "HSS・マニュアル1/2から。足りなければフル発光より先に近づける。",
+      "balance": "先にストロボなしで空と背景の明るさを決め、顔の不足分だけ足す。背景を暗くしたい日はシャッターを速くする。",
+      "note": "同調速度を超えるため、カメラとストロボとトリガーのすべてがHSS対応か確認する。連写では発熱にも注意。",
+      "plan": {
+        "subject": "人物",
+        "items": [
+          [
+            92,
+            168,
+            "ソフトボックス",
+            "light"
+          ],
+          [
+            322,
+            52,
+            "太陽",
+            "sun"
+          ]
+        ],
+        "bg": "夕空と草"
+      }
+    }
+  },
+  {
+    "id": "light-product-soft",
+    "title": "小物を大きなソフトボックスで",
+    "img": "assets/img-028823813ce5a68e.jpg",
+    "thumb": "assets/img-764a7d8b785a41d4.webp",
+    "tone": "#dbc7b6",
+    "alt": "手のひらに載せた白いボトル",
+    "subjects": [
+      "物・商品"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "静か",
+      "淡い"
+    ],
+    "aim": "小物には、被写体よりずっと大きな光の面を近づけると、ツヤの映り込みがなめらかになる。",
+    "points": [
+      "ボトルは中央より左、手を下の線に",
+      "無地の背景を大きく空ける",
+      "ラベルやキャップの文字へピント"
+    ],
+    "pos": "ボトルと同じ高さから正面。三脚で固定し、手の位置だけを変える。",
+    "settings": "50〜85mm・F8・1/160秒・ISO100",
+    "fail": "白い商品は背景と溶ける。背景を少し暗い色にするか、黒い紙で輪郭に暗い映り込みを作る。",
+    "focus": [
+      42,
+      70
+    ],
+    "focusLabel": "ボトル",
+    "presets": [
+      "light-product",
+      "product-still"
+    ],
+    "tech": [
+      "product",
+      "物撮り"
+    ],
+    "shoot": "light-strobe",
+    "lighting": {
+      "gear": "ストロボ1灯＋60×90cm級ソフトボックス＋白レフ＋三脚",
+      "place": "ソフトボックスは左45度、ボトルから40〜70cm、少し上から。白レフは右側20〜40cm。背景とは1mほど離す。",
+      "power": "マニュアル発光1/32から。近いので弱くて足りることが多い。",
+      "balance": "部屋の光を消して色をそろえる。背景の明るさは背景との距離で変わる。",
+      "note": "商品の色が大切な用途では、ホワイトバランスを固定し、色付きの壁や服の照り返しを避ける。",
+      "plan": {
+        "subject": "小物",
+        "items": [
+          [
+            88,
+            160,
+            "ソフトボックス",
+            "light"
+          ],
+          [
+            314,
+            150,
+            "白レフ",
+            "ref"
+          ]
+        ],
+        "bg": "無地の背景"
+      }
+    }
+  },
+  {
+    "id": "light-slow-sync",
+    "title": "夜の街をスローシンクロで",
+    "img": "assets/img-f2de9ab3a01a23d1.jpg",
+    "thumb": "assets/img-e0a35b6c7e188a41.webp",
+    "tone": "#a28059",
+    "alt": "ネオンの街を背景に立つ男性",
+    "subjects": [
+      "人物",
+      "夜・星空",
+      "街"
+    ],
+    "conds": [
+      "夜"
+    ],
+    "moods": [
+      "カラフル",
+      "迫力"
+    ],
+    "aim": "シャッターを遅くしてネオンを写し込み、人だけを一瞬のストロボで止める。",
+    "points": [
+      "人を右に置き、ネオンの色を左へ",
+      "背景から離して玉ぼけにする",
+      "顔の後ろに明るい看板を重ねない"
+    ],
+    "pos": "目の高さ、背景の看板が一番にぎやかな方向へ。被写体は一瞬だけ止まる。",
+    "settings": "35〜50mm・F4・1/30〜1/60秒・ISO800",
+    "fail": "人が二重に写るのは環境光でも写っているから。暗い場所へ移るか、シャッターを少し速くする。",
+    "focus": [
+      80,
+      34
+    ],
+    "focusLabel": "顔",
+    "presets": [
+      "light-nightflash",
+      "night-neon"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "light-strobe",
+    "lighting": {
+      "gear": "ストロボ1灯＋小型ソフトボックス（または天井のない場所用の拡散板）",
+      "place": "カメラ左45度、被写体から1.5m、目の少し上。スタンドが置けない場所では手持ちで近づける。",
+      "power": "マニュアル発光1/32から。顔が白く浮けば1/64へ。",
+      "balance": "先にストロボなしでネオンの明るさを決める。背景はシャッターとISO、人は発光量と距離で調整する。",
+      "note": "動きの残像を後ろへ付けたいときは後幕シンクロ。歩道ではスタンドや通行の邪魔に注意する。",
+      "plan": {
+        "subject": "人物",
+        "items": [
+          [
+            92,
+            168,
+            "小型ソフトボックス",
+            "light"
+          ]
+        ],
+        "bg": "ネオンの街"
+      }
+    }
+  },
+  {
+    "id": "light-car-painting",
+    "title": "LEDで車と光跡を描く",
+    "img": "assets/img-aa71fb1098fbe776.jpg",
+    "thumb": "assets/img-da2f3226c603228f.webp",
+    "tone": "#473e35",
+    "alt": "夜の建物の前で光跡を背負う白い車",
+    "subjects": [
+      "車・乗り物",
+      "夜・星空"
+    ],
+    "conds": [
+      "夜"
+    ],
+    "moods": [
+      "迫力",
+      "動き"
+    ],
+    "aim": "長い露光の間にLEDを持って歩き、車体をなぞる光と、後ろの光跡を分けて描く。",
+    "points": [
+      "車は左下、建物と光跡を上へ",
+      "光跡は屋根の上を通す",
+      "路面を少し入れて車を置く"
+    ],
+    "pos": "三脚を車の斜め前、低い位置へ固定。構図を決めてから人は画面へ入る。",
+    "settings": "24〜35mm・F8・10〜20秒・ISO100",
+    "fail": "同じ場所で止まると人が写る。黒い服で動き続け、LEDをカメラへ向けすぎない。",
+    "focus": [
+      24,
+      62
+    ],
+    "focusLabel": "車",
+    "presets": [
+      "car-nightdrive",
+      "night-longexp"
+    ],
+    "line": [
+      4,
+      52,
+      42,
+      48,
+      "LEDの光跡"
+    ],
+    "tech": [
+      "car-static",
+      "愛車・静止"
+    ],
+    "shoot": "night-city",
+    "lighting": {
+      "gear": "三脚＋LEDバーまたは懐中電灯＋リモートレリーズ",
+      "place": "カメラを固定し、LEDを持つ人は車の後ろを左右へ歩いて光跡を描く。車体は別の数秒で、斜め上からゆっくりなぞる。",
+      "power": "LEDは低〜中出力から。10秒で試し、光跡が細ければ歩く速度を落とす。",
+      "balance": "建物と街灯が写る露光時間を先に決める。明るい場所では時間を短くし、NDで延ばす方法もある。",
+      "note": "許可のある暗い場所で、車道ではしない。ピントは明るいうちに合わせてマニュアルに固定する。",
+      "plan": {
+        "subject": "車",
+        "items": [
+          [
+            200,
+            56,
+            "LED（後ろを動かす）",
+            "move"
+          ]
+        ],
+        "bg": "建物"
+      }
+    }
+  },
+  {
+    "id": "light-lowkey",
+    "title": "ローキーで横顔だけ残す",
+    "img": "assets/img-1ecfdfd2f31e61d6.jpg",
+    "thumb": "assets/img-fdd3b6f157d2d98d.webp",
+    "tone": "#1f201b",
+    "alt": "暗い背景に横顔だけが浮かぶ男性",
+    "subjects": [
+      "人物"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "静か",
+      "迫力"
+    ],
+    "aim": "背景へ光を回さず、横顔の面だけに絞った光を当てる。",
+    "points": [
+      "横顔は左、視線の先の暗闇を大きく",
+      "肩から下は影へ沈める",
+      "背景の階調をわずかに残す"
+    ],
+    "pos": "被写体の真横、目の高さ。背景から2m以上離す。",
+    "settings": "85mm・F8・1/200秒・ISO100",
+    "fail": "暗くするだけでは顔の階調も消える。顔の明るさは普通に合わせ、背景と服を落とす。",
+    "focus": [
+      22,
+      45
+    ],
+    "focusLabel": "横顔",
+    "presets": [
+      "light-dramatic",
+      "mono-lowkey"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "light-strobe",
+    "lighting": {
+      "gear": "ストロボ1灯＋グリッド付きストリップボックス",
+      "place": "顔の向く右側、被写体から1.5m、目の少し上。背景へ光が回らないよう、光の向きを背景と平行に近づける。",
+      "power": "マニュアル発光1/16から。背景が明るければ発光量より先に背景との距離を増やす。",
+      "balance": "環境光をほぼ消す。白い壁や天井の照り返しが影を埋める場合は黒レフで切る。",
+      "note": "グリッドは当たる範囲を狭める道具で、影そのものを柔らかくはしない。",
+      "plan": {
+        "subject": "人物",
+        "items": [
+          [
+            322,
+            138,
+            "グリッド付きストリップ",
+            "light"
+          ]
+        ],
+        "bg": "暗い背景"
+      }
+    }
+  },
+  {
+    "id": "light-product-dark",
+    "title": "暗い物撮りはグリッドで絞る",
+    "img": "assets/img-00013407d061fe4c.jpg",
+    "thumb": "assets/img-6f50049484e4409c.webp",
+    "tone": "#1f201c",
+    "alt": "暗い背景に置かれたフィルムカメラとフィルム",
+    "subjects": [
+      "物・商品"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "静か",
+      "迫力"
+    ],
+    "aim": "商品の置かれた場所だけを光らせ、背景とテーブルを黒へ沈める。",
+    "points": [
+      "カメラは左、フィルムを右の脇役に",
+      "上の暗い余白を大きく",
+      "天板の明るい線で形を読む"
+    ],
+    "pos": "商品と同じ高さ、三脚で固定。レンズの文字が読める角度へ少し回す。",
+    "settings": "50〜85mm・F8・1/160秒・ISO100",
+    "fail": "黒い素材は輪郭が背景と消える。後ろや横からの細い映り込みを一本作る。",
+    "focus": [
+      42,
+      55
+    ],
+    "focusLabel": "カメラ",
+    "presets": [
+      "light-product",
+      "dark-mood"
+    ],
+    "tech": [
+      "product",
+      "物撮り"
+    ],
+    "shoot": "light-strobe",
+    "lighting": {
+      "gear": "ストロボ1灯＋グリッド付きソフトボックス＋黒い背景と黒レフ",
+      "place": "左45度、商品から50〜80cm、少し上から。背景は1m以上後ろ。右側の黒レフで照り返しを切る。",
+      "power": "マニュアル発光1/16から。金属の天板が飛べば角度をずらす。",
+      "balance": "部屋を暗くし、商品だけの明るさで決める。背景を少し見せたい日は背景を近づける。",
+      "note": "近い物撮りでは数cmで明るさが大きく変わる。位置を決めたらライトを動かさず発光量で直す。",
+      "plan": {
+        "subject": "商品",
+        "items": [
+          [
+            86,
+            158,
+            "グリッド付きソフト",
+            "light"
+          ],
+          [
+            316,
+            146,
+            "黒レフ",
+            "ref"
+          ]
+        ],
+        "bg": "黒い背景"
+      }
+    }
+  },
+  {
+    "id": "light-reflector-sunset",
+    "title": "夕日の逆光をレフ板で返す",
+    "img": "assets/img-6c4a45f8d4bdc0d5.jpg",
+    "thumb": "assets/img-0aff12be6cf3708e.webp",
+    "tone": "#9e693f",
+    "alt": "夕日の木漏れ日の中で横を向く女性",
+    "subjects": [
+      "人物",
+      "自然"
+    ],
+    "conds": [
+      "朝・夕方",
+      "逆光"
+    ],
+    "moods": [
+      "淡い",
+      "静か"
+    ],
+    "aim": "電源なしで、太陽の光を白い面で顔へ返す。ストロボより柔らかく、色も夕日のまま。",
+    "points": [
+      "人は左下、太陽と木漏れ日を右上へ",
+      "横顔の線を暗い木に重ねる",
+      "草を下端に入れる"
+    ],
+    "pos": "被写体と同じ高さ。太陽が木に少し隠れる場所を選ぶ。",
+    "settings": "50〜85mm・F2.8・1/500秒前後・ISO100",
+    "fail": "銀レフを近づけすぎると眩しく、不自然に明るい。まず白面で、足りない日だけ銀面へ。",
+    "focus": [
+      28,
+      70
+    ],
+    "focusLabel": "横顔",
+    "presets": [
+      "portrait-flare",
+      "dark-backlight"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "light-direction",
+    "lighting": {
+      "gear": "80〜110cmの白・銀レフ板1枚（持つ人がいると楽）",
+      "place": "太陽は右後ろ。レフ板はカメラ側の右、顔から1〜1.5m。顔より少し下から上へ向け、顎の下だけが明るくならない角度に。",
+      "power": "発光量の代わりに距離で調整する。明るすぎれば離すか、白面へ替える。",
+      "balance": "背景の夕日で露出を決め、顔の不足分だけ返す。太陽が沈むほどレフの効きも弱くなる。",
+      "note": "大きなレフ板は風で倒れる。スタンド固定より人に持ってもらう方が安全な日が多い。",
+      "plan": {
+        "subject": "人物",
+        "items": [
+          [
+            322,
+            52,
+            "太陽",
+            "sun"
+          ],
+          [
+            314,
+            182,
+            "白レフ",
+            "ref"
+          ]
+        ],
+        "bg": "夕日と木"
+      }
+    }
+  },
+  {
+    "id": "light-umbrella",
+    "title": "アンブレラで髪の動きを止める",
+    "img": "assets/img-8d98cf5e2444d94d.jpg",
+    "thumb": "assets/img-2e57b9cf9aef1b26.webp",
+    "tone": "#695e59",
+    "alt": "髪を大きく振る女性のスタジオポートレート",
+    "subjects": [
+      "人物"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "動き",
+      "迫力"
+    ],
+    "aim": "広く回るアンブレラの光で上半身を包み、短い発光で髪の形を止める。",
+    "points": [
+      "顔は左、髪の流れを右へ大きく",
+      "背景は無地にして形だけ見せる",
+      "髪の先が切れない余白を置く"
+    ],
+    "pos": "正面から少し左、胸の高さ。髪の動く範囲を先に決めて連写する。",
+    "settings": "50〜70mm・F5.6・1/200秒・ISO100",
+    "fail": "環境光が残ると髪に残像が出る。部屋を暗くし、ストロボの光だけで写る設定にする。",
+    "focus": [
+      38,
+      62
+    ],
+    "focusLabel": "顔",
+    "presets": [
+      "light-studio",
+      "portrait-skin"
+    ],
+    "line": [
+      34,
+      58,
+      88,
+      42,
+      "髪の流れ"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "light-strobe",
+    "lighting": {
+      "gear": "ストロボ1灯＋100cm級透過アンブレラ",
+      "place": "カメラ左45度、被写体から1.5〜2m、頭より高く。アンブレラの中心を顔と胸の間へ向ける。背景とは2mほど離す。",
+      "power": "マニュアル発光1/16から。多くのストロボは弱い発光ほど発光時間が短く、動きが止まりやすい。",
+      "balance": "環境光を消すほど髪が止まる。背景も明るく回るのがアンブレラの性格で、狭めたい日はソフトボックス向き。",
+      "note": "シャッター速度ではなく発光の短さで止める撮り方。同調速度以下で、連写のチャージ待ちにも注意。",
+      "plan": {
+        "subject": "人物",
+        "items": [
+          [
+            88,
+            166,
+            "透過アンブレラ",
+            "light"
+          ]
+        ],
+        "bg": "グレー背景"
+      }
+    }
+  },
+  {
+    "id": "light-snoot",
+    "title": "スヌートで顔へ細い光",
+    "img": "assets/img-27649b52715d6846.jpg",
+    "thumb": "assets/img-5d59f642f8a102be.webp",
+    "tone": "#101612",
+    "alt": "暗闇の中で細い光が顔に当たる男性",
+    "subjects": [
+      "人物"
+    ],
+    "conds": [
+      "屋内",
+      "夜"
+    ],
+    "moods": [
+      "迫力",
+      "静か"
+    ],
+    "aim": "光の当たる場所を顔の周りだけに絞り、暗闇そのものを背景にする。",
+    "points": [
+      "顔は左の三分割、右は暗闇",
+      "光の筋が斜めに入る角度に",
+      "服と背景の情報を消す"
+    ],
+    "pos": "顔の正面、目の高さ。ライトの位置を決めてから顔の向きを少し変える。",
+    "settings": "50〜85mm・F8・1/200秒・ISO100",
+    "fail": "当たる範囲が狭く、少し動くと顔から外れる。まず定常光やモデリング光で位置を確認する。",
+    "focus": [
+      38,
+      48
+    ],
+    "focusLabel": "顔",
+    "presets": [
+      "light-dramatic",
+      "mono-hard"
+    ],
+    "line": [
+      12,
+      4,
+      36,
+      38,
+      "細い光"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "light-strobe",
+    "lighting": {
+      "gear": "ストロボ1灯＋スヌート（または細いグリッド）",
+      "place": "カメラ左上、被写体から約2m、高さ2mほどから顔へ下向きに。背景は遠く、光が回らない向きにする。",
+      "power": "マニュアル発光1/8から。範囲が狭い分、顔の中心が飛びやすい。",
+      "balance": "環境光はほぼ消す。顔の明るさは発光量、暗闇の深さは部屋の光と背景との距離で作る。",
+      "note": "光の筋そのものは霧やほこりがあるときに見える。何もない部屋では、丸いスポットだけが写る。",
+      "plan": {
+        "subject": "人物",
+        "items": [
+          [
+            82,
+            132,
+            "スヌート",
+            "light"
+          ]
+        ],
+        "bg": "暗い背景"
+      }
+    }
+  },
+  {
+    "id": "light-background-color",
+    "title": "背景ライトで黄色、人は青に",
+    "img": "assets/img-0ee52d26577b82cb.jpg",
+    "thumb": "assets/img-37cab89cb0a9118e.webp",
+    "tone": "#545e30",
+    "alt": "黄色い背景の前で青い光を受ける女性",
+    "subjects": [
+      "人物"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "カラフル",
+      "迫力"
+    ],
+    "aim": "背景と人を別々の色で光らせると、無地の壁がそのまま作品の色になる。",
+    "points": [
+      "人を左下、黄色い面を右上へ",
+      "体を斜めにして色の境目を作る",
+      "髪の暗い形を背景に置く"
+    ],
+    "pos": "正面から少し左、胸の高さ。被写体は背景から2m離す。",
+    "settings": "35〜50mm・F5.6・1/160秒・ISO100",
+    "fail": "背景に近いと人の影と色のムラが出る。離れて、背景灯の当たる範囲を広くする。",
+    "focus": [
+      34,
+      58
+    ],
+    "focusLabel": "顔",
+    "presets": [
+      "light-gel",
+      "cinema-cyberpunk"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "light-gel",
+    "lighting": {
+      "gear": "ストロボ2灯：青ジェル＋ソフトボックス、黄色ジェル＋標準リフレクター",
+      "place": "青は左45度・1.5m・目の少し上。黄色は被写体の右後ろに隠し、白かグレーの背景へ向ける。被写体と背景は約2m。",
+      "power": "青1/16、黄色1/8から。1灯ずつ点けて色の濃さを決める。",
+      "balance": "部屋の光を消し、ホワイトバランスを固定する。背景を濃くしたい日は背景灯を強くするより、環境光を落とす。",
+      "note": "グレーの背景は色が乗りやすく、白背景は明るく淡くなる。ジェルは耐熱タイプを使う。",
+      "plan": {
+        "subject": "人物",
+        "items": [
+          [
+            88,
+            168,
+            "青ジェル",
+            "light"
+          ],
+          [
+            312,
+            74,
+            "黄色の背景ライト",
+            "bg",
+            240,
+            24
+          ]
+        ],
+        "bg": "白・グレー背景"
+      }
+    }
   }
 ];
 </script>
 <script>
 "use strict";
 /* ============ 作例アイデア（撮る前に写真から選ぶ） ============
-   写真はPexelsフリー素材（既存の再利用と、車・食べ物の不足分のみ追加）で、
+   写真はPexelsフリー素材（既存の再利用と、不足分のみ追加）で、
    img / thumb は各データに文字列リテラルで明示してある。
    設定は作例写真の実データ（EXIF）ではなく、似せて撮るときの出発点の目安。 */
 (function(){
 var sec=document.getElementById("ideasSec");
 if(!sec || typeof IDEAS==="undefined") return;
 var GROUPS=[
-{key:"subjects", label:"被写体", values:["車・乗り物","人物","街","自然","夜・星空","食べ物","動物・水族館"]},
+{key:"subjects", label:"被写体", values:["車・乗り物","人物","街","自然","夜・星空","食べ物","物・商品","動物・水族館"]},
 {key:"conds", label:"条件", values:["朝・夕方","青空・日中","夜","逆光","雨","屋内"]},
 {key:"moods", label:"気分", values:["迫力","動き","静か","淡い","カラフル"]}
 ];
-var state={subjects:null, conds:null, moods:null};
+var state={subjects:null, conds:null, moods:null, lighting:false};
 var listEl=document.getElementById("ideasList");
 var detailEl=document.getElementById("ideaDetail");
 var grid=document.getElementById("ideasGrid");
@@ -13045,10 +14292,21 @@ var savedScroll=0, lastIdeaId=null;
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
 function filtered(){
 return IDEAS.filter(function(x){
+if(state.lighting && !x.lighting) return false;
 return GROUPS.every(function(g){ return !state[g.key] || x[g.key].indexOf(state[g.key])>=0; });
 });
 }
-function anyFilter(){ return !!(state.subjects||state.conds||state.moods); }
+function anyFilter(){ return !!(state.subjects||state.conds||state.moods||state.lighting); }
+/* 機材作例は行を増やさず、絞り込みの先頭にトグル1つだけ置く */
+var lightCount=IDEAS.filter(function(x){ return !!x.lighting; }).length;
+var lightRow=document.createElement("div"); lightRow.className="ideas-filter-row";
+var lightLab=document.createElement("span"); lightLab.className="ideas-filter-lab"; lightLab.textContent="機材"; lightRow.appendChild(lightLab);
+var lightChips=document.createElement("div"); lightChips.className="ideas-chiprow";
+var lightBtn=document.createElement("button"); lightBtn.type="button"; lightBtn.className="ideas-chip ideas-chip-light";
+lightBtn.id="ideasLightingToggle"; lightBtn.setAttribute("aria-pressed","false");
+lightBtn.textContent="ストロボ・ライティング "+lightCount+"件（配置図つき）";
+lightBtn.addEventListener("click", function(){ state.lighting=!state.lighting; renderList(); });
+lightChips.appendChild(lightBtn); lightRow.appendChild(lightChips); filtersEl.appendChild(lightRow);
 GROUPS.forEach(function(g){
 var row=document.createElement("div"); row.className="ideas-filter-row";
 var lab=document.createElement("span"); lab.className="ideas-filter-lab"; lab.textContent=g.label; row.appendChild(lab);
@@ -13064,10 +14322,11 @@ chips.appendChild(b);
 row.appendChild(chips); filtersEl.appendChild(row);
 });
 function syncChips(){
-filtersEl.querySelectorAll(".ideas-chip").forEach(function(b){
+filtersEl.querySelectorAll("[data-idea-group]").forEach(function(b){
 var g=b.getAttribute("data-idea-group"), v=b.getAttribute("data-idea-value");
 b.setAttribute("aria-pressed", (state[g]||null)===(v||null)? "true":"false");
 });
+lightBtn.setAttribute("aria-pressed", state.lighting? "true":"false");
 }
 function renderList(){
 syncChips();
@@ -13082,13 +14341,13 @@ var card=document.createElement("button");
 card.className="idea-card"; card.type="button";
 card.setAttribute("data-idea-id",x.id);
 card.setAttribute("aria-label", x.title+" の構図と撮り方を見る");
-card.innerHTML='<span class="idea-card-img" style="background:'+x.tone+'"><img src="'+x.thumb+'" data-full="'+x.img+'" width="800" height="600" alt="'+esc(x.alt)+'" loading="lazy" decoding="async"></span>'
+card.innerHTML='<span class="idea-card-img" style="background:'+x.tone+'"><img src="'+x.thumb+'" data-full="'+x.img+'" width="800" height="600" alt="'+esc(x.alt)+'" loading="lazy" decoding="async">'+(x.lighting? '<span class="idea-card-badge">配置図つき</span>':"")+'</span>'
 +'<span class="idea-card-body"><h3>'+esc(x.title)+'</h3><span class="idea-card-tags">'+esc(x.subjects[0])+' ・ '+esc(x.moods.join("・"))+'</span></span>';
 card.addEventListener("click", function(){ openIdea(x.id, true); });
 grid.appendChild(card);
 });
 }
-function resetFilters(){ state={subjects:null, conds:null, moods:null}; renderList(); }
+function resetFilters(){ state={subjects:null, conds:null, moods:null, lighting:false}; renderList(); }
 resetBtn.addEventListener("click", resetFilters);
 document.getElementById("ideasEmptyReset").addEventListener("click", resetFilters);
 /* 構図の線：三分割＋主役の枠＋（あれば）線の流れ。写真は4:3表示で座標をそろえてある */
@@ -13112,6 +14371,64 @@ p.push('<circle cx="'+cx+'" cy="'+cy+'" r="4.4" fill="rgba(10,10,12,.65)"/><circ
 p.push('</svg>');
 return p.join("");
 }
+/* ライティング配置の真上図：上が背景、下がカメラ。座標と説明は各作例のデータでそろえてある */
+function planSvg(x){
+var plan=x.lighting.plan, sx=200, sy=112;
+var cam=plan.camera||[200,234,"カメラ"];
+var p=['<svg viewBox="0 0 400 272" role="img" aria-label="'+esc(x.title)+'の配置図。'+esc(x.lighting.place)+'">'];
+p.push('<defs><marker id="ideaArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c98a12"/></marker></defs>');
+if(plan.bg) p.push('<rect x="28" y="10" width="344" height="22" rx="7" fill="var(--panel2)" stroke="var(--line)"/><text x="200" y="25" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink2)">'+esc(plan.bg)+'</text>');
+function ray(x1,y1,x2,y2,color,dash){
+var dx=x2-x1, dy=y2-y1, d=Math.sqrt(dx*dx+dy*dy)||1, a=16/d, b=Math.max(0,(d-24)/d);
+return '<line x1="'+(x1+dx*a).toFixed(1)+'" y1="'+(y1+dy*a).toFixed(1)+'" x2="'+(x1+dx*b).toFixed(1)+'" y2="'+(y1+dy*b).toFixed(1)+'" stroke="'+color+'" stroke-width="2.6" stroke-linecap="round"'+(dash? ' stroke-dasharray="5 6"':' marker-end="url(#ideaArrow)"')+'/>';
+}
+/* カメラの向き */
+p.push('<path d="M'+cam[0]+' '+(cam[1]-10)+'L'+(sx-46)+' '+(sy+16)+'M'+cam[0]+' '+(cam[1]-10)+'L'+(sx+46)+' '+(sy+16)+'" stroke="var(--line)" stroke-width="1.6" stroke-dasharray="3 6" fill="none"/>');
+plan.items.forEach(function(it){
+var tx=it.length>4? it[4]:sx, ty=it.length>5? it[5]:sy;
+if(it[3]==="bounce"){ p.push(ray(cam[0],cam[1]-12,it[0],it[1]+8,"#c98a12",false)); p.push(ray(it[0],it[1]-8,sx,sy+18,"#c98a12",false)); }
+else if(it[3]==="ref") p.push(ray(it[0],it[1],tx,ty,"var(--ink3)",true));
+else if(it[3]==="move") p.push('<path d="M'+(it[0]-78)+' '+it[1]+'q26 -18 52 0t52 0t52 0" fill="none" stroke="#c98a12" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 6"/>');
+else p.push(ray(it[0],it[1],tx,ty,it[3]==="sun"? "#e07b12":"#c98a12",false));
+});
+/* 被写体 */
+if(plan.subject==="車"){
+p.push('<rect x="146" y="92" width="108" height="40" rx="17" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.4"/><rect x="178" y="99" width="46" height="26" rx="9" fill="var(--panel2)" stroke="var(--accent)" stroke-width="1.8"/><circle cx="168" cy="132" r="7" fill="var(--ink)"/><circle cx="234" cy="132" r="7" fill="var(--ink)"/>');
+}else if(plan.subject==="人物"){
+p.push('<circle cx="200" cy="98" r="15" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.4"/><path d="M172 138q4-24 28-24t28 24z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round"/>');
+}else if(plan.subject==="料理"){
+p.push('<circle cx="200" cy="112" r="27" fill="var(--panel2)" stroke="var(--accent)" stroke-width="2.4"/><circle cx="200" cy="112" r="15" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.6"/>');
+}else{
+p.push('<rect x="172" y="90" width="56" height="42" rx="9" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.4"/><circle cx="200" cy="111" r="11" fill="var(--panel2)" stroke="var(--accent)" stroke-width="1.8"/>');
+}
+p.push('<text x="200" y="158" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">'+esc(plan.subject)+'</text>');
+plan.items.forEach(function(it){
+var lx=Math.max(72,Math.min(328,it[0]));
+if(it[3]==="ref"){
+var dark=it[2].indexOf("黒")===0;
+p.push('<rect x="'+(it[0]-19)+'" y="'+(it[1]-6)+'" width="38" height="12" rx="6" fill="'+(dark? "#33353a":"#f4f4f5")+'" stroke="var(--ink3)" stroke-width="1.8"/>');
+}else if(it[3]==="bounce"){
+p.push('<ellipse cx="'+it[0]+'" cy="'+it[1]+'" rx="34" ry="10" fill="#fff3d6" stroke="#c98a12" stroke-width="2" stroke-dasharray="5 4"/>');
+}else{
+var fc=it[3]==="sun"? "#ffb35c": it[2].indexOf("青")>=0? "#7db8ff": (it[2].indexOf("ピンク")>=0||it[2].indexOf("マゼンタ")>=0)? "#ff8fc7": it[2].indexOf("シアン")>=0? "#6fe3e0":"#ffd76a";
+p.push('<circle cx="'+it[0]+'" cy="'+it[1]+'" r="12" fill="'+fc+'" stroke="#7a6a3a" stroke-width="2.2"/><circle cx="'+it[0]+'" cy="'+it[1]+'" r="4.5" fill="#fff7df"/>');
+}
+p.push('<text x="'+lx+'" y="'+(it[1]+31)+'" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">'+esc(it[2])+'</text>');
+});
+p.push('<rect x="'+(cam[0]-19)+'" y="'+(cam[1]-11)+'" width="38" height="24" rx="6" fill="var(--ink)"/><circle cx="'+cam[0]+'" cy="'+(cam[1]+1)+'" r="7" fill="var(--panel2)"/>');
+p.push('<text x="'+cam[0]+'" y="'+(cam[1]+31)+'" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">'+esc(cam[2])+'</text>');
+p.push('</svg>');
+return p.join("");
+}
+function lightingHtml(x){
+if(!x.lighting) return "";
+var a=x.lighting;
+var rows=[["使う機材",a.gear],["ライトの位置・角度・高さ・距離",a.place],["発光量・出力の出発点",a.power],["環境光とのバランス",a.balance],["注意",a.note]];
+return '<section class="idea-light" aria-label="ライティングの配置例"><h4>この見た目を狙う配置例</h4>'
++'<p class="idea-light-lead">作例写真の実際の機材や設定ではありません。近い見た目を作るための配置と、出発点の数値です。</p>'
++'<div class="idea-light-grid"><figure class="idea-plan">'+planSvg(x)+'<figcaption>真上から見た図です。上が背景、下がカメラ。距離と高さは説明の数値を基準にしてください。</figcaption></figure>'
++'<dl class="idea-light-specs">'+rows.map(function(r){ return '<div><dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd></div>'; }).join("")+'</dl></div></section>';
+}
 function presetById(id){ var r=null; if(typeof PRESETS!=="undefined") PRESETS.forEach(function(p){ if(p.id===id) r=p; }); return r; }
 function shootById2(id){ var r=null; if(typeof SHOOT!=="undefined") SHOOT.forEach(function(s){ if(s.id===id) r=s; }); return r; }
 function openIdea(id, fromList){
@@ -13119,7 +14436,7 @@ var x=null; IDEAS.forEach(function(i){ if(i.id===id) x=i; });
 if(!x) return;
 if(fromList) savedScroll=window.scrollY||0;
 lastIdeaId=x.id;
-var tags=x.subjects.concat(x.conds).concat(x.moods);
+var tags=(x.lighting? ["ライティング"]:[]).concat(x.subjects).concat(x.conds).concat(x.moods);
 var seen={}; tags=tags.filter(function(t){ if(seen[t]) return false; seen[t]=1; return true; });
 var legend='<i class="idea-key-focus"></i>主役：'+esc(x.focusLabel);
 if(x.line) legend+='　<i class="idea-key-line"></i>'+esc(x.line[4]);
@@ -13132,6 +14449,7 @@ var guideHtml="";
 if(x.tech) guideHtml+='<button class="idea-link idea-guide" type="button" data-idea-tech="'+x.tech[0]+'"><span><small>撮り方タブ</small><b>'+esc(x.tech[1])+'の立ち位置とピント →</b></span></button>';
 var sh=x.shoot? shootById2(x.shoot): null;
 if(sh) guideHtml+='<button class="idea-link idea-guide" type="button" data-idea-shoot="'+sh.id+'"><span><small>撮影設定ガイド</small><b>'+esc(sh.title)+' →</b></span></button>';
+if(x.lighting) guideHtml+='<button class="idea-link idea-guide" type="button" data-idea-gear><span><small>機材ガイド</small><b>ライティング機材のおすすめ →</b></span></button>';
 detailEl.innerHTML=
 '<button class="ideas-back" type="button" data-idea-back>← 作例の一覧へ</button>'
 +'<h3>'+esc(x.title)+'</h3><p class="idea-aim">'+esc(x.aim)+'</p>'
@@ -13139,6 +14457,7 @@ detailEl.innerHTML=
 +'<figure class="idea-figure"><div class="idea-frame" style="background:'+x.tone+'"><img src="'+x.img+'" width="1200" height="900" alt="'+esc(x.alt)+'" decoding="async">'+overlaySvg(x)+'</div>'
 +'<div class="idea-figrow"><span class="idea-legend">'+legend+'</span>'
 +'<button class="idea-toggle" type="button" data-idea-toggle aria-pressed="true">構図の線を表示中</button></div></figure>'
++lightingHtml(x)
 +'<div class="idea-info">'
 +'<div class="idea-box"><h4>構図のポイント</h4><ul>'+x.points.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join("")+'</ul></div>'
 +'<div class="idea-box"><h4>立ち位置・高さ</h4><p>'+esc(x.pos)+'</p></div>'
@@ -13174,6 +14493,9 @@ else { var el=document.getElementById("techScenes"); if(el) setTimeout(function(
 });
 detailEl.querySelectorAll("[data-idea-shoot]").forEach(function(b){
 b.addEventListener("click", function(){ if(window.openShoot) window.openShoot(b.getAttribute("data-idea-shoot"), true); });
+});
+detailEl.querySelectorAll("[data-idea-gear]").forEach(function(b){
+b.addEventListener("click", function(){ if(window.__showGear) window.__showGear(); });
 });
 setTimeout(function(){ sec.scrollIntoView({behavior:"smooth", block:"start"}); }, 40);
 }
