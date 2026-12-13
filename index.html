@@ -1341,6 +1341,33 @@ body[data-view="ideas"] #homePreview,body[data-view="ideas"] .sched-launcher,bod
 .home-idea-tiles .photo-tile:last-child{min-height:118px}
 }
 
+
+/* 被写体×要素の組み合わせ */
+.idea-combo{margin-top:16px; background:var(--panel); border:1px solid var(--line2); border-radius:18px; padding:16px 16px 18px; scroll-margin-top:96px}
+.idea-combo-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.idea-combo-head h3{margin:0; font-size:19px; line-height:1.4}
+.idea-combo-head span{font-size:12.5px; font-weight:700; color:var(--ink2)}
+.idea-combo-pick{display:grid; gap:9px; margin-top:12px}
+.ideas-chip[disabled]{opacity:.38; cursor:not-allowed}
+.combo-main{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:18px; margin-top:16px; align-items:start}
+.combo-figure{margin:0; position:relative; aspect-ratio:4/3; border-radius:16px; overflow:hidden; background:#22252b}
+.combo-figure img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.combo-body h4{margin:0; font-size:clamp(20px,3.4vw,26px); line-height:1.4; text-wrap:pretty}
+.combo-sub{margin:4px 0 0; color:var(--ink2); font-size:14.5px; font-weight:700; line-height:1.6}
+.combo-specs{margin:13px 0 0; display:grid; gap:11px}
+.combo-specs div{border-top:1px solid var(--line2); padding-top:9px}
+.combo-specs dt{font-size:12px; font-weight:800; color:var(--accent-ink); line-height:1.5}
+.combo-specs dd{margin:2px 0 0; font-size:14px; line-height:1.72; color:var(--ink2); text-wrap:pretty}
+.combo-specs dd.combo-set{font-size:15.5px; font-weight:800; color:var(--ink); line-height:1.6}
+.combo-set-note{display:block; margin-top:2px; font-size:12px; font-weight:600; color:var(--ink2)}
+.idea-combo .idea-links{margin-top:18px}
+.ideas-list-title{margin:26px 2px 0; font-size:18px; line-height:1.4}
+@media (max-width:760px){
+.idea-combo{padding:14px 12px 16px; border-radius:16px}
+.combo-main{grid-template-columns:1fr; gap:14px}
+.combo-figure{border-radius:14px}
+}
+
 /* ---------- 全体検索（検索タブ内。プリセット専用検索とは切り替え） ---------- */
 body:not([data-view="search"]) #globalSearchSec{display:none!important}
 body[data-view="search"][data-search-mode="global"] #searchControls,body[data-view="search"][data-search-mode="global"] #grid,body[data-view="search"][data-search-mode="global"] #empty,body[data-view="search"][data-search-mode="global"] #detail,body[data-view="search"][data-search-mode="global"] #gearSec{display:none!important}
@@ -1590,6 +1617,12 @@ timer=setTimeout(cleanup, 3200);
 <div><h2 id="ideasTitle">作例アイデア</h2><p>撮る前に、写真から選ぶ。気になった1枚に、構図と立ち位置が付いています。</p></div>
 <button class="ideas-random" type="button" id="ideasRandom"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h4l10 12h2"/><path d="m17 15 3 3-3 3"/><path d="M4 18h4l2.5-3"/><path d="M13.5 9 18 6h2"/><path d="m17 3 3 3-3 3"/></svg>今日の1枚を引く</button>
 </div>
+<section class="idea-combo" id="ideaCombo" aria-labelledby="ideaComboTitle">
+<div class="idea-combo-head"><h3 id="ideaComboTitle">被写体 × 要素</h3><span id="ideaComboCount"></span></div>
+<div class="idea-combo-pick" id="ideaComboPick"></div>
+<div id="ideaComboResult" aria-live="polite"></div>
+</section>
+<h3 class="ideas-list-title">作例94件から探す</h3>
 <div class="ideas-filters" id="ideasFilters" aria-label="作例の絞り込み"></div>
 <div class="ideas-countrow"><span class="ideas-count" id="ideasCount" role="status"></span><button class="ideas-reset" type="button" id="ideasReset" hidden>絞り込みを外す</button></div>
 <div class="ideas-grid" id="ideasGrid"></div>
@@ -1608,6 +1641,7 @@ timer=setTimeout(cleanup, 3200);
 <section class="news" id="newsSec" aria-labelledby="newsTitle">
 <div class="news-head"><h2 id="newsTitle">お知らせ</h2><span class="news-badge">更新情報</span></div>
 <ul class="news-list">
+<li class="news-item"><time datetime="2026-12-13">2026.12.13</time><p><b>作例タブに「被写体 × 要素」の組み合わせを追加しました。</b>車・人物・街・自然・夜と星空・料理・動物と水族館に、<b>リフレクション</b>・雨・逆光・霧・夜の光・動き・ストロボ・シルエット・朝景夕景・前ボケ・長時間露光を組み合わせる、実際に撮れる49通りです。選ぶと写真と一緒に、場所の探し方・立ち位置・設定の出発点・失敗の直し方と、関連作例やプリセットが出ます。濡れた路面の車や雨の交差点など、反射の写真も増えました。<a href="#ideasSec">作例アイデアを見る</a>。</p></li>
 <li class="news-item"><time datetime="2026-12-13">2026.12.13</time><p><b><a href="#tryonSec">プリセット試着</a>で、RAW本体を現像して試せるようにしました。</b>これまではRAWに内蔵されたJPEGプレビュー（カメラのピクチャーコントロール反映済み）を使っていましたが、NEF・CR3・ARW・DNGなどは端末の中だけでRAW本体を一度現像してからプリセットを当てます。写真は送信されません。Nikonの高効率（HE／HE*）など読めない形式は、これまでどおり内蔵JPEGへ自動で切り替わります。現像時間や内蔵JPEGとの比較、露出などの微調整は試着の下部に折りたたんであります。Lightroomの仕上がりとは完全一致しない近似プレビューです。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>プリセットのZIPを、詳細のボタンを押したその場でダウンロードする形にしました。</b>これまでは詳細から保存用画面へ移り、そこのボタンを押すとiPhoneではSafariのダウンロードにならず、ZIPのプレビューと「別のアプリで開く」が表示されることがありました。いまは詳細の<b>「ZIPをダウンロード」</b>自体が、サイト上に置いた実際のZIPファイル（例：<code>teal-orange.zip</code>）への通常リンクです。保存用画面・新しいタブ・共有シートを挟まず、押すとその場でブラウザの通常ダウンロードになります（Safariが確認を出したら「ダウンロード」を選んでください）。ファイル保存は引き続きZIPのみで、中には従来と同一内容・値・名前の .xmp が1つだけ入っています。パソコン版はZIPのまま読み込めます。iPhone／iPad版LightroomモバイルはZIPのままでは読み込めないので、Safariでダウンロード後、「ファイル」アプリでZIPをタップして解凍し、中の .xmp を「プリセットを読み込む」で選んでください。正常なZIPは約4.1KBです。12バイト前後しかない古いファイルは壊れているので削除してください。数値コピーは予備として残しています。これより下のお知らせにある保存用画面等の案内は旧方式です。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>プリセットのファイル保存をZIPのみにしました。</b>単体XMPのダウンロードボタンは取り除き、詳細には<b>「ZIPをダウンロード」</b>だけを置いています。1回押すと共有シートや中間案内を挟まず、そのZIP専用のダウンロード画面が新しいタブで直接開き、正確な .zip 名のボタン1つでSafariなどの通常ダウンロードができます。ZIPの中には従来と同一内容・値・名前の .xmp が1つだけ入っています。パソコン版はZIPのまま読み込めます。iPhone／iPad版LightroomモバイルはZIPのままでは読み込めないので、Safariでダウンロード後、「ファイル」アプリでZIPをタップして解凍し、中の .xmp を「プリセットを読み込む」で選んでください。数値コピーは予備として残しています。これより下のお知らせにある単体XMP等の案内は旧方式です。</p></li>
@@ -15142,6 +15176,1370 @@ setTimeout(function(){ sec.scrollIntoView({behavior:"smooth",block:"start"}); },
 }, true);
 /* 全体検索用：該当作例の詳細を直接開く（戻る先は作例一覧の先頭） */
 window.__openIdea=function(id){ savedScroll=0; openIdea(id, false); };
+
+/* ============ 被写体×要素の組み合わせ ============
+   実際に撮れる組み合わせだけを1件ずつ書いてある（無理のある組み合わせは
+   チップを選べなくしてある）。写真はPexelsフリー素材で、既存の再利用が中心。
+   リフレクションの車（idea-combo-car-reflection.jpg）と雨の街
+   （idea-combo-rain-street.jpg）の2枚だけ新規で、サムネイルは別ファイルに
+   していない。設定は写真の実データではなく出発点。 */
+var COMBO_SUBJECTS=["車","人物","街","自然","夜・星空","料理","動物・水族館"];
+var COMBO_ELEMENTS=["リフレクション","雨","逆光","霧・もや","夜の光","動き","ストロボ","シルエット","朝景・夕景","前ボケ","長時間露光"];
+var IDEA_COMBOS=[
+ {
+  "id": "combo-car-reflection",
+  "s": "車",
+  "e": "リフレクション",
+  "sub": "濡れた路面にテールランプを伸ばす",
+  "img": "assets/img-46aebf5c84d6beca.jpg",
+  "thumb": "assets/img-46aebf5c84d6beca.jpg",
+  "alt": "雨の夜、濡れた路面に赤いテールランプが反射する車",
+  "plan": "雨上がりの駐車場や洗車場など、車を止められて安全に立てる場所で。街灯や看板が車の向こうにあると、路面の色が一気に増えます。愛車ならランプを点け、路面が乾ききる前の20分が勝負です。",
+  "comp": "カメラは路面から20〜40cmまで下げ、画面の下半分を反射に使います。車は上寄りに置き、テールランプの赤い筋が自分の足元へ伸びる位置まで横にずれてください。",
+  "set": "50〜85mm・F2.8〜4・1/60〜1/125秒・ISO800〜3200",
+  "fail": "立ったまま撮ると反射が短い線で終わります。低くするほど伸びます。CPLは反射を消すので外し、ランプが飛ぶなら露出補正を−0.7から。",
+  "ideas": [
+   "car-rain-headlights",
+   "car-tail-night"
+  ],
+  "presets": [
+   "car-rain",
+   "street-rain-reflection"
+  ],
+  "tech": [
+   "car-static",
+   "愛車・静止"
+  ],
+  "shoot": "night-city"
+ },
+ {
+  "id": "combo-car-rain",
+  "s": "車",
+  "e": "雨",
+  "sub": "雨粒を車体の上に残す",
+  "img": "assets/img-505c51c7fea54e6a.jpg",
+  "thumb": "assets/img-84a26ef90b09e7ab.webp",
+  "alt": "雨粒のついた車体とヘッドライト",
+  "plan": "拭き取る前の雨粒が主役です。屋根のある駐車場の端や高架下で、暗い背景にヘッドライトだけが光る場所を探すと粒が立ちます。",
+  "comp": "フロント斜め前1〜2m、ヘッドライトと同じ高さ。車全体を入れず、ライトとフェンダーの曲線で画面を埋めます。",
+  "set": "50〜85mm・F2.8〜4・1/125〜1/250秒・ISO800〜3200",
+  "fail": "雨粒にピントが合わず眠くなりがち。ライトの縁でAFを止めてから構図を微調整し、レンズ前の水滴はこまめに拭いてください。",
+  "ideas": [
+   "car-rain-headlights",
+   "car-headlight"
+  ],
+  "presets": [
+   "car-rain",
+   "car-detail"
+  ],
+  "tech": [
+   "car-static",
+   "愛車・静止"
+  ],
+  "shoot": "night-city"
+ },
+ {
+  "id": "combo-car-nightlight",
+  "s": "車",
+  "e": "夜の光",
+  "sub": "街灯の線をボディに引く",
+  "img": "assets/img-2540858e197066d3.jpg",
+  "thumb": "assets/img-09ac56615b105082.webp",
+  "alt": "夜の路上でテールランプが光る黒いスポーツカー",
+  "plan": "街灯が等間隔に並ぶ駐車場や工業団地で、ボディの肩に光の線が1本通る場所に車を止めます。背景は暗いほど車が浮きます。",
+  "comp": "斜め後ろ3〜5m、しゃがんでテールランプの高さ。数歩動いて、光の線がリアフェンダーの曲線に沿う角度で止めます。",
+  "set": "35〜50mm・F2.8〜4・1/60〜1/125秒・ISO800〜3200",
+  "fail": "黒い車は真っ黒に潰れやすい。少し明るめに撮って黒は後で締めるか、街灯に半歩近づけて面の明るさを稼いでください。",
+  "ideas": [
+   "car-tail-night",
+   "car-garage-center"
+  ],
+  "presets": [
+   "car-nightdrive",
+   "dark-mood"
+  ],
+  "tech": [
+   "car-static",
+   "愛車・静止"
+  ],
+  "shoot": "night-city"
+ },
+ {
+  "id": "combo-car-motion",
+  "s": "車",
+  "e": "動き",
+  "sub": "コーナーで背景だけ流す流し撮り",
+  "img": "assets/img-5f972ca324e1da87.jpg",
+  "thumb": "assets/img-49460352e4172f93.webp",
+  "alt": "サーキットのコーナーを走る赤いフォーミュラカー",
+  "plan": "サーキットの低速コーナーや、速度が落ちるヘアピン手前が狙い目。車が横切る区間を先に決め、同じ振り方を何周も繰り返します。",
+  "comp": "腰から回して車を追い、シャッターの後も振り切ります。車の進行方向に余白を残し、ホイールとヘルメットが止まれば成功です。",
+  "set": "100〜200mm・F8〜11・1/60〜1/125秒・ISO100〜400・連写",
+  "fail": "いきなり1/30秒は歩留まりが落ちます。1/125秒で止まるようになってから一段ずつ遅くし、手ブレ補正は流し撮りモードかオフで。",
+  "ideas": [
+   "car-race-pan",
+   "car-drift-smoke"
+  ],
+  "presets": [
+   "car-race-panning",
+   "car-motorsport"
+  ],
+  "tech": [
+   "panning",
+   "流し撮り"
+  ],
+  "shoot": "race-panning"
+ },
+ {
+  "id": "combo-car-strobe",
+  "s": "車",
+  "e": "ストロボ",
+  "sub": "夜の車にストリップボックス1灯",
+  "img": "assets/img-b3cd86f22dfacbed.jpg",
+  "thumb": "assets/img-b29c375db5a2d932.webp",
+  "alt": "夜にライティングされた黒い車のフロント",
+  "plan": "暗い駐車場で、細長いストリップボックスを車の真横やや前に立てます。細い光がボディの肩に長いハイライトを作るのが車のライティングの肝です。",
+  "comp": "ライトは車から2〜3m、ルーフより少し高く。カメラは反対側の斜め前から低く、ハイライトの線がフロントからリアへつながる角度を探します。",
+  "set": "35〜50mm・F5.6〜8・1/125秒・ISO100〜400・発光量1/8前後から",
+  "fail": "ソフトボックス自体がガラスや塗装に四角く映り込みます。角度を少し振って映り込みを面の端へ逃がし、背景の街灯はシャッター速度で明るさを決めてください。",
+  "ideas": [
+   "light-car-night-flash",
+   "car-tail-night"
+  ],
+  "presets": [
+   "car-nightdrive",
+   "car-metallic"
+  ],
+  "tech": [
+   "car-static",
+   "愛車・静止"
+  ],
+  "shoot": "light-strobe"
+ },
+ {
+  "id": "combo-car-twilight",
+  "s": "車",
+  "e": "朝景・夕景",
+  "sub": "夕日と車を離して向かい合わせる",
+  "img": "assets/img-fed3a6157e73afc5.jpg",
+  "thumb": "assets/img-f8c2024ff696b505.webp",
+  "alt": "夕日に映えるスポーツカー",
+  "plan": "見晴らしのいい駐車場や海岸沿いで、日没20分前に車の向きを決めておきます。太陽が低くなるほど空の色が濃くなり、ランプを点けると仕上がります。",
+  "comp": "車は三分割の片側、夕日は反対側の上。しゃがんでヘッドライトの高さから、地平線を下寄りにして空を大きく使います。",
+  "set": "50〜85mm・F4〜5.6・1/250秒・ISO100〜400",
+  "fail": "太陽が車体に重なると輪郭が溶けます。横に数歩動いて離し、空が飛ぶなら露出補正−0.7、車が暗ければ後処理でシャドウを。",
+  "ideas": [
+   "car-sunset-space",
+   "car-meet-lineup"
+  ],
+  "presets": [
+   "car-sunset",
+   "car-metallic"
+  ],
+  "tech": [
+   "car-static",
+   "愛車・静止"
+  ],
+  "shoot": "car-day"
+ },
+ {
+  "id": "combo-car-longexp",
+  "s": "車",
+  "e": "長時間露光",
+  "sub": "LEDで車の周りに光跡を描く",
+  "img": "assets/img-aa71fb1098fbe776.jpg",
+  "thumb": "assets/img-da2f3226c603228f.webp",
+  "alt": "夜の駐車場で光跡に囲まれた白い車",
+  "plan": "真っ暗な駐車場で三脚を固定し、露光中にLEDライトやチューブを持って車の後ろを歩きます。人が写らないよう暗い服で、光源だけを動かすのがコツです。",
+  "comp": "車は画面中央やや下、光跡が入る余白を上に残します。まず車だけを街灯や弱いライトで写し、残り時間で光を描く配分を決めてください。",
+  "set": "24〜35mm・F8〜11・10〜20秒・ISO100〜400・三脚",
+  "fail": "光跡が車体を横切ると汚く見えます。車の輪郭の外側だけを通る動線を先に歩いて決め、明るすぎる街灯は場所を変えて避けてください。",
+  "ideas": [
+   "light-car-painting",
+   "car-garage-center"
+  ],
+  "presets": [
+   "car-nightdrive",
+   "night-longexp"
+  ],
+  "tech": [
+   "car-static",
+   "愛車・静止"
+  ],
+  "shoot": "night-city"
+ },
+ {
+  "id": "combo-person-reflection",
+  "s": "人物",
+  "e": "リフレクション",
+  "sub": "ネオンの反射の上を歩かせる",
+  "img": "assets/img-a47bf7159d50b2a9.jpg",
+  "thumb": "assets/img-0d56dfbd5fbad85e.webp",
+  "alt": "ネオンが濡れた路面に反射する路地を歩く人",
+  "plan": "雨上がりの路地やアーケードの出口で、看板の色が路面に落ちている場所を先に見つけます。反射の帯が一番きれいな所に立ち、人が横切るのを待つ撮り方です。",
+  "comp": "カメラは膝の高さまで下げ、画面の下半分を反射に。人は反射の帯の真ん中を歩く瞬間に、足元まで入れて切ります。",
+  "set": "35〜50mm・F2〜2.8・1/125〜1/250秒・ISO1600〜6400",
+  "fail": "人を追いかけると反射が構図から外れます。場所を決めて待つのが正解。顔が暗いのはこの写真では正しく、輪郭と色で見せてください。",
+  "ideas": [
+   "street-neon-alley",
+   "street-rain-umbrella"
+  ],
+  "presets": [
+   "night-neon",
+   "street-rain-reflection"
+  ],
+  "tech": [
+   "snap",
+   "スナップ"
+  ],
+  "shoot": "night-city"
+ },
+ {
+  "id": "combo-person-rain",
+  "s": "人物",
+  "e": "雨",
+  "sub": "傘の群れから1人だけ拾う",
+  "img": "assets/img-b67242eda02649be.jpg",
+  "thumb": "assets/img-b67242eda02649be.jpg",
+  "alt": "雨の交差点を傘をさして渡る人々と路面の反射",
+  "plan": "雨の日の大きな交差点や駅前で、信号が変わって傘が一斉に動き出す瞬間を狙います。透明傘は街の光を通すので、夜ほどきれいです。",
+  "comp": "交差点の角から少し離れ、望遠気味で傘の層を圧縮します。色の傘や明るい服の1人が手前に来たら、その人を主役に置いてください。",
+  "set": "70〜135mm・F2.8〜4・1/250秒・ISO800〜3200",
+  "fail": "全員を入れると主役が消えます。1人決めて他は前後のボケに。レンズに雨がつくと光がにじむので、フードとクロスは必須です。",
+  "ideas": [
+   "street-rain-umbrella",
+   "street-crowd-flow"
+  ],
+  "presets": [
+   "street-rain-reflection",
+   "daily-rainyday"
+  ],
+  "tech": [
+   "snap",
+   "スナップ"
+  ],
+  "shoot": "snap-street"
+ },
+ {
+  "id": "combo-person-backlight",
+  "s": "人物",
+  "e": "逆光",
+  "sub": "太陽を髪の後ろに隠してフレアを出す",
+  "img": "assets/img-5f67ab5cf24eafa4.jpg",
+  "thumb": "assets/img-c00cbb950c386872.webp",
+  "alt": "逆光のフレアに包まれる女性の横顔",
+  "plan": "日没1時間前、太陽が低くて建物や木に半分隠れる場所で。太陽を被写体の頭のすぐ後ろに置くと、髪の縁が光って顔は柔らかく残ります。",
+  "comp": "被写体と同じ目線か少し下から。頭を数cm動かしてもらい、フレアが顔に重なりすぎない位置で止めます。",
+  "set": "85〜135mm・F2〜2.8・1/500〜1/1000秒・ISO100〜400・露出補正+0.7前後",
+  "fail": "顔が真っ暗なら露出補正をプラスへ、全体が白く飛ぶなら太陽を頭で少し隠してください。AFが迷うときは顔の影側の目で止めます。",
+  "ideas": [
+   "portrait-flare-idea",
+   "light-reflector-sunset"
+  ],
+  "presets": [
+   "portrait-flare",
+   "dark-backlight"
+  ],
+  "tech": [
+   "portrait",
+   "ポートレート"
+  ],
+  "shoot": "light-silhouette"
+ },
+ {
+  "id": "combo-person-nightlight",
+  "s": "人物",
+  "e": "夜の光",
+  "sub": "イルミネーションを玉ボケの壁にする",
+  "img": "assets/img-5f8ba5f1a04bcad4.jpg",
+  "thumb": "assets/img-9556e3dead0a6e4b.webp",
+  "alt": "夜の玉ボケを背景にした女性",
+  "plan": "イルミネーションや街灯の並びから被写体を5m以上離して立たせます。光源と被写体の距離があるほど、玉ボケは大きく丸くなります。",
+  "comp": "被写体は三分割の片側、残りを玉ボケで埋めます。顔には店の明かりや街灯が当たる向きを選ぶと、ストロボなしでも写ります。",
+  "set": "85〜135mm・F1.8〜2.8・1/125〜1/250秒・ISO800〜3200",
+  "fail": "光源に近づきすぎると玉が小さく硬くなります。被写体を前に出し、自分も下がって望遠で。顔が暗ければスマホの明かりでも足ります。",
+  "ideas": [
+   "portrait-night-bokeh",
+   "light-slow-sync"
+  ],
+  "presets": [
+   "winter-bokeh",
+   "filter-black-mist"
+  ],
+  "tech": [
+   "portrait",
+   "ポートレート"
+  ],
+  "shoot": "themepark-night"
+ },
+ {
+  "id": "combo-person-motion",
+  "s": "人物",
+  "e": "動き",
+  "sub": "無地の壁で跳躍を止める",
+  "img": "assets/img-921c6f10a53b27df.jpg",
+  "thumb": "assets/img-6655a6b3ad1c87f5.webp",
+  "alt": "コンクリートの壁の前で跳ぶスケーター",
+  "plan": "スケートパークや広場で、背景が無地の壁や空になる立ち位置を先に確保します。動きの頂点は一瞬なので、跳ぶ場所を決めて置きピンのつもりで待ちます。",
+  "comp": "低く構えて跳躍を大きく見せ、進行方向に余白を。体が一番伸びた頂点で切れるよう、連写は跳ぶ少し前から。",
+  "set": "24〜50mm・F4〜5.6・1/1000〜1/2000秒・ISO400〜1600・連写",
+  "fail": "背景に人が入ると動きが読めなくなります。立ち位置を数m変えるだけで直ることが多く、シャッターを落とすよりISOを上げる方が確実です。",
+  "ideas": [
+   "person-skate-wall",
+   "portrait-kids-eye"
+  ],
+  "presets": [
+   "sports-skate",
+   "sports-action"
+  ],
+  "tech": [
+   "sports",
+   "スポーツ"
+  ],
+  "shoot": null
+ },
+ {
+  "id": "combo-person-strobe",
+  "s": "人物",
+  "e": "ストロボ",
+  "sub": "カラージェル2灯で顔の左右を分ける",
+  "img": "assets/img-79e21e292158ac47.jpg",
+  "thumb": "assets/img-d1040884c9777bdb.webp",
+  "alt": "青とピンクの光に照らされた人物",
+  "plan": "暗い部屋で、青とピンクなど反対色のジェルを付けたストロボを左右に置きます。環境光を切るほど色が濃くなるので、まず部屋の明かりを消してから組み立てます。",
+  "comp": "1灯は顔の斜め前、もう1灯は後ろ横から輪郭へ。カメラは正面やや下から、背景が真っ黒に落ちる距離を取ります。",
+  "set": "50〜85mm・F5.6〜8・1/125秒・ISO100〜400・発光量1/16前後から",
+  "fail": "両方の色が顔の真ん中で混ざると灰色になります。ライトの角度を浅くして、色の境目を鼻筋の近くに作ってください。",
+  "ideas": [
+   "light-gel-two",
+   "portrait-gel-idea"
+  ],
+  "presets": [
+   "light-gel",
+   "cinema-cyberpunk"
+  ],
+  "tech": [
+   "portrait",
+   "ポートレート"
+  ],
+  "shoot": "light-gel"
+ },
+ {
+  "id": "combo-person-silhouette",
+  "s": "人物",
+  "e": "シルエット",
+  "sub": "長い影ごと夕方の街に置く",
+  "img": "assets/img-af54a030d0a2148c.jpg",
+  "thumb": "assets/img-c6f134554eed2835.webp",
+  "alt": "夕方の光の中を歩く人の後ろ姿と長い影",
+  "plan": "日没直前、東西に通る道や広場で太陽が道の正面に来る場所を探します。影が自分の足元まで伸びてきたら合図です。",
+  "comp": "低く構えて影を画面の手前から人までつなげます。人は小さめに置き、光の帯の中を横切る瞬間を待ってください。",
+  "set": "35〜50mm・F5.6〜8・1/500秒・ISO100〜400・露出補正−1前後",
+  "fail": "オートのままだと顔に合わせて空が飛びます。明るい路面で露出を決めて固定し、人は影のまま置くのがこの写真の正解です。",
+  "ideas": [
+   "street-long-shadow",
+   "stars-person-small"
+  ],
+  "presets": [
+   "street-golden",
+   "dark-backlight"
+  ],
+  "tech": [
+   "snap",
+   "スナップ"
+  ],
+  "shoot": "light-silhouette"
+ },
+ {
+  "id": "combo-person-twilight",
+  "s": "人物",
+  "e": "朝景・夕景",
+  "sub": "夕日の逆光をレフ板で顔へ返す",
+  "img": "assets/img-6c4a45f8d4bdc0d5.jpg",
+  "thumb": "assets/img-0aff12be6cf3708e.webp",
+  "alt": "夕日の光に包まれる女性の横顔",
+  "plan": "日没40分前、木漏れ日が背景に入る公園や河川敷で。太陽は被写体の後ろ、白いレフ板や壁で顔だけを起こすと、髪の光と肌の両方が残ります。",
+  "comp": "被写体と同じ目線、背景の光の玉が頭の周りに来る位置へ自分が動きます。レフ板は顔の下から少しだけ、眩しくない角度で。",
+  "set": "85〜135mm・F2〜2.8・1/500秒・ISO100〜400",
+  "fail": "レフ板が強いと不自然に明るくなります。銀より白、距離は1.5mほど。日が落ちるのは早いので、構図は明るいうちに決めておいてください。",
+  "ideas": [
+   "light-reflector-sunset",
+   "portrait-flare-idea"
+  ],
+  "presets": [
+   "portrait-flare",
+   "film-portra"
+  ],
+  "tech": [
+   "portrait",
+   "ポートレート"
+  ],
+  "shoot": "light-direction"
+ },
+ {
+  "id": "combo-person-foreground",
+  "s": "人物",
+  "e": "前ボケ",
+  "sub": "花の枝をレンズの前に1本入れる",
+  "img": "assets/img-09cea40b1d62b30f.jpg",
+  "thumb": "assets/img-cd7393d05e7ba0fb.webp",
+  "alt": "花の枝のそばに立つ和装の女性",
+  "plan": "桜や梅、コスモスの咲く場所で、花の枝が顔の高さにある木を探します。枝と被写体の間に入り、枝をレンズから30〜50cmの所に置くのが基本です。",
+  "comp": "前ボケは画面の端から1/3まで、顔には重ねません。被写体との距離は2〜3m、望遠で花を大きな色の面にします。",
+  "set": "85〜135mm・F2〜2.8・1/500秒・ISO100〜400",
+  "fail": "枝が近すぎるとただの白い霞になります。数十cm離して花の形が少し残る所を探し、AFは目に固定してから枝の位置を調整してください。",
+  "ideas": [
+   "portrait-kimono-flower",
+   "portrait-wedding-greenery"
+  ],
+  "presets": [
+   "portrait-waso",
+   "pale-sakura"
+  ],
+  "tech": [
+   "portrait",
+   "ポートレート"
+  ],
+  "shoot": "portrait-landscape"
+ },
+ {
+  "id": "combo-street-reflection",
+  "s": "街",
+  "e": "リフレクション",
+  "sub": "水たまりで街を上下に倍にする",
+  "img": "assets/img-531baa2455c7e152.jpg",
+  "thumb": "assets/img-aac4f5cbf85ca962.webp",
+  "alt": "雨の夜の街と濡れた路面の反射",
+  "plan": "雨上がりの駅前や大通りで、大きな水たまりの縁を探します。看板と信号が多い交差点ほど、反射の色数が増えて写真になります。",
+  "comp": "カメラを水面すれすれまで下げ、水たまりの縁を画面の真ん中に。実物と反射が上下半々になると、街が倍に増えたように見えます。",
+  "set": "24〜35mm・F4〜5.6・1/60〜1/125秒・ISO800〜3200",
+  "fail": "立って撮ると水たまりはただの黒い染みです。低さが全てで、波紋が収まる雨の止み際が一番鏡になります。通行の邪魔にならない場所で。",
+  "ideas": [
+   "street-rain-umbrella",
+   "street-neon-alley"
+  ],
+  "presets": [
+   "street-rain-reflection",
+   "night-neon"
+  ],
+  "tech": [
+   "night",
+   "夜景・光跡"
+  ],
+  "shoot": "night-city"
+ },
+ {
+  "id": "combo-street-rain",
+  "s": "街",
+  "e": "雨",
+  "sub": "信号の色が路面に落ちる交差点",
+  "img": "assets/img-b67242eda02649be.jpg",
+  "thumb": "assets/img-b67242eda02649be.jpg",
+  "alt": "雨の夜、信号と看板が路面に反射する交差点",
+  "plan": "雨の夜の交差点で、信号・看板・ヘッドライトが同じ路面に落ちる角に立ちます。青信号と赤信号で路面の色が変わるので、両方撮って比べるのも面白いところです。",
+  "comp": "横断歩道の白線を斜めの線として使い、奥の看板まで視線を通します。少し高い位置からだと路面の面積が増えて色が主役になります。",
+  "set": "24〜50mm・F4〜5.6・1/125秒・ISO800〜3200",
+  "fail": "看板が飛んで路面が暗い、が定番の失敗。露出補正を−0.7して看板を守り、路面は後処理で持ち上げてください。",
+  "ideas": [
+   "street-rain-umbrella",
+   "city-bluehour-layers"
+  ],
+  "presets": [
+   "street-rain-reflection",
+   "urban-cool"
+  ],
+  "tech": [
+   "night",
+   "夜景・光跡"
+  ],
+  "shoot": "night-city"
+ },
+ {
+  "id": "combo-street-backlight",
+  "s": "街",
+  "e": "逆光",
+  "sub": "朝の横断歩道に長い影を並べる",
+  "img": "assets/img-35f060ef47dac688.jpg",
+  "thumb": "assets/img-d749c09003a74b91.webp",
+  "alt": "朝の光と長い影が伸びる横断歩道",
+  "plan": "朝7〜8時、東西の道で太陽が正面に来る横断歩道を探します。建物の影と光の境目があると、人が光に入った瞬間だけが浮かびます。",
+  "comp": "太陽に向かって低めに構え、影を手前へ伸ばします。人が光の帯を横切るのを待つ、置き構図の撮り方です。",
+  "set": "35〜50mm・F8・1/500〜1/1000秒・ISO100〜400",
+  "fail": "フレアで全体が白く霞むなら、太陽を信号機や街路樹の後ろに少し隠してください。露出は明るい路面に合わせて固定を。",
+  "ideas": [
+   "street-long-shadow",
+   "train-platform"
+  ],
+  "presets": [
+   "street-golden",
+   "daily-snap"
+  ],
+  "tech": [
+   "snap",
+   "スナップ"
+  ],
+  "shoot": "snap-street"
+ },
+ {
+  "id": "combo-street-nightlight",
+  "s": "街",
+  "e": "夜の光",
+  "sub": "薄明の青と街灯を両方残す",
+  "img": "assets/img-8186c4a9ca2df206.jpg",
+  "thumb": "assets/img-d762b7089c7fe0af.webp",
+  "alt": "薄明の街路樹とイルミネーション",
+  "plan": "日没後15〜30分、空にまだ青が残って街灯が点いた時間が狙い目です。イルミネーションの並木や駅前で、空が入る向きに立ってください。",
+  "comp": "街路樹や看板を手前に大きく、奥へ光の列を続けます。空は画面の上の1/3ほど残すと青と橙の対比が出ます。",
+  "set": "24〜50mm・F4〜5.6・1/60〜1/125秒・ISO800〜3200",
+  "fail": "真っ暗になってからでは空が黒いだけです。明るいうちに場所を決めて待ち、青が消える前に撮り切ってください。",
+  "ideas": [
+   "city-bluehour-layers",
+   "night-ferris-part"
+  ],
+  "presets": [
+   "night-bluehour",
+   "filter-cross-night"
+  ],
+  "tech": [
+   "night",
+   "夜景・光跡"
+  ],
+  "shoot": "night-city"
+ },
+ {
+  "id": "combo-street-motion",
+  "s": "街",
+  "e": "動き",
+  "sub": "人の流れだけをスローシャッターで流す",
+  "img": "assets/img-91c98884310aeec2.jpg",
+  "thumb": "assets/img-d34c6a1267fc172c.webp",
+  "alt": "スローシャッターで流れる交差点の人々",
+  "plan": "大きな交差点や駅のコンコースで、人が一定方向に流れる場所を選びます。看板や白線など、止まって写るものが画面にあると動きが際立ちます。",
+  "comp": "手すりや柱にカメラを預けて固定し、信号が変わって人が動き出した直後に切ります。1人だけ止まって見える人がいると写真が締まります。",
+  "set": "24〜50mm・F8〜11・1/8〜1/2秒・ISO100〜400",
+  "fail": "全部流れると何の写真か分からなくなります。まず1/8秒から、建物が止まっているかを確認して一段ずつ遅くしてください。",
+  "ideas": [
+   "street-crowd-flow",
+   "street-market-color"
+  ],
+  "presets": [
+   "street-motion",
+   "mono-hard"
+  ],
+  "tech": [
+   "snap",
+   "スナップ"
+  ],
+  "shoot": "snap-street"
+ },
+ {
+  "id": "combo-street-silhouette",
+  "s": "街",
+  "e": "シルエット",
+  "sub": "夕方の光の帯を人が横切るのを待つ",
+  "img": "assets/img-af54a030d0a2148c.jpg",
+  "thumb": "assets/img-c6f134554eed2835.webp",
+  "alt": "夕方の街で影になる人と長い影",
+  "plan": "ビルの隙間から夕日が差して、道に光の帯ができている場所を探します。帯の幅が人1人分くらいの時が一番絵になります。",
+  "comp": "光の帯を画面の真ん中に置いて構図を固定し、人が帯の中央に来た瞬間だけ切ります。追いかけないのがコツです。",
+  "set": "50〜85mm・F5.6〜8・1/500秒・ISO100〜400・露出補正−1前後",
+  "fail": "露出をオートに任せると人が来るたび明るさが変わります。光の帯で露出を決めてマニュアルで固定してください。",
+  "ideas": [
+   "street-long-shadow",
+   "street-modern-pattern"
+  ],
+  "presets": [
+   "dark-backlight",
+   "mono-hard"
+  ],
+  "tech": [
+   "snap",
+   "スナップ"
+  ],
+  "shoot": "light-silhouette"
+ },
+ {
+  "id": "combo-street-twilight",
+  "s": "街",
+  "e": "朝景・夕景",
+  "sub": "高い所から夕空と街灯を上下に分ける",
+  "img": "assets/img-dd769212778083bb.jpg",
+  "thumb": "assets/img-9ce66014771ba1b9.webp",
+  "alt": "薄明の空と灯りの点き始めた都市",
+  "plan": "展望台や高台、駐車場の屋上など、街を見下ろせて西の空が入る場所へ日没前に。街灯が点きそろって空の青が残る10分間が本番です。",
+  "comp": "地平線を上の1/3に置き、街の灯りを大きく使います。川や大通りの線があると、奥行きの芯になります。",
+  "set": "24〜70mm・F8・1〜4秒・ISO100〜400・三脚",
+  "fail": "暗くなりきってからでは空と街の明暗差が開きすぎます。日没前から5分おきに撮って、一番バランスのいい1枚を残してください。",
+  "ideas": [
+   "city-bluehour-layers",
+   "night-factory-water"
+  ],
+  "presets": [
+   "night-bluehour",
+   "night-twilight"
+  ],
+  "tech": [
+   "night",
+   "夜景・光跡"
+  ],
+  "shoot": "night-city"
+ },
+ {
+  "id": "combo-street-longexp",
+  "s": "街",
+  "e": "長時間露光",
+  "sub": "橋と川面の反射を絹にする",
+  "img": "assets/img-a7ed61c0aae862fa.jpg",
+  "thumb": "assets/img-a018e71a1dc35561.webp",
+  "alt": "夜の橋と川面に伸びる反射",
+  "plan": "橋が見える川岸や港で、風の弱い夜に。長時間露光で水面の波が消え、橋の明かりが縦の帯になって反射します。",
+  "comp": "橋と反射を上下半々に、水際の岩や手すりを手前の芯に少し入れます。三脚は低く、風で揺れない高さで。",
+  "set": "24〜50mm・F8〜11・15〜30秒・ISO100〜400・三脚",
+  "fail": "露光が長すぎると橋の明かりが飛びます。まず15秒で確認し、白飛びしたら絞るか時間を短く。手ブレ補正はオフに。",
+  "ideas": [
+   "night-bridge-reflection",
+   "night-factory-water"
+  ],
+  "presets": [
+   "arch-bridge",
+   "night-longexp"
+  ],
+  "tech": [
+   "night",
+   "夜景・光跡"
+  ],
+  "shoot": "night-city"
+ },
+ {
+  "id": "combo-nature-reflection",
+  "s": "自然",
+  "e": "リフレクション",
+  "sub": "風のない朝に湖を鏡にする",
+  "img": "assets/img-2a473b9c84bc29aa.jpg",
+  "thumb": "assets/img-60d5c75cc88b0ab2.webp",
+  "alt": "湖面に山並みが鏡のように反射する風景",
+  "plan": "湖や池のリフレクションは、風が止む日の出前後の30分が勝負です。前日に場所を見ておき、水際まで下りられる岸を選んでください。",
+  "comp": "水面に近づいて低く構え、対岸の線を画面の真ん中に。実物と反射が上下対称になると、静けさが一気に増します。",
+  "set": "24〜50mm・F8〜11・1/60〜1/250秒・ISO100〜400・三脚があると確実",
+  "fail": "風が出たら鏡は終わりです。波が出たら長時間露光で水面をならすか、岸の入り江など風の当たらない所へ移ってください。CPLは反射を弱めるので外します。",
+  "ideas": [
+   "nature-cloudsea",
+   "nature-sakura-river"
+  ],
+  "presets": [
+   "landscape-mountain",
+   "landscape-clear"
+  ],
+  "tech": [
+   "landscape",
+   "風景"
+  ],
+  "shoot": "sunset-landscape"
+ },
+ {
+  "id": "combo-nature-rain",
+  "s": "自然",
+  "e": "雨",
+  "sub": "雨粒のついたアジサイに寄る",
+  "img": "assets/img-cc495fb4bc12260d.jpg",
+  "thumb": "assets/img-1e98166d5f32dee0.webp",
+  "alt": "雨粒のついた紫のアジサイ",
+  "plan": "雨の日の公園や神社で、傘を差したまま寄れる花を探します。曇りの柔らかい光は花の色が一番濃く出る条件で、雨粒がそのまま飾りになります。",
+  "comp": "花の房1つで画面を埋め、背景は暗い葉の色に落とします。雨粒が一番大きい花びらにピントを置いてください。",
+  "set": "70〜135mm・F2.8〜4・1/250秒・ISO400〜1600",
+  "fail": "風で花が揺れてピントが外れます。シャッターを1/250秒以上に保ち、揺れの止まる一瞬を連写で拾ってください。",
+  "ideas": [
+   "nature-hydrangea-rain",
+   "nature-rainbow-foot"
+  ],
+  "presets": [
+   "rainy-hydrangea",
+   "pale-mist"
+  ],
+  "tech": [
+   "landscape",
+   "風景"
+  ],
+  "shoot": null
+ },
+ {
+  "id": "combo-nature-backlight",
+  "s": "自然",
+  "e": "逆光",
+  "sub": "森の木漏れ日に太陽を入れる",
+  "img": "assets/img-b9578b631525b956.jpg",
+  "thumb": "assets/img-be327fe3870c8697.webp",
+  "alt": "森の木々の間から差す朝の光",
+  "plan": "朝の森や林道で、太陽が木々の間から差し込む時間に。霧や湿気がある朝は光の筋が見えるので、雨上がりの翌朝が狙い目です。",
+  "comp": "太陽を幹の縁に半分隠して光条を出し、手前の幹を暗い柱として画面の端に置きます。絞るほど光条は鋭くなります。",
+  "set": "24〜50mm・F11〜16・1/60〜1/250秒・ISO100〜800",
+  "fail": "フレアの輪が画面に残りやすいので、フードを付け、太陽の位置を少しずらして輪の出ない角度を探してください。",
+  "ideas": [
+   "nature-fog-layers",
+   "nature-autumn-path"
+  ],
+  "presets": [
+   "nature-green",
+   "landscape-morning"
+  ],
+  "tech": [
+   "landscape",
+   "風景"
+  ],
+  "shoot": "light-spot"
+ },
+ {
+  "id": "combo-nature-fog",
+  "s": "自然",
+  "e": "霧・もや",
+  "sub": "霧で森を何層にも分ける",
+  "img": "assets/img-f007490d603314fb.jpg",
+  "thumb": "assets/img-c337fd0f71067f2b.webp",
+  "alt": "霧に包まれて層になる森の尾根",
+  "plan": "雨上がりの朝、谷や尾根が見渡せる展望台へ。霧は日の出とともに動くので、明るくなる前に着いて変化を待つのが基本です。",
+  "comp": "手前の尾根を一番濃く、奥へ行くほど淡くなる層を画面いっぱいに重ねます。空は入れすぎず、層そのものを主役に。",
+  "set": "70〜200mm・F8〜11・1/125〜1/500秒・ISO100〜800",
+  "fail": "霧が濃すぎると真っ白なだけになります。望遠で層の境目だけを切り取るか、霧が薄くなるまで待つ判断も大切です。",
+  "ideas": [
+   "nature-fog-layers",
+   "nature-cloudsea"
+  ],
+  "presets": [
+   "mono-fog",
+   "landscape-morning"
+  ],
+  "tech": [
+   "landscape",
+   "風景"
+  ],
+  "shoot": null
+ },
+ {
+  "id": "combo-nature-silhouette",
+  "s": "自然",
+  "e": "シルエット",
+  "sub": "夕日の海に船と人を黒く置く",
+  "img": "assets/img-828723db30b2e0ff.jpg",
+  "thumb": "assets/img-7785c0b0e1505c78.webp",
+  "alt": "夕日の港でシルエットになる船と水面の反射",
+  "plan": "港や海岸で、夕日が海に落ちる向きの場所を先に調べます。船・釣り人・灯台など、形の分かるものが水際にあるとシルエットが効きます。",
+  "comp": "太陽の反射の帯の上に主役を重ね、地平線は上の1/3に。主役は小さめでも、形が読めれば写真になります。",
+  "set": "70〜200mm・F8・1/500〜1/1000秒・ISO100〜400・露出補正−1前後",
+  "fail": "オートだと船に合わせて空が飛びます。空の明るさで露出を決め、主役は黒のまま置いてください。",
+  "ideas": [
+   "nature-sea-longexp",
+   "night-bridge-reflection"
+  ],
+  "presets": [
+   "night-harbor",
+   "sunset-warm"
+  ],
+  "tech": [
+   "landscape",
+   "風景"
+  ],
+  "shoot": "sunset-landscape"
+ },
+ {
+  "id": "combo-nature-twilight",
+  "s": "自然",
+  "e": "朝景・夕景",
+  "sub": "雲海の上に手前の草を入れる",
+  "img": "assets/img-e624e4185d2552e4.jpg",
+  "thumb": "assets/img-845b57282f0b03dd.webp",
+  "alt": "日の出と雲海、手前の草",
+  "plan": "前日に雨が降って翌朝晴れる日が雲海の条件です。標高のある展望台へ日の出40分前に着き、空の色が変わる過程ごと撮ります。",
+  "comp": "手前の草や岩を画面の下端に入れると、雲海だけの平たい写真になりません。太陽は三分割の交点へ。",
+  "set": "24〜50mm・F8〜11・1/60〜1/250秒・ISO100〜400・三脚",
+  "fail": "太陽が出た瞬間に明暗差が開きます。空を守って少し暗めに撮り、手前は後処理で起こす方が安全です。",
+  "ideas": [
+   "nature-cloudsea",
+   "nature-fog-layers"
+  ],
+  "presets": [
+   "landscape-cloudsea",
+   "sunset-warm"
+  ],
+  "tech": [
+   "landscape",
+   "風景"
+  ],
+  "shoot": "sunset-landscape"
+ },
+ {
+  "id": "combo-nature-foreground",
+  "s": "自然",
+  "e": "前ボケ",
+  "sub": "花畑の手前を色の面にする",
+  "img": "assets/img-9ace52219c694920.jpg",
+  "thumb": "assets/img-b2d751563a5a87e9.webp",
+  "alt": "一面に咲くコスモスと前ボケの花",
+  "plan": "コスモスや菜の花の畑で、花の背丈までしゃがめる通路を探します。手前の花をレンズのすぐ近くに置くと、画面の下が色のグラデーションになります。",
+  "comp": "花の高さまで下げ、ピントは中ほどの1輪に。手前は大きくぼけ、奥は花の海、という3層を作ります。",
+  "set": "70〜135mm・F2.8〜4・1/500秒・ISO100〜400",
+  "fail": "立って撮るとただの花畑の記録です。低さと望遠が全てで、主役の1輪が風で揺れたら連写で止まる瞬間を。",
+  "ideas": [
+   "nature-sunflower-sky",
+   "nature-hydrangea-rain"
+  ],
+  "presets": [
+   "autumn-cosmos",
+   "landscape-flowerfield"
+  ],
+  "tech": [
+   "landscape",
+   "風景"
+  ],
+  "shoot": null
+ },
+ {
+  "id": "combo-nature-longexp",
+  "s": "自然",
+  "e": "長時間露光",
+  "sub": "NDで滝を白い糸にする",
+  "img": "assets/img-fcb8d1b45be3f255.jpg",
+  "thumb": "assets/img-a88e13344624ff43.webp",
+  "alt": "岩の間を白い糸になって落ちる滝",
+  "plan": "曇りの日や日陰の渓流で、NDフィルターを使って1〜4秒まで伸ばします。晴れた昼は明暗差が強すぎるので、滝は曇りが当たり日です。",
+  "comp": "岩を額縁にして滝を真ん中やや横に。水の流れが画面の外へ抜ける向きに余白を残すと、動きが続きます。",
+  "set": "24〜70mm・F8〜11・1〜4秒・ISO100・ND64前後・三脚",
+  "fail": "長くしすぎると滝が白い面になって質感が消えます。1秒、2秒、4秒と撮り比べて、糸の残る時間をその場で決めてください。",
+  "ideas": [
+   "nature-waterfall-rocks",
+   "nature-sea-longexp"
+  ],
+  "presets": [
+   "filter-nd-waterfall",
+   "landscape-waterfall"
+  ],
+  "tech": [
+   "landscape",
+   "風景"
+  ],
+  "shoot": null
+ },
+ {
+  "id": "combo-night-reflection",
+  "s": "夜・星空",
+  "e": "リフレクション",
+  "sub": "夜桜を川の反射でつなぐ",
+  "img": "assets/img-e506ddb4ea838e04.jpg",
+  "thumb": "assets/img-8c704b660d4e3121.webp",
+  "alt": "川面に桜と明かりが反射する夜桜",
+  "plan": "ライトアップされた川沿いの桜や、街灯のある池のほとりで。風の弱い夜ほど反射が長く伸びるので、天気は風速まで見てから出かけます。",
+  "comp": "川の線を画面の奥へ通し、両岸の桜と反射で挟みます。橋の上から少し見下ろすと、反射の面積が増えます。",
+  "set": "24〜50mm・F5.6〜8・2〜8秒・ISO400〜1600・三脚",
+  "fail": "ライトアップの明かりが飛びやすいので、少し暗めに撮って花の色を守ってください。人が多い場所は三脚の可否を先に確認を。",
+  "ideas": [
+   "night-yozakura-river",
+   "night-bridge-reflection"
+  ],
+  "presets": [
+   "night-yozakura",
+   "arch-bridge"
+  ],
+  "tech": [
+   "night",
+   "夜景・光跡"
+  ],
+  "shoot": "night-city"
+ },
+ {
+  "id": "combo-night-nightlight",
+  "s": "夜・星空",
+  "e": "夜の光",
+  "sub": "観覧車を全部入れずに切り取る",
+  "img": "assets/img-615df4e26bda56bc.jpg",
+  "thumb": "assets/img-17797984c86b6d20.webp",
+  "alt": "夜に色とりどりに光る観覧車の一部",
+  "plan": "遊園地や港の観覧車に近づき、全体ではなくゴンドラと骨組みの一部だけを狙います。色が変わる演出がある所は、好きな色の周期を待つのも楽しみです。",
+  "comp": "望遠で円の一部を切り取り、骨組みの線を斜めに通します。真っ黒な空を残すほど色が浮かびます。",
+  "set": "70〜200mm・F4〜5.6・1/125〜1/250秒・ISO800〜3200",
+  "fail": "回転でゴンドラがぶれます。止めたいなら1/250秒以上、逆に三脚で数秒開けて光の円にする撮り方も選べます。",
+  "ideas": [
+   "night-ferris-part",
+   "night-factory-water"
+  ],
+  "presets": [
+   "themepark-night",
+   "night-neon"
+  ],
+  "tech": [
+   "themepark",
+   "テーマパーク"
+  ],
+  "shoot": "themepark-night"
+ },
+ {
+  "id": "combo-night-motion",
+  "s": "夜・星空",
+  "e": "動き",
+  "sub": "花火の開き切るまでを1枚に",
+  "img": "assets/img-8a62b083e2030420.jpg",
+  "thumb": "assets/img-b6aac2b24805ce67.webp",
+  "alt": "夜空いっぱいに開く花火",
+  "plan": "打ち上げ場所から1〜2km、風下を避けた見晴らしのいい所へ早めに。最初の数発で高さと大きさを見て、画角を決め直す余裕を持ちます。",
+  "comp": "花火が開く位置を画面の上2/3に置き、下に水面や街の明かりを少し入れると場所が伝わります。バルブで開き始めから消えるまで。",
+  "set": "24〜70mm・F8〜11・バルブ4〜8秒・ISO100〜400・三脚・レリーズ",
+  "fail": "重ねすぎると中心が白く飛びます。大きな玉は1発で閉じ、小さい連発の時だけ長めに。ピントは明るいうちに遠景で固定を。",
+  "ideas": [
+   "night-fireworks-fill",
+   "stars-meteor-space"
+  ],
+  "presets": [
+   "night-fireworks",
+   "themepark-fireworks"
+  ],
+  "tech": [
+   "fireworks",
+   "花火"
+  ],
+  "shoot": "fireworks"
+ },
+ {
+  "id": "combo-night-silhouette",
+  "s": "夜・星空",
+  "e": "シルエット",
+  "sub": "天の川の下に人を小さく立つ",
+  "img": "assets/img-46f35f2ce74a910d.jpg",
+  "thumb": "assets/img-9c0deb65d87fdc35.webp",
+  "alt": "天の川の下の岩の上に立つ人のシルエット",
+  "plan": "新月前後、街の明かりのない高原や海岸で。岩や丘の上に立ってもらうと、人は真っ黒な形だけになって星空の大きさが伝わります。",
+  "comp": "人は画面の下1/4に小さく、天の川の濃い部分をその上へ通します。露光の間、被写体には動かない姿勢を選んでもらってください。",
+  "set": "14〜24mm・F1.8〜2.8・10〜15秒・ISO1600〜6400・三脚・MF",
+  "fail": "人がぶれるのは露光が長いからです。ISOを上げて10秒前後に収め、息を止めるより楽な姿勢で。ピントは明るい星で拡大して合わせます。",
+  "ideas": [
+   "stars-person-small",
+   "stars-milkyway-ridge"
+  ],
+  "presets": [
+   "night-milkyway-portrait",
+   "night-stars"
+  ],
+  "tech": [
+   "stars",
+   "星空"
+  ],
+  "shoot": "stars-portrait"
+ },
+ {
+  "id": "combo-night-twilight",
+  "s": "夜・星空",
+  "e": "朝景・夕景",
+  "sub": "薄明に昇る月を望遠で街に近づける",
+  "img": "assets/img-776582c45add217b.jpg",
+  "thumb": "assets/img-e81b2687683768b4.webp",
+  "alt": "ビルの間に大きく昇る満月",
+  "plan": "満月の日は日没とほぼ同時に月が昇ります。東が見える大通りや橋の上で、ビルや塔のすぐ横に月が来る立ち位置を事前に当たっておきます。",
+  "comp": "望遠で月と建物を同じ大きさに並べ、道の線を手前に。月は思ったより速く動くので、構図は数分ごとに直します。",
+  "set": "200〜400mm・F5.6〜8・1/125〜1/250秒・ISO400〜1600",
+  "fail": "街に合わせると月が白い円盤になります。月の模様を残すなら露出補正を−2前後まで、街は少し暗くて構いません。",
+  "ideas": [
+   "night-moon-city",
+   "city-bluehour-layers"
+  ],
+  "presets": [
+   "night-moon",
+   "night-twilight"
+  ],
+  "tech": [
+   "night",
+   "夜景・光跡"
+  ],
+  "shoot": null
+ },
+ {
+  "id": "combo-night-foreground",
+  "s": "夜・星空",
+  "e": "前ボケ",
+  "sub": "イルミネーションの手前を玉にする",
+  "img": "assets/img-e5aa0c08bb2ffa05.jpg",
+  "thumb": "assets/img-d85ce487055bf86c.webp",
+  "alt": "玉ボケに包まれるクリスマスツリーのイルミネーション",
+  "plan": "イルミネーションの並木で、手前の電球がレンズの近くに来る場所に立ちます。奥のツリーや看板にピントを置くと、手前が大きな光の玉になります。",
+  "comp": "前ボケは画面の端に寄せ、主役は反対側へ。電球との距離を数十cm単位で変えると、玉の大きさが大きく変わります。",
+  "set": "50〜85mm・F1.8〜2.8・1/125秒・ISO800〜3200",
+  "fail": "絞ると玉が小さく硬くなります。開放近くで、AFは奥の主役に固定してから手前の位置を調整してください。",
+  "ideas": [
+   "portrait-night-bokeh",
+   "night-ferris-part"
+  ],
+  "presets": [
+   "winter-bokeh",
+   "night-illumi-soft"
+  ],
+  "tech": [
+   "themepark",
+   "テーマパーク"
+  ],
+  "shoot": "themepark-night"
+ },
+ {
+  "id": "combo-night-longexp",
+  "s": "夜・星空",
+  "e": "長時間露光",
+  "sub": "北極星を中心に星の同心円",
+  "img": "assets/img-4b50c38789324851.jpg",
+  "thumb": "assets/img-58b3d72cee733ed7.webp",
+  "alt": "同心円を描く星の軌跡",
+  "plan": "北の空が開けた暗い場所で、木や建物のシルエットを下に入れます。1枚の長秒より、短い露光を何百枚も撮って重ねる方がノイズと飛行機に強い撮り方です。",
+  "comp": "北極星を画面の真ん中から少しずらして置くと、円の流れに動きが出ます。地上の景色は下1/4まで。",
+  "set": "14〜24mm・F2.8〜4・15〜20秒×200枚以上・ISO800〜1600・三脚・インターバル",
+  "fail": "電池と結露で途中で止まるのが一番多い失敗。予備電池とレンズヒーターを用意し、最初の1枚でピントと構図を必ず拡大確認してください。",
+  "ideas": [
+   "stars-trails-idea",
+   "stars-tent"
+  ],
+  "presets": [
+   "night-startrail",
+   "night-star-clear"
+  ],
+  "tech": [
+   "stars",
+   "星空"
+  ],
+  "shoot": "stars-trails"
+ },
+ {
+  "id": "combo-food-nightlight",
+  "s": "料理",
+  "e": "夜の光",
+  "sub": "暗い店で焼き目だけを光らせる",
+  "img": "assets/img-cf36856ea4edf66a.jpg",
+  "thumb": "assets/img-2288d613a7d799a1.webp",
+  "alt": "暗い背景に置かれたステーキと付け合わせ",
+  "plan": "照明の落ちた店では、真上のスポットライトが当たる席が当たりです。皿を光の真下から少しずらすと、焼き目に陰影がついて立体になります。",
+  "comp": "斜め上45度から、肉の断面や焼き目を三分割の交点へ。背景のグラスや明かりはぼかして、夜の空気だけ残します。",
+  "set": "50〜85mm・F2.8〜4・1/125秒・ISO800〜3200",
+  "fail": "真上光は皿の縁に強い影を作ります。皿を回して影を奥へ逃がし、色温度は店の暖かさを残す程度に。撮影可否は店に一言を。",
+  "ideas": [
+   "food-grill-top",
+   "food-ramen-bowl"
+  ],
+  "presets": [
+   "food-grill",
+   "food-steam"
+  ],
+  "tech": [
+   "food",
+   "料理・カフェ"
+  ],
+  "shoot": "food-cafe"
+ },
+ {
+  "id": "combo-food-motion",
+  "s": "料理",
+  "e": "動き",
+  "sub": "ソースをかける瞬間を入れる",
+  "img": "assets/img-e8871eedfc0dde14.jpg",
+  "thumb": "assets/img-5869d6d9742c609a.webp",
+  "alt": "パンケーキにシロップをかける瞬間",
+  "plan": "シロップやソース、湯気、箸で持ち上げる麺など、食べる直前の動きが料理写真を生きます。かける人は手だけ入ってもらうと、生活感が出すぎません。",
+  "comp": "皿を中央やや下に置き、ソースの線が入る余白を上に残します。ピントは皿の主役に固定し、かける合図で連写を。",
+  "set": "50〜85mm・F2.8〜4・1/500秒・ISO400〜1600・連写",
+  "fail": "ソースの線は細くてAFが迷います。先に皿でピントを固定し、シャッターは1/500秒以上。チャンスは1回なので、かける前に構図を完成させてください。",
+  "ideas": [
+   "food-sweets-pour",
+   "food-burger-hands"
+  ],
+  "presets": [
+   "food-sweets",
+   "pale-cream"
+  ],
+  "tech": [
+   "food",
+   "料理・カフェ"
+  ],
+  "shoot": "food-cafe"
+ },
+ {
+  "id": "combo-food-strobe",
+  "s": "料理",
+  "e": "ストロボ",
+  "sub": "ソフトボックス1灯と白レフで皿を整える",
+  "img": "assets/img-0f3badb2ef945c20.jpg",
+  "thumb": "assets/img-31a1796ef507f895.webp",
+  "alt": "暗い背景に置かれた白い皿の料理",
+  "plan": "自宅や撮影スペースで、ソフトボックスを皿の斜め後ろに置き、反対側に白いレフ板を立てます。後ろからの光は湯気やソースのツヤを一番きれいに見せます。",
+  "comp": "ライトは皿から60〜80cm、少し高めから。カメラは斜め上45度、皿の余白の向きまで決めてから発光量を詰めます。",
+  "set": "50〜85mm・F5.6〜8・1/125秒・ISO100〜400・発光量1/16前後から",
+  "fail": "正面から当てると平たい記録写真になります。光は後ろか横から、影の向きを決めるのが先で、明るさは後から合わせてください。",
+  "ideas": [
+   "light-food-led",
+   "food-plating-tweezers"
+  ],
+  "presets": [
+   "light-product",
+   "food-sushi"
+  ],
+  "tech": [
+   "food",
+   "料理・カフェ"
+  ],
+  "shoot": "food-cafe"
+ },
+ {
+  "id": "combo-food-twilight",
+  "s": "料理",
+  "e": "朝景・夕景",
+  "sub": "朝の窓光で食卓を真上から",
+  "img": "assets/img-9208a32d22a8c28c.jpg",
+  "thumb": "assets/img-eb23b652b639253d.webp",
+  "alt": "真上から撮った朝食のプレートと果物",
+  "plan": "朝の窓際、直射日光が入る直前の柔らかい光が狙い目です。食卓を窓に寄せ、影が一方向にそろう場所を作ります。",
+  "comp": "真上から、皿と小物の色面で画面を埋めます。余白は1か所だけ残すと、雑誌のような抜けが出ます。",
+  "set": "35〜50mm・F4〜5.6・1/250秒・ISO200〜800",
+  "fail": "自分の影が食卓に落ちやすい撮り方です。窓と反対側に立ち、カメラだけを真上へ。水平がずれると皿が楕円になるので水準器を。",
+  "ideas": [
+   "food-breakfast-board",
+   "food-latte-window"
+  ],
+  "presets": [
+   "cafe-warm",
+   "vivid-pop"
+  ],
+  "tech": [
+   "food",
+   "料理・カフェ"
+  ],
+  "shoot": "food-cafe"
+ },
+ {
+  "id": "combo-food-foreground",
+  "s": "料理",
+  "e": "前ボケ",
+  "sub": "並んだ寿司の手前をぼかす",
+  "img": "assets/img-274652500ec1aa7a.jpg",
+  "thumb": "assets/img-8ed6a5a990950e4f.webp",
+  "alt": "並んだ寿司と手前のぼけ",
+  "plan": "カウンターやテーブルで、並びのある料理を斜めから狙います。手前の1貫を大きくぼかすと、奥の主役までの距離感が出ます。",
+  "comp": "皿の高さまでカメラを下げ、並びを斜めの線にします。ピントは2〜3貫目、手前は色の面として使ってください。",
+  "set": "50〜85mm・F2.8〜4・1/250秒・ISO400〜1600",
+  "fail": "下げすぎると皿の縁で主役が隠れます。数cm上げ下げして、手前のぼけと主役の見え方の境目を探してください。",
+  "ideas": [
+   "food-sushi-row",
+   "food-ramen-bowl"
+  ],
+  "presets": [
+   "food-sushi",
+   "cafe-warm"
+  ],
+  "tech": [
+   "food",
+   "料理・カフェ"
+  ],
+  "shoot": "food-cafe"
+ },
+ {
+  "id": "combo-animal-backlight",
+  "s": "動物・水族館",
+  "e": "逆光",
+  "sub": "夕方の砂煙と馬の群れ",
+  "img": "assets/img-9aceff5068aef192.jpg",
+  "thumb": "assets/img-6a5295d1d8b39016.webp",
+  "alt": "逆光の砂煙の中を走る馬の群れ",
+  "plan": "牧場や競馬場の夕方、太陽が低くて砂煙や息が光る時間に。逆光では毛並みより、輪郭と煙の形が主役になります。",
+  "comp": "群れが横切る位置に先回りし、太陽を画面の端に置きます。低く構えると脚の動きと砂煙が大きく見えます。",
+  "set": "100〜200mm・F4〜5.6・1/1000秒・ISO400〜1600・連写",
+  "fail": "逆光でAFが迷いやすいので、群れの手前の1頭にエリアを絞ってください。顔が暗いのはこの写真では正しく、無理に起こさない方が雰囲気が残ります。",
+  "ideas": [
+   "animal-horses-dust",
+   "animal-dog-run"
+  ],
+  "presets": [
+   "animal-horse",
+   "sports-action"
+  ],
+  "tech": [
+   "sports",
+   "スポーツ"
+  ],
+  "shoot": null
+ },
+ {
+  "id": "combo-animal-nightlight",
+  "s": "動物・水族館",
+  "e": "夜の光",
+  "sub": "暗い水槽にクラゲを浮かせる",
+  "img": "assets/img-e1732c6732477c11.jpg",
+  "thumb": "assets/img-1033d34a6295431a.webp",
+  "alt": "暗い水槽で光るクラゲ",
+  "plan": "水族館のクラゲ水槽は、周りの明かりが落ちた夕方以降が撮りやすい時間です。ガラスにレンズを近づけると、映り込みと汚れの両方が減ります。",
+  "comp": "クラゲの群れの密度が高い所を切り取り、黒い余白を少し残します。傘が開いた瞬間が一番形がきれいです。",
+  "set": "50〜85mm・F2〜2.8・1/125〜1/250秒・ISO1600〜6400",
+  "fail": "暗くてシャッターが落ち、傘がぶれます。ISOを惜しまず1/125秒を守り、ストロボは施設のルールと生き物のために使いません。",
+  "ideas": [
+   "aqua-jelly-dark",
+   "aqua-tank-light"
+  ],
+  "presets": [
+   "aquarium-indoor-jelly",
+   "aquarium-deep"
+  ],
+  "tech": null,
+  "shoot": null
+ },
+ {
+  "id": "combo-animal-motion",
+  "s": "動物・水族館",
+  "e": "動き",
+  "sub": "イルカの跳躍をそろった瞬間に",
+  "img": "assets/img-45c5da0813f09bfb.jpg",
+  "thumb": "assets/img-951c050305a587e1.webp",
+  "alt": "そろって跳ぶイルカたち",
+  "plan": "ショーの流れを1回見て、跳ぶ場所と合図を覚えてから本番に臨むのが確実です。水面から出る位置はだいたい決まっています。",
+  "comp": "跳ぶ場所を画面の中央に置いて置きピンのつもりで待ち、水しぶきまで入る余白を下に残します。連写は合図の直後から。",
+  "set": "70〜200mm・F4〜5.6・1/1000〜1/2000秒・ISO400〜1600・連写",
+  "fail": "水しぶきにAFが引かれます。エリアを広めにして体を追わせるか、跳ぶ位置の水面で先にピントを決めてください。",
+  "ideas": [
+   "aqua-dolphin-jump",
+   "animal-dog-run"
+  ],
+  "presets": [
+   "aquarium-outdoor-dolphin",
+   "aquarium-outdoor-splash"
+  ],
+  "tech": [
+   "sports",
+   "スポーツ"
+  ],
+  "shoot": null
+ },
+ {
+  "id": "combo-animal-silhouette",
+  "s": "動物・水族館",
+  "e": "シルエット",
+  "sub": "大水槽のサメと人の影",
+  "img": "assets/img-79217f5cea1ca717.jpg",
+  "thumb": "assets/img-eb9a603bed18381a.webp",
+  "alt": "大水槽を泳ぐサメと見上げる人々の影",
+  "plan": "大水槽の前で、少し離れた所から水槽全体と人の影を一緒に入れます。人の大きさがあるから、サメと水槽の大きさが伝わります。",
+  "comp": "人は画面の下端に黒く小さく、サメは上の明るい水の中へ。サメが人の真上に来るまで待つのがこの写真の仕事です。",
+  "set": "24〜50mm・F2.8〜4・1/125〜1/250秒・ISO1600〜6400",
+  "fail": "人に露出を合わせると水槽が白く飛びます。水の青で露出を決め、人は影のまま。ガラスの映り込みは角度を少し変えて逃がしてください。",
+  "ideas": [
+   "aqua-shark-silhouettes",
+   "aqua-tank-light"
+  ],
+  "presets": [
+   "aquarium-indoor-tank",
+   "aquarium-deep"
+  ],
+  "tech": null,
+  "shoot": null
+ },
+ {
+  "id": "combo-animal-foreground",
+  "s": "動物・水族館",
+  "e": "前ボケ",
+  "sub": "草の中から顔だけ出す犬",
+  "img": "assets/img-cbe60cbea6ab6b32.jpg",
+  "thumb": "assets/img-41a19409ba4217bc.webp",
+  "alt": "草むらから顔を出す犬",
+  "plan": "公園の草地で、犬の目線まで完全に下がります。手前の草がレンズの近くに入ると、画面の下半分が緑の前ボケになって顔が浮かびます。",
+  "comp": "寝そべるかカメラを地面すれすれに置き、瞳にピントを。おやつや音で視線をレンズの少し横へもらうと自然です。",
+  "set": "85〜135mm・F2.8〜4・1/500秒・ISO100〜800",
+  "fail": "草にAFが引かれて顔がぼけます。瞳AFか小さなエリアで目を狙い、前ボケが顔に重なったら自分が数十cm横へ動いてください。",
+  "ideas": [
+   "animal-dog-grass",
+   "animal-cat-window"
+  ],
+  "presets": [
+   "pet-dog",
+   "pet-run"
+  ],
+  "tech": [
+   "pet",
+   "ペット・動物"
+  ],
+  "shoot": null
+ }
+];
+window.__IDEA_COMBOS=IDEA_COMBOS;
+(function(){
+var pickEl=document.getElementById("ideaComboPick");
+var resultEl=document.getElementById("ideaComboResult");
+var countEl2=document.getElementById("ideaComboCount");
+if(!pickEl || !resultEl) return;
+countEl2.textContent="実際に撮れる"+IDEA_COMBOS.length+"通り";
+var cur={s:"車", e:"リフレクション"};
+function find(s2,e2){ var r=null; IDEA_COMBOS.forEach(function(x){ if(x.s===s2 && x.e===e2) r=x; }); return r; }
+function row(label, values, kind){
+var r=document.createElement("div"); r.className="ideas-filter-row";
+var lab=document.createElement("span"); lab.className="ideas-filter-lab"; lab.textContent=label; r.appendChild(lab);
+var chips=document.createElement("div"); chips.className="ideas-chiprow"; chips.setAttribute("role","group"); chips.setAttribute("aria-label",label+"を選ぶ");
+values.forEach(function(v){
+var b=document.createElement("button"); b.type="button"; b.className="ideas-chip"; b.textContent=v;
+b.setAttribute("data-combo-"+kind, v); b.setAttribute("aria-pressed","false");
+b.addEventListener("click", function(){
+if(kind==="subject"){
+cur.s=v;
+if(!find(cur.s,cur.e)){ for(var i=0;i<COMBO_ELEMENTS.length;i++){ if(find(cur.s,COMBO_ELEMENTS[i])){ cur.e=COMBO_ELEMENTS[i]; break; } } }
+}else cur.e=v;
+render();
+});
+chips.appendChild(b);
+});
+r.appendChild(chips); pickEl.appendChild(r);
+}
+row("被写体", COMBO_SUBJECTS, "subject");
+row("要素", COMBO_ELEMENTS, "element");
+function ideaById(id){ var r=null; IDEAS.forEach(function(x){ if(x.id===id) r=x; }); return r; }
+function render(){
+var x=find(cur.s,cur.e); if(!x) return;
+pickEl.querySelectorAll("[data-combo-subject]").forEach(function(b){
+b.setAttribute("aria-pressed", b.getAttribute("data-combo-subject")===cur.s? "true":"false"); });
+pickEl.querySelectorAll("[data-combo-element]").forEach(function(b){
+var v=b.getAttribute("data-combo-element"), ok=!!find(cur.s,v);
+b.disabled=!ok;
+b.setAttribute("aria-pressed", v===cur.e? "true":"false");
+b.title=ok? "":cur.s+"では用意していない組み合わせです";
+});
+var ideaHtml=x.ideas.map(function(id){
+var i=ideaById(id); if(!i) return "";
+return '<button class="idea-link" type="button" data-combo-idea="'+i.id+'"><img src="'+i.thumb+'" data-full="'+i.img+'" width="800" height="600" alt="" loading="lazy" decoding="async"><span><small>関連作例</small><b>'+esc(i.title)+'</b></span></button>';
+}).join("");
+var presetHtml=x.presets.map(function(pid){
+var pr=presetById(pid); if(!pr) return "";
+return '<button class="idea-link" type="button" data-combo-preset="'+pr.id+'"><img src="'+pr.thumb+'" data-full="'+pr.img+'" width="800" height="600" alt="" loading="lazy" decoding="async"><span><small>プリセット</small><b>'+esc(pr.name)+'</b></span></button>';
+}).join("");
+var guideHtml="";
+if(x.tech) guideHtml+='<button class="idea-link idea-guide" type="button" data-combo-tech="'+x.tech[0]+'"><span><small>撮り方タブ</small><b>'+esc(x.tech[1])+'の立ち位置とピント →</b></span></button>';
+var sh=x.shoot? shootById2(x.shoot): null;
+if(sh) guideHtml+='<button class="idea-link idea-guide" type="button" data-combo-shoot="'+sh.id+'"><span><small>撮影設定ガイド</small><b>'+esc(sh.title)+' →</b></span></button>';
+resultEl.innerHTML=
+'<div class="combo-main"><figure class="combo-figure"><img src="'+x.img+'" width="1200" height="900" alt="'+esc(x.alt)+'" decoding="async"></figure>'
++'<div class="combo-body"><h4>'+esc(x.s)+' × '+esc(x.e)+'</h4><p class="combo-sub">'+esc(x.sub)+'</p>'
++'<dl class="combo-specs">'
++'<div><dt>狙い方・場所の探し方</dt><dd>'+esc(x.plan)+'</dd></div>'
++'<div><dt>構図と立ち位置・高さ</dt><dd>'+esc(x.comp)+'</dd></div>'
++'<div><dt>焦点距離と設定の出発点</dt><dd class="combo-set">'+esc(x.set)+'<span class="combo-set-note">写真の実データではなく、似せて撮るときの出発点です。</span></dd></div>'
++'<div><dt>失敗しやすい点と直し方</dt><dd>'+esc(x.fail)+'</dd></div>'
++'</dl></div></div>'
++((ideaHtml||presetHtml)? '<div class="idea-links"><h4>この組み合わせの続き</h4><div class="idea-preset-row">'+ideaHtml+presetHtml+'</div></div>':"")
++(guideHtml? '<div class="idea-guide-row">'+guideHtml+'</div>':"");
+resultEl.querySelectorAll("[data-combo-idea]").forEach(function(b){
+b.addEventListener("click", function(){ openIdea(b.getAttribute("data-combo-idea"), true); }); });
+resultEl.querySelectorAll("[data-combo-preset]").forEach(function(b){
+b.addEventListener("click", function(){ if(window.openPreset) window.openPreset(b.getAttribute("data-combo-preset"), true); }); });
+resultEl.querySelectorAll("[data-combo-tech]").forEach(function(b){
+b.addEventListener("click", function(){
+if(window.__setView) window.__setView("technique", false);
+var tile=document.querySelector('[data-tech-id="'+b.getAttribute("data-combo-tech")+'"]');
+if(tile) tile.click();
+}); });
+resultEl.querySelectorAll("[data-combo-shoot]").forEach(function(b){
+b.addEventListener("click", function(){ if(window.openShoot) window.openShoot(b.getAttribute("data-combo-shoot"), true); }); });
+}
+window.__openIdeaCombo=function(s2,e2){
+if(!find(s2,e2)) return;
+cur={s:s2, e:e2};
+detailEl.hidden=true; detailEl.innerHTML=""; listEl.hidden=false;
+render();
+setTimeout(function(){ document.getElementById("ideaCombo").scrollIntoView({behavior:"smooth", block:"start"}); },60);
+};
+render();
+})();
 renderList();
 if(location.hash==="#ideasSec" && window.__setView) window.__setView("ideas", false);
 })();
@@ -15413,6 +16811,24 @@ thumb:x.thumb, full:x.img, tone:x.tone, alt:x.alt,
 action:function(){
 goView("ideas");
 if(window.__openIdea) window.__openIdea(x.id);
+}
+});
+});
+
+
+/* ---------- 被写体×要素の組み合わせ ---------- */
+var COMBO_KW={"リフレクション":"リフレクション 反射 水たまり 濡れた路面 水面 鏡 湖面 川面","雨":"雨 雨上がり 雨粒 傘","逆光":"逆光 フレア 光条","霧・もや":"霧 もや 雲海","夜の光":"夜 イルミネーション 夜景 街灯 玉ボケ","動き":"動き 流し撮り スローシャッター 連写","ストロボ":"ストロボ ライティング フラッシュ ソフトボックス","シルエット":"シルエット 影 逆光","朝景・夕景":"朝景 夕景 朝日 夕日 日の出 日没 薄明 マジックアワー","前ボケ":"前ボケ ボケ 玉ボケ","長時間露光":"長時間露光 長秒 ND 光跡 三脚"};
+(window.__IDEA_COMBOS||[]).forEach(function(x){
+addItem({
+type:"idea", id:x.id, title:x.s+"×"+x.e+" — "+x.sub,
+meta:"被写体×要素の組み合わせ",
+keywords:"作例 アイデア 組み合わせ 被写体 要素 "+x.s+" "+(COMBO_KW[x.e]||x.e),
+strong:[x.s,x.e,x.sub,"組み合わせ"],
+body:[x.plan,x.comp,x.set,x.fail,x.alt],
+thumb:x.thumb, full:x.img, tone:"", alt:x.alt,
+action:function(){
+goView("ideas");
+if(window.__openIdeaCombo) window.__openIdeaCombo(x.s,x.e);
 }
 });
 });
