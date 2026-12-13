@@ -9246,18 +9246,43 @@ return {large:large,cand:cand,orientation:orientation};
 }
 throw {rawNoPreview:true};
 }
+/* 拡張子でRAWと分からない時は先頭バイトでも判定する（iPhoneの「ファイル」経由で
+   拡張子が落ちたり名前が変わったりしたNEF等を「RAWではない」と誤判定しないため）。
+   NEF／CR2／ARW／DNG／ORF／RW2／PEF／SRW等はTIFF系（II／MM）、RAFはFUJIFILM、
+   CR3はftyp crx。JPEG／PNG／HEICのヘッダはどれにも当たらない。 */
+async function looksLikeRaw(file){
+try{
+var b=new Uint8Array(await readFileBuffer(file.slice(0,32)));
+if(b.length<12) return false;
+var s=String.fromCharCode.apply(null,Array.prototype.slice.call(b,0,16));
+if(s.indexOf("II")===0||s.indexOf("MM")===0) return true;
+if(s.indexOf("FUJIFILMCCD-RAW")===0) return true;
+if(s.slice(4,8)==="ftyp"&&s.slice(8,12)==="crx ") return true;
+return false;
+}catch(e){ return false; }
+}
+var lastPickKey="", lastPickAt=0;
 async function handleOwnFile(file,fromRaw){
 if(!file||busy) return;
-var R=window.__capRaw;
-var raw=!!(R&&R.isRawName(file.name||""));
-if(fromRaw&&!raw){
-setStatus("<b>RAWファイルではないようです。</b>NEF／NRW／CR2／CR3／ARW／RAF／ORF／RW2／DNG／PEF／SRWなどのRAWを1枚選んでください。JPEGやHEICは「自分の写真を1枚選ぶ」からどうぞ。",true); return;
-}
-if(!raw && !/^image\//.test(file.type||"") && !/\.(jpe?g|png|webp|heic|heif|gif)$/i.test(file.name||"")){
-setStatus("<b>写真ファイルではないようです。</b>JPEG／PNG／HEICなどの写真を1枚選んでください。RAWは「RAWをファイルから選ぶ」からどうぞ。",true); return;
-}
+/* iPhoneで同じ選択のchangeが遅れて二重に届くことがあるため、直前と同一ファイルの
+   再通知は無視する（成功表示のあとに矛盾するエラーが出るのを防ぐ） */
+var pickKey=(file.name||"")+"|"+file.size+"|"+(file.lastModified||0);
+var pickNow=Date.now();
+if(pickKey===lastPickKey&&pickNow-lastPickAt<4000) return;
+lastPickKey=pickKey; lastPickAt=pickNow;
+setStatus(""); /* 新しい選択の開始時に前回のエラーを必ず消す */
 busy=true;
 setPickDisabled(true);
+function pickFail(html){ setStatus(html+(photo? "表示中の写真はそのまま試着できます。":""),true); setPickDisabled(false); busy=false; }
+var R=window.__capRaw;
+var raw=!!(R&&R.isRawName(file.name||""));
+if(!raw&&!/\.(jpe?g|png|webp|heic|heif|gif|tiff?)$/i.test(file.name||"")) raw=await looksLikeRaw(file);
+if(fromRaw&&!raw){
+pickFail("<b>RAWファイルではないようです。</b>NEF／NRW／CR2／CR3／ARW／RAF／ORF／RW2／DNG／PEF／SRWなどのRAWを1枚選んでください。JPEGやHEICは「自分の写真を1枚選ぶ」からどうぞ。"); return;
+}
+if(!raw && !/^image\//.test(file.type||"") && !/\.(jpe?g|png|webp|heic|heif|gif)$/i.test(file.name||"")){
+pickFail("<b>写真ファイルではないようです。</b>JPEG／PNG／HEICなどの写真を1枚選んでください。RAWは「RAWをファイルから選ぶ」からどうぞ。"); return;
+}
 setProgress(raw? "RAWファイルを読み込んでいます…":"写真を読み込んで、表示用に縮小しています…", raw? 6:45);
 try{
 await C.yieldToBrowser(60); /* ピッカーが閉じて進行表示が描かれてからデコードする */
@@ -9311,9 +9336,10 @@ await setDisplayPhoto(large,file,null);
 setStatus("<b>読み込み完了。</b>下のカードが、あなたの写真にプリセットを当てた近似プレビューです。カテゴリで絞り込むと探しやすくなります。");
 }
 }catch(e){
-if(raw&&e&&e.rawMessage) setStatus(e.rawMessage,true);
-else if(raw) setStatus("<b>このRAWは読み込めませんでした。JPEG書き出しでお試しください。</b>内蔵プレビューが見つからない、またはブラウザで開けない形式の可能性があります。",true);
-else setStatus("<b>この写真を読み込めませんでした。</b>RAWの場合は「RAWをファイルから選ぶ」から試してください。それ以外はJPEGやPNGに書き出した写真で試すか、アプリ内ブラウザの場合は Safari（Androidは Chrome）で開き直してください。",true);
+var keepNote=photo? "表示中の写真はそのまま試着できます。":"";
+if(raw&&e&&e.rawMessage) setStatus(e.rawMessage+keepNote,true);
+else if(raw) setStatus("<b>このRAWは読み込めませんでした。JPEG書き出しでお試しください。</b>内蔵プレビューが見つからない、またはブラウザで開けない形式の可能性があります。"+keepNote,true);
+else setStatus("<b>この写真を読み込めませんでした。</b>RAWの場合は「RAWをファイルから選ぶ」から試してください。それ以外はJPEGやPNGに書き出した写真で試すか、アプリ内ブラウザの場合は Safari（Androidは Chrome）で開き直してください。"+keepNote,true);
 }
 setPickDisabled(false);
 busy=false;
