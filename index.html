@@ -1239,7 +1239,22 @@ body[data-view="ideas"] #homePreview,body[data-view="ideas"] .sched-launcher,bod
 .ideas-head p{margin:5px 0 0; color:var(--ink2); font-size:14px; line-height:1.65}
 .ideas-random{flex:none; display:inline-flex; align-items:center; gap:8px; min-height:52px; border:0; border-radius:13px; padding:11px 18px; background:#2476e8; color:#fff; font-size:15px; font-weight:800; line-height:1.35}
 .ideas-random:focus-visible,.ideas-chip:focus-visible,.idea-card:focus-visible,.ideas-back:focus-visible,.idea-toggle:focus-visible,.idea-link:focus-visible,.ideas-reset:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
-.ideas-filters{margin-top:14px; background:var(--panel); border:1px solid var(--line2); border-radius:16px; padding:12px 14px 10px; display:grid; gap:9px}
+.ideas-filters{margin-top:14px; background:var(--panel); border:1px solid var(--line2); border-radius:16px; padding:12px 14px 10px; display:grid; gap:9px; scroll-margin-top:96px}
+.ideas-filter-rows{display:grid; gap:9px}
+.ideas-filter-rows[hidden],.idea-combo[hidden],#ideasResults[hidden]{display:none!important}
+/* 被写体×要素のオンオフ。絞り込み欄の先頭に置き、別モードとして切り替える */
+.ideas-combo-toggle{display:flex; align-items:center; gap:10px; width:100%; min-height:56px; padding:8px 10px 8px 14px; border:1.5px solid var(--line); border-radius:13px; background:var(--chip); color:var(--ink); text-align:left}
+.ideas-combo-toggle:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.ideas-combo-toggle-name{flex:1; min-width:0; font-size:15.5px; font-weight:800; line-height:1.4}
+.ideas-combo-toggle-name small{margin-left:8px; font-size:12.5px; font-weight:700; color:var(--ink2)}
+.ideas-combo-toggle-state{flex:none; min-width:30px; text-align:right; font-size:12.5px; font-weight:800; color:var(--ink2)}
+.ideas-switch{flex:none; position:relative; width:52px; height:30px; border-radius:999px; background:var(--line); transition:background .18s ease}
+.ideas-switch i{position:absolute; top:3px; left:3px; width:24px; height:24px; border-radius:50%; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.28); transition:transform .18s ease}
+.ideas-combo-toggle[aria-checked="true"]{background:var(--accent-soft); border-color:var(--accent)}
+.ideas-combo-toggle[aria-checked="true"] .ideas-combo-toggle-state{color:var(--accent-ink)}
+.ideas-combo-toggle[aria-checked="true"] .ideas-switch{background:var(--accent)}
+.ideas-combo-toggle[aria-checked="true"] .ideas-switch i{transform:translateX(22px)}
+@media (prefers-reduced-motion: reduce){.ideas-switch,.ideas-switch i{transition:none}}
 .ideas-filter-row{display:flex; align-items:flex-start; gap:12px}
 .ideas-filter-lab{flex:0 0 46px; padding-top:11px; font-size:12.5px; font-weight:800; color:var(--ink2); line-height:1.4}
 .ideas-chiprow{display:flex; flex-wrap:wrap; gap:7px; min-width:0}
@@ -1343,11 +1358,8 @@ body[data-view="ideas"] #homePreview,body[data-view="ideas"] .sched-launcher,bod
 
 
 /* 被写体×要素の組み合わせ */
-.idea-combo{margin-top:16px; background:var(--panel); border:1px solid var(--line2); border-radius:18px; padding:16px 16px 18px; scroll-margin-top:96px}
-.idea-combo-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap}
-.idea-combo-head h3{margin:0; font-size:19px; line-height:1.4}
-.idea-combo-head span{font-size:12.5px; font-weight:700; color:var(--ink2)}
-.idea-combo-pick{display:grid; gap:9px; margin-top:12px}
+.idea-combo{margin-top:12px; background:var(--panel); border:1px solid var(--line2); border-radius:18px; padding:16px 16px 18px; scroll-margin-top:96px}
+.idea-combo-pick{display:grid; gap:9px}
 .ideas-chip[disabled]{opacity:.38; cursor:not-allowed}
 .combo-main{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:18px; margin-top:16px; align-items:start}
 .combo-figure{margin:0; position:relative; aspect-ratio:4/3; border-radius:16px; overflow:hidden; background:#22252b}
@@ -1361,7 +1373,6 @@ body[data-view="ideas"] #homePreview,body[data-view="ideas"] .sched-launcher,bod
 .combo-specs dd.combo-set{font-size:15.5px; font-weight:800; color:var(--ink); line-height:1.6}
 .combo-set-note{display:block; margin-top:2px; font-size:12px; font-weight:600; color:var(--ink2)}
 .idea-combo .idea-links{margin-top:18px}
-.ideas-list-title{margin:26px 2px 0; font-size:18px; line-height:1.4}
 @media (max-width:760px){
 .idea-combo{padding:14px 12px 16px; border-radius:16px}
 .combo-main{grid-template-columns:1fr; gap:14px}
@@ -1617,19 +1628,22 @@ timer=setTimeout(cleanup, 3200);
 <div><h2 id="ideasTitle">作例アイデア</h2><p>撮る前に、写真から選ぶ。気になった1枚に、構図と立ち位置が付いています。</p></div>
 <button class="ideas-random" type="button" id="ideasRandom"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h4l10 12h2"/><path d="m17 15 3 3-3 3"/><path d="M4 18h4l2.5-3"/><path d="M13.5 9 18 6h2"/><path d="m17 3 3 3-3 3"/></svg>今日の1枚を引く</button>
 </div>
-<section class="idea-combo" id="ideaCombo" aria-labelledby="ideaComboTitle">
-<div class="idea-combo-head"><h3 id="ideaComboTitle">被写体 × 要素</h3><span id="ideaComboCount"></span></div>
+<div class="ideas-filters" id="ideasFilters" aria-label="作例の絞り込み">
+<button class="ideas-combo-toggle" type="button" id="ideaComboToggle" role="switch" aria-checked="false" aria-controls="ideaCombo"><span class="ideas-combo-toggle-name">被写体 × 要素<small id="ideaComboCount"></small></span><span class="ideas-combo-toggle-state" id="ideaComboState" aria-hidden="true">オフ</span><span class="ideas-switch" aria-hidden="true"><i></i></span></button>
+<div class="ideas-filter-rows" id="ideasFilterRows"></div>
+</div>
+<section class="idea-combo" id="ideaCombo" aria-label="被写体 × 要素" hidden>
 <div class="idea-combo-pick" id="ideaComboPick"></div>
 <div id="ideaComboResult" aria-live="polite"></div>
 </section>
-<h3 class="ideas-list-title">作例94件から探す</h3>
-<div class="ideas-filters" id="ideasFilters" aria-label="作例の絞り込み"></div>
+<div id="ideasResults">
 <div class="ideas-countrow"><span class="ideas-count" id="ideasCount" role="status"></span><button class="ideas-reset" type="button" id="ideasReset" hidden>絞り込みを外す</button></div>
 <div class="ideas-grid" id="ideasGrid"></div>
 <div class="ideas-empty" id="ideasEmpty" hidden>
 <p>その組み合わせの作例は、まだありません。</p>
 <span>条件を1つ外すか、全部に戻して写真から探してみてください。</span>
 <button class="ideas-random" type="button" id="ideasEmptyReset">全部の作例に戻す</button>
+</div>
 </div>
 </div>
 <div class="idea-detail" id="ideaDetail" hidden aria-live="polite"></div>
@@ -1641,7 +1655,7 @@ timer=setTimeout(cleanup, 3200);
 <section class="news" id="newsSec" aria-labelledby="newsTitle">
 <div class="news-head"><h2 id="newsTitle">お知らせ</h2><span class="news-badge">更新情報</span></div>
 <ul class="news-list">
-<li class="news-item"><time datetime="2026-12-13">2026.12.13</time><p><b>作例タブに「被写体 × 要素」の組み合わせを追加しました。</b>車・人物・街・自然・夜と星空・料理・動物と水族館に、<b>リフレクション</b>・雨・逆光・霧・夜の光・動き・ストロボ・シルエット・朝景夕景・前ボケ・長時間露光を組み合わせる、実際に撮れる49通りです。選ぶと写真と一緒に、場所の探し方・立ち位置・設定の出発点・失敗の直し方と、関連作例やプリセットが出ます。濡れた路面の車や雨の交差点など、反射の写真も増えました。<a href="#ideasSec">作例アイデアを見る</a>。</p></li>
+<li class="news-item"><time datetime="2026-12-13">2026.12.13</time><p><b>作例タブに「被写体 × 要素」の組み合わせを追加しました。</b>車・人物・街・自然・夜と星空・料理・動物と水族館に、<b>リフレクション</b>・雨・逆光・霧・夜の光・動き・ストロボ・シルエット・朝景夕景・前ボケ・長時間露光を組み合わせる、実際に撮れる49通りです。選ぶと写真と一緒に、場所の探し方・立ち位置・設定の出発点・失敗の直し方と、関連作例やプリセットが出ます。濡れた路面の車や雨の交差点など、反射の写真も増えました。<a href="#ideasSec" data-idea-combo-link>作例アイデアを見る</a>。</p></li>
 <li class="news-item"><time datetime="2026-12-13">2026.12.13</time><p><b><a href="#tryonSec">プリセット試着</a>で、RAW本体を現像して試せるようにしました。</b>これまではRAWに内蔵されたJPEGプレビュー（カメラのピクチャーコントロール反映済み）を使っていましたが、NEF・CR3・ARW・DNGなどは端末の中だけでRAW本体を一度現像してからプリセットを当てます。写真は送信されません。Nikonの高効率（HE／HE*）など読めない形式は、これまでどおり内蔵JPEGへ自動で切り替わります。現像時間や内蔵JPEGとの比較、露出などの微調整は試着の下部に折りたたんであります。Lightroomの仕上がりとは完全一致しない近似プレビューです。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>プリセットのZIPを、詳細のボタンを押したその場でダウンロードする形にしました。</b>これまでは詳細から保存用画面へ移り、そこのボタンを押すとiPhoneではSafariのダウンロードにならず、ZIPのプレビューと「別のアプリで開く」が表示されることがありました。いまは詳細の<b>「ZIPをダウンロード」</b>自体が、サイト上に置いた実際のZIPファイル（例：<code>teal-orange.zip</code>）への通常リンクです。保存用画面・新しいタブ・共有シートを挟まず、押すとその場でブラウザの通常ダウンロードになります（Safariが確認を出したら「ダウンロード」を選んでください）。ファイル保存は引き続きZIPのみで、中には従来と同一内容・値・名前の .xmp が1つだけ入っています。パソコン版はZIPのまま読み込めます。iPhone／iPad版LightroomモバイルはZIPのままでは読み込めないので、Safariでダウンロード後、「ファイル」アプリでZIPをタップして解凍し、中の .xmp を「プリセットを読み込む」で選んでください。正常なZIPは約4.1KBです。12バイト前後しかない古いファイルは壊れているので削除してください。数値コピーは予備として残しています。これより下のお知らせにある保存用画面等の案内は旧方式です。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>プリセットのファイル保存をZIPのみにしました。</b>単体XMPのダウンロードボタンは取り除き、詳細には<b>「ZIPをダウンロード」</b>だけを置いています。1回押すと共有シートや中間案内を挟まず、そのZIP専用のダウンロード画面が新しいタブで直接開き、正確な .zip 名のボタン1つでSafariなどの通常ダウンロードができます。ZIPの中には従来と同一内容・値・名前の .xmp が1つだけ入っています。パソコン版はZIPのまま読み込めます。iPhone／iPad版LightroomモバイルはZIPのままでは読み込めないので、Safariでダウンロード後、「ファイル」アプリでZIPをタップして解凍し、中の .xmp を「プリセットを読み込む」で選んでください。数値コピーは予備として残しています。これより下のお知らせにある単体XMP等の案内は旧方式です。</p></li>
@@ -14934,7 +14948,25 @@ var grid=document.getElementById("ideasGrid");
 var emptyEl=document.getElementById("ideasEmpty");
 var countEl=document.getElementById("ideasCount");
 var resetBtn=document.getElementById("ideasReset");
-var filtersEl=document.getElementById("ideasFilters");
+var filtersEl=document.getElementById("ideasFilterRows");
+var filtersPanel=document.getElementById("ideasFilters");
+var comboSec=document.getElementById("ideaCombo");
+var comboToggle=document.getElementById("ideaComboToggle");
+var comboStateEl=document.getElementById("ideaComboState");
+var resultsEl=document.getElementById("ideasResults");
+/* 被写体×要素は作例検索の別モード。初期はオフで、オンの間は通常の
+   絞り込み行とグリッドを出さない（検索欄と切替は常に見える）。
+   絞り込みと組み合わせの選択は、切り替えてもそのまま残す。 */
+var comboMode=false;
+function setComboMode(on){
+comboMode=!!on;
+comboToggle.setAttribute("aria-checked", comboMode? "true":"false");
+comboStateEl.textContent=comboMode? "オン":"オフ";
+filtersEl.hidden=comboMode;
+resultsEl.hidden=comboMode;
+comboSec.hidden=!comboMode;
+}
+comboToggle.addEventListener("click", function(){ setComboMode(!comboMode); });
 var savedScroll=0, lastIdeaId=null;
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
 function filtered(){
@@ -15157,25 +15189,28 @@ var pool=items.length>1? items.filter(function(x){ return x.id!==lastIdeaId; }) 
 var x=pool[Math.floor(Math.random()*pool.length)];
 openIdea(x.id, fromList);
 }
-document.getElementById("ideasRandom").addEventListener("click", function(){ drawRandom(true); });
+document.getElementById("ideasRandom").addEventListener("click", function(){ setComboMode(false); drawRandom(true); });
 document.querySelectorAll("[data-ideas-random]").forEach(function(b){
 b.addEventListener("click", function(){
 if(window.__setView) window.__setView("ideas", false);
+setComboMode(false);
 savedScroll=0; drawRandom(false);
 });
 });
 /* タブで作例へ来たら、いつも一覧から */
 document.querySelectorAll('[data-view-btn="ideas"], [data-goto-view="ideas"]').forEach(function(b){
-b.addEventListener("click", function(){ detailEl.hidden=true; detailEl.innerHTML=""; listEl.hidden=false; });
+b.addEventListener("click", function(){ detailEl.hidden=true; detailEl.innerHTML=""; listEl.hidden=false; setComboMode(false); });
 });
 document.addEventListener("click", function(ev){
 var a=ev.target.closest? ev.target.closest('a[href="#ideasSec"]'): null;
 if(a){ ev.preventDefault(); if(window.__setView) window.__setView("ideas", false);
-detailEl.hidden=true; listEl.hidden=false;
-setTimeout(function(){ sec.scrollIntoView({behavior:"smooth",block:"start"}); },60); }
+detailEl.hidden=true; detailEl.innerHTML=""; listEl.hidden=false;
+var toCombo=a.hasAttribute("data-idea-combo-link");
+setComboMode(toCombo);
+setTimeout(function(){ (toCombo? filtersPanel:sec).scrollIntoView({behavior:"smooth",block:"start"}); },60); }
 }, true);
 /* 全体検索用：該当作例の詳細を直接開く（戻る先は作例一覧の先頭） */
-window.__openIdea=function(id){ savedScroll=0; openIdea(id, false); };
+window.__openIdea=function(id){ setComboMode(false); savedScroll=0; openIdea(id, false); };
 
 /* ============ 被写体×要素の組み合わせ ============
    実際に撮れる組み合わせだけを1件ずつ書いてある（無理のある組み合わせは
@@ -16462,7 +16497,7 @@ var pickEl=document.getElementById("ideaComboPick");
 var resultEl=document.getElementById("ideaComboResult");
 var countEl2=document.getElementById("ideaComboCount");
 if(!pickEl || !resultEl) return;
-countEl2.textContent="実際に撮れる"+IDEA_COMBOS.length+"通り";
+countEl2.textContent=IDEA_COMBOS.length+"通り";
 var cur={s:"車", e:"リフレクション"};
 function find(s2,e2){ var r=null; IDEA_COMBOS.forEach(function(x){ if(x.s===s2 && x.e===e2) r=x; }); return r; }
 function row(label, values, kind){
@@ -16536,8 +16571,9 @@ window.__openIdeaCombo=function(s2,e2){
 if(!find(s2,e2)) return;
 cur={s:s2, e:e2};
 detailEl.hidden=true; detailEl.innerHTML=""; listEl.hidden=false;
+setComboMode(true);
 render();
-setTimeout(function(){ document.getElementById("ideaCombo").scrollIntoView({behavior:"smooth", block:"start"}); },60);
+setTimeout(function(){ filtersPanel.scrollIntoView({behavior:"smooth", block:"start"}); },60);
 };
 render();
 })();
