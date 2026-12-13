@@ -7025,13 +7025,19 @@ return !!(window.matchMedia && window.matchMedia("(display-mode: standalone)").m
 }catch(e){ return false; }
 }
 /* ZIPリンクの行き先。通常ブラウザは相対パスの実ZIPをその場でダウンロード。
-   GitHub Pages版のstandaloneだけ、x-safari-https でSafariの新しいタブに
-   download.html?f=<ZIP名> を開く指定にし、targetもdownloadも付けない。
+   公式サイト（旧GitHub Pagesと独自ドメイン capbasephoto.com／
+   www.capbasephoto.com）のstandaloneだけ、x-safari-https でSafariの
+   新しいタブに download.html?f=<ZIP名> を開く指定にし、targetも
+   downloadも付けない。旧ホストは /capbase/ 配下、独自ドメインは
+   ルート直下の /download.html（wwwで開いていればwwwのまま）。
    他ホストのstandaloneは従来どおり相対ZIP＋target="_blank"。 */
 function presetZipLink(files, standaloneApp, hostname){
-if(standaloneApp && hostname==="nukofk8.github.io"){
+var safariBase=null;
+if(hostname==="nukofk8.github.io") safariBase="https://nukofk8.github.io/capbase";
+else if(hostname==="capbasephoto.com" || hostname==="www.capbasephoto.com") safariBase="https://"+hostname;
+if(standaloneApp && safariBase){
 return {
-href:"x-safari-https://nukofk8.github.io/capbase/download.html?f="+encodeURIComponent(files.zipName),
+href:"x-safari-"+safariBase+"/download.html?f="+encodeURIComponent(files.zipName),
 download:null,
 attrs:"",
 safariTab:true
@@ -7486,7 +7492,7 @@ curPreset=p;
 var gearOnOpen=document.getElementById("gearSec");
 if(gearOnOpen){ gearOnOpen.hidden = (p.cat!=="ライティング" && curCat!=="ライティング"); }
 var presetFiles=makePresetFiles(p);
-/* GitHub Pages版のstandaloneだけSafariの新しいタブ用リンクにし、
+/* 公式サイト（旧GitHub Pages／独自ドメイン）のstandaloneだけSafariの新しいタブ用リンクにし、
    他ホストstandaloneと通常ブラウザは従来の実ZIPリンクを維持する。 */
 var standaloneApp=isStandaloneWebApp();
 var zipLink=presetZipLink(presetFiles, standaloneApp, window.location.hostname);
@@ -7569,7 +7575,7 @@ copyText(fullText(p), "このプリセットの数値をコピーしました");
 
 
 /* ZIPリンクにはclickハンドラを付けない。通常ブラウザと他ホストstandaloneは
-   実ZIPへのdownload属性付きリンク、GitHub Pages版standaloneは
+   実ZIPへのdownload属性付きリンク、公式サイトstandaloneは
    x-safari-https リンクのネイティブ動作に任せる。 */
 detailCard.querySelectorAll("[data-mask]").forEach(function(btn){
 btn.addEventListener("click", function(){ openMask(btn.getAttribute("data-mask"), true);});

@@ -2,7 +2,7 @@
 
 CAPBASE（旧・ぬこラボ／Photo Lab）の公開サイト用リポジトリ。
 
-公開サイト: https://nukofk8.github.io/capbase/
+公開サイト: https://capbasephoto.com/
 
 Lightroomプリセット集、各社カメラ・機材ガイド、撮影設定、星空撮影スケジュールをまとめた写真総合サイト。
 
