@@ -2651,7 +2651,7 @@ timer=setTimeout(cleanup, 3200);
 <p class="tool-privacy"><b>写真はサーバーへ送信されません。</b>読み込みも表示も、このブラウザの中だけで処理します（ページを閉じると選択は消えます）。表示は<b>Lightroomの仕上がりと完全一致ではなく、雰囲気の近似</b>です。プリセットカードのプレビューと同じ近似方法で、HSLの細部やマスク、Adobeのプロファイルまでは再現しません。最終確認は Lightroom で当ててみてください。</p>
 <div class="tool-step">
 <h4><span class="tool-step-num">1</span>写真を1枚選ぶ（見本でも試せます）</h4>
-<p class="tool-step-lead">JPEG／HEICなどは写真ライブラリや「ファイル」から、RAWは「ファイル」アプリから1枚だけ選びます。大きい写真も表示用に縮小してから使うので、そのまま選んで大丈夫です。</p>
+<p class="tool-step-lead">JPEG／HEIC／RAWを1枚だけ選びます。iPhoneでRAW本体を読みたいときは「自分の写真を1枚選ぶ」の写真ライブラリからどうぞ（「ファイル」アプリ経由ではJPEGになる場合があります）。大きい写真も表示用に縮小してから使うので、そのまま選んで大丈夫です。</p>
 <div class="pick-row">
 <label class="pick-btn" id="tryPickBtn" for="tryFileInput"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="8.5" cy="10" r="1.8"/><path d="m4 18 5.5-5 3.5 3 3-2.6L20 17"/></svg>自分の写真を1枚選ぶ</label>
 <input id="tryFileInput" type="file" accept="image/*" hidden>
@@ -2659,7 +2659,7 @@ timer=setTimeout(cleanup, 3200);
 <!-- RAWは accept を付けない：iPhoneの「ファイル」で機種ごとのRAWがグレーアウトしないようにするため（拡張子の判定は読み込み時に行う） -->
 <input id="tryRawInput" type="file" hidden>
 </div>
-<p class="tool-raw-note"><b>RAW対応：</b>NEF／NRW（ニコン）、CR2／CR3（キヤノン）、ARW（ソニー）、RAF（富士フイルム）、ORF、RW2、DNG、PEF、SRWなど主要なRAW。<b>iPhoneではRAWは「ファイル」アプリから選んでください</b>（写真アプリ経由だとJPEG化される場合があります）。RAWはまず<b>本体を端末の中だけで現像</b>して試着します（送信なし・現像エンジンはRAWを選んだ時だけ読み込みます）。Nikonの高効率（HE／HE*）など読めない形式は、カメラのピクチャーコントロールが反映された内蔵JPEGへ自動で切り替わります。どちらで表示しているかは読み込み後に表示します。Adobeのプロファイルやトーン処理そのものは再現できないので、Lightroomで現像した結果とは差が出ます。</p>
+<p class="tool-raw-note"><b>RAW対応：</b>NEF／NRW（ニコン）、CR2／CR3（キヤノン）、ARW（ソニー）、RAF（富士フイルム）、ORF、RW2、DNG、PEF、SRWなど主要なRAW。Android／PCや、ファイルにRAWそのものがある場合は「RAWをファイルから選ぶ」も使えます。RAWはまず<b>本体を端末の中だけで現像</b>して試着します（送信なし・現像エンジンはRAWを選んだ時だけ読み込みます）。Nikonの高効率（HE／HE*）など読めない形式は、カメラのピクチャーコントロールが反映された内蔵JPEGへ自動で切り替わります。どちらで表示しているかは読み込み後に表示します。Adobeのプロファイルやトーン処理そのものは再現できないので、Lightroomで現像した結果とは差が出ます。</p>
 <div class="try-samples" id="trySamples" role="group" aria-label="見本写真を選ぶ"></div>
 <div class="tool-status" id="tryStatus" aria-live="polite" hidden></div>
 <div class="try-current" id="tryCurrent" hidden>
@@ -9288,13 +9288,13 @@ var kind=raw? "raw" : await sniffFileKind(file);
 if(!raw&&kind==="raw"&&!(!fromRaw&&/\.tiff?$/i.test(pickName))) raw=true;
 var imageLike=kind==="image"||/^image\//.test(file.type||"")||/\.(jpe?g|png|webp|heic|heif|gif|tiff?)$/i.test(pickName);
 /* RAWのボタンに写真（JPEG／HEIC等）が届いても弾かず、そのまま表示する。
-   iPhoneの写真ライブラリ経由ではNEFが写真へ変換されて渡ることがあり、
+   iPhoneでは選ぶ経路によってNEFが写真へ変換されて渡ることがあり、
    ここでエラーにすると「写真を選んでも出ない」になってしまうため。 */
 var rawInputPhoto=!!(fromRaw&&!raw&&imageLike);
 if(!raw&&!imageLike){
 pickFail(fromRaw?
 "<b>RAWファイルではないようです。</b>NEF／NRW／CR2／CR3／ARW／RAF／ORF／RW2／DNG／PEF／SRWなどのRAWを1枚選んでください。JPEGやHEICは「自分の写真を1枚選ぶ」からどうぞ。" :
-"<b>写真ファイルではないようです。</b>JPEG／PNG／HEICなどの写真を1枚選んでください。RAWは「RAWをファイルから選ぶ」からどうぞ。"); return;
+"<b>写真ファイルではないようです。</b>JPEG／PNG／HEICなどの写真を1枚選んでください。RAWは、iPhoneは写真ライブラリ、Android／PCなどは「RAWをファイルから選ぶ」からどうぞ。"); return;
 }
 setProgress(raw? "RAWファイルを読み込んでいます…":"写真を読み込んで、表示用に縮小しています…", raw? 6:45);
 try{
@@ -9347,14 +9347,14 @@ setStatus("<b>内蔵JPEGで試着しています。</b>このRAWは本体現像�
 var large=await C.fileToDisplay(file,1280);
 await setDisplayPhoto(large,file,null);
 setStatus(rawInputPhoto?
-"<b>写真を表示しました。</b>選んだファイルはRAW本体ではなく、JPEG／HEICなどの写真としてブラウザに渡されたため、そのまま試着しています（iPhoneの写真ライブラリ経由では、NEFが写真に変換されて渡ることがあります）。RAW本体を現像したい場合は、「ファイル」アプリに保存したNEFそのものを選んでください。" :
+"<b>写真を表示しました。</b>選んだファイルはRAW本体ではなく、JPEG／HEICなどの写真としてブラウザに渡されたため、そのまま試着しています（iPhoneでは「ファイル」アプリ経由でJPEGになる場合があります）。RAW本体を現像したい場合は、iPhoneは「自分の写真を1枚選ぶ」の写真ライブラリから、Android／PCなどはRAWそのものを選んでください。" :
 "<b>読み込み完了。</b>下のカードが、あなたの写真にプリセットを当てた近似プレビューです。カテゴリで絞り込むと探しやすくなります。");
 }
 }catch(e){
 var keepNote=photo? "表示中の写真はそのまま試着できます。":"";
 if(raw&&e&&e.rawMessage) setStatus(e.rawMessage+keepNote,true);
 else if(raw) setStatus("<b>このRAWは読み込めませんでした。JPEG書き出しでお試しください。</b>内蔵プレビューが見つからない、またはブラウザで開けない形式の可能性があります。"+keepNote,true);
-else setStatus("<b>この写真を読み込めませんでした。</b>RAWの場合は「RAWをファイルから選ぶ」から試してください。それ以外はJPEGやPNGに書き出した写真で試すか、アプリ内ブラウザの場合は Safari（Androidは Chrome）で開き直してください。"+keepNote,true);
+else setStatus("<b>この写真を読み込めませんでした。</b>RAWの場合は、iPhoneは「自分の写真を1枚選ぶ」の写真ライブラリ、Android／PCなどは「RAWをファイルから選ぶ」から試してください。それ以外はJPEGやPNGに書き出した写真で試すか、アプリ内ブラウザの場合は Safari（Androidは Chrome）で開き直してください。"+keepNote,true);
 }
 setPickDisabled(false);
 busy=false;
