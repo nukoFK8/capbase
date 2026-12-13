@@ -1265,7 +1265,7 @@ body[data-view="ideas"] #homePreview,body[data-view="ideas"] .sched-launcher,bod
 .ideas-count b{color:var(--ink); font-size:16px}
 .ideas-reset{min-height:44px; border:0; background:transparent; color:var(--accent-ink); padding:8px 4px 8px 12px; font-size:13.5px; font-weight:800}
 .ideas-reset[hidden]{display:none}
-.ideas-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px}
+.ideas-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; align-items:start}
 .idea-card{display:block; width:100%; min-width:0; padding:0; border:1px solid var(--line2); border-radius:16px; overflow:hidden; background:var(--panel); color:var(--ink); text-align:left}
 .idea-card-img{position:relative; display:block; aspect-ratio:4/3; overflow:hidden}
 .idea-card-img img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
@@ -1286,6 +1286,16 @@ body[data-view="ideas"] #homePreview,body[data-view="ideas"] .sched-launcher,bod
 .idea-frame img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
 .idea-frame svg{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
 .idea-frame svg[hidden]{display:none}
+.idea-card.is-vertical .idea-card-img{aspect-ratio:4/5}
+.idea-card-badge.is-vertical{background:rgba(10,35,70,.9); color:#cfe5ff}
+.idea-figure.is-vertical{max-width:580px; margin-left:auto; margin-right:auto}
+.idea-figure.is-vertical .idea-frame{aspect-ratio:4/5}
+.idea-vertical{margin-top:18px; background:var(--accent-soft); border:1px solid var(--line2); border-radius:16px; padding:15px 17px 16px}
+.idea-vertical h4{margin:0 0 10px; font-size:15px}
+.idea-vertical dl{margin:0; display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+.idea-vertical dt{font-size:12px; font-weight:800; color:var(--accent-ink); line-height:1.5}
+.idea-vertical dd{margin:3px 0 0; font-size:13.5px; line-height:1.7; color:var(--ink2); text-wrap:pretty}
+@media (max-width:640px){.idea-vertical dl{grid-template-columns:1fr; gap:10px}}
 .idea-figrow{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:10px; flex-wrap:wrap}
 .idea-legend{font-size:12.5px; color:var(--ink2); line-height:1.6; font-weight:600}
 .idea-legend i{display:inline-block; width:14px; height:14px; border-radius:4px; vertical-align:-2px; margin-right:5px}
@@ -1600,7 +1610,7 @@ timer=setTimeout(cleanup, 3200);
 <button class="photo-tile" type="button" data-home-cat="水族館" aria-label="水族館のプリセットを見る"><img src="assets/img-1033d34a6295431a.webp" data-full="assets/img-e1732c6732477c11.jpg" width="800" height="600" alt="暗い水槽で光るクラゲの群れ" loading="lazy" decoding="async"><span>水族館</span></button>
 </div>
 <div class="home-block">
-<div class="home-section-head"><h3>作例アイデア</h3><button class="home-more" type="button" data-goto-view="ideas">94件すべて見る →</button></div>
+<div class="home-section-head"><h3>作例アイデア</h3><button class="home-more" type="button" data-goto-view="ideas">106件すべて見る →</button></div>
 <div class="home-idea-tiles">
 <button class="photo-tile" type="button" data-goto-view="ideas" aria-label="作例アイデアの一覧を開く"><img src="assets/img-f8c2024ff696b505.webp" data-full="assets/img-fed3a6157e73afc5.jpg" width="800" height="600" alt="夕日に映えるスポーツカー" loading="lazy" decoding="async"><span>撮る前に、写真から選ぶ<small>車・人物・ライティング… 構図と配置図つき</small></span></button>
 <button class="photo-tile" type="button" data-ideas-random aria-label="今日の1枚をランダムに引く"><img src="assets/img-aac4f5cbf85ca962.webp" data-full="assets/img-531baa2455c7e152.jpg" width="800" height="600" alt="雨に濡れた夜の街路と傘の人" loading="lazy" decoding="async"><span>今日の1枚を引く<small>考えが浮かばない日に</small></span></button>
@@ -1655,6 +1665,7 @@ timer=setTimeout(cleanup, 3200);
 <section class="news" id="newsSec" aria-labelledby="newsTitle">
 <div class="news-head"><h2 id="newsTitle">お知らせ</h2><span class="news-badge">更新情報</span></div>
 <ul class="news-list">
+<li class="news-item"><time datetime="2026-12-13">2026.12.13</time><p><b>縦撮り構図の作例を12件追加しました。</b>作例の「縦構図」チップで、車の反射やローアングル、コスプレ、ビル、滝、天の川、料理などを4:5の縦写真で見られます。なぜ縦か、上下に入れるもの、9:16で切れる位置も付けました。<a href="#ideasSec" data-idea-vertical-link>縦構図を見る</a>。</p></li>
 <li class="news-item"><time datetime="2026-12-13">2026.12.13</time><p><b>作例タブに「被写体 × 要素」の組み合わせを追加しました。</b>車・人物・街・自然・夜と星空・料理・動物と水族館に、<b>リフレクション</b>・雨・逆光・霧・夜の光・動き・ストロボ・シルエット・朝景夕景・前ボケ・長時間露光を組み合わせる、実際に撮れる49通りです。選ぶと写真と一緒に、場所の探し方・立ち位置・設定の出発点・失敗の直し方と、関連作例やプリセットが出ます。濡れた路面の車や雨の交差点など、反射の写真も増えました。<a href="#ideasSec" data-idea-combo-link>作例アイデアを見る</a>。</p></li>
 <li class="news-item"><time datetime="2026-12-13">2026.12.13</time><p><b><a href="#tryonSec">プリセット試着</a>で、RAW本体を現像して試せるようにしました。</b>これまではRAWに内蔵されたJPEGプレビュー（カメラのピクチャーコントロール反映済み）を使っていましたが、NEF・CR3・ARW・DNGなどは端末の中だけでRAW本体を一度現像してからプリセットを当てます。写真は送信されません。Nikonの高効率（HE／HE*）など読めない形式は、これまでどおり内蔵JPEGへ自動で切り替わります。現像時間や内蔵JPEGとの比較、露出などの微調整は試着の下部に折りたたんであります。Lightroomの仕上がりとは完全一致しない近似プレビューです。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>プリセットのZIPを、詳細のボタンを押したその場でダウンロードする形にしました。</b>これまでは詳細から保存用画面へ移り、そこのボタンを押すとiPhoneではSafariのダウンロードにならず、ZIPのプレビューと「別のアプリで開く」が表示されることがありました。いまは詳細の<b>「ZIPをダウンロード」</b>自体が、サイト上に置いた実際のZIPファイル（例：<code>teal-orange.zip</code>）への通常リンクです。保存用画面・新しいタブ・共有シートを挟まず、押すとその場でブラウザの通常ダウンロードになります（Safariが確認を出したら「ダウンロード」を選んでください）。ファイル保存は引き続きZIPのみで、中には従来と同一内容・値・名前の .xmp が1つだけ入っています。パソコン版はZIPのまま読み込めます。iPhone／iPad版LightroomモバイルはZIPのままでは読み込めないので、Safariでダウンロード後、「ファイル」アプリでZIPをタップして解凍し、中の .xmp を「プリセットを読み込む」で選んでください。正常なZIPは約4.1KBです。12バイト前後しかない古いファイルは壊れているので削除してください。数値コピーは予備として残しています。これより下のお知らせにある保存用画面等の案内は旧方式です。</p></li>
@@ -14924,6 +14935,661 @@ var IDEAS = [
         "bg": "白・グレー背景"
       }
     }
+  },
+  {
+    "id": "car-vertical-reflection",
+    "title": "反射を足元まで伸ばす縦の車",
+    "img": "assets/img-46aebf5c84d6beca.jpg",
+    "thumb": "assets/img-46aebf5c84d6beca.jpg",
+    "tone": "#3d3532",
+    "alt": "雨の夜、濡れた路面に赤いテールランプが反射する車の縦構図",
+    "subjects": [
+      "車・乗り物",
+      "夜・星空"
+    ],
+    "conds": [
+      "夜",
+      "雨"
+    ],
+    "moods": [
+      "迫力",
+      "静か"
+    ],
+    "aim": "車を上に置き、濡れた路面の反射を画面の下半分まで引く。",
+    "points": [
+      "車は上の三分割、ランプの筋は下端近くまで",
+      "反射が切れる左右の余白は思い切って捨てる",
+      "路面の明るい部分を手前に残す"
+    ],
+    "pos": "止めた車の斜め後ろ3〜5m、カメラは路面から20〜40cm。安全な駐車場で、反射の筋が自分の足元へ来るまで横にずれる。",
+    "settings": "35〜50mm・F2.8〜4・1/60〜1/125秒・ISO800〜3200",
+    "fail": "立ったままだと反射が短くなる。低くして伸ばし、CPLは反射を消すので外す。ランプが飛ぶなら露出補正−0.7から。",
+    "focus": [
+      38,
+      25
+    ],
+    "focusLabel": "車とテールランプ",
+    "line": [
+      20,
+      52,
+      17,
+      94,
+      "反射の筋"
+    ],
+    "presets": [
+      "car-rain",
+      "street-rain-reflection"
+    ],
+    "tech": [
+      "car-static",
+      "愛車・静止"
+    ],
+    "shoot": "night-city",
+    "vertical": {
+      "pos": "80% 50%",
+      "why": "横では短く終わる反射に、車と同じだけの場所を渡せる。",
+      "stack": "上は車と夜の背景、下は濡れた路面と赤い筋。",
+      "crop": "4:5は車幅に少し余裕を。9:16では左右がさらに切れるので、ランプ2つを中央の約7割に収める。"
+    }
+  },
+  {
+    "id": "car-vertical-low-headlight",
+    "title": "ローアングルでヘッドライトを縦に",
+    "img": "assets/img-b3cd86f22dfacbed.jpg",
+    "thumb": "assets/img-b3cd86f22dfacbed.jpg",
+    "tone": "#3f4449",
+    "alt": "夜、低い位置から見た黒い車のヘッドライトの縦構図",
+    "subjects": [
+      "車・乗り物",
+      "夜・星空"
+    ],
+    "conds": [
+      "夜"
+    ],
+    "moods": [
+      "迫力"
+    ],
+    "aim": "車全体を諦め、ライトとバンパーの高さで迫力を作る。",
+    "points": [
+      "ヘッドライトを上の三分割に置く",
+      "デイライトの線を斜めに通す",
+      "下の暗い路面で車の低さを見せる"
+    ],
+    "pos": "フロント斜め前1〜2m、レンズは路面から30〜50cm。ライトが真正面を向かない角度まで少し回り込む。",
+    "settings": "24〜35mm・F2.8〜4・1/60〜1/125秒・ISO800〜3200",
+    "fail": "広角で寄りすぎるとバンパーだけ巨大になる。少し下がってライトの形を守り、黒つぶれは街灯の反射が肩に乗る場所で防ぐ。",
+    "focus": [
+      47,
+      29
+    ],
+    "focusLabel": "ヘッドライト",
+    "line": [
+      27,
+      57,
+      55,
+      67,
+      "ランプの線"
+    ],
+    "presets": [
+      "car-nightdrive",
+      "car-metallic"
+    ],
+    "tech": [
+      "car-static",
+      "愛車・静止"
+    ],
+    "shoot": "light-strobe",
+    "vertical": {
+      "pos": "65% 50%",
+      "why": "左右の暗闇を捨てると、ライトから路面までの高さがそのまま迫力になる。",
+      "stack": "上はボンネットとライト、下はバンパーと路面。",
+      "crop": "4:5でライトの端を切らないこと。9:16用は一歩下がり、ライトを中央寄りに置く。"
+    }
+  },
+  {
+    "id": "car-vertical-sunset-rear",
+    "title": "夕空を大きく残すリアの縦",
+    "img": "assets/img-fed3a6157e73afc5.jpg",
+    "thumb": "assets/img-fed3a6157e73afc5.jpg",
+    "tone": "#8d6d36",
+    "alt": "夕日の空の下、路面を手前に残したスポーツカーのリアの縦構図",
+    "subjects": [
+      "車・乗り物"
+    ],
+    "conds": [
+      "朝・夕方",
+      "逆光"
+    ],
+    "moods": [
+      "静か",
+      "迫力"
+    ],
+    "aim": "車を中段に置き、夕空と手前の路面で挟む。",
+    "points": [
+      "地平線は中央付近、車はその少し下",
+      "太陽は車体に重ねず横へ逃がす",
+      "下の路面は暗い土台として残す"
+    ],
+    "pos": "車の斜め後ろ5〜8m、しゃがんでテールランプの高さ。夕日が車の横に出る位置まで横移動する。",
+    "settings": "35〜50mm・F4〜5.6・1/250秒・ISO100〜400",
+    "fail": "空だけ広いと車が小さくなる。車幅が画面の半分以上になるまで寄り、白飛びは露出補正−0.7ほどで守る。",
+    "focus": [
+      36,
+      43
+    ],
+    "focusLabel": "車のリア",
+    "line": [
+      8,
+      78,
+      92,
+      63,
+      "路面の線"
+    ],
+    "presets": [
+      "car-sunset",
+      "car-metallic"
+    ],
+    "tech": [
+      "car-static",
+      "愛車・静止"
+    ],
+    "shoot": "car-day",
+    "vertical": {
+      "pos": "52% 50%",
+      "why": "夕日の色の変化は横より上下にある。空・車・路面の三段にできる。",
+      "stack": "上は夕空、中は車、下は影になった路面。",
+      "crop": "4:5ではリアの両端を確認。9:16は車が切れやすいので、少し下がって車を中央に置く。"
+    }
+  },
+  {
+    "id": "car-vertical-garage",
+    "title": "駐車場の天井まで入れる正面縦",
+    "img": "assets/img-bc479067369e9b02.jpg",
+    "thumb": "assets/img-bc479067369e9b02.jpg",
+    "tone": "#3a3039",
+    "alt": "駐車場の天井と照明の下に置かれた赤いスポーツカーのリアの縦構図",
+    "subjects": [
+      "車・乗り物"
+    ],
+    "conds": [
+      "屋内"
+    ],
+    "moods": [
+      "迫力",
+      "静か"
+    ],
+    "aim": "低い天井と配管を、車の上にある舞台として使う。",
+    "points": [
+      "車の中心と柱・照明の中心をそろえる",
+      "車は下の三分割、上に天井の奥行き",
+      "左右対称を少しだけ崩すなら半歩だけ"
+    ],
+    "pos": "車の真後ろ4〜6m、カメラは腰の高さ。通路の中心に立ち、天井の線が車へ集まる場所を探す。",
+    "settings": "24〜35mm・F2.8〜4・1/60〜1/125秒・ISO800〜3200",
+    "fail": "広角の歪みで柱が倒れて見える。カメラを水平に保ち、車の屋根が照明と重なったら高さを変える。",
+    "focus": [
+      50,
+      66
+    ],
+    "focusLabel": "車のリア",
+    "line": [
+      12,
+      18,
+      42,
+      42,
+      "天井の奥行き"
+    ],
+    "presets": [
+      "car-nightdrive",
+      "dark-mood"
+    ],
+    "tech": [
+      "car-static",
+      "愛車・静止"
+    ],
+    "shoot": "night-city",
+    "vertical": {
+      "pos": "50% 50%",
+      "why": "駐車場の魅力は横の広さより、天井の低さと車の低さの対比にある。",
+      "stack": "上は配管と照明、下は車と床の影。",
+      "crop": "4:5は対称が作りやすい。9:16では車幅いっぱいになるので、一歩下がって両端を守る。"
+    }
+  },
+  {
+    "id": "portrait-vertical-cosplay",
+    "title": "衣装の色を上から下まで",
+    "img": "assets/img-66f5b206f45301c7.jpg",
+    "thumb": "assets/img-66f5b206f45301c7.jpg",
+    "tone": "#847568",
+    "alt": "ピンクのウィッグと赤い衣装のコスプレイヤーの縦構図",
+    "subjects": [
+      "人物"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "カラフル"
+    ],
+    "aim": "顔だけで終わらせず、ウィッグから衣装の広がりまで見せる。",
+    "points": [
+      "目は上の三分割より少し上",
+      "手と袖の流れを斜めに通す",
+      "背景の緑は衣装の赤を引き立てる分だけ"
+    ],
+    "pos": "被写体の斜め前2〜3m、カメラは胸の高さ。岩や手すりが顔に重ならない位置まで少し動く。",
+    "settings": "50〜85mm・F2.8〜4・1/250秒・ISO100〜400",
+    "fail": "頭の飾りと手先が切れやすい。撮る前に上下端を確認し、衣装の赤が飽和するなら露出を少し下げる。",
+    "focus": [
+      52,
+      24
+    ],
+    "focusLabel": "顔と衣装",
+    "line": [
+      68,
+      38,
+      38,
+      78,
+      "腕と衣装の流れ"
+    ],
+    "presets": [
+      "portrait-cosplay",
+      "pop-harajuku"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "portrait-landscape",
+    "vertical": {
+      "pos": "30% 50%",
+      "why": "人物も衣装も縦に長い。横の背景を減らすほどキャラクターが立つ。",
+      "stack": "上は顔とウィッグ、下は袖・手・衣装の広がり。",
+      "crop": "4:5は手先まで入れやすい。9:16では袖が切れるので、腕を体へ寄せてもらうか一歩下がる。"
+    }
+  },
+  {
+    "id": "portrait-vertical-street",
+    "title": "ビルの高さと人物を縦に",
+    "img": "assets/img-0854d3321785e7f7.jpg",
+    "thumb": "assets/img-0854d3321785e7f7.jpg",
+    "tone": "#969798",
+    "alt": "ビルの並ぶ通りで振り返る人物の縦構図",
+    "subjects": [
+      "人物",
+      "街"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "静か",
+      "迫力"
+    ],
+    "aim": "人物の全身感と、建物の高さを同じ画面に入れる。",
+    "points": [
+      "人物は右の三分割、通りは左へ抜く",
+      "目は上の三分割付近",
+      "足元の道路を少し残して場所を伝える"
+    ],
+    "pos": "被写体から3〜4m、カメラは腰から胸の高さ。歩道の安全な場所で、通りの消失点が顔に重ならない位置へ。",
+    "settings": "35〜50mm・F2.8〜4・1/250秒・ISO100〜400",
+    "fail": "建物が後ろへ倒れすぎたらカメラを上げる。通行人が顔に重なる瞬間は待って外す。",
+    "focus": [
+      68,
+      52
+    ],
+    "focusLabel": "人物",
+    "line": [
+      12,
+      78,
+      38,
+      48,
+      "道路の奥行き"
+    ],
+    "presets": [
+      "portrait-street",
+      "urban-cool"
+    ],
+    "tech": [
+      "portrait",
+      "ポートレート"
+    ],
+    "shoot": "snap-street",
+    "vertical": {
+      "pos": "12% 50%",
+      "why": "人物とビルの両方が縦に伸びる場面で、街の大きさが残る。",
+      "stack": "上は空とビル、下は人物の足元と道路。",
+      "crop": "4:5は通りの抜けも残せる。9:16では通りがほぼ消えるので、人物を中央寄りにする。"
+    }
+  },
+  {
+    "id": "street-vertical-building",
+    "title": "ビルを見上げる模様の縦",
+    "img": "assets/img-e8da1de6b2e0be8d.jpg",
+    "thumb": "assets/img-e8da1de6b2e0be8d.jpg",
+    "tone": "#8d8d8d",
+    "alt": "窓の模様が上へ続く現代建築を見上げた縦構図",
+    "subjects": [
+      "街"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "迫力",
+      "静か"
+    ],
+    "aim": "建物の全体ではなく、窓の反復が空へ消える感じを撮る。",
+    "points": [
+      "稜線を斜めに通して単調さを外す",
+      "窓の列は端で中途半端に切らない",
+      "空は少しだけ、模様を主役に"
+    ],
+    "pos": "建物の角の近く、歩道から見上げる。角が画面のどこを通るかを見ながら前後に動く。",
+    "settings": "16〜24mm・F5.6〜8・1/250秒・ISO100〜400",
+    "fail": "ただ見上げると歪みだけが目立つ。角か影の境目を1本入れ、線の向きを決めてから切る。",
+    "focus": [
+      55,
+      50
+    ],
+    "focusLabel": "窓の模様",
+    "line": [
+      30,
+      100,
+      52,
+      0,
+      "建物の流れ"
+    ],
+    "presets": [
+      "arch-modern",
+      "mono-architect"
+    ],
+    "tech": [
+      "snap",
+      "スナップ"
+    ],
+    "shoot": "snap-street",
+    "vertical": {
+      "pos": "50% 50%",
+      "why": "高さそのものが被写体。横に広げるより、上へ続く反復が見える。",
+      "stack": "上は空へ細る壁面、下は大きく迫る窓。",
+      "crop": "4:5も9:16も模様は壊れにくい。9:16では稜線が端へ寄りすぎない位置に置く。"
+    }
+  },
+  {
+    "id": "street-vertical-sunset",
+    "title": "ビルの谷間の夕日と人の影",
+    "img": "assets/img-3e06dcc42ced8533.jpg",
+    "thumb": "assets/img-3e06dcc42ced8533.jpg",
+    "tone": "#5a3a20",
+    "alt": "ビルの間に沈む夕日と、影になって道を横切る人の縦構図",
+    "subjects": [
+      "街",
+      "人物"
+    ],
+    "conds": [
+      "朝・夕方",
+      "逆光"
+    ],
+    "moods": [
+      "迫力",
+      "静か"
+    ],
+    "aim": "夕日から手前の道まで、光の通り道を一本にする。",
+    "points": [
+      "太陽は上の三分割、人は光の中",
+      "ビルの暗い壁で左右を締める",
+      "手前の反射を下端まで残す"
+    ],
+    "pos": "歩道や横断歩道の脇など安全な場所から、道の正面へ。構図を固定し、人が光を横切る瞬間を待つ。",
+    "settings": "85〜200mm・F5.6〜8・1/500秒・ISO100〜400・露出補正−1前後",
+    "fail": "オート露出だと人が来るたび明るさが変わる。空で露出を固定し、太陽を直視せず車道にも出ない。",
+    "focus": [
+      60,
+      30
+    ],
+    "focusLabel": "夕日",
+    "line": [
+      55,
+      95,
+      58,
+      45,
+      "道の光"
+    ],
+    "presets": [
+      "dark-backlight",
+      "mono-hard"
+    ],
+    "tech": [
+      "snap",
+      "スナップ"
+    ],
+    "shoot": "light-silhouette",
+    "vertical": {
+      "pos": "50% 50%",
+      "why": "ビルの谷間も光の道も縦。横の建物を減らすと夕日へ視線が集まる。",
+      "stack": "上は夕日とビル、下は人の影と光る路面。",
+      "crop": "4:5で左右の壁を残す。9:16では人が端で切れるので、光の中心を横切る瞬間だけ狙う。"
+    }
+  },
+  {
+    "id": "nature-vertical-waterfall",
+    "title": "滝の落ち口から手前の岩まで",
+    "img": "assets/img-6fb44f4054aa79c5.jpg",
+    "thumb": "assets/img-6fb44f4054aa79c5.jpg",
+    "tone": "#33402c",
+    "alt": "緑の岩場を流れ落ちる滝と手前の岩の縦構図",
+    "subjects": [
+      "自然"
+    ],
+    "conds": [
+      "青空・日中"
+    ],
+    "moods": [
+      "静か",
+      "動き"
+    ],
+    "aim": "水が落ちて、手前へ流れてくる順番をそのまま見せる。",
+    "points": [
+      "落ち口は中段、手前の岩を下に",
+      "白い流れを斜めに曲げる",
+      "上の緑で場所の湿り気を残す"
+    ],
+    "pos": "滝の斜め前、岩が手前に入る低めの位置。三脚は濡れた岩で滑らない場所に置く。",
+    "settings": "24〜35mm・F8〜11・1/4〜1秒・ISO100・必要ならND",
+    "fail": "白い水が飛ぶと形が消える。曇りか日陰を選び、ヒストグラムの右端を見て露出を下げる。",
+    "focus": [
+      50,
+      55
+    ],
+    "focusLabel": "滝の流れ",
+    "line": [
+      35,
+      42,
+      62,
+      88,
+      "水の流れ"
+    ],
+    "presets": [
+      "filter-nd-waterfall",
+      "landscape-waterfall"
+    ],
+    "tech": [
+      "landscape",
+      "風景"
+    ],
+    "shoot": "sunset-landscape",
+    "vertical": {
+      "pos": "50% 50%",
+      "why": "水は上から下へ動く。落ち口と手前を同時に入れられる。",
+      "stack": "上は森と岩、中は滝、下は流れと手前の岩。",
+      "crop": "4:5は岩の広がりも残る。9:16では流れの曲がりが切れるので、主の白い筋を中央へ。"
+    }
+  },
+  {
+    "id": "nature-vertical-forest",
+    "title": "幹の縦線と木漏れ日",
+    "img": "assets/img-b9578b631525b956.jpg",
+    "thumb": "assets/img-b9578b631525b956.jpg",
+    "tone": "#2f4630",
+    "alt": "まっすぐな幹の間から日が差す森の縦構図",
+    "subjects": [
+      "自然"
+    ],
+    "conds": [
+      "青空・日中",
+      "逆光"
+    ],
+    "moods": [
+      "静か"
+    ],
+    "aim": "森の広さではなく、幹が空へ伸びる高さを撮る。",
+    "points": [
+      "太い幹を三分割に1本置く",
+      "太陽は幹の陰から少しだけ出す",
+      "下草を入れて高さの物差しにする"
+    ],
+    "pos": "幹の間隔が開く場所で、カメラは腰の高さ。太陽が幹に隠れる寸前まで横に動く。",
+    "settings": "24〜35mm・F5.6〜8・1/125秒・ISO100〜400",
+    "fail": "空が白い穴だらけになりやすい。日差しが斜めの朝夕に行き、明るい部分が少ない向きを選ぶ。",
+    "focus": [
+      38,
+      62
+    ],
+    "focusLabel": "木漏れ日",
+    "line": [
+      28,
+      100,
+      30,
+      0,
+      "幹の縦線"
+    ],
+    "presets": [
+      "nature-green",
+      "spring-freshgreen"
+    ],
+    "tech": [
+      "landscape",
+      "風景"
+    ],
+    "shoot": "light-spot",
+    "vertical": {
+      "pos": "55% 50%",
+      "why": "幹の線と光の高さがそろう。横の森より、見上げた感じが残る。",
+      "stack": "上は梢と幹、下は光の当たる下草。",
+      "crop": "4:5は幹を複数残せる。9:16では主役の幹と太陽を中央の約7割に入れる。"
+    }
+  },
+  {
+    "id": "stars-vertical-milkyway",
+    "title": "天の川を頭上へ立てる縦",
+    "img": "assets/img-46f35f2ce74a910d.jpg",
+    "thumb": "assets/img-46f35f2ce74a910d.jpg",
+    "tone": "#392940",
+    "alt": "天の川の下、岩の上に立つ人のシルエットの縦構図",
+    "subjects": [
+      "夜・星空",
+      "人物"
+    ],
+    "conds": [
+      "夜"
+    ],
+    "moods": [
+      "静か",
+      "迫力"
+    ],
+    "aim": "人を小さく下に置き、天の川が頭上へ伸びる高さを見せる。",
+    "points": [
+      "地平線と人は下の1/4",
+      "天の川の濃い部分を斜めに通す",
+      "人は空に抜ける稜線の上へ"
+    ],
+    "pos": "稜線や岩が見える安全な場所で三脚を低めに。人は動かない姿勢で、空に輪郭が出る位置に立ってもらう。",
+    "settings": "14〜24mm・F1.8〜2.8・10〜20秒・ISO1600〜6400",
+    "fail": "人を大きくすると星が背景になる。下がって小さくし、ピントは明るい星で拡大して合わせる。",
+    "focus": [
+      31,
+      82
+    ],
+    "focusLabel": "人のシルエット",
+    "line": [
+      18,
+      8,
+      30,
+      72,
+      "天の川"
+    ],
+    "presets": [
+      "night-milkyway-portrait",
+      "night-stars"
+    ],
+    "tech": [
+      "stars",
+      "星空"
+    ],
+    "shoot": "stars-milkyway",
+    "vertical": {
+      "pos": "68% 50%",
+      "why": "立ち上がる天の川は縦の被写体。地上を小さくしても高さが伝わる。",
+      "stack": "上は天の川の続き、下は稜線と人の影。",
+      "crop": "4:5は空の広がりも残る。9:16では濃い部分と人を同じ縦の帯に入れる。"
+    }
+  },
+  {
+    "id": "food-vertical-sweets",
+    "title": "シロップの線と重なりの縦",
+    "img": "assets/img-e8871eedfc0dde14.jpg",
+    "thumb": "assets/img-e8871eedfc0dde14.jpg",
+    "tone": "#a0989d",
+    "alt": "シロップをかける苺のパンケーキの縦構図",
+    "subjects": [
+      "食べ物"
+    ],
+    "conds": [
+      "屋内",
+      "青空・日中"
+    ],
+    "moods": [
+      "淡い",
+      "動き"
+    ],
+    "aim": "皿の広がりより、注ぐ線と重なった高さを見せる。",
+    "points": [
+      "シロップの線を上端から通す",
+      "苺とミントは中央付近",
+      "下はパンケーキの層で締める"
+    ],
+    "pos": "皿の斜め前50〜80cm、カメラは料理と同じ高さ。注ぐ前に構図とピントを固定する。",
+    "settings": "50〜85mm・F2.8〜4・1/250秒・ISO100〜800",
+    "fail": "チャンスは短い。先に苺でピントを決め、連写で線がまっすぐな1枚を選ぶ。",
+    "focus": [
+      55,
+      68
+    ],
+    "focusLabel": "苺とパンケーキ",
+    "line": [
+      62,
+      0,
+      62,
+      38,
+      "シロップの線"
+    ],
+    "presets": [
+      "food-sweets",
+      "pale-cream"
+    ],
+    "tech": [
+      "food",
+      "料理・カフェ"
+    ],
+    "shoot": "food-cafe",
+    "vertical": {
+      "pos": "58% 50%",
+      "why": "注ぐ動きも料理の重なりも上下にある。テーブルの余白を減らせる。",
+      "stack": "上はシロップの線と余白、下は苺と層。",
+      "crop": "4:5は皿の端を少し残せる。9:16では料理を中央に寄せ、線が端へ行かないようにする。"
+    }
   }
 ];
 </script>
@@ -14941,7 +15607,7 @@ var GROUPS=[
 {key:"conds", label:"条件", values:["朝・夕方","青空・日中","夜","逆光","雨","屋内"]},
 {key:"moods", label:"気分", values:["迫力","動き","静か","淡い","カラフル"]}
 ];
-var state={subjects:null, conds:null, moods:null, lighting:false};
+var state={subjects:null, conds:null, moods:null, lighting:false, vertical:false};
 var listEl=document.getElementById("ideasList");
 var detailEl=document.getElementById("ideaDetail");
 var grid=document.getElementById("ideasGrid");
@@ -14972,10 +15638,21 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").rep
 function filtered(){
 return IDEAS.filter(function(x){
 if(state.lighting && !x.lighting) return false;
+if(state.vertical && !x.vertical) return false;
 return GROUPS.every(function(g){ return !state[g.key] || x[g.key].indexOf(state[g.key])>=0; });
 });
 }
-function anyFilter(){ return !!(state.subjects||state.conds||state.moods||state.lighting); }
+function anyFilter(){ return !!(state.subjects||state.conds||state.moods||state.lighting||state.vertical); }
+/* 縦構図は被写体などと重ねて絞れる独立トグル */
+var verticalCount=IDEAS.filter(function(x){ return !!x.vertical; }).length;
+var verticalRow=document.createElement("div"); verticalRow.className="ideas-filter-row";
+var verticalLab=document.createElement("span"); verticalLab.className="ideas-filter-lab"; verticalLab.textContent="構図"; verticalRow.appendChild(verticalLab);
+var verticalChips=document.createElement("div"); verticalChips.className="ideas-chiprow";
+var verticalBtn=document.createElement("button"); verticalBtn.type="button"; verticalBtn.className="ideas-chip";
+verticalBtn.id="ideasVerticalToggle"; verticalBtn.setAttribute("aria-pressed","false");
+verticalBtn.textContent="縦構図 "+verticalCount+"件（4:5）";
+verticalBtn.addEventListener("click", function(){ state.vertical=!state.vertical; renderList(); });
+verticalChips.appendChild(verticalBtn); verticalRow.appendChild(verticalChips); filtersEl.appendChild(verticalRow);
 /* 機材作例は行を増やさず、絞り込みの先頭にトグル1つだけ置く */
 var lightCount=IDEAS.filter(function(x){ return !!x.lighting; }).length;
 var lightRow=document.createElement("div"); lightRow.className="ideas-filter-row";
@@ -15006,6 +15683,7 @@ var g=b.getAttribute("data-idea-group"), v=b.getAttribute("data-idea-value");
 b.setAttribute("aria-pressed", (state[g]||null)===(v||null)? "true":"false");
 });
 lightBtn.setAttribute("aria-pressed", state.lighting? "true":"false");
+verticalBtn.setAttribute("aria-pressed", state.vertical? "true":"false");
 }
 function renderList(){
 syncChips();
@@ -15017,30 +15695,32 @@ grid.hidden=items.length===0;
 grid.innerHTML="";
 items.forEach(function(x){
 var card=document.createElement("button");
-card.className="idea-card"; card.type="button";
+card.className="idea-card"+(x.vertical? " is-vertical":""); card.type="button";
 card.setAttribute("data-idea-id",x.id);
 card.setAttribute("aria-label", x.title+" の構図と撮り方を見る");
-card.innerHTML='<span class="idea-card-img" style="background:'+x.tone+'"><img src="'+x.thumb+'" data-full="'+x.img+'" width="800" height="600" alt="'+esc(x.alt)+'" loading="lazy" decoding="async">'+(x.lighting? '<span class="idea-card-badge">配置図つき</span>':"")+'</span>'
-+'<span class="idea-card-body"><h3>'+esc(x.title)+'</h3><span class="idea-card-tags">'+esc(x.subjects[0])+' ・ '+esc(x.moods.join("・"))+'</span></span>';
+card.innerHTML='<span class="idea-card-img" style="background:'+x.tone+'"><img src="'+x.thumb+'" data-full="'+x.img+'" width="'+(x.vertical?800:800)+'" height="'+(x.vertical?1000:600)+'" alt="'+esc(x.alt)+'" loading="lazy" decoding="async"'+(x.vertical? ' style="object-position:'+esc(x.vertical.pos)+'"':"")+'>'+(x.vertical? '<span class="idea-card-badge is-vertical">縦 4:5</span>':(x.lighting? '<span class="idea-card-badge">配置図つき</span>':""))+'</span>'
++'<span class="idea-card-body"><h3>'+esc(x.title)+'</h3><span class="idea-card-tags">'+(x.vertical? "縦構図 ・ ":"")+esc(x.subjects[0])+' ・ '+esc(x.moods.join("・"))+'</span></span>';
 card.addEventListener("click", function(){ openIdea(x.id, true); });
 grid.appendChild(card);
 });
 }
-function resetFilters(){ state={subjects:null, conds:null, moods:null, lighting:false}; renderList(); }
+function resetFilters(){ state={subjects:null, conds:null, moods:null, lighting:false, vertical:false}; renderList(); }
 resetBtn.addEventListener("click", resetFilters);
 document.getElementById("ideasEmptyReset").addEventListener("click", resetFilters);
-/* 構図の線：三分割＋主役の枠＋（あれば）線の流れ。写真は4:3表示で座標をそろえてある */
+/* 構図の線：三分割＋主役の枠＋（あれば）線の流れ。
+   横は4:3、縦は4:5の表示座標で別々に引く（データのfocus/lineは各表示内の%） */
 function overlaySvg(x){
-var p=['<svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">'];
-[133.3,266.7].forEach(function(v){ p.push('<line x1="'+v+'" y1="0" x2="'+v+'" y2="300" stroke="rgba(10,10,12,.45)" stroke-width="2.6"/><line x1="'+v+'" y1="0" x2="'+v+'" y2="300" stroke="rgba(255,255,255,.75)" stroke-width="1.2"/>'); });
-[100,200].forEach(function(v){ p.push('<line x1="0" y1="'+v+'" x2="400" y2="'+v+'" stroke="rgba(10,10,12,.45)" stroke-width="2.6"/><line x1="0" y1="'+v+'" x2="400" y2="'+v+'" stroke="rgba(255,255,255,.75)" stroke-width="1.2"/>'); });
+var H=x.vertical? 500:300, sy=H/100;
+var p=['<svg viewBox="0 0 400 '+H+'" preserveAspectRatio="none" aria-hidden="true">'];
+[133.3,266.7].forEach(function(v){ p.push('<line x1="'+v+'" y1="0" x2="'+v+'" y2="'+H+'" stroke="rgba(10,10,12,.45)" stroke-width="2.6"/><line x1="'+v+'" y1="0" x2="'+v+'" y2="'+H+'" stroke="rgba(255,255,255,.75)" stroke-width="1.2"/>'); });
+[H/3,H*2/3].forEach(function(v){ v=Math.round(v*10)/10; p.push('<line x1="0" y1="'+v+'" x2="400" y2="'+v+'" stroke="rgba(10,10,12,.45)" stroke-width="2.6"/><line x1="0" y1="'+v+'" x2="400" y2="'+v+'" stroke="rgba(255,255,255,.75)" stroke-width="1.2"/>'); });
 if(x.line){
 var a=x.line;
-p.push('<line x1="'+(a[0]*4)+'" y1="'+(a[1]*3)+'" x2="'+(a[2]*4)+'" y2="'+(a[3]*3)+'" stroke="rgba(10,10,12,.6)" stroke-width="6" stroke-linecap="round"/>');
-p.push('<line x1="'+(a[0]*4)+'" y1="'+(a[1]*3)+'" x2="'+(a[2]*4)+'" y2="'+(a[3]*3)+'" stroke="#ffd76a" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 7"/>');
+p.push('<line x1="'+(a[0]*4)+'" y1="'+(a[1]*sy)+'" x2="'+(a[2]*4)+'" y2="'+(a[3]*sy)+'" stroke="rgba(10,10,12,.6)" stroke-width="6" stroke-linecap="round"/>');
+p.push('<line x1="'+(a[0]*4)+'" y1="'+(a[1]*sy)+'" x2="'+(a[2]*4)+'" y2="'+(a[3]*sy)+'" stroke="#ffd76a" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 7"/>');
 }
-var cx=x.focus[0]*4, cy=x.focus[1]*3, w=76, h=64, L=18;
-var x0=Math.max(4,Math.min(400-w-4,cx-w/2)), y0=Math.max(4,Math.min(300-h-4,cy-h/2)), x1=x0+w, y1=y0+h;
+var cx=x.focus[0]*4, cy=x.focus[1]*sy, w=76, h=x.vertical? 76:64, L=18;
+var x0=Math.max(4,Math.min(400-w-4,cx-w/2)), y0=Math.max(4,Math.min(H-h-4,cy-h/2)), x1=x0+w, y1=y0+h;
 function brackets(stroke,width){
 return '<path d="M'+x0+' '+(y0+L)+'V'+y0+'H'+(x0+L)+'M'+(x1-L)+' '+y0+'H'+x1+'V'+(y0+L)+'M'+x1+' '+(y1-L)+'V'+y1+'H'+(x1-L)+'M'+(x0+L)+' '+y1+'H'+x0+'V'+(y1-L)+'" fill="none" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>';
 }
@@ -15049,6 +15729,14 @@ p.push(brackets("#35e07a",3.2));
 p.push('<circle cx="'+cx+'" cy="'+cy+'" r="4.4" fill="rgba(10,10,12,.65)"/><circle cx="'+cx+'" cy="'+cy+'" r="2.6" fill="#35e07a"/>');
 p.push('</svg>');
 return p.join("");
+}
+function verticalHtml(x){
+if(!x.vertical) return "";
+var v=x.vertical;
+return '<section class="idea-vertical" aria-label="縦構図の考え方"><h4>縦で撮るとき</h4><dl>'
++'<div><dt>なぜ縦か</dt><dd>'+esc(v.why)+'</dd></div>'
++'<div><dt>上下に入れるもの</dt><dd>'+esc(v.stack)+'</dd></div>'
++'<div><dt>4:5と9:16</dt><dd>'+esc(v.crop)+'</dd></div></dl></section>';
 }
 /* ライティング配置の真上図：上が背景、下がカメラ。座標と説明は各作例のデータでそろえてある */
 function planSvg(x){
@@ -15115,7 +15803,7 @@ var x=null; IDEAS.forEach(function(i){ if(i.id===id) x=i; });
 if(!x) return;
 if(fromList) savedScroll=window.scrollY||0;
 lastIdeaId=x.id;
-var tags=(x.lighting? ["ライティング"]:[]).concat(x.subjects).concat(x.conds).concat(x.moods);
+var tags=(x.vertical? ["縦構図 4:5"]:[]).concat(x.lighting? ["ライティング"]:[]).concat(x.subjects).concat(x.conds).concat(x.moods);
 var seen={}; tags=tags.filter(function(t){ if(seen[t]) return false; seen[t]=1; return true; });
 var legend='<i class="idea-key-focus"></i>主役：'+esc(x.focusLabel);
 if(x.line) legend+='　<i class="idea-key-line"></i>'+esc(x.line[4]);
@@ -15133,9 +15821,10 @@ detailEl.innerHTML=
 '<button class="ideas-back" type="button" data-idea-back>← 作例の一覧へ</button>'
 +'<h3>'+esc(x.title)+'</h3><p class="idea-aim">'+esc(x.aim)+'</p>'
 +'<div class="idea-tags">'+tags.map(function(t){ return '<span>'+esc(t)+'</span>'; }).join("")+'</div>'
-+'<figure class="idea-figure"><div class="idea-frame" style="background:'+x.tone+'"><img src="'+x.img+'" width="1200" height="900" alt="'+esc(x.alt)+'" decoding="async">'+overlaySvg(x)+'</div>'
++'<figure class="idea-figure'+(x.vertical? " is-vertical":"")+'"><div class="idea-frame" style="background:'+x.tone+'"><img src="'+x.img+'" width="'+(x.vertical?960:1200)+'" height="'+(x.vertical?1200:900)+'" alt="'+esc(x.alt)+'" decoding="async"'+(x.vertical? ' style="object-position:'+esc(x.vertical.pos)+'"':"")+'>'+overlaySvg(x)+'</div>'
 +'<div class="idea-figrow"><span class="idea-legend">'+legend+'</span>'
 +'<button class="idea-toggle" type="button" data-idea-toggle aria-pressed="true">構図の線を表示中</button></div></figure>'
++verticalHtml(x)
 +lightingHtml(x)
 +'<div class="idea-info">'
 +'<div class="idea-box"><h4>構図のポイント</h4><ul>'+x.points.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join("")+'</ul></div>'
@@ -15207,6 +15896,7 @@ if(a){ ev.preventDefault(); if(window.__setView) window.__setView("ideas", false
 detailEl.hidden=true; detailEl.innerHTML=""; listEl.hidden=false;
 var toCombo=a.hasAttribute("data-idea-combo-link");
 setComboMode(toCombo);
+if(a.hasAttribute("data-idea-vertical-link")){ state.vertical=true; renderList(); }
 setTimeout(function(){ (toCombo? filtersPanel:sec).scrollIntoView({behavior:"smooth",block:"start"}); },60); }
 }, true);
 /* 全体検索用：該当作例の詳細を直接開く（戻る先は作例一覧の先頭） */
@@ -16804,7 +17494,7 @@ action:function(){ goElement(view, el, options); }
 });
 }
 
-/* ---------- 作例94件 ---------- */
+/* ---------- 作例106件（うち縦構図12件） ---------- */
 function ideaKeywords(x){
 var out=["作例 アイデア 構図 立ち位置"];
 x.subjects.forEach(function(s){
@@ -16832,17 +17522,19 @@ if(x.id==="animal-horses-dust") out.push("馬");
 }
 });
 if(x.lighting) out.push("ライティング 機材 配置図");
+if(x.vertical) out.push("縦構図 縦撮り 縦位置 縦写真 4:5 9:16 Instagram スマホ");
 return out.join(" ");
 }
 IDEAS.forEach(function(x){
 addItem({
 type:"idea", id:x.id, title:x.title,
-meta:x.conds.join("・")+" ・ "+x.moods.join("・"),
+meta:(x.vertical? "縦構図 4:5 ・ ":"")+x.conds.join("・")+" ・ "+x.moods.join("・"),
 keywords:ideaKeywords(x),
-strong:[x.conds,x.moods,x.aim,x.lighting?"配置図つき":""],
+strong:[x.conds,x.moods,x.aim,x.lighting?"配置図つき":"",x.vertical?"縦構図 縦撮り 4:5 9:16":""],
 body:[x.aim,x.points,x.pos,x.settings,x.fail,x.focusLabel,x.line?x.line[4]:"",
 x.tech?x.tech[1]:"",
 x.lighting?[x.lighting.gear,x.lighting.place,x.lighting.power,x.lighting.balance,x.lighting.note]:"",
+x.vertical?[x.vertical.why,x.vertical.stack,x.vertical.crop]:"",
 x.alt],
 thumb:x.thumb, full:x.img, tone:x.tone, alt:x.alt,
 action:function(){
