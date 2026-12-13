@@ -995,6 +995,44 @@ body[data-view="portfolio"] #homePreview,body[data-view="portfolio"] .sched-laun
 .try-grain{position:absolute; inset:0; pointer-events:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
 .try-compare .tc-actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
 @media (max-width:640px){.try-compare .tc-actions .btn{flex:1 1 100%; justify-content:center; min-height:52px}}
+/* RAW現像の確認・微調整（下部の折りたたみ） */
+.rawv{margin-top:16px; background:var(--panel); border:1px solid var(--line2); border-radius:var(--radius)}
+.rawv[hidden]{display:none}
+.rawv>summary{min-height:52px; padding:13px 16px; cursor:pointer; font-weight:800; line-height:1.45}
+.rawv>summary:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+.rawv-body{padding:0 16px 16px}
+.rawv-lead{margin:0 0 12px; color:var(--ink2); font-size:13px; line-height:1.7}
+.rawv-stats{display:flex; flex-wrap:wrap; gap:7px}
+.rawv-stat{padding:6px 11px 7px; background:var(--panel2); border:1px solid var(--line2); border-radius:10px; font-size:13px; white-space:nowrap}
+.rawv-stat .k{margin-right:7px; color:var(--ink3); font-size:11.5px}
+.rawv-stat .v{font-weight:800; font-variant-numeric:tabular-nums}
+.rawv-stat.time .v{color:var(--accent-ink)}
+.rawv-error{margin-top:10px; color:var(--ink3); font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:11.5px; line-height:1.6; overflow-wrap:anywhere}
+.rawv-seg{display:flex; width:fit-content; max-width:100%; gap:2px; margin:14px 0 10px; padding:3px; background:var(--bg); border:1px solid var(--line2); border-radius:999px}
+.rawv-seg[hidden]{display:none}
+.rawv-seg button{min-height:42px; padding:7px 15px; border:0; border-radius:999px; background:transparent; color:var(--ink2); font-size:13.5px; font-weight:800; white-space:nowrap}
+.rawv-seg button[aria-pressed="true"]{background:var(--panel2); color:var(--ink); box-shadow:0 1px 4px rgba(0,0,0,.14)}
+.rawv-photos{display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px}
+.rawv-photos.side{grid-template-columns:1fr 1fr}
+@media (max-width:720px){.rawv-photos.side{grid-template-columns:1fr}}
+.rawv-photo{position:relative; margin:0; overflow:hidden; border-radius:12px; background:#111}
+.rawv-photo[hidden]{display:none}
+.rawv-photo canvas,.rawv-photo img{display:block; width:100%; height:auto}
+.rawv-photo figcaption{position:absolute; left:10px; bottom:10px; padding:4px 10px; border-radius:999px; background:rgba(8,9,10,.74); color:#f2f2f0; font-size:12px; font-weight:800; pointer-events:none}
+.rawv-adjust-title{margin:18px 0 2px; font-size:15px}
+.rawv-adjust-note{margin:0; color:var(--ink2); font-size:12.5px; line-height:1.65}
+.rawv-sliders{display:grid; gap:2px; margin-top:8px}
+@media (min-width:820px){.rawv-sliders{grid-template-columns:1fr 1fr; column-gap:34px}}
+.rawv-slider-row{display:grid; grid-template-columns:6.2em 1fr 3.4em; align-items:center; gap:10px; min-height:48px}
+.rawv-slider-row label{font-size:14px; font-weight:700}
+.rawv-slider-row .val{color:var(--ink2); text-align:right; font-family:ui-monospace,"SF Mono",Menlo,monospace; font-size:13px; font-variant-numeric:tabular-nums}
+.rawv-slider-row input[type="range"]{width:100%; height:38px; margin:0; accent-color:var(--accent)}
+.rawv-actions{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:10px}
+.rawv-actions .btn:disabled{opacity:.52; cursor:default}
+.rawv-adj-status{color:var(--ink2); font-size:12.5px}
+.rawv-license{margin:14px 0 0; color:var(--ink3); font-size:12px; line-height:1.7}
+.rawv-license a{color:inherit}
+@media (max-width:640px){.rawv-body{padding:0 14px 14px}.rawv-seg{width:100%}.rawv-seg button{flex:1 1 auto; padding-inline:8px}.rawv-stat{white-space:normal}.rawv-actions .btn{flex:1 1 100%; justify-content:center; min-height:52px}}
 /* 計算機 */
 .calc-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px; align-items:start}
 @media (max-width:880px){.calc-grid{grid-template-columns:1fr}}
@@ -1572,6 +1610,7 @@ timer=setTimeout(cleanup, 3200);
 <section class="news" id="newsSec" aria-labelledby="newsTitle">
 <div class="news-head"><h2 id="newsTitle">お知らせ</h2><span class="news-badge">更新情報</span></div>
 <ul class="news-list">
+<li class="news-item"><time datetime="2026-12-13">2026.12.13</time><p><b><a href="#tryonSec">プリセット試着</a>で、RAW本体を現像して試せるようにしました。</b>これまではRAWに内蔵されたJPEGプレビュー（カメラのピクチャーコントロール反映済み）を使っていましたが、NEF・CR3・ARW・DNGなどは端末の中だけでRAW本体を一度現像してからプリセットを当てます。写真は送信されません。Nikonの高効率（HE／HE*）など読めない形式は、これまでどおり内蔵JPEGへ自動で切り替わります。現像時間や内蔵JPEGとの比較、露出などの微調整は試着の下部に折りたたんであります。Lightroomの仕上がりとは完全一致しない近似プレビューです。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>プリセットのZIPを、詳細のボタンを押したその場でダウンロードする形にしました。</b>これまでは詳細から保存用画面へ移り、そこのボタンを押すとiPhoneではSafariのダウンロードにならず、ZIPのプレビューと「別のアプリで開く」が表示されることがありました。いまは詳細の<b>「ZIPをダウンロード」</b>自体が、サイト上に置いた実際のZIPファイル（例：<code>teal-orange.zip</code>）への通常リンクです。保存用画面・新しいタブ・共有シートを挟まず、押すとその場でブラウザの通常ダウンロードになります（Safariが確認を出したら「ダウンロード」を選んでください）。ファイル保存は引き続きZIPのみで、中には従来と同一内容・値・名前の .xmp が1つだけ入っています。パソコン版はZIPのまま読み込めます。iPhone／iPad版LightroomモバイルはZIPのままでは読み込めないので、Safariでダウンロード後、「ファイル」アプリでZIPをタップして解凍し、中の .xmp を「プリセットを読み込む」で選んでください。正常なZIPは約4.1KBです。12バイト前後しかない古いファイルは壊れているので削除してください。数値コピーは予備として残しています。これより下のお知らせにある保存用画面等の案内は旧方式です。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>プリセットのファイル保存をZIPのみにしました。</b>単体XMPのダウンロードボタンは取り除き、詳細には<b>「ZIPをダウンロード」</b>だけを置いています。1回押すと共有シートや中間案内を挟まず、そのZIP専用のダウンロード画面が新しいタブで直接開き、正確な .zip 名のボタン1つでSafariなどの通常ダウンロードができます。ZIPの中には従来と同一内容・値・名前の .xmp が1つだけ入っています。パソコン版はZIPのまま読み込めます。iPhone／iPad版LightroomモバイルはZIPのままでは読み込めないので、Safariでダウンロード後、「ファイル」アプリでZIPをタップして解凍し、中の .xmp を「プリセットを読み込む」で選んでください。数値コピーは予備として残しています。これより下のお知らせにある単体XMP等の案内は旧方式です。</p></li>
 <li class="news-item"><time datetime="2026-12-12">2026.12.12</time><p><b>プリセット詳細から、ダウンロード画面へ直接行けるようにしました。</b>以前の画面では「保存／共有」を押すと共有シートが先に出て、キャンセル後に出る中間の「新しいタブで開いて保存」をもう一度押す必要がありました。いまは詳細の<b>「Lightroom用XMPをダウンロード」</b>か<b>「ZIPをダウンロード（パソコン向け）」</b>を1回押すと、共有シートもキャンセル文も中間ボタンも挟まず、そのファイル専用のダウンロード画面が新しいタブで直接開きます。開いた画面にあるのは、正確なファイル名の<b>ダウンロードボタン1つ</b>と、保存後のLightroom手順だけです。XMPなら単体の .xmp 1つ、ZIPなら .zip 1つだけで、主導線に共有シートや「ファイルに保存」はありません。中身・プリセット値・ファイル名はこれまでと同じで、数値コピーとXMP内容コピーは詳細側の予備として残しています。ダウンロード後はブラウザのダウンロード一覧で、ファイル名（例：<code>car-metallic.xmp</code>・約4KB）が1つだけ入っているか確認してからLightroomで読み込んでください。2個に分かれて保存された古い項目や12バイト前後のファイルは使えないので削除してください。これより下のお知らせにある受け取り方の案内は旧方式です。</p></li>
@@ -2609,7 +2648,7 @@ timer=setTimeout(cleanup, 3200);
 <div class="tool-block" id="tryonSec">
 <h3>自分の写真でプリセット試着</h3>
 <p class="tool-lead">「179件のうち、自分のこの写真に合うのはどれ？」を、写真を選ぶだけで確かめられます。気に入ったものはタップして大きく Before / After を比べ、そのまま詳細とZIPダウンロードへ進めます。</p>
-<p class="tool-privacy"><b>写真はサーバーへ送信されません。</b>読み込みも表示も、このブラウザの中だけで処理します（ページを閉じると選択は消えます）。表示は<b>Lightroomの仕上がりと完全一致ではなく、雰囲気の近似</b>です。プリセットカードのプレビューと同じ近似方法で、HSLの細部・マスク・RAWとJPEGの違いまでは再現しません。最終確認は Lightroom で当ててみてください。</p>
+<p class="tool-privacy"><b>写真はサーバーへ送信されません。</b>読み込みも表示も、このブラウザの中だけで処理します（ページを閉じると選択は消えます）。表示は<b>Lightroomの仕上がりと完全一致ではなく、雰囲気の近似</b>です。プリセットカードのプレビューと同じ近似方法で、HSLの細部やマスク、Adobeのプロファイルまでは再現しません。最終確認は Lightroom で当ててみてください。</p>
 <div class="tool-step">
 <h4><span class="tool-step-num">1</span>写真を1枚選ぶ（見本でも試せます）</h4>
 <p class="tool-step-lead">JPEG／HEICなどは写真ライブラリや「ファイル」から、RAWは「ファイル」アプリから1枚だけ選びます。大きい写真も表示用に縮小してから使うので、そのまま選んで大丈夫です。</p>
@@ -2620,7 +2659,7 @@ timer=setTimeout(cleanup, 3200);
 <!-- RAWは accept を付けない：iPhoneの「ファイル」で機種ごとのRAWがグレーアウトしないようにするため（拡張子の判定は読み込み時に行う） -->
 <input id="tryRawInput" type="file" hidden>
 </div>
-<p class="tool-raw-note"><b>RAW対応：</b>NEF／NRW（ニコン）、CR2／CR3（キヤノン）、ARW（ソニー）、RAF（富士フイルム）、ORF、RW2、DNG、PEF、SRWなど主要なRAW。<b>iPhoneではRAWは「ファイル」アプリから選んでください</b>（写真アプリ経由だとJPEG化される場合があります）。RAWは内蔵プレビューで試着します。カメラのピクチャーコントロールが反映された見た目なので、Lightroomで現像した結果とは差が出ます。</p>
+<p class="tool-raw-note"><b>RAW対応：</b>NEF／NRW（ニコン）、CR2／CR3（キヤノン）、ARW（ソニー）、RAF（富士フイルム）、ORF、RW2、DNG、PEF、SRWなど主要なRAW。<b>iPhoneではRAWは「ファイル」アプリから選んでください</b>（写真アプリ経由だとJPEG化される場合があります）。RAWはまず<b>本体を端末の中だけで現像</b>して試着します（送信なし・現像エンジンはRAWを選んだ時だけ読み込みます）。Nikonの高効率（HE／HE*）など読めない形式は、カメラのピクチャーコントロールが反映された内蔵JPEGへ自動で切り替わります。どちらで表示しているかは読み込み後に表示します。Adobeのプロファイルやトーン処理そのものは再現できないので、Lightroomで現像した結果とは差が出ます。</p>
 <div class="try-samples" id="trySamples" role="group" aria-label="見本写真を選ぶ"></div>
 <div class="tool-status" id="tryStatus" aria-live="polite" hidden></div>
 <div class="try-current" id="tryCurrent" hidden>
@@ -2642,6 +2681,38 @@ timer=setTimeout(cleanup, 3200);
 <button class="btn try-more" type="button" id="tryMoreBtn" hidden></button>
 </div>
 <div class="try-compare" id="tryCompare" aria-live="polite" hidden></div>
+<details class="rawv" id="tryRawDetails" hidden>
+<summary>現像の確認・微調整</summary>
+<div class="rawv-body">
+<p class="rawv-lead">現像時間や内蔵JPEGの確認と、試着の元写真の微調整です。調整してもRAWは再現像しません。</p>
+<div class="rawv-stats" id="tryRawStats"></div>
+<div class="rawv-error" id="tryRawError" hidden></div>
+<div class="rawv-seg" id="tryRawViewSeg" role="group" aria-label="確認写真の切り替え">
+<button type="button" data-view="base" aria-pressed="true">試着の元写真</button>
+<button type="button" data-view="jpeg" aria-pressed="false">内蔵JPEG</button>
+<button type="button" data-view="side" aria-pressed="false">並べる</button>
+</div>
+<div class="rawv-photos" id="tryRawPhotos">
+<figure class="rawv-photo" id="tryRawBaseFigure">
+<canvas id="tryRawBaseCanvas" width="1" height="1" aria-label="試着の元写真"></canvas>
+<figcaption>試着の元写真</figcaption>
+</figure>
+<figure class="rawv-photo" id="tryRawJpegFigure" hidden>
+<img id="tryRawJpegImg" alt="同じファイルの内蔵JPEGプレビュー">
+<figcaption>内蔵JPEG</figcaption>
+</figure>
+</div>
+<h4 class="rawv-adjust-title">元写真の微調整</h4>
+<p class="rawv-adjust-note">色温度・色かぶりは近似です。「試着写真に反映」を押すと、カードと比較の元写真だけを作り直します。</p>
+<div class="rawv-sliders" id="tryRawSliders"></div>
+<div class="rawv-actions">
+<button class="btn primary" id="tryRawApply" type="button" disabled>試着写真に反映</button>
+<button class="btn" id="tryRawReset" type="button">調整をリセット</button>
+<span class="rawv-adj-status" id="tryRawAdjStatus" aria-live="polite"></span>
+</div>
+<p class="rawv-license">現像エンジン：<a href="https://www.libraw.org/" target="_blank" rel="noopener">LibRaw</a> 0.22.1（LGPL 2.1 / CDDL 1.0）と <a href="https://www.littlecms.com/" target="_blank" rel="noopener">Little CMS 2</a>（MIT）を WebAssembly 化した libraw-wasm-nothread（ISC）。シングルスレッドで、RAWを選んだ時だけ読み込みます。</p>
+</div>
+</details>
 </div>
 
 <div class="tool-block" id="calcSec">
@@ -8388,8 +8459,8 @@ return {loadImage:loadImage,yieldToBrowser:yieldToBrowser,canvasBlob:canvasBlob,
 <script>
 "use strict";
 /* ============ RAWの内蔵プレビュー抽出（ブラウザ内だけ・送信しない） ============
-   重いWASM現像エンジンは入れず、カメラがRAWに埋め込んだJPEGプレビューのうち
-   最大解像度のものを取り出して試着に使う（試着は雰囲気の近似プレビュー用途）。
+   RAW本体現像（LibRaw）ができない形式のフォールバックとして、カメラがRAWに
+   埋め込んだJPEGプレビューのうち最大解像度のものを取り出して試着に使う。
    探し方は3通りを併用する：
    1) TIFF IFD（NEF/NRW・CR2・ARW・ORF・RW2・DNG・PEF・SRWなど）の
       プレビュー／サムネイルのオフセットと長さ（SubIFD・Exif IFDまでたどる）
@@ -8733,7 +8804,7 @@ if(scroll) setTimeout(function(){ compareEl.scrollIntoView({behavior:"smooth",bl
 }
 function setPhoto(next){
 if(photo&&photo.own){
-[photo.thumbUrl,photo.largeUrl].forEach(function(u){ if(u&&u.indexOf("blob:")===0){ try{ URL.revokeObjectURL(u); }catch(e){} } });
+[photo.thumbUrl,photo.largeUrl,photo.rawInfo&&photo.rawInfo.jpegUrl].forEach(function(u){ if(u&&u.indexOf("blob:")===0){ try{ URL.revokeObjectURL(u); }catch(e){} } });
 }
 photo=next; shown=PAGE; selectedId=null;
 compareEl.hidden=true; compareEl.innerHTML="";
@@ -8747,6 +8818,7 @@ document.getElementById("tryCurrentImg").src=photo.thumbUrl;
 document.getElementById("tryCurrentName").textContent=photo.name;
 document.getElementById("tryCurrentMeta").textContent=photo.meta||("表示用に縮小済み（"+photo.w+"×"+photo.h+"px）。元の写真は変更していません。");
 }else currentEl.hidden=true;
+rawSyncDetails();
 renderGrid();
 }
 document.getElementById("tryClearBtn").addEventListener("click",function(){
@@ -8774,7 +8846,7 @@ busy=false;
 });
 samplesEl.appendChild(b);
 });
-/* 自分の写真（1枚だけ・縮小してから使う）。RAWは内蔵プレビューを取り出して同じ扱いにする */
+/* 自分の写真（1枚だけ・縮小してから使う）。RAWは本体現像を試し、だめなら内蔵プレビューへ落とす */
 var rawInput=document.getElementById("tryRawInput");
 function setProgress(msg,pct){
 setStatus(msg+'<div class="tool-load-bar"><div class="tool-load-fill" style="width:'+Math.max(0,Math.min(100,pct))+'%"></div></div>');
@@ -8784,10 +8856,365 @@ function setPickDisabled(on){
 var el=document.getElementById(id); if(el) el.classList.toggle("is-disabled",!!on);
 });
 }
-async function setDisplayPhoto(large,file,meta){
+async function setDisplayPhoto(large,file,meta,rawInfoObj){
 var thumbCanvas=C.toCanvas(large.canvas,640);
 var thumbBlob=await C.canvasBlob(thumbCanvas,"image/jpeg",0.86);
-setPhoto({thumbUrl:thumbBlob? URL.createObjectURL(thumbBlob):large.url,largeUrl:large.url,w:large.w,h:large.h,name:file.name||"選んだ写真",own:true,sampleSrc:null,meta:meta||null});
+setPhoto({thumbUrl:thumbBlob? URL.createObjectURL(thumbBlob):large.url,largeUrl:large.url,w:large.w,h:large.h,name:file.name||"選んだ写真",own:true,sampleSrc:null,meta:meta||null,rawInfo:rawInfoObj||null});
+}
+/* ---- RAW本体現像（LibRaw WebAssembly・RAWを選んだ時だけ遅延読み込み） ----
+   通常表示とJPEG／見本の試着ではエンジンを一切読み込まない。RAWを選んだ時だけ
+   シングルスレッドのLibRawを読み込み、アップロードなしで端末内だけで
+   半分サイズ・16bit・カメラWBで一度だけ現像する。カード（640px）と比較
+   （1280px）はその1枚から作り、カテゴリ・比較・微調整で再現像しない。
+   Nikonの高効率（HE／HE*）のように壊れた画像が返る場合もエンジン側で検出し、
+   読めない形式・エンジン失敗・メモリ不足はすべて内蔵JPEG抽出へ落とす。
+   資産参照は書き出しで検出されるよう、明示的な静的リテラルにしている。 */
+var RAW_SETTINGS={halfSize:true,useCameraWb:true,outputColor:1,outputBps:16,userQual:3,highlight:0,useCameraMatrix:1};
+function rawWasmUrl(){ return new URL("assets/libraw.wasm",document.baseURI).href; }
+function readFileBuffer(file){
+if(file.arrayBuffer) return file.arrayBuffer();
+return new Promise(function(resolve,reject){
+var r=new FileReader();
+r.onload=function(){ resolve(r.result); };
+r.onerror=function(){ reject(new Error("file read failed")); };
+r.readAsArrayBuffer(file);
+});
+}
+function rawWorkerDecode(bytes){
+return new Promise(function(resolve,reject){
+var worker;
+try{ worker=new Worker("assets/libraw-engine.js"); }
+catch(e){ e.engineFailed=true; reject(e); return; }
+var seq=0, pending={}, dead=false;
+function fail(err){
+if(dead) return; dead=true;
+try{ worker.terminate(); }catch(e){}
+reject(err);
+}
+worker.onerror=function(e){ fail(new Error((e&&e.message)||"worker error")); };
+worker.onmessage=function(ev){
+var m=ev.data||{}, p=pending[m.id];
+if(!p) return; delete pending[m.id];
+if(m.ok) p.resolve(m.result); else p.reject(new Error(m.error||"engine error"));
+};
+function call(msg,transfer){
+return new Promise(function(res,rej){
+var id=++seq; pending[id]={resolve:res,reject:rej};
+msg.id=id;
+worker.postMessage(msg,transfer||[]);
+});
+}
+var t0=performance.now();
+var pingTimer=setTimeout(function(){ fail(new Error("engine load timeout")); },30000);
+call({type:"ping",wasmUrl:rawWasmUrl()}).then(function(){
+clearTimeout(pingTimer);
+var engineMs=performance.now()-t0;
+setProgress("RAW本体を現像中…（大きいRAWは少し時間がかかります）",45);
+return call({type:"decode",bytes:bytes,settings:RAW_SETTINGS},[bytes])
+.then(function(r){ r.engineMs=engineMs; return r; });
+}).then(function(r){
+/* 1現像ごとにWorkerを終わらせ、WASMのヒープごと解放する（iPhoneのメモリ対策） */
+try{ worker.terminate(); }catch(e){}
+resolve(r);
+},function(e){
+clearTimeout(pingTimer);
+try{ worker.terminate(); }catch(e2){}
+/* 「エンジンが動かない」と「ファイルが開けない」を分け、前者だけメインスレッドで再試行する */
+e.engineFailed=dead||/timeout|worker|wasm|fetch|network|load/i.test(e.message||"");
+reject(e);
+});
+});
+}
+var rawMainEnginePromise=null;
+function loadRawMainEngine(){
+if(!rawMainEnginePromise){
+rawMainEnginePromise=new Promise(function(resolve,reject){
+var s=document.createElement("script");
+s.src="assets/libraw-engine.js";
+s.onload=function(){ window.RawEngine? resolve(window.RawEngine):reject(new Error("engine missing")); };
+s.onerror=function(){ reject(new Error("engine script load failed")); };
+document.head.appendChild(s);
+});
+}
+return rawMainEnginePromise;
+}
+function rawMainThreadDecode(bytes){
+var t0=performance.now();
+return loadRawMainEngine().then(function(engine){
+return engine.init(rawWasmUrl()).then(function(){
+var engineMs=performance.now()-t0;
+setProgress("RAW本体を現像中…（大きいRAWは少し時間がかかります）",45);
+/* 同期現像で画面が止まる前に、進行表示を一度描かせる */
+return C.yieldToBrowser(60).then(function(){
+return engine.decode(new Uint8Array(bytes),RAW_SETTINGS).then(function(res){
+res.engineMs=engineMs; return res;
+});
+});
+});
+});
+}
+/* 現像結果を試着用（長辺1280px・16bit）の1枚へ平均縮小する */
+function rawMakeWorking(img){
+var sw=img.width, sh=img.height, colors=img.colors||3;
+var scale=Math.min(1,1280/Math.max(sw,sh));
+var w=Math.max(1,Math.round(sw*scale)), h=Math.max(1,Math.round(sh*scale));
+var out=new Uint16Array(w*h*3);
+var src=img.data, mul=img.bits===16? 1:257;
+var xs=new Int32Array(w+1);
+for(var i=0;i<=w;i++) xs[i]=Math.min(sw,Math.floor(i*sw/w));
+for(var y=0;y<h;y++){
+var y0=Math.floor(y*sh/h), y1=Math.max(y0+1,Math.floor((y+1)*sh/h));
+for(var x=0;x<w;x++){
+var x0=xs[x], x1=Math.max(x0+1,xs[x+1]);
+var r=0, g=0, bl=0;
+if(colors===3){
+for(var sy=y0;sy<y1;sy++){
+var p=(sy*sw+x0)*3, end=(sy*sw+x1)*3;
+for(;p<end;p+=3){ r+=src[p]; g+=src[p+1]; bl+=src[p+2]; }
+}
+}else{
+for(var sy2=y0;sy2<y1;sy2++){
+for(var sx=x0;sx<x1;sx++){
+var q=(sy2*sw+sx)*colors;
+r+=src[q];
+g+=colors>1? src[q+1]:src[q];
+bl+=colors>2? src[q+2]:src[q];
+}
+}
+}
+var n=(x1-x0)*(y1-y0), o=(y*w+x)*3;
+out[o]=r/n*mul; out[o+1]=g/n*mul; out[o+2]=bl/n*mul;
+}
+}
+return {w:w,h:h,data:out};
+}
+function rawWorkingFromCanvas(canvas){
+var ctx=canvas.getContext("2d",{willReadFrequently:true});
+var rgba=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+var out=new Uint16Array(canvas.width*canvas.height*3);
+for(var i=0,j=0;i<rgba.length;i+=4,j+=3){
+out[j]=rgba[i]*257; out[j+1]=rgba[i+1]*257; out[j+2]=rgba[i+2]*257;
+}
+return {w:canvas.width,h:canvas.height,data:out};
+}
+function rawZeroAdj(){ return {exp:0,temp:0,tint:0,hl:0,sh:0}; }
+function rawRenderWorking(canvas,working,adj){
+if(canvas.width!==working.w||canvas.height!==working.h){ canvas.width=working.w; canvas.height=working.h; }
+var ctx=canvas.getContext("2d");
+var imageData=ctx.createImageData(working.w,working.h);
+var dst=imageData.data, src=working.data;
+var temp=adj.temp/100, tint=adj.tint/100, hl=adj.hl/100, sh=adj.sh/100;
+/* ガンマ符号化された値なので、1EVはここでは 2^(EV/2.2) 倍 */
+var eg=Math.pow(2,adj.exp/2.2);
+var gr=eg*(1+0.38*temp)*(1+0.05*tint);
+var gg=eg*(1+0.05*temp)*(1-0.22*tint);
+var gb=eg*(1-0.38*temp)*(1+0.05*tint);
+var inv=1/65535;
+for(var i=0,j=0;i<src.length;i+=3,j+=4){
+var r=src[i]*inv*gr, g=src[i+1]*inv*gg, b=src[i+2]*inv*gb;
+if(hl||sh){
+var lum=0.2126*r+0.7152*g+0.0722*b;
+var lm=lum<0? 0:lum>1? 1:lum;
+var f=1+sh*1.15*(1-lm)*(1-lm)+hl*0.55*lm*lm;
+r*=f; g*=f; b*=f;
+}
+dst[j]=r<=0? 0:r>=1? 255:r*255;
+dst[j+1]=g<=0? 0:g>=1? 255:g*255;
+dst[j+2]=b<=0? 0:b>=1? 255:b*255;
+dst[j+3]=255;
+}
+ctx.putImageData(imageData,0,0);
+return canvas;
+}
+async function rawDisplayUrls(working,adj){
+var large=rawRenderWorking(document.createElement("canvas"),working,adj);
+var thumb=C.toCanvas(large,640);
+var blobs=await Promise.all([C.canvasBlob(large,"image/jpeg",0.88),C.canvasBlob(thumb,"image/jpeg",0.86)]);
+if(!blobs[0]||!blobs[1]) throw new Error("display image export failed");
+return {largeUrl:URL.createObjectURL(blobs[0]),thumbUrl:URL.createObjectURL(blobs[1])};
+}
+function rawFmtBytes(n){ return n>=1024*1024? (n/1024/1024).toFixed(1)+" MB":Math.round(n/1024)+" KB"; }
+function rawFmtSec(ms){ return (ms/1000).toFixed(ms<10000? 2:1)+"秒"; }
+function rawCameraName(meta){
+var mk=String((meta&&meta.camera_make)||"").trim(), model=String((meta&&meta.camera_model)||"").trim();
+return model&&mk&&model.toLowerCase().indexOf(mk.toLowerCase())!==0? mk+" "+model:(model||mk);
+}
+function rawStats(file,source,working,res,jpegData,totalMs){
+var meta=(res&&res.meta)||{}, stats=[];
+function add(k,v,cls){ if(v!=null&&v!=="") stats.push([k,v,cls||""]); }
+add("方式",source==="raw"? "RAW本体":"内蔵JPEG");
+add("機種",rawCameraName(meta)||null);
+add("ファイル",rawFmtBytes(file.size));
+if(meta.width&&meta.height){
+var swap=meta.flip===5||meta.flip===6;
+var ow=swap? meta.height:meta.width, oh=swap? meta.width:meta.height;
+add("元",ow+"×"+oh+"（"+(ow*oh/1e6).toFixed(1)+"MP）");
+}
+if(source==="raw"&&res&&res.imageSize){
+add("現像",res.imageSize[0]+"×"+res.imageSize[1]+"・半分");
+if(res.developMs) add("現像時間",rawFmtSec(res.developMs),"time");
+}
+add("試着用",working.w+"×"+working.h);
+if(res&&res.engineMs) add("エンジン準備",rawFmtSec(res.engineMs));
+if(totalMs) add("合計",rawFmtSec(totalMs));
+var shot=[];
+if(meta.iso_speed) shot.push("ISO"+Math.round(meta.iso_speed));
+if(meta.aperture) shot.push("f/"+(Math.round(meta.aperture*10)/10));
+if(meta.shutter) shot.push(meta.shutter>=1? (Math.round(meta.shutter*10)/10)+"秒":"1/"+Math.round(1/meta.shutter));
+if(meta.focal_len) shot.push(Math.round(meta.focal_len)+"mm");
+add("撮影",shot.length? shot.join(" · "):null);
+if(jpegData&&jpegData.width) add("内蔵JPEG",jpegData.width+"×"+jpegData.height);
+return stats;
+}
+/* ---- 下部の折りたたみ：現像の確認・元写真の微調整 ---- */
+var rawDetails=document.getElementById("tryRawDetails");
+var rawAdj=rawZeroAdj(), rawAppliedAdj=rawZeroAdj(), rawView="base", rawVerifyRendered=false, rawJpegLoaded=false, rawApplying=false;
+var RAW_SLIDERS=[
+{id:"exp",name:"露出",min:-3,max:3,step:0.05,fmt:function(v){ return (v>0? "+":"")+v.toFixed(2); }},
+{id:"temp",name:"色温度",min:-100,max:100,step:1,fmt:rawSigned},
+{id:"tint",name:"色かぶり",min:-100,max:100,step:1,fmt:rawSigned},
+{id:"hl",name:"ハイライト",min:-100,max:100,step:1,fmt:rawSigned},
+{id:"sh",name:"シャドウ",min:-100,max:100,step:1,fmt:rawSigned}
+];
+function rawSigned(v){ return (v>0? "+":"")+Math.round(v); }
+var rawSliderInputs={};
+function rawInfo(){ return photo&&photo.rawInfo? photo.rawInfo:null; }
+function rawAdjDirty(){ return Object.keys(rawAdj).some(function(id){ return rawAdj[id]!==rawAppliedAdj[id]; }); }
+function rawUpdateApplyBtn(){
+var b=document.getElementById("tryRawApply");
+if(b) b.disabled=!rawInfo()||rawApplying||!rawAdjDirty();
+}
+function rawSyncSliderUi(){
+Object.keys(rawSliderInputs).forEach(function(id){
+rawSliderInputs[id].input.value=rawAdj[id];
+rawSliderInputs[id].val.textContent=rawSliderInputs[id].fmt(rawAdj[id]);
+});
+rawUpdateApplyBtn();
+}
+var rawRenderQueued=false;
+function rawQueueBaseRender(){
+if(rawRenderQueued) return;
+rawRenderQueued=true;
+requestAnimationFrame(function(){
+rawRenderQueued=false;
+var info=rawInfo();
+if(info&&rawDetails&&rawDetails.open){
+rawRenderWorking(document.getElementById("tryRawBaseCanvas"),info.working,rawAdj);
+rawVerifyRendered=true;
+}
+});
+}
+function rawSetView(view){
+rawView=view;
+var info=rawInfo(), hasJpeg=!!(info&&info.jpegUrl);
+document.querySelectorAll("#tryRawViewSeg button").forEach(function(b){
+b.setAttribute("aria-pressed",String(b.getAttribute("data-view")===view));
+});
+document.getElementById("tryRawPhotos").classList.toggle("side",view==="side"&&hasJpeg);
+document.getElementById("tryRawBaseFigure").hidden=view==="jpeg"&&hasJpeg;
+document.getElementById("tryRawJpegFigure").hidden=!(hasJpeg&&(view==="jpeg"||view==="side"));
+if(hasJpeg&&(view==="jpeg"||view==="side")&&!rawJpegLoaded){
+document.getElementById("tryRawJpegImg").src=info.jpegUrl; /* 内蔵JPEGは見たい時だけデコードする */
+rawJpegLoaded=true;
+}
+}
+/* 写真が変わるたびに折りたたみを合わせる（RAW以外では出さない） */
+function rawSyncDetails(){
+if(!rawDetails) return;
+var info=rawInfo();
+rawAdj=rawZeroAdj(); rawAppliedAdj=rawZeroAdj();
+rawVerifyRendered=false; rawJpegLoaded=false;
+rawDetails.open=false;
+var canvas=document.getElementById("tryRawBaseCanvas");
+canvas.width=1; canvas.height=1;
+document.getElementById("tryRawJpegImg").removeAttribute("src");
+document.getElementById("tryRawAdjStatus").textContent="";
+if(!info){ rawDetails.hidden=true; rawSyncSliderUi(); return; }
+rawDetails.hidden=false;
+var statsEl=document.getElementById("tryRawStats");
+statsEl.innerHTML="";
+(info.stats||[]).forEach(function(item){
+var d=document.createElement("div");
+d.className="rawv-stat"+(item[2]? " "+item[2]:"");
+var k=document.createElement("span"); k.className="k"; k.textContent=item[0];
+var v=document.createElement("span"); v.className="v"; v.textContent=item[1];
+d.appendChild(k); d.appendChild(v); statsEl.appendChild(d);
+});
+var errEl=document.getElementById("tryRawError");
+errEl.hidden=!info.decodeError;
+errEl.textContent=info.decodeError? "現像エンジンの記録："+info.decodeError:"";
+document.getElementById("tryRawViewSeg").hidden=!info.jpegUrl;
+rawSyncSliderUi();
+rawSetView("base");
+}
+async function rawApplyAdjustments(){
+var info=rawInfo();
+if(!info||rawApplying) return;
+rawApplying=true;
+var btn=document.getElementById("tryRawApply");
+btn.textContent="反映中…";
+rawUpdateApplyBtn();
+try{
+await C.yieldToBrowser(0);
+var urls=await rawDisplayUrls(info.working,rawAdj);
+var oldThumb=photo.thumbUrl, oldLarge=photo.largeUrl;
+photo.thumbUrl=urls.thumbUrl; photo.largeUrl=urls.largeUrl;
+document.getElementById("tryCurrentImg").src=urls.thumbUrl;
+grid.querySelectorAll(".try-thumb img").forEach(function(img){ img.src=urls.thumbUrl; });
+compareEl.querySelectorAll(".compare img").forEach(function(img){ img.src=urls.largeUrl; });
+[oldThumb,oldLarge].forEach(function(u){ if(u&&u.indexOf("blob:")===0){ try{ URL.revokeObjectURL(u); }catch(e){} } });
+rawAppliedAdj=Object.assign({},rawAdj);
+document.getElementById("tryRawAdjStatus").textContent="試着写真に反映しました（RAWの再現像なし）。";
+}catch(e){
+document.getElementById("tryRawAdjStatus").textContent="反映できませんでした。もう一度お試しください。";
+}
+rawApplying=false;
+btn.textContent="試着写真に反映";
+rawUpdateApplyBtn();
+}
+if(rawDetails){
+var rawSlidersEl=document.getElementById("tryRawSliders");
+RAW_SLIDERS.forEach(function(s){
+var row=document.createElement("div"); row.className="rawv-slider-row";
+var label=document.createElement("label"); label.textContent=s.name; label.htmlFor="tryRawSl-"+s.id;
+var input=document.createElement("input");
+input.type="range"; input.id="tryRawSl-"+s.id;
+input.min=s.min; input.max=s.max; input.step=s.step; input.value=0;
+input.setAttribute("aria-label",s.name);
+var val=document.createElement("span"); val.className="val"; val.textContent=s.fmt(0);
+input.addEventListener("input",function(){
+rawAdj[s.id]=parseFloat(input.value);
+val.textContent=s.fmt(rawAdj[s.id]);
+document.getElementById("tryRawAdjStatus").textContent="";
+rawUpdateApplyBtn();
+rawQueueBaseRender();
+});
+rawSliderInputs[s.id]={input:input,val:val,fmt:s.fmt};
+row.appendChild(label); row.appendChild(input); row.appendChild(val);
+rawSlidersEl.appendChild(row);
+});
+document.getElementById("tryRawApply").addEventListener("click",rawApplyAdjustments);
+document.getElementById("tryRawReset").addEventListener("click",async function(){
+rawAdj=rawZeroAdj();
+rawSyncSliderUi();
+var info=rawInfo();
+if(info&&rawDetails.open){
+rawRenderWorking(document.getElementById("tryRawBaseCanvas"),info.working,rawAdj);
+rawVerifyRendered=true;
+}
+if(rawAdjDirty()) await rawApplyAdjustments(); else rawUpdateApplyBtn();
+});
+document.querySelectorAll("#tryRawViewSeg button").forEach(function(b){
+b.addEventListener("click",function(){ rawSetView(b.getAttribute("data-view")); });
+});
+rawDetails.addEventListener("toggle",function(){
+var info=rawInfo();
+if(rawDetails.open&&info&&!rawVerifyRendered){
+rawRenderWorking(document.getElementById("tryRawBaseCanvas"),info.working,rawAdj);
+rawVerifyRendered=true;
+}
+if(rawDetails.open) rawSetView(rawView);
+});
 }
 /* RAWから最大解像度の内蔵JPEGプレビューを取り出し、向きを当てて表示用に縮小する */
 async function loadRawPreview(file){
@@ -8835,10 +9262,49 @@ setProgress(raw? "RAWファイルを読み込んでいます…":"写真を読�
 try{
 await C.yieldToBrowser(60); /* ピッカーが閉じて進行表示が描かれてからデコードする */
 if(raw){
+if(file.size>320*1024*1024) throw {rawMessage:"<b>このRAWは大きすぎて読み込めませんでした。JPEG書き出しでお試しください。</b>"};
+var totalStart=performance.now(), devRes=null, devError=null;
+try{
+setProgress("現像エンジンを読み込み中…",12);
+var buffer=await readFileBuffer(file);
+try{
+devRes=await rawWorkerDecode(buffer);
+}catch(e){
+if(!e.engineFailed) throw e;
+/* Workerが使えないブラウザ／フレームでは、読み直してメインスレッドで現像する */
+setProgress("現像エンジンを読み込み中…",12);
+devRes=await rawMainThreadDecode(await readFileBuffer(file));
+}
+if(!devRes.image) devError=devRes.decodeError||"RAW本体を現像できませんでした";
+}catch(e){
+devRes=null; devError=(e&&e.message)||String(e);
+}
+if(devRes&&devRes.image){
+setProgress("試着用の写真を作っています…",85);
+await C.yieldToBrowser(0);
+devRes.imageSize=[devRes.image.width,devRes.image.height];
+var working=rawMakeWorking(devRes.image);
+devRes.image.data=null; /* 半分サイズ16bitのバッファはすぐ手放す */
+var urls=await rawDisplayUrls(working,rawZeroAdj());
+var thumbData=(devRes.thumb&&devRes.thumb.format==="jpeg"&&devRes.thumb.data)? devRes.thumb:null;
+var camera=rawCameraName(devRes.meta);
+var metaParts=[];
+if(camera) metaParts.push(camera);
+metaParts.push("RAW本体を現像済み");
+if(devRes.developMs) metaParts.push("現像 "+rawFmtSec(devRes.developMs));
+metaParts.push("試着用 "+working.w+"×"+working.h+"px。元のRAWは変更していません");
+setPhoto({thumbUrl:urls.thumbUrl,largeUrl:urls.largeUrl,w:working.w,h:working.h,name:file.name||"選んだRAW",own:true,sampleSrc:null,meta:metaParts.join(" · "),
+rawInfo:{source:"raw",working:working,jpegUrl:thumbData? URL.createObjectURL(new Blob([thumbData.data],{type:"image/jpeg"})):null,stats:rawStats(file,"raw",working,devRes,thumbData,performance.now()-totalStart),decodeError:null}});
+setStatus("<b>RAW本体を現像しました。</b>カメラのピクチャーコントロールに引っ張られない元写真にプリセットを当てた近似プレビューです。Adobeのプロファイルやトーン処理そのものは再現できないので、Lightroomの仕上がりとは差が出ます。現像時間や内蔵JPEGとの比較、微調整は下部の「現像の確認・微調整」にあります。");
+}else{
+/* 読めない形式・エンジン失敗・メモリ不足は、これまでの内蔵JPEG抽出で試着を続ける */
 var res=await loadRawPreview(file);
 var pw=res.orientation>=5? res.cand.h:res.cand.w, ph=res.orientation>=5? res.cand.w:res.cand.h;
-await setDisplayPhoto(res.large,file,"RAWの内蔵プレビュー（"+pw+"×"+ph+"px）を表示用に縮小済み（"+res.large.w+"×"+res.large.h+"px）。元のRAWは変更していません。");
-setStatus("<b>RAWの内蔵プレビューを読み込みました。</b>カメラのピクチャーコントロールが反映された見た目にプリセットを当てた近似プレビューです。Lightroomで現像した結果とは差が出るので、気に入ったものは Lightroom でも確認してください。");
+var fbWorking=rawWorkingFromCanvas(res.large.canvas);
+await setDisplayPhoto(res.large,file,"内蔵JPEGで試着中（"+pw+"×"+ph+"px）を表示用に縮小済み（"+res.large.w+"×"+res.large.h+"px）。元のRAWは変更していません。",
+{source:"jpeg",working:fbWorking,jpegUrl:null,stats:rawStats(file,"jpeg",fbWorking,devRes,{width:pw,height:ph},performance.now()-totalStart),decodeError:devError});
+setStatus("<b>内蔵JPEGで試着しています。</b>このRAWは本体現像できなかったため（Nikonの高効率 HE／HE* など未対応の圧縮の可能性があります）、カメラのピクチャーコントロールが反映された内蔵プレビューを使っています。Lightroomで現像した結果とは差が出るので、気に入ったものは Lightroom でも確認してください。");
+}
 }else{
 var large=await C.fileToDisplay(file,1280);
 await setDisplayPhoto(large,file,null);
