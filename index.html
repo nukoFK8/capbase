@@ -9246,42 +9246,55 @@ return {large:large,cand:cand,orientation:orientation};
 }
 throw {rawNoPreview:true};
 }
-/* 拡張子でRAWと分からない時は先頭バイトでも判定する（iPhoneの「ファイル」経由で
-   拡張子が落ちたり名前が変わったりしたNEF等を「RAWではない」と誤判定しないため）。
+/* ファイル名ではなく中身の先頭バイトで種類を判定する。
+   iPhoneでは、選ぶ経路（写真ライブラリ／「ファイル」／共有）によって、同じNEFでも
+   拡張子が落ちたり、別の名前や写真の拡張子で渡されたり、JPEG／HEICへ変換されて
+   届いたりすることがある。名前だけで「RAWではない」と弾くと、有効なNEFでも
+   写真が一切表示されなくなるため、拡張子が写真らしくても必ず中身を見る。
    NEF／CR2／ARW／DNG／ORF／RW2／PEF／SRW等はTIFF系（II／MM）、RAFはFUJIFILM、
-   CR3はftyp crx。JPEG／PNG／HEICのヘッダはどれにも当たらない。 */
-async function looksLikeRaw(file){
+   CR3はftyp crx、X3FはFOVb、MRWはMRM。 */
+async function sniffFileKind(file){
 try{
 var b=new Uint8Array(await readFileBuffer(file.slice(0,32)));
-if(b.length<12) return false;
+if(b.length<4) return "";
 var s=String.fromCharCode.apply(null,Array.prototype.slice.call(b,0,16));
-if(s.indexOf("II")===0||s.indexOf("MM")===0) return true;
-if(s.indexOf("FUJIFILMCCD-RAW")===0) return true;
-if(s.slice(4,8)==="ftyp"&&s.slice(8,12)==="crx ") return true;
-return false;
-}catch(e){ return false; }
+if(s.indexOf("II")===0||s.indexOf("MM")===0) return "raw";
+if(s.indexOf("FUJIFILMCCD-RAW")===0||s.indexOf("FOVb")===0) return "raw";
+if(b[0]===0&&s.slice(1,4)==="MRM") return "raw";
+if(s.slice(4,8)==="ftyp"){
+var brand=s.slice(8,12);
+if(brand==="crx ") return "raw";
+if(/^(heic|heix|hevc|hevx|mif1|mif2|msf1|avif|avis)/.test(brand)) return "image";
+return "";
 }
-var lastPickKey="", lastPickAt=0;
+if(b[0]===0xFF&&b[1]===0xD8) return "image"; /* JPEG */
+if(b[0]===0x89&&s.slice(1,4)==="PNG") return "image";
+if(s.indexOf("GIF8")===0) return "image";
+if(s.indexOf("RIFF")===0&&s.slice(8,12)==="WEBP") return "image";
+return "";
+}catch(e){ return ""; }
+}
 async function handleOwnFile(file,fromRaw){
 if(!file||busy) return;
-/* iPhoneで同じ選択のchangeが遅れて二重に届くことがあるため、直前と同一ファイルの
-   再通知は無視する（成功表示のあとに矛盾するエラーが出るのを防ぐ） */
-var pickKey=(file.name||"")+"|"+file.size+"|"+(file.lastModified||0);
-var pickNow=Date.now();
-if(pickKey===lastPickKey&&pickNow-lastPickAt<4000) return;
-lastPickKey=pickKey; lastPickAt=pickNow;
 setStatus(""); /* 新しい選択の開始時に前回のエラーを必ず消す */
 busy=true;
 setPickDisabled(true);
 function pickFail(html){ setStatus(html+(photo? "表示中の写真はそのまま試着できます。":""),true); setPickDisabled(false); busy=false; }
-var R=window.__capRaw;
-var raw=!!(R&&R.isRawName(file.name||""));
-if(!raw&&!/\.(jpe?g|png|webp|heic|heif|gif|tiff?)$/i.test(file.name||"")) raw=await looksLikeRaw(file);
-if(fromRaw&&!raw){
-pickFail("<b>RAWファイルではないようです。</b>NEF／NRW／CR2／CR3／ARW／RAF／ORF／RW2／DNG／PEF／SRWなどのRAWを1枚選んでください。JPEGやHEICは「自分の写真を1枚選ぶ」からどうぞ。"); return;
-}
-if(!raw && !/^image\//.test(file.type||"") && !/\.(jpe?g|png|webp|heic|heif|gif)$/i.test(file.name||"")){
-pickFail("<b>写真ファイルではないようです。</b>JPEG／PNG／HEICなどの写真を1枚選んでください。RAWは「RAWをファイルから選ぶ」からどうぞ。"); return;
+var R=window.__capRaw, pickName=file.name||"";
+var raw=!!(R&&R.isRawName(pickName));
+/* RAWの拡張子でなければ、名前が写真らしくても中身で判定し直す
+   （写真の拡張子で届いたNEF本体を、ここでRAW経路へ戻す） */
+var kind=raw? "raw" : await sniffFileKind(file);
+if(!raw&&kind==="raw"&&!(!fromRaw&&/\.tiff?$/i.test(pickName))) raw=true;
+var imageLike=kind==="image"||/^image\//.test(file.type||"")||/\.(jpe?g|png|webp|heic|heif|gif|tiff?)$/i.test(pickName);
+/* RAWのボタンに写真（JPEG／HEIC等）が届いても弾かず、そのまま表示する。
+   iPhoneの写真ライブラリ経由ではNEFが写真へ変換されて渡ることがあり、
+   ここでエラーにすると「写真を選んでも出ない」になってしまうため。 */
+var rawInputPhoto=!!(fromRaw&&!raw&&imageLike);
+if(!raw&&!imageLike){
+pickFail(fromRaw?
+"<b>RAWファイルではないようです。</b>NEF／NRW／CR2／CR3／ARW／RAF／ORF／RW2／DNG／PEF／SRWなどのRAWを1枚選んでください。JPEGやHEICは「自分の写真を1枚選ぶ」からどうぞ。" :
+"<b>写真ファイルではないようです。</b>JPEG／PNG／HEICなどの写真を1枚選んでください。RAWは「RAWをファイルから選ぶ」からどうぞ。"); return;
 }
 setProgress(raw? "RAWファイルを読み込んでいます…":"写真を読み込んで、表示用に縮小しています…", raw? 6:45);
 try{
@@ -9333,7 +9346,9 @@ setStatus("<b>内蔵JPEGで試着しています。</b>このRAWは本体現像�
 }else{
 var large=await C.fileToDisplay(file,1280);
 await setDisplayPhoto(large,file,null);
-setStatus("<b>読み込み完了。</b>下のカードが、あなたの写真にプリセットを当てた近似プレビューです。カテゴリで絞り込むと探しやすくなります。");
+setStatus(rawInputPhoto?
+"<b>写真を表示しました。</b>選んだファイルはRAW本体ではなく、JPEG／HEICなどの写真としてブラウザに渡されたため、そのまま試着しています（iPhoneの写真ライブラリ経由では、NEFが写真に変換されて渡ることがあります）。RAW本体を現像したい場合は、「ファイル」アプリに保存したNEFそのものを選んでください。" :
+"<b>読み込み完了。</b>下のカードが、あなたの写真にプリセットを当てた近似プレビューです。カテゴリで絞り込むと探しやすくなります。");
 }
 }catch(e){
 var keepNote=photo? "表示中の写真はそのまま試着できます。":"";
@@ -9344,16 +9359,20 @@ else setStatus("<b>この写真を読み込めませんでした。</b>RAWの場
 setPickDisabled(false);
 busy=false;
 }
-fileInput.addEventListener("change",function(){
-var file=fileInput.files&&fileInput.files[0];
-fileInput.value="";
-handleOwnFile(file,false);
+/* 同じファイルの再選択でもchangeが届くよう、ピッカーを開く直前にだけ空にする。
+   選択した直後に空にすると、読み込み前のFileが無効になるブラウザがあるため、
+   選択後はこちらから触らない。同一ファイルの再通知を時間で無視する対策も
+   置かない（エラー直後の選び直しや、同じNEFの再選択まで飲み込んでしまう）。 */
+function wirePickInput(input,fromRaw){
+if(!input) return;
+input.addEventListener("click",function(){ input.value=""; });
+input.addEventListener("change",function(){
+var file=input.files&&input.files[0];
+handleOwnFile(file,fromRaw);
 });
-if(rawInput) rawInput.addEventListener("change",function(){
-var file=rawInput.files&&rawInput.files[0];
-rawInput.value="";
-handleOwnFile(file,true);
-});
+}
+wirePickInput(fileInput,false);
+wirePickInput(rawInput,true);
 /* ページ内ジャンプとホーム・お知らせからの導線 */
 function goTools(targetId){
 if(window.__setView) window.__setView("tools",false);
